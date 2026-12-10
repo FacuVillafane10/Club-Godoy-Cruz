@@ -26,6 +26,17 @@ export function parseResultado(r) {
 
 const isInt = (n) => Number.isInteger(n) && n >= 0;
 
+// Promedio con 3 decimales, redondeando al par en el empate exacto (0,8125 → 0,812;
+// 0,4375 → 0,438), igual que las tablas publicadas. Se calcula con enteros para no
+// arrastrar errores de punto flotante.
+export function average(points, played) {
+  const num = points * 1000;
+  let q = Math.floor(num / played);
+  const r = num - q * played;
+  if (2 * r > played || (2 * r === played && q % 2 === 1)) q += 1;
+  return q / 1000;
+}
+
 export function buildFromManual(src, { now = new Date() } = {}) {
   const errors = [];
   const warnings = [];
@@ -61,22 +72,55 @@ export function buildFromManual(src, { now = new Date() } = {}) {
     const w = `tablas[${ti}] "${t.nombre ?? ''}"`;
     if (!t.nombre) err(`tablas[${ti}]: falta "nombre"`);
     const seen = new Set();
-    const rows = (t.filas ?? []).map((f, i) => {
-      const wf = `${w} fila ${i + 1}`;
-      if (seen.has(f.equipo)) err(`${wf}: "${f.equipo}" aparece dos veces`);
-      seen.add(f.equipo);
-      for (const k of ['pj', 'g', 'e', 'p', 'gf', 'gc']) if (!isInt(f[k])) err(`${wf}: "${k}" debe ser un número entero`);
-      // Puntos: 3 por partido ganado y 1 por empate, salvo que se indiquen (quita de puntos).
-      const points = Number.isInteger(f.pts) ? f.pts : f.g * 3 + f.e;
-      return {
-        position: i + 1, team: team(f.equipo, wf),
-        played: f.pj, won: f.g, drawn: f.e, lost: f.p,
-        goalsFor: f.gf, goalsAgainst: f.gc, goalDiff: f.gf - f.gc, points,
-      };
-    });
-    for (let i = 1; i < rows.length; i += 1) {
-      if (rows[i].points > rows[i - 1].points) {
-        warnings.push(`${w}: ${rows[i].team.name} tiene más puntos que el equipo de arriba; revisar el orden`);
+    const checkTeamOnce = (code, wf) => {
+      if (seen.has(code)) err(`${wf}: "${code}" aparece dos veces`);
+      seen.add(code);
+    };
+    const esPromedios = t.tipo === 'promedios';
+    if (t.tipo !== undefined && !esPromedios) err(`${w}: "tipo" solo puede ser "promedios" (o no ponerse)`);
+
+    let rows;
+    let seasons;
+    if (esPromedios) {
+      // Promedios: puntos de cada temporada (en el orden de "temporadas") y partidos jugados en total.
+      seasons = t.temporadas ?? [];
+      if (!seasons.length || !seasons.every(isInt)) err(`${w}: "temporadas" debe ser una lista de años, por ejemplo [2024, 2025, 2026]`);
+      rows = (t.filas ?? []).map((f, i) => {
+        const wf = `${w} fila ${i + 1}`;
+        checkTeamOnce(f.equipo, wf);
+        const pts = f.puntos ?? [];
+        if (pts.length !== seasons.length || !pts.every(isInt)) {
+          err(`${wf}: "puntos" debe tener un número entero por cada temporada (${seasons.length})`);
+        }
+        if (!isInt(f.pj) || f.pj === 0) err(`${wf}: "pj" debe ser un número entero mayor que 0`);
+        const points = pts.reduce((a, b) => a + (Number.isInteger(b) ? b : 0), 0);
+        return {
+          position: i + 1, team: team(f.equipo, wf),
+          seasonPoints: pts, points, played: f.pj, average: isInt(f.pj) && f.pj > 0 ? average(points, f.pj) : 0,
+        };
+      });
+      for (let i = 1; i < rows.length; i += 1) {
+        if (rows[i].points * rows[i - 1].played > rows[i - 1].points * rows[i].played) {
+          warnings.push(`${w}: ${rows[i].team.name} tiene mejor promedio que el equipo de arriba; revisar el orden`);
+        }
+      }
+    } else {
+      rows = (t.filas ?? []).map((f, i) => {
+        const wf = `${w} fila ${i + 1}`;
+        checkTeamOnce(f.equipo, wf);
+        for (const k of ['pj', 'g', 'e', 'p', 'gf', 'gc']) if (!isInt(f[k])) err(`${wf}: "${k}" debe ser un número entero`);
+        // Puntos: 3 por partido ganado y 1 por empate, salvo que se indiquen (quita de puntos).
+        const points = Number.isInteger(f.pts) ? f.pts : f.g * 3 + f.e;
+        return {
+          position: i + 1, team: team(f.equipo, wf),
+          played: f.pj, won: f.g, drawn: f.e, lost: f.p,
+          goalsFor: f.gf, goalsAgainst: f.gc, goalDiff: f.gf - f.gc, points,
+        };
+      });
+      for (let i = 1; i < rows.length; i += 1) {
+        if (rows[i].points > rows[i - 1].points) {
+          warnings.push(`${w}: ${rows[i].team.name} tiene más puntos que el equipo de arriba; revisar el orden`);
+        }
       }
     }
     const zones = (t.zonas ?? []).map((z, zi) => {
@@ -85,7 +129,10 @@ export function buildFromManual(src, { now = new Date() } = {}) {
       return { from: z.desde, to: z.hasta, type: z.tipo, label: z.texto ?? '' };
     });
     const name = t.nombre ?? `Tabla ${ti + 1}`;
-    return { id: slug(name) || `tabla-${ti + 1}`, name, type: /zona/i.test(name) ? 'zona' : 'general', rows, zones };
+    const type = esPromedios ? 'promedios' : (/zona|grupo/i.test(name) ? 'zona' : 'general');
+    const table = { id: slug(name) || `tabla-${ti + 1}`, name, type, rows, zones };
+    if (esPromedios) table.seasons = seasons;
+    return table;
   });
 
   const matches = (src.partidos ?? []).map((p, i) => {
@@ -135,6 +182,19 @@ export function buildFromManual(src, { now = new Date() } = {}) {
   const league = withRanks((src.goleadores ?? []).map((s, i) => scorer(s, i, 'goleadores', s.equipo)).sort(byGoals));
   const teamScorers = withRanks((src.goleadoresTomba ?? [])
     .map((s, i) => scorer(s, i, 'goleadoresTomba', src.equipoPropio)).sort(byGoals));
+
+  // Control cruzado: la última temporada de los promedios contra la tabla anual del mismo año.
+  const anual = tables.find((t) => t.type === 'general' && /anual/i.test(t.name));
+  for (const t of tables.filter((x) => x.type === 'promedios')) {
+    const idx = (t.seasons ?? []).indexOf(src.temporada);
+    if (!anual || idx < 0) continue;
+    for (const r of t.rows) {
+      const a = anual.rows.find((x) => x.team.id === r.team.id);
+      if (a && a.points !== r.seasonPoints[idx]) {
+        warnings.push(`${t.name}: ${r.team.name} tiene ${r.seasonPoints[idx]} pts en ${src.temporada} y ${a.points} en "${anual.name}"`);
+      }
+    }
+  }
 
   // Control cruzado: la fila del Tomba en la tabla contra sus partidos jugados.
   if (own) {

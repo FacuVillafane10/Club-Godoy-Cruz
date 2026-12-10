@@ -63,6 +63,7 @@ npm run data:build     # valida y genera data/
 |---|---|---|
 | `equipos` | Código de 3 letras → nombre. Los códigos se usan en el resto del archivo | `"GOD": "Godoy Cruz"` |
 | `tablas` | Una o más tablas (zona, anual, promedios), **en el orden oficial**. Los puntos se calculan (3 por ganado, 1 por empate); para una quita de puntos agregar `"pts"` | `{ "equipo": "GOD", "pj": 8, "g": 4, "e": 3, "p": 1, "gf": 12, "gc": 6 }` |
+| `tablas` (promedios) | Tabla de promedios: `"tipo": "promedios"`, `"temporadas"` con los años y, en cada fila, los puntos de cada temporada en ese orden y los partidos jugados en total. Puntos totales y promedio se calculan (3 decimales, redondeo al par como las tablas publicadas). La última temporada se controla contra la tabla anual | `{ "equipo": "BOC", "pj": 105, "puntos": [67, 62, 63] }` |
 | `tablas[].zonas` | Franjas de colores: `clasifica`, `descenso` u `otro` | `{ "desde": 1, "hasta": 8, "tipo": "clasifica", "texto": "Clasifica a octavos" }` |
 | `partidos` | Solo los de Godoy Cruz. `dia` en hora argentina; `resultado` en `null` hasta que se juegue. Para casos especiales, `"estado"`: `postergado`, `suspendido` o `en-juego` | `{ "fecha": "Fecha 9", "dia": "2027-03-21 22:00", "local": "GOD", "visitante": "RAC", "resultado": "2-1", "estadio": "Malvinas Argentinas" }` |
 | `goleadores` | Goleadores del torneo; los de Godoy Cruz se destacan solos | `{ "jugador": "Agustín Auzmendi", "equipo": "GOD", "goles": 5, "penales": 1, "pj": 8 }` |

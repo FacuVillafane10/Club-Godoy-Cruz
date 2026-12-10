@@ -4,7 +4,7 @@
     {
       "id": "grupo-a",
       "name": "Grupo A",
-      "type": "general",
+      "type": "zona",
       "rows": [
         {
           "position": 1,
@@ -274,7 +274,7 @@
     {
       "id": "grupo-b",
       "name": "Grupo B",
-      "type": "general",
+      "type": "zona",
       "rows": [
         {
           "position": 1,
@@ -1106,6 +1106,536 @@
           "type": "descenso",
           "label": "Descenso"
         }
+      ]
+    },
+    {
+      "id": "promedios",
+      "name": "Promedios",
+      "type": "promedios",
+      "rows": [
+        {
+          "position": 1,
+          "team": {
+            "id": "boca-juniors",
+            "name": "Boca Juniors",
+            "shortName": "BOC",
+            "logo": null
+          },
+          "seasonPoints": [
+            67,
+            62,
+            63
+          ],
+          "points": 192,
+          "played": 105,
+          "average": 1.829
+        },
+        {
+          "position": 2,
+          "team": {
+            "id": "river-plate",
+            "name": "River Plate",
+            "shortName": "RIV",
+            "logo": null
+          },
+          "seasonPoints": [
+            70,
+            53,
+            55
+          ],
+          "points": 178,
+          "played": 105,
+          "average": 1.695
+        },
+        {
+          "position": 3,
+          "team": {
+            "id": "rosario-central",
+            "name": "Rosario Central",
+            "shortName": "CEN",
+            "logo": null
+          },
+          "seasonPoints": [
+            47,
+            66,
+            62
+          ],
+          "points": 175,
+          "played": 105,
+          "average": 1.667
+        },
+        {
+          "position": 4,
+          "team": {
+            "id": "argentinos-juniors",
+            "name": "Argentinos Juniors",
+            "shortName": "ARG",
+            "logo": null
+          },
+          "seasonPoints": [
+            56,
+            57,
+            60
+          ],
+          "points": 173,
+          "played": 105,
+          "average": 1.648
+        },
+        {
+          "position": 5,
+          "team": {
+            "id": "velez-sarsfield",
+            "name": "Vélez Sarsfield",
+            "shortName": "VEL",
+            "logo": null
+          },
+          "seasonPoints": [
+            76,
+            40,
+            56
+          ],
+          "points": 172,
+          "played": 105,
+          "average": 1.638
+        },
+        {
+          "position": 6,
+          "team": {
+            "id": "lanus",
+            "name": "Lanús",
+            "shortName": "LAN",
+            "logo": null
+          },
+          "seasonPoints": [
+            59,
+            50,
+            50
+          ],
+          "points": 159,
+          "played": 105,
+          "average": 1.514
+        },
+        {
+          "position": 7,
+          "team": {
+            "id": "racing-club",
+            "name": "Racing Club",
+            "shortName": "RAC",
+            "logo": null
+          },
+          "seasonPoints": [
+            70,
+            53,
+            36
+          ],
+          "points": 159,
+          "played": 105,
+          "average": 1.514
+        },
+        {
+          "position": 8,
+          "team": {
+            "id": "independiente",
+            "name": "Independiente",
+            "shortName": "IND",
+            "logo": null
+          },
+          "seasonPoints": [
+            63,
+            47,
+            47
+          ],
+          "points": 157,
+          "played": 105,
+          "average": 1.495
+        },
+        {
+          "position": 9,
+          "team": {
+            "id": "huracan",
+            "name": "Huracán",
+            "shortName": "HUR",
+            "logo": null
+          },
+          "seasonPoints": [
+            62,
+            47,
+            44
+          ],
+          "points": 153,
+          "played": 105,
+          "average": 1.457
+        },
+        {
+          "position": 10,
+          "team": {
+            "id": "estudiantes-lp",
+            "name": "Estudiantes (LP)",
+            "shortName": "EST",
+            "logo": null
+          },
+          "seasonPoints": [
+            63,
+            42,
+            47
+          ],
+          "points": 152,
+          "played": 105,
+          "average": 1.448
+        },
+        {
+          "position": 11,
+          "team": {
+            "id": "independiente-rivadavia",
+            "name": "Independiente Rivadavia",
+            "shortName": "IRV",
+            "logo": null
+          },
+          "seasonPoints": [
+            46,
+            43,
+            57
+          ],
+          "points": 146,
+          "played": 105,
+          "average": 1.39
+        },
+        {
+          "position": 12,
+          "team": {
+            "id": "barracas-central",
+            "name": "Barracas Central",
+            "shortName": "BAR",
+            "logo": null
+          },
+          "seasonPoints": [
+            49,
+            49,
+            47
+          ],
+          "points": 145,
+          "played": 105,
+          "average": 1.381
+        },
+        {
+          "position": 13,
+          "team": {
+            "id": "talleres",
+            "name": "Talleres",
+            "shortName": "TAL",
+            "logo": null
+          },
+          "seasonPoints": [
+            72,
+            34,
+            39
+          ],
+          "points": 145,
+          "played": 105,
+          "average": 1.381
+        },
+        {
+          "position": 14,
+          "team": {
+            "id": "gimnasia-y-esgrima-lp",
+            "name": "Gimnasia y Esgrima (LP)",
+            "shortName": "GLP",
+            "logo": null
+          },
+          "seasonPoints": [
+            48,
+            38,
+            57
+          ],
+          "points": 143,
+          "played": 105,
+          "average": 1.362
+        },
+        {
+          "position": 15,
+          "team": {
+            "id": "defensa-y-justicia",
+            "name": "Defensa y Justicia",
+            "shortName": "DYJ",
+            "logo": null
+          },
+          "seasonPoints": [
+            58,
+            38,
+            47
+          ],
+          "points": 143,
+          "played": 105,
+          "average": 1.362
+        },
+        {
+          "position": 16,
+          "team": {
+            "id": "instituto",
+            "name": "Instituto",
+            "shortName": "INS",
+            "logo": null
+          },
+          "seasonPoints": [
+            53,
+            34,
+            55
+          ],
+          "points": 142,
+          "played": 105,
+          "average": 1.352
+        },
+        {
+          "position": 17,
+          "team": {
+            "id": "union",
+            "name": "Unión",
+            "shortName": "UNI",
+            "logo": null
+          },
+          "seasonPoints": [
+            60,
+            39,
+            42
+          ],
+          "points": 141,
+          "played": 105,
+          "average": 1.343
+        },
+        {
+          "position": 18,
+          "team": {
+            "id": "san-lorenzo",
+            "name": "San Lorenzo",
+            "shortName": "SLO",
+            "logo": null
+          },
+          "seasonPoints": [
+            45,
+            51,
+            41
+          ],
+          "points": 137,
+          "played": 105,
+          "average": 1.305
+        },
+        {
+          "position": 19,
+          "team": {
+            "id": "belgrano",
+            "name": "Belgrano",
+            "shortName": "BEL",
+            "logo": null
+          },
+          "seasonPoints": [
+            49,
+            37,
+            49
+          ],
+          "points": 135,
+          "played": 105,
+          "average": 1.286
+        },
+        {
+          "position": 20,
+          "team": {
+            "id": "gimnasia-y-esgrima-mendoza",
+            "name": "Gimnasia y Esgrima (Mendoza)",
+            "shortName": "GMZ",
+            "logo": null
+          },
+          "seasonPoints": [
+            0,
+            0,
+            41
+          ],
+          "points": 41,
+          "played": 32,
+          "average": 1.281
+        },
+        {
+          "position": 21,
+          "team": {
+            "id": "platense",
+            "name": "Platense",
+            "shortName": "PLA",
+            "logo": null
+          },
+          "seasonPoints": [
+            57,
+            35,
+            36
+          ],
+          "points": 128,
+          "played": 105,
+          "average": 1.219
+        },
+        {
+          "position": 22,
+          "team": {
+            "id": "tigre",
+            "name": "Tigre",
+            "shortName": "TIG",
+            "logo": null
+          },
+          "seasonPoints": [
+            39,
+            49,
+            39
+          ],
+          "points": 127,
+          "played": 105,
+          "average": 1.21
+        },
+        {
+          "position": 23,
+          "team": {
+            "id": "deportivo-riestra",
+            "name": "Deportivo Riestra",
+            "shortName": "RIE",
+            "logo": null
+          },
+          "seasonPoints": [
+            48,
+            52,
+            23
+          ],
+          "points": 123,
+          "played": 105,
+          "average": 1.171
+        },
+        {
+          "position": 24,
+          "team": {
+            "id": "newell-s-old-boys",
+            "name": "Newell's Old Boys",
+            "shortName": "NOB",
+            "logo": null
+          },
+          "seasonPoints": [
+            49,
+            33,
+            38
+          ],
+          "points": 120,
+          "played": 105,
+          "average": 1.143
+        },
+        {
+          "position": 25,
+          "team": {
+            "id": "atletico-tucuman",
+            "name": "Atlético Tucumán",
+            "shortName": "ATU",
+            "logo": null
+          },
+          "seasonPoints": [
+            50,
+            34,
+            32
+          ],
+          "points": 116,
+          "played": 105,
+          "average": 1.105
+        },
+        {
+          "position": 26,
+          "team": {
+            "id": "central-cordoba",
+            "name": "Central Córdoba",
+            "shortName": "CCO",
+            "logo": null
+          },
+          "seasonPoints": [
+            42,
+            42,
+            27
+          ],
+          "points": 111,
+          "played": 105,
+          "average": 1.057
+        },
+        {
+          "position": 27,
+          "team": {
+            "id": "sarmiento",
+            "name": "Sarmiento",
+            "shortName": "SAR",
+            "logo": null
+          },
+          "seasonPoints": [
+            35,
+            35,
+            40
+          ],
+          "points": 110,
+          "played": 105,
+          "average": 1.048
+        },
+        {
+          "position": 28,
+          "team": {
+            "id": "banfield",
+            "name": "Banfield",
+            "shortName": "BAN",
+            "logo": null
+          },
+          "seasonPoints": [
+            41,
+            35,
+            33
+          ],
+          "points": 109,
+          "played": 105,
+          "average": 1.038
+        },
+        {
+          "position": 29,
+          "team": {
+            "id": "aldosivi",
+            "name": "Aldosivi",
+            "shortName": "ALD",
+            "logo": null
+          },
+          "seasonPoints": [
+            0,
+            33,
+            19
+          ],
+          "points": 52,
+          "played": 64,
+          "average": 0.812
+        },
+        {
+          "position": 30,
+          "team": {
+            "id": "estudiantes-rc",
+            "name": "Estudiantes (RC)",
+            "shortName": "ERC",
+            "logo": null
+          },
+          "seasonPoints": [
+            0,
+            0,
+            14
+          ],
+          "points": 14,
+          "played": 32,
+          "average": 0.438
+        }
+      ],
+      "zones": [
+        {
+          "from": 30,
+          "to": 30,
+          "type": "descenso",
+          "label": "Descenso"
+        }
+      ],
+      "seasons": [
+        2024,
+        2025,
+        2026
       ]
     }
   ]
