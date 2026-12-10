@@ -136,3 +136,46 @@ test('el archivo de carga del repo es válido', () => {
   const { data, errors } = buildFromManual(src);
   assert.deepEqual([...errors, ...validateData(data)], []);
 });
+
+const sinTomba = () => ({
+  temporada: 2026,
+  torneo: 'Liga Profesional',
+  fase: 'Clausura 2026',
+  equipoPropio: null,
+  estado: 'finalizado',
+  equipos: { RIV: 'River Plate', BOC: 'Boca Juniors' },
+  tablas: [{ nombre: 'Zona A', filas: [
+    { equipo: 'RIV', pj: 1, g: 1, e: 0, p: 0, gf: 2, gc: 1 },
+    { equipo: 'BOC', pj: 1, g: 0, e: 0, p: 1, gf: 1, gc: 2 },
+  ] }],
+  partidos: [],
+  goleadores: [{ jugador: 'Jugador River', equipo: 'RIV', goles: 2 }],
+  goleadoresTomba: [],
+});
+
+test('torneo sin Godoy Cruz: meta.team null y estado indicado', () => {
+  const { data, errors, warnings } = buildFromManual(sinTomba());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings, []);
+  assert.equal(data.meta.team, null);
+  assert.equal(data.meta.status, 'finalizado');
+  assert.equal(data.fixtures.teamId, null);
+  assert.deepEqual(validateData(data), []);
+});
+
+test('torneo sin Godoy Cruz: exige estado y no admite partidos ni goleadores del Tomba', () => {
+  const src = sinTomba();
+  delete src.estado;
+  src.partidos = [{ fecha: 'Fecha 1', dia: '2026-02-01 20:00', local: 'RIV', visitante: 'BOC', resultado: '2-1' }];
+  src.goleadoresTomba = [{ jugador: 'X', goles: 1 }];
+  const all = buildFromManual(src).errors.join('\n');
+  assert.match(all, /hay que indicar "estado"/);
+  assert.match(all, /no se cargan "partidos"/);
+  assert.match(all, /"goleadoresTomba" debe quedar vacío/);
+});
+
+test('equipoPropio mal escrito sigue siendo un error', () => {
+  const src = base();
+  src.equipoPropio = 'GDO';
+  assert.match(buildFromManual(src).errors.join('\n'), /"equipoPropio" debe ser un código/);
+});

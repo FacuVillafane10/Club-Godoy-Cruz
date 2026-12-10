@@ -5,6 +5,7 @@ import { seasonStatus, withRanks } from '../lib/output.mjs';
 
 const ESTADOS = ['programado', 'en-juego', 'finalizado', 'postergado', 'suspendido'];
 const TIPOS_ZONA = ['clasifica', 'descenso', 'otro'];
+const ESTADOS_TEMPORADA = ['pretemporada', 'en-curso', 'finalizado'];
 
 export const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -40,8 +41,20 @@ export function buildFromManual(src, { now = new Date() } = {}) {
   };
 
   if (!isInt(src.temporada)) err('"temporada" debe ser un año, por ejemplo 2027');
-  if (!src.equipoPropio || !equipos[src.equipoPropio]) err('"equipoPropio" debe ser un código de "equipos" (por ejemplo "GOD")');
-  const own = equipos[src.equipoPropio] ? team(src.equipoPropio, 'equipoPropio') : null;
+  // equipoPropio: null = Godoy Cruz no juega este torneo (se muestran solo tablas y goleadores).
+  const participa = src.equipoPropio !== null;
+  if (participa && (!src.equipoPropio || !equipos[src.equipoPropio])) {
+    err('"equipoPropio" debe ser un código de "equipos" (por ejemplo "GOD"), o null si Godoy Cruz no juega este torneo');
+  }
+  const own = participa && equipos[src.equipoPropio] ? team(src.equipoPropio, 'equipoPropio') : null;
+  if (!participa && (src.partidos ?? []).length) err('con "equipoPropio": null no se cargan "partidos" (son los de Godoy Cruz)');
+  if (!participa && (src.goleadoresTomba ?? []).length) err('con "equipoPropio": null "goleadoresTomba" debe quedar vacío');
+  if (src.estado !== undefined && !ESTADOS_TEMPORADA.includes(src.estado)) {
+    err(`"estado" debe ser ${ESTADOS_TEMPORADA.join(', ')}`);
+  }
+  if (!participa && !src.ejemplo && src.estado === undefined) {
+    err('con "equipoPropio": null hay que indicar "estado" (pretemporada, en-curso o finalizado)');
+  }
 
   // Tablas: se respeta el orden cargado (el de la tabla oficial, con sus desempates).
   const tables = (src.tablas ?? []).map((t, ti) => {
@@ -145,8 +158,8 @@ export function buildFromManual(src, { now = new Date() } = {}) {
     schemaVersion: 1,
     season: src.temporada,
     competition: { id: slug(src.torneo ?? 'torneo'), name: src.torneo ?? 'Torneo', phase: src.fase ?? String(src.temporada) },
-    team: { id: own?.id ?? '', name: own?.name ?? '' },
-    status: src.ejemplo ? 'ejemplo' : seasonStatus(matches),
+    team: own ? { id: own.id, name: own.name } : null,
+    status: src.ejemplo ? 'ejemplo' : (src.estado ?? seasonStatus(matches)),
     startsAt: src.inicio ?? (matches[0]?.date ? matches[0].date.slice(0, 10) : null),
     source: 'manual',
     updatedAt: now.toISOString(),
@@ -159,7 +172,7 @@ export function buildFromManual(src, { now = new Date() } = {}) {
     data: {
       meta,
       standings: { schemaVersion: 1, tables },
-      fixtures: { schemaVersion: 1, teamId: own?.id ?? '', matches },
+      fixtures: { schemaVersion: 1, teamId: own?.id ?? null, matches },
       scorers: { schemaVersion: 1, league, team: teamScorers },
     },
   };

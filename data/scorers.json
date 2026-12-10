@@ -4,76 +4,8 @@
     {
       "rank": 1,
       "player": {
-        "id": "goleador-de-ejemplo-1",
-        "name": "Goleador de ejemplo 1",
-        "photo": null
-      },
-      "team": {
-        "id": "river-plate",
-        "name": "River Plate",
-        "shortName": "RIV",
-        "logo": null
-      },
-      "goals": 6,
-      "penalties": 1,
-      "played": 8
-    },
-    {
-      "rank": 2,
-      "player": {
-        "id": "agustin-auzmendi",
-        "name": "Agustín Auzmendi",
-        "photo": null
-      },
-      "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
-        "logo": null
-      },
-      "goals": 5,
-      "penalties": 1,
-      "played": 8
-    },
-    {
-      "rank": 2,
-      "player": {
-        "id": "goleador-de-ejemplo-2",
-        "name": "Goleador de ejemplo 2",
-        "photo": null
-      },
-      "team": {
-        "id": "racing-club",
-        "name": "Racing Club",
-        "shortName": "RAC",
-        "logo": null
-      },
-      "goals": 5,
-      "penalties": 0,
-      "played": 8
-    },
-    {
-      "rank": 4,
-      "player": {
-        "id": "goleador-de-ejemplo-3",
-        "name": "Goleador de ejemplo 3",
-        "photo": null
-      },
-      "team": {
-        "id": "boca-juniors",
-        "name": "Boca Juniors",
-        "shortName": "BOC",
-        "logo": null
-      },
-      "goals": 4,
-      "penalties": 2,
-      "played": 7
-    },
-    {
-      "rank": 4,
-      "player": {
-        "id": "goleador-de-ejemplo-4",
-        "name": "Goleador de ejemplo 4",
+        "id": "ronaldo-martinez",
+        "name": "Ronaldo Martínez",
         "photo": null
       },
       "team": {
@@ -82,181 +14,95 @@
         "shortName": "VEL",
         "logo": null
       },
-      "goals": 4,
+      "goals": 12,
       "penalties": 0,
-      "played": 8
-    },
-    {
-      "rank": 6,
-      "player": {
-        "id": "santino-andino",
-        "name": "Santino Andino",
-        "photo": null
-      },
-      "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
-        "logo": null
-      },
-      "goals": 3,
-      "penalties": 0,
-      "played": 8
-    },
-    {
-      "rank": 6,
-      "player": {
-        "id": "goleador-de-ejemplo-5",
-        "name": "Goleador de ejemplo 5",
-        "photo": null
-      },
-      "team": {
-        "id": "estudiantes-lp",
-        "name": "Estudiantes (LP)",
-        "shortName": "EST",
-        "logo": null
-      },
-      "goals": 3,
-      "penalties": 1,
-      "played": 8
-    },
-    {
-      "rank": 6,
-      "player": {
-        "id": "goleador-de-ejemplo-6",
-        "name": "Goleador de ejemplo 6",
-        "photo": null
-      },
-      "team": {
-        "id": "talleres",
-        "name": "Talleres",
-        "shortName": "TAL",
-        "logo": null
-      },
-      "goals": 3,
-      "penalties": 0,
-      "played": 7
-    },
-    {
-      "rank": 6,
-      "player": {
-        "id": "goleador-de-ejemplo-7",
-        "name": "Goleador de ejemplo 7",
-        "photo": null
-      },
-      "team": {
-        "id": "lanus",
-        "name": "Lanús",
-        "shortName": "LAN",
-        "logo": null
-      },
-      "goals": 3,
-      "penalties": 0,
-      "played": 8
-    },
-    {
-      "rank": 6,
-      "player": {
-        "id": "goleador-de-ejemplo-8",
-        "name": "Goleador de ejemplo 8",
-        "photo": null
-      },
-      "team": {
-        "id": "rosario-central",
-        "name": "Rosario Central",
-        "shortName": "CEN",
-        "logo": null
-      },
-      "goals": 3,
-      "penalties": 1,
-      "played": 8
-    }
-  ],
-  "team": [
-    {
-      "rank": 1,
-      "player": {
-        "id": "agustin-auzmendi",
-        "name": "Agustín Auzmendi",
-        "photo": null
-      },
-      "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
-        "logo": null
-      },
-      "goals": 5,
-      "penalties": 1,
-      "played": 8
+      "played": null
     },
     {
       "rank": 2,
       "player": {
-        "id": "santino-andino",
-        "name": "Santino Andino",
+        "id": "agustin-modica",
+        "name": "Agustin Modica",
         "photo": null
       },
       "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
+        "id": "gimnasia-y-esgrima-mendoza",
+        "name": "Gimnasia y Esgrima (Mendoza)",
+        "shortName": "GMZ",
         "logo": null
       },
-      "goals": 3,
+      "goals": 10,
       "penalties": 0,
-      "played": 8
+      "played": null
     },
     {
       "rank": 3,
       "player": {
-        "id": "pol-fernandez",
-        "name": "Pol Fernández",
+        "id": "angel-correa",
+        "name": "Angel Correa",
         "photo": null
       },
       "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
+        "id": "river-plate",
+        "name": "River Plate",
+        "shortName": "RIV",
         "logo": null
       },
-      "goals": 2,
+      "goals": 9,
       "penalties": 0,
-      "played": 8
+      "played": null
     },
     {
-      "rank": 4,
+      "rank": 3,
       "player": {
-        "id": "nicolas-fernandez",
-        "name": "Nicolás Fernández",
+        "id": "cristian-tarragona",
+        "name": "Cristian Tarragona",
         "photo": null
       },
       "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
+        "id": "union",
+        "name": "Unión",
+        "shortName": "UNI",
         "logo": null
       },
-      "goals": 1,
+      "goals": 9,
       "penalties": 0,
-      "played": 7
+      "played": null
     },
     {
-      "rank": 4,
+      "rank": 5,
       "player": {
-        "id": "federico-rasmussen",
-        "name": "Federico Rasmussen",
+        "id": "junior-marabel",
+        "name": "Junior Marabel",
         "photo": null
       },
       "team": {
-        "id": "godoy-cruz",
-        "name": "Godoy Cruz",
-        "shortName": "GOD",
+        "id": "sarmiento",
+        "name": "Sarmiento",
+        "shortName": "SAR",
         "logo": null
       },
-      "goals": 1,
+      "goals": 8,
       "penalties": 0,
-      "played": 8
+      "played": null
+    },
+    {
+      "rank": 6,
+      "player": {
+        "id": "andres-vombergar",
+        "name": "Andres Vombergar",
+        "photo": null
+      },
+      "team": {
+        "id": "aldosivi",
+        "name": "Aldosivi",
+        "shortName": "ALD",
+        "logo": null
+      },
+      "goals": 7,
+      "penalties": 0,
+      "played": null
     }
-  ]
+  ],
+  "team": []
 }

@@ -41,7 +41,7 @@ npm run sass:watch   # compila sass/estilos.scss en css/estilos.css
 
 ## Datos de la temporada
 
-Los datos se cargan **a mano** en un solo archivo: `data/manual/temporada-2027.json`. A partir de él se generan los JSON que lee la página (`data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json`). Esos cuatro no se editan a mano.
+Los datos se cargan **a mano** en un solo archivo por temporada, por ejemplo `data/manual/temporada-2027.json`. El archivo activo se elige en `scripts/config.mjs` (`manualFile`). A partir de él se generan los JSON que lee la página (`data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json`). Esos cuatro no se editan a mano.
 
 ### Cómo actualizar después de cada fecha
 
@@ -67,7 +67,9 @@ npm run data:build     # valida y genera data/
 | `partidos` | Solo los de Godoy Cruz. `dia` en hora argentina; `resultado` en `null` hasta que se juegue. Para casos especiales, `"estado"`: `postergado`, `suspendido` o `en-juego` | `{ "fecha": "Fecha 9", "dia": "2027-03-21 22:00", "local": "GOD", "visitante": "RAC", "resultado": "2-1", "estadio": "Malvinas Argentinas" }` |
 | `goleadores` | Goleadores del torneo; los de Godoy Cruz se destacan solos | `{ "jugador": "Agustín Auzmendi", "equipo": "GOD", "goles": 5, "penales": 1, "pj": 8 }` |
 | `goleadoresTomba` | Goleadores del plantel | `{ "jugador": "Santino Andino", "goles": 3, "pj": 8 }` |
-| `ejemplo` / `aviso` | Muestran el cartel de datos de ejemplo. **Borrar las dos líneas al cargar datos reales** | |
+| `equipoPropio` | Código de Godoy Cruz en `equipos`. **`null` si Godoy Cruz no juega el torneo**: la página muestra solo tablas y goleadores, y `partidos` y `goleadoresTomba` quedan vacíos | `"equipoPropio": "GOD"` |
+| `estado` | Opcional: `pretemporada`, `en-curso` o `finalizado`. Si no se pone, se deduce de los partidos; con `equipoPropio: null` es obligatorio | `"estado": "finalizado"` |
+| `ejemplo` / `aviso` | `ejemplo: true` marca los datos como de ejemplo (**borrarlo al cargar datos reales**). `aviso` muestra un cartel con el texto que se escriba | `"aviso": "Godoy Cruz no participó de este torneo"` |
 
 El orden de los goleadores no importa: se ordenan por goles y los empatados comparten puesto.
 

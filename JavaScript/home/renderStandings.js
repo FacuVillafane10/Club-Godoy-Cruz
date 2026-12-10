@@ -37,7 +37,7 @@ function renderTable(table) {
   });
 
   const legend = (table.zones ?? []).map((z) =>
-    el('li', { class: `zona--${z.type}` }, `${z.from}° a ${z.to}°: ${z.label}`));
+    el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
 
   return el('div', { class: 'tabla-posiciones' },
     el('div', { class: 'table-responsive' },

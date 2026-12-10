@@ -15,6 +15,20 @@ async function init() {
   root.setAttribute('aria-busy', 'false');
   setTeamId(data.meta?.team?.id);
 
+  if (data.meta?.season) $('temporada-titulo').textContent = `Temporada ${data.meta.season}`;
+  // meta.team null: Godoy Cruz no juega este torneo. Se ocultan sus partidos y
+  // goleadores, y la tabla y los goleadores del torneo quedan lado a lado.
+  if (data.meta && data.meta.team === null) {
+    $('col-partidos').hidden = true;
+    $('col-goleadores-tomba').hidden = true;
+    $('col-goleadores').className = 'col-lg-5';
+    // Sin goleadores cargados no se muestra una tarjeta vacía: la tabla ocupa todo el ancho.
+    if (data.scorers && !data.scorers.league.length) {
+      $('col-goleadores').hidden = true;
+      $('col-tabla').className = 'col-12';
+    }
+  }
+
   renderMeta($('datos-meta'), data.meta);
   renderFixtures($('datos-proximo'), $('datos-resultados'), data.fixtures);
   renderStandings($('datos-tabla'), data.standings);

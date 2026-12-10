@@ -6,7 +6,7 @@ const envInt = (name) => (process.env[name] ? Number.parseInt(process.env[name],
 export const DATA_CONFIG = {
   // Fuente activa: carga manual (data/manual). El adaptador de API-Football
   // queda disponible para cuando haya un plan que cubra la temporada en curso.
-  manualFile: process.env.DATA_MANUAL_FILE ?? 'data/manual/temporada-2027.json',
+  manualFile: process.env.DATA_MANUAL_FILE ?? 'data/manual/temporada-2026.json',
 
   provider: 'api-football',
 
