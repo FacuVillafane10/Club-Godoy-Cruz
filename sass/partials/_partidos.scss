@@ -17,7 +17,8 @@
 }
 
 .partidos-subtitulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.6rem;
   margin: 0 0 1rem;
@@ -66,7 +67,8 @@
 
   dd {
     margin: 0;
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 2.25rem;
     line-height: 1.1;
     color: $azul;
@@ -103,7 +105,8 @@
 }
 
 .suscripcion-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.4rem;
   margin: 0 0 0.25rem;
 }
@@ -165,7 +168,8 @@
 }
 
 .fixture-dia {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 2rem;
   color: $azul;
 }
@@ -224,7 +228,8 @@
 }
 
 .fixture-marcador {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.25rem;
   color: $azul;
   border: 1px solid $azul;

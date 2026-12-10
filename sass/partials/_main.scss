@@ -27,7 +27,8 @@
 }
 
 .portada-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: clamp(2.4rem, 7.5vw, 5rem);
   line-height: 1;
@@ -50,7 +51,8 @@
 }
 
 .ascenso-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: clamp(1.9rem, 5vw, 3rem);
   line-height: 1.1;
@@ -93,8 +95,8 @@
   margin: 0 0 1.5rem;
 
   strong {
-    font-family: $stencil;
-    font-weight: 400;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 2.5rem;
     line-height: 1;
     color: $azul;
@@ -129,7 +131,8 @@
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
   align-items: baseline;
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.5rem;
   margin: 0 0 1rem;
@@ -171,7 +174,8 @@
 
 .proximo-vs,
 .proximo-marcador {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: clamp(1.5rem, 4vw, 2.5rem);
   color: $azul;
 }
@@ -196,7 +200,8 @@
 
 .proximo-cuenta {
   text-align: center;
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.25rem;
   margin: 0 0 1.25rem;
@@ -241,7 +246,8 @@
 .accesos { padding-top: 3.5rem; }
 
 .accesos-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   margin: 0 0 1.25rem;
@@ -304,7 +310,8 @@
 }
 
 .efemeride-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.35rem;
   margin: 0 0 0.75rem;
@@ -322,7 +329,8 @@
 }
 
 .efemeride-anio {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: clamp(2rem, 6vw, 2.75rem);
   line-height: 1;
   color: $azul;

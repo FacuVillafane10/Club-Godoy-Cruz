@@ -11,7 +11,8 @@
 }
 
 .plantel-subtitulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   margin: 0 0 1.25rem;
@@ -77,7 +78,8 @@
   padding: 0.2rem 0.6rem;
   background: $azul;
   color: #fff;
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.6rem;
   line-height: 1.2;
   text-align: center;

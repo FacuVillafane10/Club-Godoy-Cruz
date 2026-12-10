@@ -39,7 +39,8 @@
 }
 
 .historia-subtitulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   line-height: 1.1;
@@ -48,7 +49,8 @@
 }
 
 .historia-subtitulo-chico {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $tinta;
   font-size: 1.35rem;
   margin: 2.5rem 0 1rem;
@@ -70,7 +72,8 @@
 }
 
 .apodo-nombre {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.6rem;
   margin: 0 0 0.5rem;
@@ -124,7 +127,8 @@
   tbody th { font-weight: 800; color: $azul; }
 
   .titulos-logro {
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 1.05rem;
     color: $tinta;
   }
@@ -183,8 +187,8 @@
   font-size: 1.05rem;
 
   strong {
-    font-family: $stencil;
-    font-weight: 400;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 1.75rem;
     color: $azul;
     line-height: 1;
@@ -216,7 +220,8 @@
 }
 
 .idolo-nombre {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.45rem;
   line-height: 1.15;
@@ -262,7 +267,8 @@
 }
 
 .clasico-nombre {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.4rem;
   margin: 0;
@@ -303,7 +309,8 @@
 }
 
 .minuto {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.5rem;
   color: $azul;
   line-height: 1;
@@ -354,7 +361,8 @@
 }
 
 .ascenso-ficha-anio {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 3.5rem;
   line-height: 1;
   color: $azul;

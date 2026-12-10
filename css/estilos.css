@@ -76,7 +76,8 @@ body > main {
 
 .marca-nombre {
   white-space: nowrap;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.5rem;
   line-height: 1;
 }
@@ -174,7 +175,8 @@ body > main {
 }
 
 .sitio-footer-nombre {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.25rem;
 }
 
@@ -203,7 +205,8 @@ body > main {
 }
 
 .pagina-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(2.25rem, 6vw, 3.75rem);
   line-height: 1.05;
@@ -244,7 +247,8 @@ body > main {
 }
 
 .plantel-subtitulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   margin: 0 0 1.25rem;
@@ -306,7 +310,8 @@ body > main {
   padding: 0.2rem 0.6rem;
   background: #0a4d9e;
   color: #fff;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.6rem;
   line-height: 1.2;
   text-align: center;
@@ -358,7 +363,8 @@ body > main {
 }
 
 .portada-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(2.4rem, 7.5vw, 5rem);
   line-height: 1;
@@ -380,7 +386,8 @@ body > main {
 }
 
 .ascenso-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(1.9rem, 5vw, 3rem);
   line-height: 1.1;
@@ -423,8 +430,8 @@ body > main {
   margin: 0 0 1.5rem;
 }
 .ascenso-marcador strong {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
-  font-weight: 400;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 2.5rem;
   line-height: 1;
   color: #0a4d9e;
@@ -459,7 +466,8 @@ body > main {
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
   align-items: baseline;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.5rem;
   margin: 0 0 1rem;
@@ -501,7 +509,8 @@ body > main {
 
 .proximo-vs,
 .proximo-marcador {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: clamp(1.5rem, 4vw, 2.5rem);
   color: #0a4d9e;
 }
@@ -528,7 +537,8 @@ body > main {
 
 .proximo-cuenta {
   text-align: center;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.25rem;
   margin: 0 0 1.25rem;
@@ -578,7 +588,8 @@ body > main {
 }
 
 .accesos-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   margin: 0 0 1.25rem;
@@ -640,7 +651,8 @@ body > main {
 }
 
 .efemeride-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.35rem;
   margin: 0 0 0.75rem;
@@ -660,7 +672,8 @@ body > main {
 }
 
 .efemeride-anio {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: clamp(2rem, 6vw, 2.75rem);
   line-height: 1;
   color: #0a4d9e;
@@ -702,7 +715,8 @@ main .temporada .temporada-cabecera {
   }
 }
 main .temporada .temporada-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(2.2rem, 6vw, 3.6rem);
   line-height: 1;
@@ -755,7 +769,8 @@ main .temporada .lider-bastones {
   padding: 0.5rem 1rem;
 }
 main .temporada .lider-numero {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 4.5rem;
   line-height: 1;
   color: #fff;
@@ -792,7 +807,8 @@ main .temporada .lider-equipo {
   color: #56627a;
 }
 main .temporada .lider-goles {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.05rem;
   margin-top: 0.35rem !important;
@@ -820,7 +836,8 @@ main .temporada .datos-card--tomba {
 }
 main .temporada .datos-card-titulo,
 main .temporada .datos-subtitulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   padding: 0;
   margin-bottom: 1rem;
   font-size: 1.35rem;
@@ -918,7 +935,8 @@ main .temporada .partido-equipo abbr {
   text-decoration: none;
 }
 main .temporada .partido-marcador {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.15em;
   font-variant-numeric: tabular-nums;
   background: #fff;
@@ -1053,7 +1071,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .estadio-vuelta-numero {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: clamp(4.5rem, 12vw, 7.5rem) !important;
   line-height: 0.9;
   color: #0a4d9e;
@@ -1061,7 +1080,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .estadio-vuelta-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #12223b;
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   margin: 0 0 0.35rem;
@@ -1078,7 +1098,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .estadio-subtitulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.6rem;
   margin: 0 0 1.25rem;
@@ -1118,7 +1139,8 @@ main .temporada .nav-pills .nav-link.active {
 
 .cronologia-anio {
   display: block;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.2;
   color: #0a4d9e;
@@ -1210,7 +1232,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .no-encontrada-codigo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: clamp(5rem, 18vw, 9rem);
   line-height: 1;
   color: #0a4d9e;
@@ -1321,7 +1344,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .colectivo-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #12223b;
   font-size: 1.3rem;
   margin: 2rem 0 0.5rem;
@@ -1345,7 +1369,8 @@ main .temporada .nav-pills .nav-link.active {
   padding: 0.25rem 0.6rem;
   background: #0a4d9e;
   color: #fff;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.25rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -1372,7 +1397,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .apoyar-subtitulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.6rem;
   margin: 0 0 1rem;
@@ -1437,7 +1463,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .partidos-subtitulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.6rem;
   margin: 0 0 1rem;
@@ -1490,7 +1517,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 .campania-dato dd {
   margin: 0;
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 2.25rem;
   line-height: 1.1;
   color: #0a4d9e;
@@ -1528,7 +1556,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .suscripcion-titulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.4rem;
   margin: 0 0 0.25rem;
 }
@@ -1599,7 +1628,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .fixture-dia {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 2rem;
   color: #0a4d9e;
 }
@@ -1661,7 +1691,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .fixture-marcador {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.25rem;
   color: #0a4d9e;
   border: 1px solid #0a4d9e;
@@ -1744,7 +1775,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .historia-subtitulo {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   line-height: 1.1;
@@ -1753,7 +1785,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .historia-subtitulo-chico {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #12223b;
   font-size: 1.35rem;
   margin: 2.5rem 0 1rem;
@@ -1779,7 +1812,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .apodo-nombre {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.6rem;
   margin: 0 0 0.5rem;
@@ -1831,7 +1865,8 @@ main .temporada .nav-pills .nav-link.active {
   color: #0a4d9e;
 }
 .titulos-tabla .titulos-logro {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.05rem;
   color: #12223b;
 }
@@ -1889,8 +1924,8 @@ main .temporada .nav-pills .nav-link.active {
   font-size: 1.05rem;
 }
 .partido-iconico-marcador strong {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
-  font-weight: 400;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.75rem;
   color: #0a4d9e;
   line-height: 1;
@@ -1924,7 +1959,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .idolo-nombre {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.45rem;
   line-height: 1.15;
@@ -1978,7 +2014,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .clasico-nombre {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   color: #0a4d9e;
   font-size: 1.4rem;
   margin: 0;
@@ -2021,7 +2058,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .minuto {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1.5rem;
   color: #0a4d9e;
   line-height: 1;
@@ -2094,7 +2132,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .ascenso-ficha-anio {
-  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 3.5rem;
   line-height: 1;
   color: #0a4d9e;

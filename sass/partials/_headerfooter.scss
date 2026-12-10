@@ -74,7 +74,8 @@ body > main { flex: 1 0 auto; }
 
 .marca-nombre {
   white-space: nowrap;
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.5rem;
   line-height: 1;
 }
@@ -171,7 +172,8 @@ body > main { flex: 1 0 auto; }
 }
 
 .sitio-footer-nombre {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.25rem;
 }
 
@@ -201,7 +203,8 @@ body > main { flex: 1 0 auto; }
 }
 
 .pagina-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: clamp(2.25rem, 6vw, 3.75rem);
   line-height: 1.05;

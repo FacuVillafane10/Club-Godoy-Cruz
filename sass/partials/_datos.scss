@@ -29,7 +29,8 @@ main .temporada {
   }
 
   .temporada-titulo {
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     color: $azul;
     font-size: clamp(2.2rem, 6vw, 3.6rem);
     line-height: 1;
@@ -87,7 +88,8 @@ main .temporada {
   }
 
   .lider-numero {
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 4.5rem;
     line-height: 1;
     color: #fff;
@@ -127,7 +129,8 @@ main .temporada {
   }
 
   .lider-goles {
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     color: $azul;
     font-size: 1.05rem;
     margin-top: 0.35rem !important;
@@ -157,7 +160,8 @@ main .temporada {
 
   .datos-card-titulo,
   .datos-subtitulo {
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     padding: 0;
     margin-bottom: 1rem;
     font-size: 1.35rem;
@@ -260,7 +264,8 @@ main .temporada {
   }
 
   .partido-marcador {
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 1.15em;
     font-variant-numeric: tabular-nums;
     background: #fff;

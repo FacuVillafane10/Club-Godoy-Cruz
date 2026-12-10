@@ -30,7 +30,8 @@
 }
 
 .estadio-vuelta-numero {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: clamp(4.5rem, 12vw, 7.5rem) !important;
   line-height: 0.9;
   color: $azul;
@@ -38,7 +39,8 @@
 }
 
 .estadio-vuelta-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $tinta;
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   margin: 0 0 0.35rem;
@@ -52,7 +54,8 @@
 }
 
 .estadio-subtitulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.6rem;
   margin: 0 0 1.25rem;
@@ -96,7 +99,8 @@
 
 .cronologia-anio {
   display: block;
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.2;
   color: $azul;
@@ -186,7 +190,8 @@
 .no-encontrada { padding: 3rem 0; }
 
 .no-encontrada-codigo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   font-size: clamp(5rem, 18vw, 9rem);
   line-height: 1;
   color: $azul;
@@ -290,7 +295,8 @@
 }
 
 .colectivo-titulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $tinta;
   font-size: 1.3rem;
   margin: 2rem 0 0.5rem;
@@ -315,7 +321,8 @@
     padding: 0.25rem 0.6rem;
     background: $azul;
     color: #fff;
-    font-family: $stencil;
+    font-family: $titulos;
+    font-weight: 700;
     font-size: 1.25rem;
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -341,7 +348,8 @@
 }
 
 .apoyar-subtitulo {
-  font-family: $stencil;
+  font-family: $titulos;
+  font-weight: 700;
   color: $azul;
   font-size: 1.6rem;
   margin: 0 0 1rem;
