@@ -3,7 +3,7 @@ import { renderMeta } from './renderMeta.js';
 import { setTeamId } from './dom.js';
 import { renderStandings } from './renderStandings.js';
 import { renderFixtures } from './renderFixtures.js';
-import { renderScorers } from './renderScorers.js';
+import { renderLeader, renderScorers } from './renderScorers.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -33,6 +33,7 @@ async function init() {
   renderFixtures($('datos-proximo'), $('datos-resultados'), data.fixtures);
   renderStandings($('datos-tabla'), data.standings);
   renderScorers($('datos-goleadores'), $('datos-goleadores-tomba'), data.scorers);
+  renderLeader($('datos-lider'), data.scorers);
 }
 
 init();
