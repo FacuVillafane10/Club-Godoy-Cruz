@@ -1926,4 +1926,59 @@ main .temporada .nav-pills .nav-link.active {
   color: #12223b;
 }
 
+.ascensos {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+}
+@media (min-width: 992px) {
+  .ascensos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ascenso-ficha {
+  border: 1px solid #d5dce7;
+  border-top: 6px solid #0a4d9e;
+  padding: 1.25rem 1.25rem 0.5rem;
+}
+.ascenso-ficha > p {
+  margin: 0 0 1rem;
+}
+.ascenso-ficha .ficha {
+  border-top-width: 1px;
+}
+.ascenso-ficha .ficha > div {
+  grid-template-columns: 7rem 1fr;
+}
+@media (max-width: 575.98px) {
+  .ascenso-ficha .ficha > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+.ascenso-ficha .ficha > div:last-child {
+  border-bottom: 0;
+}
+.ascenso-ficha dd {
+  font-weight: 400;
+}
+.ascenso-ficha dt {
+  font-weight: 700;
+  color: #12223b;
+}
+
+.ascenso-ficha-anio {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: #0a4d9e;
+  margin: 0 0 0.25rem !important;
+}
+
+.ascenso-ficha-titulo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+
 /*# sourceMappingURL=estilos.css.map */

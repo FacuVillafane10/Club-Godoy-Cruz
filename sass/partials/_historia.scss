@@ -323,3 +323,46 @@
 
 .ficha--partido dd { font-weight: 400; }
 .ficha--partido dt { font-weight: 700; color: $tinta; }
+
+// Los otros dos ascensos: dos fichas lado a lado
+.ascensos {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+
+  @media (min-width: 992px) { grid-template-columns: 1fr 1fr; }
+}
+
+.ascenso-ficha {
+  border: 1px solid $borde;
+  border-top: 6px solid $azul;
+  padding: 1.25rem 1.25rem 0.5rem;
+
+  > p { margin: 0 0 1rem; }
+
+  .ficha { border-top-width: 1px; }
+
+  .ficha > div {
+    grid-template-columns: 7rem 1fr;
+
+    @media (max-width: 575.98px) { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+
+  .ficha > div:last-child { border-bottom: 0; }
+
+  dd { font-weight: 400; }
+  dt { font-weight: 700; color: $tinta; }
+}
+
+.ascenso-ficha-anio {
+  font-family: $stencil;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: $azul;
+  margin: 0 0 0.25rem !important;
+}
+
+.ascenso-ficha-titulo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
