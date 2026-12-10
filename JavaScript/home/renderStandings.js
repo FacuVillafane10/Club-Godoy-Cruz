@@ -1,4 +1,4 @@
-import { el, escudo, isTomba, message } from './dom.js';
+import { botonVerMas, el, escudo, isTomba, message } from './dom.js';
 
 const COLS = [
   ['played', 'PJ', 'Partidos jugados', true],
@@ -50,6 +50,7 @@ function renderTable(table) {
 }
 
 function standardRows(table) {
+  const corte = table.zones?.[0]?.to ?? 8;
   const head = el('tr', {},
     el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
     el('th', { scope: 'col' }, 'Equipo'),
@@ -60,7 +61,9 @@ function standardRows(table) {
   const body = table.rows.map((r) => {
     const zone = zoneFor(table, r.position);
     const tomba = isTomba(r.team);
-    return el('tr', { class: [tomba ? 'es-tomba' : '', zone ? `zona--${zone.type}` : ''].join(' ').trim() || null,
+    // En el celular se muestran los que clasifican (y el Tomba); el resto con "Ver tabla completa".
+    const extra = !tomba && r.position > corte;
+    return el('tr', { class: [tomba ? 'es-tomba' : '', zone ? `zona--${zone.type}` : '', extra ? 'fila-extra' : ''].join(' ').trim() || null,
       'aria-current': tomba ? 'true' : null },
     el('td', { class: 'tabla-pos' }, r.position),
     teamHeader(r.team),
@@ -76,13 +79,15 @@ function wrapTable(table, head, body) {
   const legend = (table.zones ?? []).map((z) =>
     el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
 
-  return el('div', { class: 'tabla-posiciones' },
+  const recortada = table.type !== 'promedios' && table.rows.some((r) => !isTomba(r.team) && r.position > (table.zones?.[0]?.to ?? 8));
+  return el('div', { class: `tabla-posiciones${recortada ? ' recortada' : ''}` },
     el('div', { class: 'table-responsive' },
       el('table', { class: 'table table-sm table-hover align-middle mb-2' },
         el('caption', { class: 'visually-hidden' }, `Tabla de posiciones: ${table.name}`),
         el('thead', {}, head),
         el('tbody', {}, body))),
-    legend.length ? el('ul', { class: 'tabla-leyenda' }, legend) : null);
+    legend.length ? el('ul', { class: 'tabla-leyenda' }, legend) : null,
+    recortada ? botonVerMas('Ver tabla completa') : null);
 }
 
 export function renderStandings(container, standings) {

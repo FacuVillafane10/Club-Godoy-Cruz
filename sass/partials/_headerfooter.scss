@@ -26,7 +26,52 @@ body > main { flex: 1 0 auto; }
   outline-offset: 2px;
 }
 
+// Al cambiar de página: fundido corto y el encabezado queda quieto (donde el navegador lo soporte).
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.18s; }
+
+// Respuesta al toque: botones y accesos se hunden un poco.
+.acceso,
+.proximo-boton,
+.tabla-mas,
+.nav-inferior a,
+.filter-btn,
+.nav-pills .nav-link {
+  transition: transform 0.1s;
+
+  &:active { transform: scale(0.96); }
+}
+
+// Contenido que llega de data/: aparece con un fundido corto en lugar de saltar.
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+// Esqueleto de carga: barras grises con un brillo que pasa, del alto de una fila.
+.esqueleto {
+  display: grid;
+  gap: 0.5rem;
+
+  span {
+    display: block;
+    height: 2rem;
+    border-radius: 4px;
+    background: linear-gradient(90deg, $cal 0 40%, #f8fafc 50%, $cal 60% 100%) 0 0 / 300% 100%;
+    animation: brillo 1.4s linear infinite;
+  }
+}
+
+@keyframes brillo {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+
   *,
   *::before,
   *::after {
@@ -38,6 +83,7 @@ body > main { flex: 1 0 auto; }
 
 // Encabezado: barra azul con un filete de bastones abajo
 .sitio-header {
+  view-transition-name: encabezado;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -237,4 +283,64 @@ body > main { flex: 1 0 auto; }
   background: $azul-claro;
   border-left: 4px solid $azul;
   font-size: 0.95rem;
+}
+
+// Barra de secciones abajo, solo en el celular: se maneja con el pulgar, como una app.
+.nav-inferior {
+  display: none;
+
+  @media (max-width: 767.98px) {
+    display: block;
+    view-transition-name: nav-inferior;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1010;
+    background: #fff;
+    border-top: 1px solid $borde;
+    box-shadow: 0 -2px 10px rgba($azul-noche, 0.08);
+    padding-bottom: env(safe-area-inset-bottom);
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.5rem 0 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: $gris;
+      text-decoration: none;
+      position: relative;
+
+      i { font-size: 1.15rem; }
+
+      &[aria-current='page'] {
+        color: $azul;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 25%;
+          right: 25%;
+          height: 3px;
+          background: $azul;
+          border-radius: 0 0 3px 3px;
+        }
+      }
+    }
+  }
+}
+
+// Lugar para la barra: el pie no queda tapado.
+@media (max-width: 767.98px) {
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
 }

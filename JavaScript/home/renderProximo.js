@@ -73,7 +73,17 @@ export function renderProximo(container, meta, fixtures) {
     : el('span', { class: 'proximo-vs', 'aria-label': 'contra' }, 'vs');
 
   const cuenta = el('p', { class: 'proximo-cuenta' });
-  const actualizar = () => { cuenta.textContent = enJuego ? 'En juego' : cuentaRegresiva(m.date); };
+  const actualizar = () => {
+    const texto = enJuego ? 'En juego' : cuentaRegresiva(m.date);
+    if (texto === cuenta.textContent) return;
+    // Cuando cambia (cada minuto que pasa una hora o un día), el texto entra desde arriba.
+    if (cuenta.textContent) {
+      cuenta.classList.remove('cambia');
+      void cuenta.offsetWidth;
+      cuenta.classList.add('cambia');
+    }
+    cuenta.textContent = texto;
+  };
   actualizar();
   if (!enJuego) reloj = setInterval(actualizar, 60000);
 

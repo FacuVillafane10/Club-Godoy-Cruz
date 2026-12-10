@@ -371,3 +371,31 @@ main .temporada {
     }
   }
 }
+
+// Lo que llega de data/ (y el cambio de pestaña) aparece con un fundido corto.
+.datos-card .tabla-posiciones,
+.datos-card .table-responsive { animation: aparecer 0.3s ease-out; }
+
+// Celular: tablas resumidas, con botón para ver el resto.
+.tabla-mas {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .recortada:not(.abierta) .fila-extra { display: none; }
+
+  .recortada.abierta .fila-extra { animation: aparecer 0.25s ease-out; }
+
+  .tabla-mas {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    min-height: 44px;
+    border: 2px solid $azul;
+    background: #fff;
+    color: $azul;
+    font-weight: 700;
+
+    &:hover { background: $azul-claro; }
+  }
+}

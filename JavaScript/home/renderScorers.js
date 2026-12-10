@@ -1,7 +1,10 @@
 import { CONFIG } from './config.js';
-import { el, escudo, isTomba, message } from './dom.js';
+import { botonVerMas, el, escudo, isTomba, message } from './dom.js';
 
-function scorersTable(list, caption, showTeam) {
+// En el celular, el torneo muestra el top 5 y el resto con "Ver todos".
+const TOP_CELULAR = 5;
+
+function scorersTable(list, caption, showTeam, recortar = false) {
   // La columna PJ se muestra solo si algún jugador tiene el dato cargado.
   const showPlayed = list.some((s) => s.played !== null && s.played !== undefined);
   return el('div', { class: 'table-responsive' },
@@ -13,9 +16,10 @@ function scorersTable(list, caption, showTeam) {
         showTeam ? el('th', { scope: 'col', class: 'd-none d-sm-table-cell' }, 'Equipo') : null,
         showPlayed ? el('th', { scope: 'col', class: 'text-center d-none d-md-table-cell' }, el('abbr', { title: 'Partidos jugados' }, 'PJ')) : null,
         el('th', { scope: 'col', class: 'text-center' }, 'Goles'))),
-      el('tbody', {}, list.map((s) => {
+      el('tbody', {}, list.map((s, i) => {
         const tomba = showTeam && isTomba(s.team);
-        return el('tr', { class: tomba ? 'es-tomba' : null },
+        const extra = recortar && i >= TOP_CELULAR && !tomba;
+        return el('tr', { class: [tomba ? 'es-tomba' : '', extra ? 'fila-extra' : ''].join(' ').trim() || null },
           el('td', { class: 'tabla-pos' }, s.rank),
           el('th', { scope: 'row' },
             s.player.name,
@@ -36,8 +40,11 @@ export function renderScorers(leagueContainer, teamContainer, scorers) {
   }
 
   const league = scorers.league.slice(0, CONFIG.scorersLimit);
+  const recortar = league.length > TOP_CELULAR + 1;
   leagueContainer.append(league.length
-    ? scorersTable(league, 'Goleadores del torneo', true)
+    ? el('div', { class: recortar ? 'recortada' : null },
+      scorersTable(league, 'Goleadores del torneo', true, recortar),
+      recortar ? botonVerMas('Ver todos los goleadores') : null)
     : message('Todavía no hay goleadores.'));
 
   teamContainer.append(scorers.team.length

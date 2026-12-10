@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="./css/estilos.css" />
     <script src="https://kit.fontawesome.com/404b2a9cfb.js" crossorigin="anonymous"></script>
     <script type="module" src="./JavaScript/home/index.js"></script>
+    <script>try{if(!sessionStorage.getItem('portada')){document.documentElement.classList.add('entrada');sessionStorage.setItem('portada','1')}}catch(e){}</script>
   </head>
   <body>
     <header class="sitio-header">
@@ -69,9 +70,20 @@
         <section class="portada" aria-labelledby="portada-titulo">
         <div class="portada-bastones" aria-hidden="true"></div>
         <img src="./fotos/logoTomba.jpeg" alt="Escudo de Godoy Cruz" class="portada-escudo" width="180" height="180" />
-        <h1 id="portada-titulo" class="portada-titulo">Godoy Cruz Antonio Tomba</h1>
+        <h1 id="portada-titulo" class="portada-titulo">Godoy Cruz <span class="portada-titulo-sub">Antonio Tomba</span></h1>
         <p class="portada-bajada">Sitio no oficial hecho por un hincha del Tomba.</p>
       </section>
+
+      <nav class="accesos container" aria-labelledby="accesos-titulo">
+        <h2 id="accesos-titulo" class="visually-hidden">Para el hincha</h2>
+        <ul class="accesos-lista">
+          <li><a class="acceso" href="./html/partidos.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Partidos</a></li>
+          <li><a class="acceso" href="./html/estadio.html#como-llegar-titulo"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Cómo llegar</a></li>
+          <li><a class="acceso" href="https://www.facebook.com/penadanieloldra/" target="_blank" rel="noopener"><i class="fa-solid fa-bus" aria-hidden="true"></i>Viajes de la peña</a></li>
+          <li><a class="acceso" href="./html/contacto.html"><i class="fa-solid fa-hashtag" aria-hidden="true"></i>Redes del club</a></li>
+          <li><a class="acceso" href="./html/historia.html"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Historia</a></li>
+        </ul>
+      </nav>
 
       <div class="container">
         <section id="proximo" class="proximo" aria-live="polite" hidden></section>
@@ -91,7 +103,7 @@
           <div id="col-partidos" class="col-lg-5">
             <article class="datos-card">
               <h3 class="datos-card-titulo">Últimos resultados</h3>
-              <div id="datos-resultados"><p class="datos-mensaje">Cargando…</p></div>
+              <div id="datos-resultados"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
               <p class="datos-ver-todos"><a href="./html/partidos.html">Ver todos los partidos</a></p>
             </article>
           </div>
@@ -99,60 +111,37 @@
           <div id="col-tabla" class="col-lg-7">
             <article class="datos-card">
               <h3 class="datos-card-titulo">Tabla de posiciones</h3>
-              <div id="datos-tabla"><p class="datos-mensaje">Cargando…</p></div>
+              <div id="datos-tabla"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
 
           <div id="col-goleadores" class="col-lg-7">
             <article class="datos-card">
               <h3 class="datos-card-titulo">Goleadores del torneo</h3>
-              <div id="datos-goleadores"><p class="datos-mensaje">Cargando…</p></div>
+              <div id="datos-goleadores"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
 
           <div id="col-goleadores-tomba" class="col-lg-5">
             <article class="datos-card datos-card--tomba">
               <h3 class="datos-card-titulo">Goleadores del Tomba</h3>
-              <div id="datos-goleadores-tomba"><p class="datos-mensaje">Cargando…</p></div>
+              <div id="datos-goleadores-tomba"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
         </div>
         <noscript><p class="datos-mensaje">Activá JavaScript para ver la tabla, los resultados y los goleadores.</p></noscript>
       </section>
-      <section class="accesos container" aria-labelledby="accesos-titulo">
-        <h2 id="accesos-titulo" class="accesos-titulo">Para el hincha</h2>
-        <ul class="accesos-lista">
-          <li>
-            <a class="acceso" href="./html/partidos.html">
-              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
-              <span class="acceso-nombre">Partidos</span>
-              <span class="acceso-texto">Fixture, resultados y el calendario en tu celular.</span>
-            </a>
-          </li>
-          <li>
-            <a class="acceso" href="./html/estadio.html#como-llegar-titulo">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-              <span class="acceso-nombre">Cómo llegar al Gambarte</span>
-              <span class="acceso-texto">Direcciones, Google Maps y líneas de colectivo.</span>
-            </a>
-          </li>
-          <li>
-            <a class="acceso" href="https://www.facebook.com/penadanieloldra/" target="_blank" rel="noopener">
-              <i class="fa-solid fa-bus" aria-hidden="true"></i>
-              <span class="acceso-nombre">Viajes de la peña</span>
-              <span class="acceso-texto">Para seguir al Tomba de visitante.</span>
-            </a>
-          </li>
-          <li>
-            <a class="acceso" href="./html/contacto.html">
-              <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
-              <span class="acceso-nombre">Redes del club</span>
-              <span class="acceso-texto">Instagram, Facebook y canal de WhatsApp.</span>
-            </a>
-          </li>
-        </ul>
-      </section>
     </main>
+
+    <nav class="nav-inferior" aria-label="Secciones">
+      <ul>
+        <li><a href="./index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span></a></li>
+        <li><a href="./html/partidos.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Partidos</span></a></li>
+        <li><a href="./html/estadio.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Estadio</span></a></li>
+        <li><a href="./html/jugadores.html"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Plantel</span></a></li>
+        <li><a href="./html/historia.html"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Historia</span></a></li>
+      </ul>
+    </nav>
 
     <footer class="sitio-footer">
       <div class="container sitio-footer-contenido">

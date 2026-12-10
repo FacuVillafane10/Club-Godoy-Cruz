@@ -8,7 +8,7 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 
 ## Páginas
 
-- **Inicio**: próximo partido destacado (con cuenta regresiva y Agendar), sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado) y accesos rápidos para el hincha.
+- **Inicio**: accesos rápidos (fila de botones que se desliza en el celular), próximo partido destacado (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado). En el celular la tabla muestra los que clasifican y los goleadores el top 5, con un botón para ver el resto.
 - **Partidos**: fixture completo, campaña y suscripción al calendario.
 - **Estadio**: historia del Feliciano Gambarte y cómo llegar.
 - **Plantel**: jugadores con filtro por posición.
@@ -98,6 +98,12 @@ npm run validate:data  # valida data/
 ### Instalable y sin señal
 
 El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal, se usa la última copia guardada; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
+
+Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene el sitio instalado reciba lo nuevo.
+
+### Celular y animaciones
+
+En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partidos, Estadio, Plantel e Historia (`.nav-inferior`, en cada página antes del pie). Las animaciones son pocas: entrada de la portada una vez por visita, fundido al cambiar de página (View Transitions, donde el navegador lo soporta), esqueletos mientras cargan los datos y respuesta al tocar botones. Con "reducir movimiento" activado en el teléfono no se anima nada.
 
 ### Efemérides
 
