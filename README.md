@@ -11,14 +11,13 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 - **Inicio**: presentación del club y sección *Temporada 2027*: próximo partido, últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado.
 - **Jugadores**: plantel con filtro por posición.
 - **Estadio**: historia del estadio Feliciano Gambarte.
-- **Tienda**: catálogo de indumentaria con carrito de compras que se guarda en `localStorage`.
-- **Contacto**: formulario y redes.
+- **Contacto**: enlaces a las redes del club y a los viajes de la peña.
 
 ## Tecnologías
 
 - HTML5 y CSS3, con estilos escritos en **Sass** y organizados en parciales (`sass/partials/`).
 - **Bootstrap 5** para la grilla y los componentes.
-- **JavaScript** sin frameworks para el filtro de jugadores y el carrito.
+- **JavaScript** sin frameworks para el filtro de jugadores.
 - Diseño adaptable con media queries.
 - Publicado con GitHub Pages.
 

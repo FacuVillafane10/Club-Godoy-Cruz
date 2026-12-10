@@ -1,4 +1,3 @@
-@charset "UTF-8";
 .base-footer, .footerEscudo .nombres-footer, .footerEscudo .logo-footer {
   padding: 10px;
   background-color: #0d6efd;
@@ -971,15 +970,6 @@ body main .contenedorLogos ul li .fa-whatsapp:hover {
   color: #1da851;
   transform: scale(1.1);
 }
-body main .contenedorLogos ul li .fa-envelope {
-  color: #ea4335;
-  font-size: 45px;
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos ul li .fa-envelope:hover {
-  color: #c5392b;
-  transform: scale(1.1);
-}
 body main .contenedorLogos ul li .fa-instagram {
   background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
   -webkit-background-clip: text;
@@ -990,74 +980,6 @@ body main .contenedorLogos ul li .fa-instagram {
 }
 body main .contenedorLogos ul li .fa-instagram:hover {
   transform: scale(1.1);
-}
-body main .contenedorLogos .formulario {
-  width: 100%;
-  max-width: 600px;
-  padding: 3rem 2rem;
-  background: linear-gradient(135deg, #0d6efd 0%, rgb(0.6910961106%, 34.2092574735%, 83.6226293796%) 100%);
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(0, 102, 204, 0.3);
-  border: none;
-  margin: 2rem auto;
-}
-body main .contenedorLogos .formulario .formularioDentro {
-  width: 100%;
-  max-width: 500px;
-  padding: 1rem;
-  border-radius: 10px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.95);
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos .formulario .formularioDentro:focus {
-  border-color: white;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-  outline: none;
-}
-body main .contenedorLogos .formulario .form-label {
-  font-size: clamp(1.3rem, 2.5vw, 2rem);
-  color: white;
-  font-weight: 700;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  margin-bottom: 1rem;
-}
-body main .contenedorLogos .formulario .form-check-label {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  color: white;
-  font-weight: 500;
-}
-body main .contenedorLogos .formulario .check {
-  width: 20px;
-  height: 20px;
-  border: 2px solid white;
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos .formulario .check:checked {
-  background-color: white;
-  border-color: white;
-}
-body main .contenedorLogos .formulario .btn-dark {
-  padding: 1rem 3rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  border-radius: 50px;
-  border: 2px solid white;
-  background: #000;
-  color: white;
-  transition: all 0.3s ease-in-out;
-  margin-top: 1rem;
-}
-body main .contenedorLogos .formulario .btn-dark:hover {
-  background: white;
-  color: #0d6efd;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-body main .contenedorLogos .contraseña {
-  gap: 15px;
-  flex-direction: row !important;
 }
 body main .contenedorLogos .derechos {
   color: #666;
@@ -1175,14 +1097,9 @@ body main .contenedorLogos .derechos {
   body main .contenedorLogos ul .fa-facebook,
   body main .contenedorLogos ul .fa-bus,
   body main .contenedorLogos ul .fa-whatsapp,
-  body main .contenedorLogos ul .fa-envelope,
   body main .contenedorLogos ul .fa-instagram {
     font-size: 35px;
     text-decoration: none;
-  }
-  body main .contenedorLogos .formulario {
-    padding: 2rem 1.5rem;
-    margin: 1.5rem 1rem;
   }
 }
 @media (max-width: 480px) {
@@ -1209,9 +1126,6 @@ body main .contenedorLogos .derechos {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.2rem;
   }
-  body main .contenedorLogos ul li:last-child {
-    grid-column: 1/-1;
-  }
   body main .contenedorLogos ul li a.iconos {
     width: 65px;
     height: 65px;
@@ -1220,24 +1134,9 @@ body main .contenedorLogos .derechos {
   body main .contenedorLogos ul .fa-facebook,
   body main .contenedorLogos ul .fa-bus,
   body main .contenedorLogos ul .fa-whatsapp,
-  body main .contenedorLogos ul .fa-envelope,
   body main .contenedorLogos ul .fa-instagram {
     font-size: 32px;
     text-decoration: none;
-  }
-  body main .contenedorLogos .formulario {
-    padding: 1.5rem 1rem;
-    border-radius: 15px;
-  }
-  body main .contenedorLogos .formulario .form-label {
-    font-size: 1.2rem;
-  }
-  body main .contenedorLogos .formulario .form-check-label {
-    font-size: 1rem;
-  }
-  body main .contenedorLogos .formulario .btn-dark {
-    padding: 0.8rem 2rem;
-    font-size: 1rem;
   }
   body main .contenedorLogos .derechos {
     font-size: 0.9rem;
@@ -1260,155 +1159,10 @@ body main .contenedorLogos .derechos {
   body main .contenedorLogos ul .fa-facebook,
   body main .contenedorLogos ul .fa-bus,
   body main .contenedorLogos ul .fa-whatsapp,
-  body main .contenedorLogos ul .fa-envelope,
   body main .contenedorLogos ul .fa-instagram {
     font-size: 28px;
   }
 }
-main .tituloTienda {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-  text-transform: uppercase;
-  font-weight: bold;
-  color: #0066cc;
-}
-main .subtitulo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  text-transform: uppercase;
-  font-size: 1.8rem;
-  color: #000000;
-}
-main .contenedorTienda {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding: 50px 150px;
-}
-main .contenedorTienda .productos {
-  border: 1px solid #000;
-  padding: 10px;
-  background-color: #f9f9f9;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-main .contenedorTienda .productos .fotoTienda {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 10px auto;
-}
-main .contenedorTienda .productos .descripcion-precio {
-  text-align: center;
-  margin-bottom: 10px;
-}
-main .contenedorTienda .productos .nombreProducto {
-  font-weight: bold;
-}
-main .contenedorTienda .productos .precioProducto {
-  color: #0066cc;
-}
-main .contenedorTienda .productos .botonAgregar {
-  background-color: #0066cc;
-  color: white;
-  width: 100%;
-  padding: 10px;
-  border-radius: 5px;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-main .contenedorTienda .productos .botonAgregar:hover {
-  background-color: #004a99;
-}
-main .carrito {
-  padding-top: 45px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 30px;
-}
-main .carrito .compraCarrito {
-  background-color: #0066cc;
-  color: white;
-  padding: 15px 30px;
-  border-radius: 50px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-main .carrito .compraCarrito:hover {
-  background-color: #4377aa;
-}
-main .contenedorBotonCantidad {
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  position: fixed;
-  bottom: 30px;
-  right: 15px;
-  z-index: 1000;
-}
-main .contenedorBotonCantidad button.botonCarrito {
-  background-color: #0d6efd;
-  color: white;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: none;
-  font-size: 24px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-main .contenedorBotonCantidad button.botonCarrito:hover {
-  background-color: #000000;
-}
-main .detalleCompra {
-  background-color: #fff;
-  padding: 20px;
-  margin: 20px auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  max-width: 500px;
-}
-main .detalleCompra h3 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #0066cc;
-  margin-bottom: 20px;
-  text-align: center;
-}
-main .detalleCompra .listaCompra {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 20px;
-}
-main .detalleCompra .listaCompra li {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 1rem;
-  color: #000;
-}
-main .detalleCompra .listaCompra li .productoNombre {
-  font-weight: bold;
-}
-main .detalleCompra .listaCompra li .productoPrecio {
-  color: #0066cc;
-}
-main .detalleCompra .totalCompra {
-  font-size: 1.3rem;
-  font-weight: bold;
-  text-align: right;
-  color: #0066cc;
-}
-
 .navbar-nav .nav-link {
   padding: 12px 0;
   font-size: 1.2rem;
@@ -1433,261 +1187,9 @@ form.d-flex {
 }
 
 @media (max-width: 600px) {
-  .contenedorTienda {
-    grid-template-columns: 1fr;
-    padding: 50px 20px;
-    gap: 20px;
-  }
-  .contenedorTienda .productos {
-    width: 100%;
-    height: auto;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-  .contenedorTienda .fotoTienda {
-    max-width: 100%;
-    height: auto;
-  }
-  .contenedorTienda .descripcion-precio {
-    font-size: 0.9rem;
-  }
-  .contenedorTienda .botonAgregar {
-    font-size: 0.9rem;
-    padding: 8px;
-  }
-  .detalleCompra {
-    max-width: 100%;
-  }
-  .detalleCompra h3 {
-    font-size: 1.2rem;
-  }
-  .detalleCompra .listaCompra li {
-    font-size: 0.9rem;
-  }
-  .detalleCompra .totalCompra {
-    font-size: 1.1rem;
-  }
   .contenedorLogos {
     flex-direction: column;
     align-items: center;
-  }
-}
-@media (min-width: 601px) and (max-width: 900px) {
-  .contenedorTienda {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 50px 30px;
-  }
-}
-@media (min-width: 901px) {
-  .contenedorTienda {
-    grid-template-columns: repeat(4, 1fr);
-    padding: 50px 150px;
-  }
-}
-main .tituloTienda {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-  text-transform: uppercase;
-  font-weight: bold;
-  color: #0066cc;
-}
-main .subtitulo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  text-transform: uppercase;
-  font-size: 1.8rem;
-  color: #000000;
-}
-main .contenedorTienda {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding: 50px 150px;
-}
-main .contenedorTienda .productos {
-  border: #000000 1px solid;
-  padding: 10px;
-  background-color: #f9f9f9;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-main .contenedorTienda .productos .fotoTienda {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 10px auto;
-}
-main .contenedorTienda .productos .descripcion-precio {
-  text-align: center;
-  margin-bottom: 10px;
-}
-main .contenedorTienda .productos .nombreProducto {
-  font-weight: bold;
-}
-main .contenedorTienda .productos .precioProducto {
-  color: #0066cc;
-}
-main .contenedorTienda .productos .botonAgregar {
-  background-color: #0066cc;
-  color: white;
-  width: 100%;
-  padding: 10px;
-  border-radius: 5px;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-main .contenedorTienda .productos .botonAgregar:hover {
-  background-color: #004a99;
-}
-@media (max-width: 1200px) {
-  main .contenedorTienda {
-    grid-template-columns: repeat(3, 1fr);
-    padding: 50px 50px;
-  }
-}
-@media (max-width: 900px) {
-  main .contenedorTienda {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 50px 30px;
-  }
-}
-@media (max-width: 600px) {
-  main .contenedorTienda {
-    grid-template-columns: 1fr;
-    padding: 50px 20px;
-  }
-  main .contenedorTienda .productos {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-  main .contenedorTienda .fotoTienda {
-    max-width: 100%;
-    height: auto;
-  }
-  main .contenedorTienda .descripcion-precio {
-    font-size: 0.9rem;
-  }
-  main .contenedorTienda .botonAgregar {
-    font-size: 0.9rem;
-    padding: 8px;
-  }
-}
-main .carrito {
-  padding-top: 45px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 30px;
-}
-main .carrito .compraCarrito {
-  background-color: #0066cc;
-  color: white;
-  padding: 15px 30px;
-  border-radius: 50px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-main .carrito .compraCarrito:hover {
-  background-color: #4377aa;
-}
-main .contenedorBotonCantidad {
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  position: fixed;
-  bottom: 30px;
-  right: 15px;
-  z-index: 1000;
-  gap: 3px;
-}
-main .contenedorBotonCantidad button.botonCarrito {
-  background-color: #0d6efd;
-  color: white;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: none;
-  font-size: 24px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-main .contenedorBotonCantidad button.botonCarrito:hover {
-  background-color: #000000;
-}
-main .contenedorBotonCantidad button.vaciarCarrito {
-  background-color: #0d6efd;
-  color: white;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: none;
-  font-size: 24px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-main .contenedorBotonCantidad button.vaciarCarrito:hover {
-  background-color: #000000;
-}
-main .detalleCompra {
-  background-color: #fff;
-  padding: 20px;
-  margin: 20px auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  max-width: 500px;
-}
-main .detalleCompra h3 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #0066cc;
-  margin-bottom: 20px;
-  text-align: center;
-}
-main .detalleCompra .listaCompra {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 20px;
-}
-main .detalleCompra .listaCompra li {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 1rem;
-  color: #000;
-}
-main .detalleCompra .listaCompra li .productoNombre {
-  font-weight: bold;
-}
-main .detalleCompra .listaCompra li .productoPrecio {
-  color: #0066cc;
-}
-main .detalleCompra .totalCompra {
-  font-size: 1.3rem;
-  font-weight: bold;
-  text-align: right;
-  color: #0066cc;
-}
-@media (max-width: 600px) {
-  main .detalleCompra {
-    max-width: 100%;
-  }
-  main .detalleCompra h3 {
-    font-size: 1.2rem;
-  }
-  main .detalleCompra .listaCompra li {
-    font-size: 0.9rem;
-  }
-  main .detalleCompra .totalCompra {
-    font-size: 1.1rem;
   }
 }
 
