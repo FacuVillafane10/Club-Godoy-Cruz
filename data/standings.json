@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "id": "zona-a",
+      "name": "Zona A",
+      "type": "zona",
+      "rows": [
+        {
+          "position": 1,
+          "team": {
+            "id": "river-plate",
+            "name": "River Plate",
+            "shortName": "RIV",
+            "logo": null
+          },
+          "played": 8,
+          "won": 6,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 14,
+          "goalsAgainst": 5,
+          "goalDiff": 9,
+          "points": 19
+        },
+        {
+          "position": 2,
+          "team": {
+            "id": "racing-club",
+            "name": "Racing Club",
+            "shortName": "RAC",
+            "logo": null
+          },
+          "played": 8,
+          "won": 5,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 11,
+          "goalsAgainst": 7,
+          "goalDiff": 4,
+          "points": 16
+        },
+        {
+          "position": 3,
+          "team": {
+            "id": "godoy-cruz",
+            "name": "Godoy Cruz",
+            "shortName": "GCR",
+            "logo": null
+          },
+          "played": 8,
+          "won": 4,
+          "drawn": 3,
+          "lost": 1,
+          "goalsFor": 12,
+          "goalsAgainst": 6,
+          "goalDiff": 6,
+          "points": 15
+        },
+        {
+          "position": 4,
+          "team": {
+            "id": "velez-sarsfield",
+            "name": "Vélez Sarsfield",
+            "shortName": "VEL",
+            "logo": null
+          },
+          "played": 8,
+          "won": 4,
+          "drawn": 3,
+          "lost": 1,
+          "goalsFor": 10,
+          "goalsAgainst": 6,
+          "goalDiff": 4,
+          "points": 15
+        },
+        {
+          "position": 5,
+          "team": {
+            "id": "boca-juniors",
+            "name": "Boca Juniors",
+            "shortName": "BOC",
+            "logo": null
+          },
+          "played": 8,
+          "won": 4,
+          "drawn": 2,
+          "lost": 2,
+          "goalsFor": 11,
+          "goalsAgainst": 8,
+          "goalDiff": 3,
+          "points": 14
+        },
+        {
+          "position": 6,
+          "team": {
+            "id": "estudiantes-lp",
+            "name": "Estudiantes (LP)",
+            "shortName": "EST",
+            "logo": null
+          },
+          "played": 8,
+          "won": 4,
+          "drawn": 1,
+          "lost": 3,
+          "goalsFor": 9,
+          "goalsAgainst": 8,
+          "goalDiff": 1,
+          "points": 13
+        },
+        {
+          "position": 7,
+          "team": {
+            "id": "talleres",
+            "name": "Talleres",
+            "shortName": "TAL",
+            "logo": null
+          },
+          "played": 8,
+          "won": 3,
+          "drawn": 3,
+          "lost": 2,
+          "goalsFor": 9,
+          "goalsAgainst": 8,
+          "goalDiff": 1,
+          "points": 12
+        },
+        {
+          "position": 8,
+          "team": {
+            "id": "rosario-central",
+            "name": "Rosario Central",
+            "shortName": "CEN",
+            "logo": null
+          },
+          "played": 8,
+          "won": 3,
+          "drawn": 2,
+          "lost": 3,
+          "goalsFor": 8,
+          "goalsAgainst": 8,
+          "goalDiff": 0,
+          "points": 11
+        },
+        {
+          "position": 9,
+          "team": {
+            "id": "independiente",
+            "name": "Independiente",
+            "shortName": "IND",
+            "logo": null
+          },
+          "played": 8,
+          "won": 2,
+          "drawn": 4,
+          "lost": 2,
+          "goalsFor": 7,
+          "goalsAgainst": 7,
+          "goalDiff": 0,
+          "points": 10
+        },
+        {
+          "position": 10,
+          "team": {
+            "id": "lanus",
+            "name": "Lanús",
+            "shortName": "LAN",
+            "logo": null
+          },
+          "played": 8,
+          "won": 3,
+          "drawn": 1,
+          "lost": 4,
+          "goalsFor": 9,
+          "goalsAgainst": 10,
+          "goalDiff": -1,
+          "points": 10
+        },
+        {
+          "position": 11,
+          "team": {
+            "id": "huracan",
+            "name": "Huracán",
+            "shortName": "HUR",
+            "logo": null
+          },
+          "played": 8,
+          "won": 2,
+          "drawn": 3,
+          "lost": 3,
+          "goalsFor": 6,
+          "goalsAgainst": 8,
+          "goalDiff": -2,
+          "points": 9
+        },
+        {
+          "position": 12,
+          "team": {
+            "id": "san-lorenzo",
+            "name": "San Lorenzo",
+            "shortName": "SLO",
+            "logo": null
+          },
+          "played": 8,
+          "won": 2,
+          "drawn": 2,
+          "lost": 4,
+          "goalsFor": 6,
+          "goalsAgainst": 10,
+          "goalDiff": -4,
+          "points": 8
+        },
+        {
+          "position": 13,
+          "team": {
+            "id": "belgrano",
+            "name": "Belgrano",
+            "shortName": "BEL",
+            "logo": null
+          },
+          "played": 8,
+          "won": 1,
+          "drawn": 4,
+          "lost": 3,
+          "goalsFor": 5,
+          "goalsAgainst": 9,
+          "goalDiff": -4,
+          "points": 7
+        },
+        {
+          "position": 14,
+          "team": {
+            "id": "newells",
+            "name": "Newell's Old Boys",
+            "shortName": "NOB",
+            "logo": null
+          },
+          "played": 8,
+          "won": 1,
+          "drawn": 2,
+          "lost": 5,
+          "goalsFor": 5,
+          "goalsAgainst": 12,
+          "goalDiff": -7,
+          "points": 5
+        },
+        {
+          "position": 15,
+          "team": {
+            "id": "gimnasia-lp",
+            "name": "Gimnasia (LP)",
+            "shortName": "GIM",
+            "logo": null
+          },
+          "played": 8,
+          "won": 0,
+          "drawn": 3,
+          "lost": 5,
+          "goalsFor": 4,
+          "goalsAgainst": 14,
+          "goalDiff": -10,
+          "points": 3
+        }
+      ],
+      "zones": [
+        {
+          "from": 1,
+          "to": 8,
+          "type": "clasifica",
+          "label": "Clasifica a octavos de final"
+        }
+      ]
+    }
+  ]
+}

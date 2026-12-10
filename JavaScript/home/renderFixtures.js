@@ -1,0 +1,59 @@
+import { CONFIG } from './config.js';
+import { el, isTomba, message, formatDateTime } from './dom.js';
+
+const PLAYED = ['finalizado', 'en-juego'];
+
+function outcome(match) {
+  if (match.status !== 'finalizado' || !match.score) return null;
+  const tombaHome = isTomba(match.home);
+  const own = tombaHome ? match.score.home : match.score.away;
+  const rival = tombaHome ? match.score.away : match.score.home;
+  if (own > rival) return { key: 'g', label: 'Ganado' };
+  if (own < rival) return { key: 'p', label: 'Perdido' };
+  return { key: 'e', label: 'Empatado' };
+}
+
+function teamCell(team, side) {
+  return el('span', { class: `partido-equipo partido-equipo--${side}${isTomba(team) ? ' es-tomba' : ''}` },
+    el('span', { class: 'd-none d-sm-inline' }, team.name),
+    el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
+}
+
+function matchItem(match) {
+  const res = outcome(match);
+  const score = match.score
+    ? el('span', { class: 'partido-marcador', 'aria-label': `${match.score.home} a ${match.score.away}` },
+      `${match.score.home} - ${match.score.away}`)
+    : el('span', { class: 'partido-marcador partido-marcador--vs' }, 'vs');
+
+  return el('li', { class: `partido${res ? ` partido--${res.key}` : ''}` },
+    el('div', { class: 'partido-info' },
+      el('span', {}, match.round),
+      el('time', { datetime: match.date }, formatDateTime(match.date)),
+      match.status === 'en-juego' ? el('span', { class: 'badge text-bg-danger' }, 'En juego') : null,
+      match.status === 'postergado' ? el('span', { class: 'badge text-bg-warning' }, 'Postergado') : null),
+    el('div', { class: 'partido-fila' }, teamCell(match.home, 'local'), score, teamCell(match.away, 'visitante')),
+    res ? el('span', { class: 'visually-hidden' }, res.label) : null);
+}
+
+export function renderFixtures(nextContainer, lastContainer, fixtures) {
+  nextContainer.replaceChildren();
+  lastContainer.replaceChildren();
+  if (!fixtures) {
+    nextContainer.append(message('No se pudieron cargar los partidos.', 'error'));
+    return;
+  }
+
+  const byDate = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const live = byDate.find((m) => m.status === 'en-juego');
+  const next = live ?? byDate.find((m) => !PLAYED.includes(m.status) && m.status !== 'suspendido');
+  const last = byDate.filter((m) => m.status === 'finalizado').slice(-CONFIG.lastResults).reverse();
+
+  nextContainer.append(next
+    ? el('ul', { class: 'partidos partidos--proximo' }, matchItem(next))
+    : message('No hay próximos partidos programados.'));
+
+  lastContainer.append(last.length
+    ? el('ul', { class: 'partidos' }, last.map(matchItem))
+    : message('Todavía no se jugaron partidos.'));
+}
