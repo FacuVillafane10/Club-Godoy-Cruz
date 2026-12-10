@@ -63,3 +63,17 @@ export function timeAgo(iso) {
   const d = Math.round(h / 24);
   return d === 1 ? 'hace 1 día' : `hace ${d} días`;
 }
+
+// "Ver tabla completa" / "Ver menos": abre y cierra el contenedor `.recortada` más cercano.
+// Solo se ve en el celular (en pantallas grandes la tabla ya está entera).
+export function botonVerMas(texto) {
+  const b = el('button', { type: 'button', class: 'tabla-mas', 'aria-expanded': 'false' }, texto);
+  b.addEventListener('click', () => {
+    const caja = b.closest('.recortada');
+    const abierta = caja.classList.toggle('abierta');
+    b.setAttribute('aria-expanded', String(abierta));
+    b.textContent = abierta ? 'Ver menos' : texto;
+    if (!abierta) caja.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  return b;
+}

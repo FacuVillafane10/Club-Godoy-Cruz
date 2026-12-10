@@ -37,6 +37,55 @@
   max-width: 14ch;
 }
 
+.portada-titulo-sub {
+  display: block;
+
+  @media (max-width: 767.98px) {
+    font-size: 0.5em;
+    font-weight: 600;
+    color: $gris;
+    margin-top: 0.15rem;
+  }
+}
+
+// Celular: la portada se achica para que el próximo partido entre en la primera pantalla.
+@media (max-width: 767.98px) {
+  .portada { padding-bottom: 1rem; }
+  .portada-bastones { height: 76px; border-bottom-width: 4px; }
+  .portada-escudo {
+    width: 96px;
+    margin: -48px auto 0.6rem;
+    border-width: 4px;
+    outline-width: 3px;
+  }
+  .portada-titulo { font-size: 2.4rem; margin-bottom: 0; }
+  .portada-bajada { display: none; }
+}
+
+// Entrada de la portada, una vez por visita (la clase la pone index.html):
+// los bastones bajan como un telón, después el escudo y el nombre.
+.entrada {
+  .portada-bastones { animation: telon 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .portada-escudo { animation: escudo-entra 0.5s 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .portada-titulo,
+  .portada-bajada { animation: sube 0.45s 0.5s ease-out both; }
+}
+
+@keyframes telon {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes escudo-entra {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sube {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+
 .portada-bajada {
   font-size: clamp(1rem, 2.4vw, 1.25rem);
   color: $gris;
@@ -242,61 +291,50 @@
   }
 }
 
-// Accesos rápidos
-.accesos { padding-top: 3.5rem; }
-
-.accesos-titulo {
-  font-family: $titulos;
-  font-weight: 700;
-  color: $azul;
-  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
-  margin: 0 0 1.25rem;
-}
+// Accesos rápidos: fila de chips. En el celular se desliza de costado.
+.accesos { padding-top: 0.25rem; }
 
 .accesos-lista {
   list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 0 -0.75rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.75rem;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  li { flex: 0 0 auto; scroll-snap-align: start; }
+
+  @media (min-width: 768px) {
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 
 .acceso {
-  display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  column-gap: 0.75rem;
-  height: 100%;
-  padding: 1.1rem 1.1rem 1.25rem;
-  border: 1px solid $borde;
-  border-top: 6px solid $azul;
-  color: $tinta;
-  text-decoration: none;
-
-  i {
-    grid-row: 1 / span 2;
-    font-size: 1.6rem;
-    color: $azul;
-    padding-top: 0.15rem;
-  }
-
-  &:hover {
-    background: $azul-claro;
-    color: $tinta;
-
-    .acceso-nombre { text-decoration: underline; }
-  }
-}
-
-.acceso-nombre {
-  font-weight: 800;
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 2px solid $azul;
+  border-radius: 999px;
+  background: #fff;
   color: $azul;
-}
-
-.acceso-texto {
-  color: $gris;
+  font-weight: 700;
   font-size: 0.95rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+
+  i { font-size: 1rem; }
+
+  &:hover { background: $azul; color: #fff; }
 }
 
 // Un día como hoy / Para recordar
@@ -351,4 +389,12 @@
   margin: 0.9rem 0 0;
 
   a { color: $azul; font-weight: 700; }
+}
+
+// Cuenta regresiva: cuando cambia, el texto nuevo entra desde arriba.
+.proximo-cuenta.cambia { animation: baja 0.35s ease-out; }
+
+@keyframes baja {
+  from { opacity: 0; transform: translateY(-0.6em); }
+  to { opacity: 1; transform: none; }
 }
