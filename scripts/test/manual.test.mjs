@@ -174,6 +174,28 @@ test('torneo sin Godoy Cruz: exige estado y no admite partidos ni goleadores del
   assert.match(all, /"goleadoresTomba" debe quedar vacío/);
 });
 
+test('como lo guarda el panel: campos opcionales vacíos u omitidos', () => {
+  // Sin equipoPropio (el panel no guarda null) equivale a null.
+  const sin = sinTomba();
+  delete sin.equipoPropio;
+  delete sin.partidos;
+  delete sin.goleadoresTomba;
+  sin.tablas[0].zonas = [];
+  const r1 = buildFromManual(sin);
+  assert.deepEqual(r1.errors, []);
+  assert.equal(r1.data.meta.team, null);
+
+  // Con el Tomba: estado, resultado, estadio y penales vacíos ("") no son errores.
+  const src = base();
+  src.partidos[0].estado = '';
+  src.partidos.at(-1).resultado = '';
+  src.partidos.at(-1).estadio = '   ';
+  src.goleadoresTomba[0].penales = '';
+  const r2 = buildFromManual(src);
+  assert.deepEqual(r2.errors, []);
+  assert.equal(r2.data.fixtures.matches.at(-1).venue, null);
+});
+
 test('equipoPropio mal escrito sigue siendo un error', () => {
   const src = base();
   src.equipoPropio = 'GDO';

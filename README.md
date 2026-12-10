@@ -47,7 +47,18 @@ Los datos se cargan **a mano** en un solo archivo por temporada, por ejemplo `da
 
 ### Cómo actualizar después de cada fecha
 
-**Desde la web de GitHub (también desde el celular):**
+**Desde el panel de carga (pensado para el celular):** <https://clubgodoycruz.netlify.app/admin/>
+
+Es [Sveltia CMS](https://sveltiacms.app/), gratis: un formulario que edita `data/manual/` y guarda con un commit en `main`. Configuración en `admin/config.yml`.
+
+1. *Primera vez:* crear un token en GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*. En *Repository access* elegir solo `Club-Godoy-Cruz`; en *Permissions* → *Contents*: *Read and write*. Ponerle vencimiento (por ejemplo un año). El token no se comparte con nadie ni se pega en ningún chat: va solo en el panel.
+2. Abrir el panel, tocar *Sign In Using Access Token* y pegar el token. Queda guardado en ese navegador. Para verlo en español: menú de la cuenta (arriba a la derecha) → *Settings* → *Language* → *Español*.
+3. *Temporadas* → la temporada → *Partidos del Tomba*: abrir el partido, poner el resultado (por ejemplo `2-1`) y tocar *Guardar*. Lo mismo con la tabla y los goleadores.
+4. En uno o dos minutos el workflow *Generar datos de la temporada* valida y publica. Si algo está mal, el workflow falla (GitHub avisa por mail), el detalle está en *Actions* y el sitio sigue con los datos anteriores.
+
+Si se pierde el celular o se filtra el token, se revoca en la misma página de GitHub donde se creó.
+
+**Desde la web de GitHub:**
 
 1. Abrir `data/manual/temporada-2027.json` en GitHub y tocar el lápiz (*Edit*).
 2. Hacer los cambios (ver abajo) y confirmar con *Commit changes* directo en `main`.
@@ -112,6 +123,8 @@ En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partido
 ### Escudos
 
 Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.
+
+**Temporada 2027:** ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. Los dos códigos ya están en `scripts/lib/escudos.mjs`: cuando se sepa, agregar el que corresponda en `equipos` de `temporada-2027.json` (por ejemplo `"COL": "Colón"`) y correr **Bajar escudos**.
 
 La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (nombres posibles o `id`). Si un nombre no coincide o coincide con más de uno, ese equipo queda sin escudo y el log del workflow muestra candidatos; se corrige ahí y se vuelve a correr. Un equipo sin escudo se muestra solo con el nombre.
 

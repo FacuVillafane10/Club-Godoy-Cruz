@@ -37,8 +37,21 @@ export function average(points, played) {
   return q / 1000;
 }
 
+// El panel de carga (admin/) no guarda los campos opcionales vacíos, y al editar a mano
+// puede quedar "". Las dos cosas se tratan como un campo que no está.
+export function sinVacios(v) {
+  if (Array.isArray(v)) return v.map(sinVacios);
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.entries(v)
+      .filter(([, x]) => !(typeof x === 'string' && x.trim() === ''))
+      .map(([k, x]) => [k, sinVacios(x)]));
+  }
+  return v;
+}
+
 // logos: códigos de equipo con escudo en fotos/escudos/{CODIGO}.png (lo arma build-data).
-export function buildFromManual(src, { now = new Date(), logos = new Set() } = {}) {
+export function buildFromManual(original, { now = new Date(), logos = new Set() } = {}) {
+  const src = sinVacios(original);
   const errors = [];
   const warnings = [];
   const err = (m) => errors.push(m);
@@ -53,8 +66,8 @@ export function buildFromManual(src, { now = new Date(), logos = new Set() } = {
   };
 
   if (!isInt(src.temporada)) err('"temporada" debe ser un año, por ejemplo 2027');
-  // equipoPropio: null = Godoy Cruz no juega este torneo (se muestran solo tablas y goleadores).
-  const participa = src.equipoPropio !== null;
+  // equipoPropio null (o sin poner) = Godoy Cruz no juega este torneo (se muestran solo tablas y goleadores).
+  const participa = src.equipoPropio !== null && src.equipoPropio !== undefined;
   if (participa && (!src.equipoPropio || !equipos[src.equipoPropio])) {
     err('"equipoPropio" debe ser un código de "equipos" (por ejemplo "GOD"), o null si Godoy Cruz no juega este torneo');
   }
