@@ -1,0 +1,81 @@
+{
+  "ejemplo": true,
+  "aviso": "Datos de ejemplo para probar el diseño: el torneo 2027 todavía no empezó.",
+  "temporada": 2027,
+  "torneo": "Liga Profesional",
+  "fase": "Apertura 2027",
+  "equipoPropio": "GOD",
+  "equipos": {
+    "RIV": "River Plate",
+    "RAC": "Racing Club",
+    "GOD": "Godoy Cruz",
+    "VEL": "Vélez Sarsfield",
+    "BOC": "Boca Juniors",
+    "EST": "Estudiantes (LP)",
+    "TAL": "Talleres",
+    "CEN": "Rosario Central",
+    "IND": "Independiente",
+    "LAN": "Lanús",
+    "HUR": "Huracán",
+    "SLO": "San Lorenzo",
+    "BEL": "Belgrano",
+    "NOB": "Newell's Old Boys",
+    "GIM": "Gimnasia (LP)"
+  },
+  "tablas": [
+    {
+      "nombre": "Zona A",
+      "zonas": [
+        { "desde": 1, "hasta": 8, "tipo": "clasifica", "texto": "Clasifica a octavos de final" }
+      ],
+      "filas": [
+        { "equipo": "RIV", "pj": 8, "g": 6, "e": 1, "p": 1, "gf": 14, "gc": 5 },
+        { "equipo": "RAC", "pj": 8, "g": 5, "e": 1, "p": 2, "gf": 11, "gc": 7 },
+        { "equipo": "GOD", "pj": 8, "g": 4, "e": 3, "p": 1, "gf": 12, "gc": 6 },
+        { "equipo": "VEL", "pj": 8, "g": 4, "e": 3, "p": 1, "gf": 10, "gc": 6 },
+        { "equipo": "BOC", "pj": 8, "g": 4, "e": 2, "p": 2, "gf": 11, "gc": 8 },
+        { "equipo": "EST", "pj": 8, "g": 4, "e": 1, "p": 3, "gf": 9, "gc": 8 },
+        { "equipo": "TAL", "pj": 8, "g": 3, "e": 3, "p": 2, "gf": 9, "gc": 8 },
+        { "equipo": "CEN", "pj": 8, "g": 3, "e": 2, "p": 3, "gf": 8, "gc": 8 },
+        { "equipo": "IND", "pj": 8, "g": 2, "e": 4, "p": 2, "gf": 7, "gc": 7 },
+        { "equipo": "LAN", "pj": 8, "g": 3, "e": 1, "p": 4, "gf": 9, "gc": 10 },
+        { "equipo": "HUR", "pj": 8, "g": 2, "e": 3, "p": 3, "gf": 6, "gc": 8 },
+        { "equipo": "SLO", "pj": 8, "g": 2, "e": 2, "p": 4, "gf": 6, "gc": 10 },
+        { "equipo": "BEL", "pj": 8, "g": 1, "e": 4, "p": 3, "gf": 5, "gc": 9 },
+        { "equipo": "NOB", "pj": 8, "g": 1, "e": 2, "p": 5, "gf": 5, "gc": 12 },
+        { "equipo": "GIM", "pj": 8, "g": 0, "e": 3, "p": 5, "gf": 4, "gc": 14 }
+      ]
+    }
+  ],
+  "partidos": [
+    { "fecha": "Fecha 1", "dia": "2027-01-24 22:00", "local": "GOD", "visitante": "GIM", "resultado": "2-0", "estadio": "Estadio Malvinas Argentinas" },
+    { "fecha": "Fecha 2", "dia": "2027-01-31 19:00", "local": "HUR", "visitante": "GOD", "resultado": "1-1", "estadio": "Estadio Tomás A. Ducó" },
+    { "fecha": "Fecha 3", "dia": "2027-02-07 21:30", "local": "GOD", "visitante": "NOB", "resultado": "3-1", "estadio": "Estadio Malvinas Argentinas" },
+    { "fecha": "Fecha 4", "dia": "2027-02-14 17:00", "local": "RIV", "visitante": "GOD", "resultado": "2-1", "estadio": "Estadio Monumental" },
+    { "fecha": "Fecha 5", "dia": "2027-02-21 22:00", "local": "GOD", "visitante": "BEL", "resultado": "1-0", "estadio": "Estadio Malvinas Argentinas" },
+    { "fecha": "Fecha 6", "dia": "2027-02-28 19:15", "local": "TAL", "visitante": "GOD", "resultado": "1-1", "estadio": "Estadio Mario A. Kempes" },
+    { "fecha": "Fecha 7", "dia": "2027-03-07 21:00", "local": "GOD", "visitante": "LAN", "resultado": "2-0", "estadio": "Estadio Malvinas Argentinas" },
+    { "fecha": "Fecha 8", "dia": "2027-03-14 18:00", "local": "SLO", "visitante": "GOD", "resultado": "1-1", "estadio": "Estadio Pedro Bidegain" },
+    { "fecha": "Fecha 9", "dia": "2027-03-21 22:00", "local": "GOD", "visitante": "RAC", "resultado": null, "estadio": "Estadio Malvinas Argentinas" },
+    { "fecha": "Fecha 10", "dia": "2027-03-28 19:00", "local": "VEL", "visitante": "GOD", "resultado": null, "estadio": "Estadio José Amalfitani" }
+  ],
+  "goleadores": [
+    { "jugador": "Goleador de ejemplo 1", "equipo": "RIV", "goles": 6, "penales": 1, "pj": 8 },
+    { "jugador": "Agustín Auzmendi", "equipo": "GOD", "goles": 5, "penales": 1, "pj": 8 },
+    { "jugador": "Goleador de ejemplo 2", "equipo": "RAC", "goles": 5, "penales": 0, "pj": 8 },
+    { "jugador": "Goleador de ejemplo 3", "equipo": "BOC", "goles": 4, "penales": 2, "pj": 7 },
+    { "jugador": "Goleador de ejemplo 4", "equipo": "VEL", "goles": 4, "penales": 0, "pj": 8 },
+    { "jugador": "Santino Andino", "equipo": "GOD", "goles": 3, "penales": 0, "pj": 8 },
+    { "jugador": "Goleador de ejemplo 5", "equipo": "EST", "goles": 3, "penales": 1, "pj": 8 },
+    { "jugador": "Goleador de ejemplo 6", "equipo": "TAL", "goles": 3, "penales": 0, "pj": 7 },
+    { "jugador": "Goleador de ejemplo 7", "equipo": "LAN", "goles": 3, "penales": 0, "pj": 8 },
+    { "jugador": "Goleador de ejemplo 8", "equipo": "CEN", "goles": 3, "penales": 1, "pj": 8 }
+  ],
+  "goleadoresTomba": [
+    { "jugador": "Agustín Auzmendi", "goles": 5, "penales": 1, "pj": 8 },
+    { "jugador": "Santino Andino", "goles": 3, "penales": 0, "pj": 8 },
+    { "jugador": "Pol Fernández", "goles": 2, "penales": 0, "pj": 8 },
+    { "jugador": "Nicolás Fernández", "goles": 1, "penales": 0, "pj": 7 },
+    { "jugador": "Federico Rasmussen", "goles": 1, "penales": 0, "pj": 8 }
+  ]
+}

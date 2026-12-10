@@ -1,0 +1,60 @@
+name: Datos desde API-Football (manual)
+
+# Inactivo: el plan gratuito de API-Football no cubre la temporada en curso
+# (solo 2022-2024). Los datos se cargan a mano en data/manual/ (ver README).
+# Para volver a la API con un plan pago: restaurar el `schedule` y fijar
+# la temporada en scripts/config.mjs.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'update: descarga y publica · dry-run: descarga sin publicar · probe: muestra plan, ligas e id del equipo'
+        type: choice
+        options: [probe, dry-run, update]
+        default: probe
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+env:
+  API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Probe
+        if: inputs.mode == 'probe'
+        run: node scripts/fetch-data.mjs --probe
+
+      - name: Dry-run
+        if: inputs.mode == 'dry-run'
+        run: node scripts/fetch-data.mjs --dry-run
+
+      - name: Descargar y validar
+        if: inputs.mode == 'update'
+        run: node scripts/fetch-data.mjs
+
+      # Solo hay commit si los datos cambiaron (fetch-data no reescribe si es todo igual).
+      - name: Publicar cambios
+        if: inputs.mode == 'update'
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Sin cambios en data/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar datos desde API-Football"
+          git push

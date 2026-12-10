@@ -3,14 +3,14 @@
   "teamId": "godoy-cruz",
   "matches": [
     {
-      "id": "ej-01",
+      "id": "2027-fecha-1",
       "round": "Fecha 1",
       "date": "2027-01-24T22:00:00-03:00",
       "status": "finalizado",
       "home": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "away": {
@@ -26,7 +26,7 @@
       "venue": "Estadio Malvinas Argentinas"
     },
     {
-      "id": "ej-02",
+      "id": "2027-fecha-2",
       "round": "Fecha 2",
       "date": "2027-01-31T19:00:00-03:00",
       "status": "finalizado",
@@ -39,7 +39,7 @@
       "away": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "score": {
@@ -49,18 +49,18 @@
       "venue": "Estadio Tomás A. Ducó"
     },
     {
-      "id": "ej-03",
+      "id": "2027-fecha-3",
       "round": "Fecha 3",
       "date": "2027-02-07T21:30:00-03:00",
       "status": "finalizado",
       "home": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "away": {
-        "id": "newells",
+        "id": "newell-s-old-boys",
         "name": "Newell's Old Boys",
         "shortName": "NOB",
         "logo": null
@@ -72,7 +72,7 @@
       "venue": "Estadio Malvinas Argentinas"
     },
     {
-      "id": "ej-04",
+      "id": "2027-fecha-4",
       "round": "Fecha 4",
       "date": "2027-02-14T17:00:00-03:00",
       "status": "finalizado",
@@ -85,7 +85,7 @@
       "away": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "score": {
@@ -95,14 +95,14 @@
       "venue": "Estadio Monumental"
     },
     {
-      "id": "ej-05",
+      "id": "2027-fecha-5",
       "round": "Fecha 5",
       "date": "2027-02-21T22:00:00-03:00",
       "status": "finalizado",
       "home": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "away": {
@@ -118,7 +118,7 @@
       "venue": "Estadio Malvinas Argentinas"
     },
     {
-      "id": "ej-06",
+      "id": "2027-fecha-6",
       "round": "Fecha 6",
       "date": "2027-02-28T19:15:00-03:00",
       "status": "finalizado",
@@ -131,7 +131,7 @@
       "away": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "score": {
@@ -141,14 +141,14 @@
       "venue": "Estadio Mario A. Kempes"
     },
     {
-      "id": "ej-07",
+      "id": "2027-fecha-7",
       "round": "Fecha 7",
       "date": "2027-03-07T21:00:00-03:00",
       "status": "finalizado",
       "home": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "away": {
@@ -164,7 +164,7 @@
       "venue": "Estadio Malvinas Argentinas"
     },
     {
-      "id": "ej-08",
+      "id": "2027-fecha-8",
       "round": "Fecha 8",
       "date": "2027-03-14T18:00:00-03:00",
       "status": "finalizado",
@@ -177,7 +177,7 @@
       "away": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "score": {
@@ -187,14 +187,14 @@
       "venue": "Estadio Pedro Bidegain"
     },
     {
-      "id": "ej-09",
+      "id": "2027-fecha-9",
       "round": "Fecha 9",
       "date": "2027-03-21T22:00:00-03:00",
       "status": "programado",
       "home": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "away": {
@@ -207,7 +207,7 @@
       "venue": "Estadio Malvinas Argentinas"
     },
     {
-      "id": "ej-10",
+      "id": "2027-fecha-10",
       "round": "Fecha 10",
       "date": "2027-03-28T19:00:00-03:00",
       "status": "programado",
@@ -220,7 +220,7 @@
       "away": {
         "id": "godoy-cruz",
         "name": "Godoy Cruz",
-        "shortName": "GCR",
+        "shortName": "GOD",
         "logo": null
       },
       "score": null,

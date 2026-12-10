@@ -632,6 +632,12 @@ main .temporada tr.es-tomba > :first-child {
 main .temporada tr.zona--clasifica .tabla-pos {
   border-left: 3px solid #198754;
 }
+main .temporada tr.zona--descenso .tabla-pos {
+  border-left: 3px solid #dc3545;
+}
+main .temporada tr.zona--otro .tabla-pos {
+  border-left: 3px solid #fd7e14;
+}
 main .temporada .tabla-leyenda {
   list-style: none;
   padding: 0;
@@ -639,9 +645,21 @@ main .temporada .tabla-leyenda {
   font-size: 0.8rem;
   color: #6c757d;
 }
-main .temporada .tabla-leyenda li.zona--clasifica {
-  border-left: 3px solid #198754;
+main .temporada .tabla-leyenda li {
+  border-left: 3px solid transparent;
   padding-left: 0.5rem;
+}
+main .temporada .tabla-leyenda li + li {
+  margin-top: 0.2rem;
+}
+main .temporada .tabla-leyenda li.zona--clasifica {
+  border-left-color: #198754;
+}
+main .temporada .tabla-leyenda li.zona--descenso {
+  border-left-color: #dc3545;
+}
+main .temporada .tabla-leyenda li.zona--otro {
+  border-left-color: #fd7e14;
 }
 main .temporada .nav-pills .nav-link {
   padding: 0.25rem 0.9rem;

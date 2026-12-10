@@ -16,7 +16,12 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-export const isTomba = (team) => team?.id === CONFIG.teamId;
+let teamId = CONFIG.teamId;
+// El id de Godoy Cruz depende del proveedor de datos: se toma de meta.json al iniciar.
+export function setTeamId(id) {
+  if (id) teamId = String(id);
+}
+export const isTomba = (team) => team?.id === teamId;
 
 export function message(text, kind = 'info') {
   return el('p', { class: `datos-mensaje datos-mensaje--${kind}`, role: kind === 'error' ? 'alert' : null }, text);

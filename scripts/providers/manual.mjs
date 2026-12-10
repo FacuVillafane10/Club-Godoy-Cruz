@@ -1,0 +1,166 @@
+// Carga manual: convierte data/manual/temporada-AAAA.json (formato simple, en español)
+// en los cuatro JSON que lee la página. Función pura: no lee ni escribe archivos.
+
+import { seasonStatus, withRanks } from '../lib/output.mjs';
+
+const ESTADOS = ['programado', 'en-juego', 'finalizado', 'postergado', 'suspendido'];
+const TIPOS_ZONA = ['clasifica', 'descenso', 'otro'];
+
+export const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// "2027-03-21 22:00" (hora argentina) → "2027-03-21T22:00:00-03:00".
+// Supone UTC-3 fijo: Argentina no usa horario de verano desde 2009.
+export function parseDia(dia) {
+  const m = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?$/.exec(dia ?? '');
+  if (!m) return null;
+  return `${m[1]}T${m[2] ?? '00:00'}:00-03:00`;
+}
+
+export function parseResultado(r) {
+  if (r === null || r === undefined || r === '') return null;
+  const m = /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(String(r));
+  return m ? { home: Number(m[1]), away: Number(m[2]) } : undefined;
+}
+
+const isInt = (n) => Number.isInteger(n) && n >= 0;
+
+export function buildFromManual(src, { now = new Date() } = {}) {
+  const errors = [];
+  const warnings = [];
+  const err = (m) => errors.push(m);
+
+  const equipos = src.equipos ?? {};
+  const team = (code, where) => {
+    if (!code || !equipos[code]) {
+      err(`${where}: el equipo "${code}" no está en "equipos"`);
+      return { id: slug(String(code ?? 'desconocido')), name: String(code ?? '?'), shortName: String(code ?? '?'), logo: null };
+    }
+    return { id: slug(equipos[code]), name: equipos[code], shortName: code, logo: null };
+  };
+
+  if (!isInt(src.temporada)) err('"temporada" debe ser un año, por ejemplo 2027');
+  if (!src.equipoPropio || !equipos[src.equipoPropio]) err('"equipoPropio" debe ser un código de "equipos" (por ejemplo "GOD")');
+  const own = equipos[src.equipoPropio] ? team(src.equipoPropio, 'equipoPropio') : null;
+
+  // Tablas: se respeta el orden cargado (el de la tabla oficial, con sus desempates).
+  const tables = (src.tablas ?? []).map((t, ti) => {
+    const w = `tablas[${ti}] "${t.nombre ?? ''}"`;
+    if (!t.nombre) err(`tablas[${ti}]: falta "nombre"`);
+    const seen = new Set();
+    const rows = (t.filas ?? []).map((f, i) => {
+      const wf = `${w} fila ${i + 1}`;
+      if (seen.has(f.equipo)) err(`${wf}: "${f.equipo}" aparece dos veces`);
+      seen.add(f.equipo);
+      for (const k of ['pj', 'g', 'e', 'p', 'gf', 'gc']) if (!isInt(f[k])) err(`${wf}: "${k}" debe ser un número entero`);
+      // Puntos: 3 por partido ganado y 1 por empate, salvo que se indiquen (quita de puntos).
+      const points = Number.isInteger(f.pts) ? f.pts : f.g * 3 + f.e;
+      return {
+        position: i + 1, team: team(f.equipo, wf),
+        played: f.pj, won: f.g, drawn: f.e, lost: f.p,
+        goalsFor: f.gf, goalsAgainst: f.gc, goalDiff: f.gf - f.gc, points,
+      };
+    });
+    for (let i = 1; i < rows.length; i += 1) {
+      if (rows[i].points > rows[i - 1].points) {
+        warnings.push(`${w}: ${rows[i].team.name} tiene más puntos que el equipo de arriba; revisar el orden`);
+      }
+    }
+    const zones = (t.zonas ?? []).map((z, zi) => {
+      if (!isInt(z.desde) || !isInt(z.hasta) || z.desde > z.hasta) err(`${w} zonas[${zi}]: "desde"/"hasta" inválidos`);
+      if (!TIPOS_ZONA.includes(z.tipo)) err(`${w} zonas[${zi}]: "tipo" debe ser ${TIPOS_ZONA.join(', ')}`);
+      return { from: z.desde, to: z.hasta, type: z.tipo, label: z.texto ?? '' };
+    });
+    const name = t.nombre ?? `Tabla ${ti + 1}`;
+    return { id: slug(name) || `tabla-${ti + 1}`, name, type: /zona/i.test(name) ? 'zona' : 'general', rows, zones };
+  });
+
+  const matches = (src.partidos ?? []).map((p, i) => {
+    const w = `partidos[${i}] (${p.fecha ?? 'sin fecha'})`;
+    const date = parseDia(p.dia);
+    if (!date) err(`${w}: "dia" debe ser "AAAA-MM-DD HH:MM", por ejemplo "2027-03-21 21:30"`);
+    const score = parseResultado(p.resultado);
+    if (score === undefined) err(`${w}: "resultado" debe ser "2-1" o null`);
+    const status = p.estado ?? (score ? 'finalizado' : 'programado');
+    if (!ESTADOS.includes(status)) err(`${w}: "estado" debe ser ${ESTADOS.join(', ')}`);
+    if ((status === 'finalizado' || status === 'en-juego') && !score) err(`${w}: falta "resultado"`);
+    if (own && p.local !== src.equipoPropio && p.visitante !== src.equipoPropio) {
+      err(`${w}: ni el local ni el visitante es ${src.equipoPropio}`);
+    }
+    return {
+      id: `${src.temporada}-${slug(p.fecha ?? String(i + 1))}`,
+      round: p.fecha ?? '',
+      date: date ?? '',
+      status,
+      home: team(p.local, `${w} local`),
+      away: team(p.visitante, `${w} visitante`),
+      score: score ?? null,
+      venue: p.estadio ?? null,
+    };
+  }).sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  const ids = new Set();
+  for (const m of matches) {
+    if (ids.has(m.id)) err(`partidos: "${m.round}" está repetida`);
+    ids.add(m.id);
+  }
+
+  const byGoals = (a, b) => b.goals - a.goals;
+  const scorer = (s, i, list, teamCode) => {
+    const w = `${list}[${i}]`;
+    if (!s.jugador) err(`${w}: falta "jugador"`);
+    if (!isInt(s.goles)) err(`${w}: "goles" debe ser un número entero`);
+    return {
+      player: { id: slug(s.jugador ?? `jugador-${i}`), name: s.jugador ?? '?', photo: null },
+      team: team(teamCode, w),
+      goals: s.goles,
+      penalties: isInt(s.penales) ? s.penales : 0,
+      played: isInt(s.pj) ? s.pj : null,
+    };
+  };
+  // sort es estable: ante igualdad de goles se respeta el orden cargado.
+  const league = withRanks((src.goleadores ?? []).map((s, i) => scorer(s, i, 'goleadores', s.equipo)).sort(byGoals));
+  const teamScorers = withRanks((src.goleadoresTomba ?? [])
+    .map((s, i) => scorer(s, i, 'goleadoresTomba', src.equipoPropio)).sort(byGoals));
+
+  // Control cruzado: la fila del Tomba en la tabla contra sus partidos jugados.
+  if (own) {
+    const played = matches.filter((m) => m.status === 'finalizado');
+    const tally = { pj: played.length, gf: 0, gc: 0 };
+    for (const m of played) {
+      const home = m.home.id === own.id;
+      tally.gf += home ? m.score.home : m.score.away;
+      tally.gc += home ? m.score.away : m.score.home;
+    }
+    for (const t of tables) {
+      const row = t.rows.find((r) => r.team.id === own.id);
+      if (row && t.type === 'zona' && (row.played !== tally.pj || row.goalsFor !== tally.gf || row.goalsAgainst !== tally.gc)) {
+        warnings.push(`${t.name}: la fila de ${own.name} (PJ ${row.played}, GF ${row.goalsFor}, GC ${row.goalsAgainst}) `
+          + `no coincide con los partidos cargados (PJ ${tally.pj}, GF ${tally.gf}, GC ${tally.gc})`);
+      }
+    }
+  }
+
+  const meta = {
+    schemaVersion: 1,
+    season: src.temporada,
+    competition: { id: slug(src.torneo ?? 'torneo'), name: src.torneo ?? 'Torneo', phase: src.fase ?? String(src.temporada) },
+    team: { id: own?.id ?? '', name: own?.name ?? '' },
+    status: src.ejemplo ? 'ejemplo' : seasonStatus(matches),
+    startsAt: src.inicio ?? (matches[0]?.date ? matches[0].date.slice(0, 10) : null),
+    source: 'manual',
+    updatedAt: now.toISOString(),
+  };
+  if (src.aviso) meta.notice = src.aviso;
+
+  return {
+    errors,
+    warnings,
+    data: {
+      meta,
+      standings: { schemaVersion: 1, tables },
+      fixtures: { schemaVersion: 1, teamId: own?.id ?? '', matches },
+      scorers: { schemaVersion: 1, league, team: teamScorers },
+    },
+  };
+}
