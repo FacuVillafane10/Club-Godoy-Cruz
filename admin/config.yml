@@ -1,0 +1,174 @@
+# Panel de carga: se abre en /admin/ y guarda en data/manual/ con un commit en main.
+# Al guardar, el workflow "Generar datos de la temporada" valida el archivo y regenera data/.
+# Ingreso con un token de GitHub (ver README, "Cargar desde el celular").
+
+backend:
+  name: github
+  repo: FacuVillafane10/Club-Godoy-Cruz
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    update: 'Carga desde el panel: {{path}}'
+
+# Sin imágenes: el panel solo edita datos.
+media_folder: fotos/subidas
+public_folder: /fotos/subidas
+
+site_url: https://clubgodoycruz.netlify.app
+display_url: https://clubgodoycruz.netlify.app
+
+output:
+  omit_empty_optional_fields: true
+  json:
+    indent_size: 2
+
+collections:
+  - name: temporadas
+    label: Temporadas
+    label_singular: Temporada
+    description: >-
+      Una por año. El sitio muestra la temporada elegida en scripts/config.mjs.
+      Después de guardar, el sitio se actualiza en 1 o 2 minutos.
+    folder: data/manual
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: temporada
+    summary: 'Temporada {{temporada}} · {{fase}}'
+    sortable_fields: [temporada]
+    fields:
+      - name: partidos
+        label: Partidos del Tomba
+        label_singular: partido
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.fecha}}: {{fields.local}} {{fields.resultado}} {{fields.visitante}}'
+        fields:
+          - { name: fecha, label: Fecha, widget: string, hint: 'Por ejemplo "Fecha 5" o "Octavos de final"' }
+          - name: dia
+            label: Día y hora
+            widget: datetime
+            format: 'YYYY-MM-DD HH:mm'
+            hint: Hora de Argentina. Si todavía no se sabe la hora, poné 00:00.
+          - { widget: string, pattern: ['^[A-Z0-9]{2,4}$', 'Código en mayúsculas, como figura en Equipos (por ejemplo GOD)'], name: local, label: Local }
+          - { widget: string, pattern: ['^[A-Z0-9]{2,4}$', 'Código en mayúsculas, como figura en Equipos (por ejemplo GOD)'], name: visitante, label: Visitante }
+          - name: resultado
+            label: Resultado
+            widget: string
+            required: false
+            pattern: ['^\d+-\d+$', 'Goles del local, guion y goles del visitante, por ejemplo 2-1']
+            hint: 'Local-visitante, por ejemplo 2-1. Vacío si todavía no se jugó.'
+          - name: estado
+            label: Estado
+            widget: select
+            required: false
+            options: [programado, en-juego, finalizado, postergado, suspendido]
+            hint: Dejalo vacío. Solo hace falta si el partido está en juego, se posterga o se suspende.
+          - { name: estadio, label: Estadio, widget: string, required: false }
+
+      - name: goleadoresTomba
+        label: Goleadores del Tomba
+        label_singular: goleador
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.jugador}} · {{fields.goles}}'
+        fields:
+          - { name: jugador, label: Jugador, widget: string }
+          - { widget: number, value_type: int, min: 0, name: goles, label: Goles }
+          - { widget: number, value_type: int, min: 0, name: penales, label: De penal, required: false }
+          - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
+
+      - name: tablas
+        label: Tablas de posiciones
+        label_singular: tabla
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.nombre}}'
+        fields:
+          - { name: nombre, label: Nombre, widget: string, hint: 'Por ejemplo "Zona A", "Tabla anual" o "Promedios"' }
+          - name: filas
+            label: Equipos, en el orden de la tabla
+            label_singular: equipo
+            widget: list
+            collapsed: true
+            summary: '{{fields.equipo}} · PJ {{fields.pj}}'
+            fields:
+              - { widget: string, pattern: ['^[A-Z0-9]{2,4}$', 'Código en mayúsculas, como figura en Equipos (por ejemplo GOD)'], name: equipo, label: Equipo }
+              - { widget: number, value_type: int, min: 0, name: pj, label: PJ }
+              - { widget: number, value_type: int, min: 0, name: g, label: Ganados, required: false }
+              - { widget: number, value_type: int, min: 0, name: e, label: Empatados, required: false }
+              - { widget: number, value_type: int, min: 0, name: p, label: Perdidos, required: false }
+              - { widget: number, value_type: int, min: 0, name: gf, label: Goles a favor, required: false }
+              - { widget: number, value_type: int, min: 0, name: gc, label: Goles en contra, required: false }
+              - { widget: number, value_type: int, name: pts, label: Puntos, required: false, hint: 'Solo si hay quita de puntos. Si no, se calculan solos.' }
+              - name: puntos
+                label: Puntos por temporada (solo promedios)
+                widget: list
+                required: false
+                field: { widget: number, value_type: int, min: 0, name: valor, label: Puntos }
+          - name: zonas
+            label: Zonas (clasificación, descenso)
+            label_singular: zona
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.desde}}° a {{fields.hasta}}°: {{fields.texto}}'
+            fields:
+              - { widget: number, value_type: int, min: 1, name: desde, label: Desde el puesto }
+              - { widget: number, value_type: int, min: 1, name: hasta, label: Hasta el puesto }
+              - { name: tipo, label: Tipo, widget: select, options: [clasifica, descenso, otro] }
+              - { name: texto, label: Texto, widget: string, required: false }
+          - name: tipo
+            label: Tipo de tabla
+            widget: select
+            required: false
+            options: [{ label: Promedios, value: promedios }]
+            hint: Solo para la tabla de promedios.
+          - name: temporadas
+            label: Años de los promedios
+            widget: list
+            required: false
+            field: { widget: number, value_type: int, min: 0, name: anio, label: Año }
+
+      - name: goleadores
+        label: Goleadores del torneo
+        label_singular: goleador
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.jugador}} ({{fields.equipo}}) · {{fields.goles}}'
+        fields:
+          - { name: jugador, label: Jugador, widget: string }
+          - { widget: string, pattern: ['^[A-Z0-9]{2,4}$', 'Código en mayúsculas, como figura en Equipos (por ejemplo GOD)'], name: equipo, label: Equipo }
+          - { widget: number, value_type: int, min: 0, name: goles, label: Goles }
+          - { widget: number, value_type: int, min: 0, name: penales, label: De penal, required: false }
+          - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
+
+      - name: equipos
+        label: Equipos
+        label_singular: equipo
+        widget: keyvalue
+        key_label: Código
+        value_label: Nombre
+        hint: El código (por ejemplo GOD) es el que se usa en partidos, tablas y goleadores, y el nombre del escudo en fotos/escudos.
+
+      - { widget: number, value_type: int, min: 2000, name: temporada, label: Año }
+      - { name: torneo, label: Torneo, widget: string }
+      - { name: fase, label: Fase, widget: string, hint: 'Por ejemplo "Apertura 2027"' }
+      - name: equipoPropio
+        label: Código de Godoy Cruz
+        widget: string
+        required: false
+        hint: GOD. Vacío si Godoy Cruz no juega este torneo.
+      - name: estado
+        label: Estado de la temporada
+        widget: select
+        required: false
+        options: [pretemporada, en-curso, finalizado]
+        hint: Obligatorio si Godoy Cruz no juega. Si juega, se calcula con los partidos.
+      - { name: aviso, label: Aviso arriba de la temporada, widget: text, required: false }
+      - { name: ejemplo, label: Datos de ejemplo, widget: boolean, required: false, hint: Marcalo solo si los datos son de prueba. }
