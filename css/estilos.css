@@ -1865,4 +1865,65 @@ main .temporada .nav-pills .nav-link.active {
   margin: 0.15rem 0 0.6rem !important;
 }
 
+.ascenso-detalle {
+  display: grid;
+  gap: 1rem 3.5rem;
+  margin-top: 1rem;
+}
+@media (min-width: 992px) {
+  .ascenso-detalle {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.minuto-a-minuto {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid #0a4d9e;
+}
+.minuto-a-minuto li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+.minuto-a-minuto p {
+  margin: 0;
+}
+
+.minuto {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.5rem;
+  color: #0a4d9e;
+  line-height: 1;
+}
+
+.ascenso-cierre {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
+  max-width: 62ch;
+}
+
+.ficha--partido > div {
+  grid-template-columns: 8.5rem 1fr;
+}
+@media (max-width: 575.98px) {
+  .ficha--partido > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+.ficha--partido dd {
+  font-weight: 400;
+}
+
+.ficha--partido dt {
+  font-weight: 700;
+  color: #12223b;
+}
+
 /*# sourceMappingURL=estilos.css.map */
