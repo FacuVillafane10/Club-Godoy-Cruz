@@ -6,7 +6,7 @@
 //
 // Si hay errores no escribe nada. Las advertencias no frenan la generación.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { DATA_CONFIG } from './config.mjs';
 import { buildFromManual } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
@@ -27,7 +27,13 @@ try {
   process.exit(1);
 }
 
-const { data, errors, warnings } = buildFromManual(src);
+// Escudos disponibles: fotos/escudos/{CODIGO}.png (los baja npm run data:logos).
+const LOGOS_DIR = 'fotos/escudos';
+const logos = new Set(existsSync(LOGOS_DIR)
+  ? readdirSync(LOGOS_DIR).filter((f) => /^[A-Z0-9]+\.png$/.test(f)).map((f) => f.slice(0, -4))
+  : []);
+
+const { data, errors, warnings } = buildFromManual(src, { logos });
 errors.push(...(errors.length ? [] : validateData(data)));
 
 for (const w of warnings) console.warn(`⚠ ${w}`);

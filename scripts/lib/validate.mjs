@@ -33,6 +33,10 @@ export function validateData({ meta, standings, fixtures, scorers }) {
   const checkTeam = (t, where) => {
     check(t && typeof t.id === 'string' && t.id !== '', `${where}: team.id vacío`);
     check(t && typeof t.name === 'string' && t.name !== '', `${where}: team.name vacío`);
+    // Escudo: null, una imagen del repo (fotos/escudos/) o una URL https.
+    check(!t || t.logo === null || t.logo === undefined
+      || (typeof t.logo === 'string' && /^(https:\/\/|fotos\/escudos\/)[\w./%-]+$/.test(t.logo)),
+    `${where}: team.logo inválido`);
   };
   const checkVersion = (doc, name) =>
     check(doc.schemaVersion === SCHEMA_VERSION, `${name}: schemaVersion debe ser ${SCHEMA_VERSION}`);

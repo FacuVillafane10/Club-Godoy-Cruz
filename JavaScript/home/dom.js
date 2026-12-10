@@ -23,6 +23,22 @@ export function setTeamId(id) {
 }
 export const isTomba = (team) => team?.id === teamId;
 
+// Escudo chico junto al nombre. Decorativo (alt vacío): el nombre ya está al lado.
+// Si la imagen no carga se quita, sin dejar el ícono de imagen rota.
+export function escudo(team) {
+  if (!team?.logo) return null;
+  let src;
+  try {
+    src = new URL(team.logo, CONFIG.siteRoot);
+  } catch {
+    return null;
+  }
+  if (src.protocol !== 'https:' && src.origin !== location.origin) return null;
+  const img = el('img', { class: 'escudo', src: src.href, alt: '', width: 20, height: 20, loading: 'lazy', decoding: 'async' });
+  img.addEventListener('error', () => img.remove(), { once: true });
+  return img;
+}
+
 export function message(text, kind = 'info') {
   return el('p', { class: `datos-mensaje datos-mensaje--${kind}`, role: kind === 'error' ? 'alert' : null }, text);
 }

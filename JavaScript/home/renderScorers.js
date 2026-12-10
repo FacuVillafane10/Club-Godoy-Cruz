@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { el, isTomba, message } from './dom.js';
+import { el, escudo, isTomba, message } from './dom.js';
 
 function scorersTable(list, caption, showTeam) {
   // La columna PJ se muestra solo si algún jugador tiene el dato cargado.
@@ -20,8 +20,8 @@ function scorersTable(list, caption, showTeam) {
           el('th', { scope: 'row' },
             s.player.name,
             s.penalties ? el('small', { class: 'text-body-secondary ms-1', title: 'Goles de penal' }, `(${s.penalties} p)`) : null,
-            showTeam ? el('small', { class: 'd-block d-sm-none text-body-secondary' }, s.team.name) : null),
-          showTeam ? el('td', { class: 'd-none d-sm-table-cell' }, s.team.name) : null,
+            showTeam ? el('small', { class: 'd-block d-sm-none text-body-secondary' }, escudo(s.team), s.team.name) : null),
+          showTeam ? el('td', { class: 'd-none d-sm-table-cell' }, escudo(s.team), s.team.name) : null,
           showPlayed ? el('td', { class: 'text-center d-none d-md-table-cell' }, s.played ?? '-') : null,
           el('td', { class: 'text-center fw-bold' }, s.goals));
       }))));
