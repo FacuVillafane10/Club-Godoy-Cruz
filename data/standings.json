@@ -540,6 +540,573 @@
           "label": "Octavos de final"
         }
       ]
+    },
+    {
+      "id": "tabla-anual",
+      "name": "Tabla anual",
+      "type": "general",
+      "rows": [
+        {
+          "position": 1,
+          "team": {
+            "id": "boca-juniors",
+            "name": "Boca Juniors",
+            "shortName": "BOC",
+            "logo": null
+          },
+          "played": 32,
+          "won": 17,
+          "drawn": 12,
+          "lost": 3,
+          "goalsFor": 46,
+          "goalsAgainst": 23,
+          "goalDiff": 23,
+          "points": 63
+        },
+        {
+          "position": 2,
+          "team": {
+            "id": "rosario-central",
+            "name": "Rosario Central",
+            "shortName": "CEN",
+            "logo": null
+          },
+          "played": 32,
+          "won": 18,
+          "drawn": 8,
+          "lost": 6,
+          "goalsFor": 46,
+          "goalsAgainst": 28,
+          "goalDiff": 18,
+          "points": 62
+        },
+        {
+          "position": 3,
+          "team": {
+            "id": "argentinos-juniors",
+            "name": "Argentinos Juniors",
+            "shortName": "ARG",
+            "logo": null
+          },
+          "played": 32,
+          "won": 17,
+          "drawn": 9,
+          "lost": 6,
+          "goalsFor": 37,
+          "goalsAgainst": 27,
+          "goalDiff": 10,
+          "points": 60
+        },
+        {
+          "position": 4,
+          "team": {
+            "id": "independiente-rivadavia",
+            "name": "Independiente Rivadavia",
+            "shortName": "IRV",
+            "logo": null
+          },
+          "played": 32,
+          "won": 16,
+          "drawn": 9,
+          "lost": 7,
+          "goalsFor": 50,
+          "goalsAgainst": 39,
+          "goalDiff": 11,
+          "points": 57
+        },
+        {
+          "position": 5,
+          "team": {
+            "id": "gimnasia-y-esgrima-lp",
+            "name": "Gimnasia y Esgrima (LP)",
+            "shortName": "GLP",
+            "logo": null
+          },
+          "played": 32,
+          "won": 17,
+          "drawn": 6,
+          "lost": 9,
+          "goalsFor": 44,
+          "goalsAgainst": 39,
+          "goalDiff": 5,
+          "points": 57
+        },
+        {
+          "position": 6,
+          "team": {
+            "id": "velez-sarsfield",
+            "name": "Vélez Sarsfield",
+            "shortName": "VEL",
+            "logo": null
+          },
+          "played": 32,
+          "won": 14,
+          "drawn": 14,
+          "lost": 4,
+          "goalsFor": 43,
+          "goalsAgainst": 29,
+          "goalDiff": 14,
+          "points": 56
+        },
+        {
+          "position": 7,
+          "team": {
+            "id": "river-plate",
+            "name": "River Plate",
+            "shortName": "RIV",
+            "logo": null
+          },
+          "played": 32,
+          "won": 17,
+          "drawn": 4,
+          "lost": 11,
+          "goalsFor": 43,
+          "goalsAgainst": 26,
+          "goalDiff": 17,
+          "points": 55
+        },
+        {
+          "position": 8,
+          "team": {
+            "id": "instituto",
+            "name": "Instituto",
+            "shortName": "INS",
+            "logo": null
+          },
+          "played": 32,
+          "won": 16,
+          "drawn": 7,
+          "lost": 9,
+          "goalsFor": 43,
+          "goalsAgainst": 32,
+          "goalDiff": 11,
+          "points": 55
+        },
+        {
+          "position": 9,
+          "team": {
+            "id": "lanus",
+            "name": "Lanús",
+            "shortName": "LAN",
+            "logo": null
+          },
+          "played": 32,
+          "won": 13,
+          "drawn": 11,
+          "lost": 8,
+          "goalsFor": 37,
+          "goalsAgainst": 27,
+          "goalDiff": 10,
+          "points": 50
+        },
+        {
+          "position": 10,
+          "team": {
+            "id": "belgrano",
+            "name": "Belgrano",
+            "shortName": "BEL",
+            "logo": null
+          },
+          "played": 32,
+          "won": 13,
+          "drawn": 10,
+          "lost": 9,
+          "goalsFor": 34,
+          "goalsAgainst": 28,
+          "goalDiff": 6,
+          "points": 49
+        },
+        {
+          "position": 11,
+          "team": {
+            "id": "estudiantes-lp",
+            "name": "Estudiantes (LP)",
+            "shortName": "EST",
+            "logo": null
+          },
+          "played": 32,
+          "won": 13,
+          "drawn": 8,
+          "lost": 11,
+          "goalsFor": 40,
+          "goalsAgainst": 29,
+          "goalDiff": 11,
+          "points": 47
+        },
+        {
+          "position": 12,
+          "team": {
+            "id": "barracas-central",
+            "name": "Barracas Central",
+            "shortName": "BAR",
+            "logo": null
+          },
+          "played": 32,
+          "won": 12,
+          "drawn": 11,
+          "lost": 9,
+          "goalsFor": 32,
+          "goalsAgainst": 28,
+          "goalDiff": 4,
+          "points": 47
+        },
+        {
+          "position": 13,
+          "team": {
+            "id": "independiente",
+            "name": "Independiente",
+            "shortName": "IND",
+            "logo": null
+          },
+          "played": 32,
+          "won": 12,
+          "drawn": 11,
+          "lost": 9,
+          "goalsFor": 39,
+          "goalsAgainst": 36,
+          "goalDiff": 3,
+          "points": 47
+        },
+        {
+          "position": 14,
+          "team": {
+            "id": "defensa-y-justicia",
+            "name": "Defensa y Justicia",
+            "shortName": "DYJ",
+            "logo": null
+          },
+          "played": 32,
+          "won": 12,
+          "drawn": 11,
+          "lost": 9,
+          "goalsFor": 39,
+          "goalsAgainst": 36,
+          "goalDiff": 3,
+          "points": 47
+        },
+        {
+          "position": 15,
+          "team": {
+            "id": "huracan",
+            "name": "Huracán",
+            "shortName": "HUR",
+            "logo": null
+          },
+          "played": 32,
+          "won": 11,
+          "drawn": 11,
+          "lost": 10,
+          "goalsFor": 31,
+          "goalsAgainst": 29,
+          "goalDiff": 2,
+          "points": 44
+        },
+        {
+          "position": 16,
+          "team": {
+            "id": "union",
+            "name": "Unión",
+            "shortName": "UNI",
+            "logo": null
+          },
+          "played": 32,
+          "won": 11,
+          "drawn": 9,
+          "lost": 12,
+          "goalsFor": 48,
+          "goalsAgainst": 44,
+          "goalDiff": 4,
+          "points": 42
+        },
+        {
+          "position": 17,
+          "team": {
+            "id": "gimnasia-y-esgrima-mendoza",
+            "name": "Gimnasia y Esgrima (Mendoza)",
+            "shortName": "GMZ",
+            "logo": null
+          },
+          "played": 32,
+          "won": 11,
+          "drawn": 8,
+          "lost": 13,
+          "goalsFor": 32,
+          "goalsAgainst": 39,
+          "goalDiff": -7,
+          "points": 41
+        },
+        {
+          "position": 18,
+          "team": {
+            "id": "san-lorenzo",
+            "name": "San Lorenzo",
+            "shortName": "SLO",
+            "logo": null
+          },
+          "played": 32,
+          "won": 10,
+          "drawn": 11,
+          "lost": 11,
+          "goalsFor": 23,
+          "goalsAgainst": 30,
+          "goalDiff": -7,
+          "points": 41
+        },
+        {
+          "position": 19,
+          "team": {
+            "id": "sarmiento",
+            "name": "Sarmiento",
+            "shortName": "SAR",
+            "logo": null
+          },
+          "played": 32,
+          "won": 12,
+          "drawn": 4,
+          "lost": 16,
+          "goalsFor": 36,
+          "goalsAgainst": 44,
+          "goalDiff": -8,
+          "points": 40
+        },
+        {
+          "position": 20,
+          "team": {
+            "id": "tigre",
+            "name": "Tigre",
+            "shortName": "TIG",
+            "logo": null
+          },
+          "played": 32,
+          "won": 9,
+          "drawn": 12,
+          "lost": 11,
+          "goalsFor": 34,
+          "goalsAgainst": 31,
+          "goalDiff": 3,
+          "points": 39
+        },
+        {
+          "position": 21,
+          "team": {
+            "id": "talleres",
+            "name": "Talleres",
+            "shortName": "TAL",
+            "logo": null
+          },
+          "played": 32,
+          "won": 10,
+          "drawn": 9,
+          "lost": 13,
+          "goalsFor": 34,
+          "goalsAgainst": 36,
+          "goalDiff": -2,
+          "points": 39
+        },
+        {
+          "position": 22,
+          "team": {
+            "id": "newell-s-old-boys",
+            "name": "Newell's Old Boys",
+            "shortName": "NOB",
+            "logo": null
+          },
+          "played": 32,
+          "won": 8,
+          "drawn": 14,
+          "lost": 10,
+          "goalsFor": 31,
+          "goalsAgainst": 40,
+          "goalDiff": -9,
+          "points": 38
+        },
+        {
+          "position": 23,
+          "team": {
+            "id": "racing-club",
+            "name": "Racing Club",
+            "shortName": "RAC",
+            "logo": null
+          },
+          "played": 32,
+          "won": 9,
+          "drawn": 9,
+          "lost": 14,
+          "goalsFor": 33,
+          "goalsAgainst": 39,
+          "goalDiff": -6,
+          "points": 36
+        },
+        {
+          "position": 24,
+          "team": {
+            "id": "platense",
+            "name": "Platense",
+            "shortName": "PLA",
+            "logo": null
+          },
+          "played": 32,
+          "won": 8,
+          "drawn": 12,
+          "lost": 12,
+          "goalsFor": 28,
+          "goalsAgainst": 35,
+          "goalDiff": -7,
+          "points": 36
+        },
+        {
+          "position": 25,
+          "team": {
+            "id": "banfield",
+            "name": "Banfield",
+            "shortName": "BAN",
+            "logo": null
+          },
+          "played": 32,
+          "won": 8,
+          "drawn": 9,
+          "lost": 15,
+          "goalsFor": 35,
+          "goalsAgainst": 44,
+          "goalDiff": -9,
+          "points": 33
+        },
+        {
+          "position": 26,
+          "team": {
+            "id": "atletico-tucuman",
+            "name": "Atlético Tucumán",
+            "shortName": "ATU",
+            "logo": null
+          },
+          "played": 32,
+          "won": 7,
+          "drawn": 11,
+          "lost": 14,
+          "goalsFor": 31,
+          "goalsAgainst": 37,
+          "goalDiff": -6,
+          "points": 32
+        },
+        {
+          "position": 27,
+          "team": {
+            "id": "central-cordoba",
+            "name": "Central Córdoba",
+            "shortName": "CCO",
+            "logo": null
+          },
+          "played": 32,
+          "won": 6,
+          "drawn": 9,
+          "lost": 17,
+          "goalsFor": 23,
+          "goalsAgainst": 47,
+          "goalDiff": -24,
+          "points": 27
+        },
+        {
+          "position": 28,
+          "team": {
+            "id": "deportivo-riestra",
+            "name": "Deportivo Riestra",
+            "shortName": "RIE",
+            "logo": null
+          },
+          "played": 32,
+          "won": 3,
+          "drawn": 14,
+          "lost": 15,
+          "goalsFor": 16,
+          "goalsAgainst": 31,
+          "goalDiff": -15,
+          "points": 23
+        },
+        {
+          "position": 29,
+          "team": {
+            "id": "aldosivi",
+            "name": "Aldosivi",
+            "shortName": "ALD",
+            "logo": null
+          },
+          "played": 32,
+          "won": 3,
+          "drawn": 10,
+          "lost": 19,
+          "goalsFor": 22,
+          "goalsAgainst": 45,
+          "goalDiff": -23,
+          "points": 19
+        },
+        {
+          "position": 30,
+          "team": {
+            "id": "estudiantes-rc",
+            "name": "Estudiantes (RC)",
+            "shortName": "ERC",
+            "logo": null
+          },
+          "played": 32,
+          "won": 3,
+          "drawn": 5,
+          "lost": 24,
+          "goalsFor": 15,
+          "goalsAgainst": 47,
+          "goalDiff": -32,
+          "points": 14
+        }
+      ],
+      "zones": [
+        {
+          "from": 1,
+          "to": 1,
+          "type": "clasifica",
+          "label": "Campeón de Liga: Copa Libertadores 2027 y Supercopa Internacional 2026"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "type": "clasifica",
+          "label": "Copa Libertadores"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "type": "clasifica",
+          "label": "Copa Libertadores (2da fase)"
+        },
+        {
+          "from": 5,
+          "to": 9,
+          "type": "otro",
+          "label": "Copa Sudamericana"
+        },
+        {
+          "from": 10,
+          "to": 10,
+          "type": "clasifica",
+          "label": "Copa Libertadores: campeón Apertura 2026"
+        },
+        {
+          "from": 11,
+          "to": 11,
+          "type": "otro",
+          "label": "Copa Sudamericana"
+        },
+        {
+          "from": 24,
+          "to": 24,
+          "type": "clasifica",
+          "label": "Copa Libertadores: cupo Copa Argentina"
+        },
+        {
+          "from": 29,
+          "to": 30,
+          "type": "descenso",
+          "label": "Descenso"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,108 @@
 {
   "schemaVersion": 1,
-  "league": [],
+  "league": [
+    {
+      "rank": 1,
+      "player": {
+        "id": "ronaldo-martinez",
+        "name": "Ronaldo Martínez",
+        "photo": null
+      },
+      "team": {
+        "id": "velez-sarsfield",
+        "name": "Vélez Sarsfield",
+        "shortName": "VEL",
+        "logo": null
+      },
+      "goals": 12,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 2,
+      "player": {
+        "id": "agustin-modica",
+        "name": "Agustin Modica",
+        "photo": null
+      },
+      "team": {
+        "id": "gimnasia-y-esgrima-mendoza",
+        "name": "Gimnasia y Esgrima (Mendoza)",
+        "shortName": "GMZ",
+        "logo": null
+      },
+      "goals": 10,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 3,
+      "player": {
+        "id": "angel-correa",
+        "name": "Angel Correa",
+        "photo": null
+      },
+      "team": {
+        "id": "river-plate",
+        "name": "River Plate",
+        "shortName": "RIV",
+        "logo": null
+      },
+      "goals": 9,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 3,
+      "player": {
+        "id": "cristian-tarragona",
+        "name": "Cristian Tarragona",
+        "photo": null
+      },
+      "team": {
+        "id": "union",
+        "name": "Unión",
+        "shortName": "UNI",
+        "logo": null
+      },
+      "goals": 9,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 5,
+      "player": {
+        "id": "junior-marabel",
+        "name": "Junior Marabel",
+        "photo": null
+      },
+      "team": {
+        "id": "sarmiento",
+        "name": "Sarmiento",
+        "shortName": "SAR",
+        "logo": null
+      },
+      "goals": 8,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 6,
+      "player": {
+        "id": "andres-vombergar",
+        "name": "Andres Vombergar",
+        "photo": null
+      },
+      "team": {
+        "id": "aldosivi",
+        "name": "Aldosivi",
+        "shortName": "ALD",
+        "logo": null
+      },
+      "goals": 7,
+      "penalties": 0,
+      "played": null
+    }
+  ],
   "team": []
 }

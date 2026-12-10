@@ -83,9 +83,61 @@
         { "equipo": "ALD", "pj": 16, "g": 3, "e": 2, "p": 11, "gf": 16, "gc": 26 },
         { "equipo": "ERC", "pj": 16, "g": 2, "e": 3, "p": 11, "gf": 10, "gc": 23 }
       ]
+    },
+    {
+      "nombre": "Tabla anual",
+      "zonas": [
+        { "desde": 1, "hasta": 1, "tipo": "clasifica", "texto": "Campeón de Liga: Copa Libertadores 2027 y Supercopa Internacional 2026" },
+        { "desde": 2, "hasta": 3, "tipo": "clasifica", "texto": "Copa Libertadores" },
+        { "desde": 4, "hasta": 4, "tipo": "clasifica", "texto": "Copa Libertadores (2da fase)" },
+        { "desde": 5, "hasta": 9, "tipo": "otro", "texto": "Copa Sudamericana" },
+        { "desde": 10, "hasta": 10, "tipo": "clasifica", "texto": "Copa Libertadores: campeón Apertura 2026" },
+        { "desde": 11, "hasta": 11, "tipo": "otro", "texto": "Copa Sudamericana" },
+        { "desde": 24, "hasta": 24, "tipo": "clasifica", "texto": "Copa Libertadores: cupo Copa Argentina" },
+        { "desde": 29, "hasta": 30, "tipo": "descenso", "texto": "Descenso" }
+      ],
+      "filas": [
+        { "equipo": "BOC", "pj": 32, "g": 17, "e": 12, "p": 3, "gf": 46, "gc": 23 },
+        { "equipo": "CEN", "pj": 32, "g": 18, "e": 8, "p": 6, "gf": 46, "gc": 28 },
+        { "equipo": "ARG", "pj": 32, "g": 17, "e": 9, "p": 6, "gf": 37, "gc": 27 },
+        { "equipo": "IRV", "pj": 32, "g": 16, "e": 9, "p": 7, "gf": 50, "gc": 39 },
+        { "equipo": "GLP", "pj": 32, "g": 17, "e": 6, "p": 9, "gf": 44, "gc": 39 },
+        { "equipo": "VEL", "pj": 32, "g": 14, "e": 14, "p": 4, "gf": 43, "gc": 29 },
+        { "equipo": "RIV", "pj": 32, "g": 17, "e": 4, "p": 11, "gf": 43, "gc": 26 },
+        { "equipo": "INS", "pj": 32, "g": 16, "e": 7, "p": 9, "gf": 43, "gc": 32 },
+        { "equipo": "LAN", "pj": 32, "g": 13, "e": 11, "p": 8, "gf": 37, "gc": 27 },
+        { "equipo": "BEL", "pj": 32, "g": 13, "e": 10, "p": 9, "gf": 34, "gc": 28 },
+        { "equipo": "EST", "pj": 32, "g": 13, "e": 8, "p": 11, "gf": 40, "gc": 29 },
+        { "equipo": "BAR", "pj": 32, "g": 12, "e": 11, "p": 9, "gf": 32, "gc": 28 },
+        { "equipo": "IND", "pj": 32, "g": 12, "e": 11, "p": 9, "gf": 39, "gc": 36 },
+        { "equipo": "DYJ", "pj": 32, "g": 12, "e": 11, "p": 9, "gf": 39, "gc": 36 },
+        { "equipo": "HUR", "pj": 32, "g": 11, "e": 11, "p": 10, "gf": 31, "gc": 29 },
+        { "equipo": "UNI", "pj": 32, "g": 11, "e": 9, "p": 12, "gf": 48, "gc": 44 },
+        { "equipo": "GMZ", "pj": 32, "g": 11, "e": 8, "p": 13, "gf": 32, "gc": 39 },
+        { "equipo": "SLO", "pj": 32, "g": 10, "e": 11, "p": 11, "gf": 23, "gc": 30 },
+        { "equipo": "SAR", "pj": 32, "g": 12, "e": 4, "p": 16, "gf": 36, "gc": 44 },
+        { "equipo": "TIG", "pj": 32, "g": 9, "e": 12, "p": 11, "gf": 34, "gc": 31 },
+        { "equipo": "TAL", "pj": 32, "g": 10, "e": 9, "p": 13, "gf": 34, "gc": 36 },
+        { "equipo": "NOB", "pj": 32, "g": 8, "e": 14, "p": 10, "gf": 31, "gc": 40 },
+        { "equipo": "RAC", "pj": 32, "g": 9, "e": 9, "p": 14, "gf": 33, "gc": 39 },
+        { "equipo": "PLA", "pj": 32, "g": 8, "e": 12, "p": 12, "gf": 28, "gc": 35 },
+        { "equipo": "BAN", "pj": 32, "g": 8, "e": 9, "p": 15, "gf": 35, "gc": 44 },
+        { "equipo": "ATU", "pj": 32, "g": 7, "e": 11, "p": 14, "gf": 31, "gc": 37 },
+        { "equipo": "CCO", "pj": 32, "g": 6, "e": 9, "p": 17, "gf": 23, "gc": 47 },
+        { "equipo": "RIE", "pj": 32, "g": 3, "e": 14, "p": 15, "gf": 16, "gc": 31 },
+        { "equipo": "ALD", "pj": 32, "g": 3, "e": 10, "p": 19, "gf": 22, "gc": 45 },
+        { "equipo": "ERC", "pj": 32, "g": 3, "e": 5, "p": 24, "gf": 15, "gc": 47 }
+      ]
     }
   ],
   "partidos": [],
-  "goleadores": [],
+  "goleadores": [
+    { "jugador": "Ronaldo Martínez", "equipo": "VEL", "goles": 12 },
+    { "jugador": "Agustin Modica", "equipo": "GMZ", "goles": 10 },
+    { "jugador": "Angel Correa", "equipo": "RIV", "goles": 9 },
+    { "jugador": "Cristian Tarragona", "equipo": "UNI", "goles": 9 },
+    { "jugador": "Junior Marabel", "equipo": "SAR", "goles": 8 },
+    { "jugador": "Andres Vombergar", "equipo": "ALD", "goles": 7 }
+  ],
   "goleadoresTomba": []
 }

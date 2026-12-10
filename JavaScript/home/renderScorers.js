@@ -2,6 +2,8 @@ import { CONFIG } from './config.js';
 import { el, isTomba, message } from './dom.js';
 
 function scorersTable(list, caption, showTeam) {
+  // La columna PJ se muestra solo si algún jugador tiene el dato cargado.
+  const showPlayed = list.some((s) => s.played !== null && s.played !== undefined);
   return el('div', { class: 'table-responsive' },
     el('table', { class: 'table table-sm table-hover align-middle mb-0' },
       el('caption', { class: 'visually-hidden' }, caption),
@@ -9,7 +11,7 @@ function scorersTable(list, caption, showTeam) {
         el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
         el('th', { scope: 'col' }, 'Jugador'),
         showTeam ? el('th', { scope: 'col', class: 'd-none d-sm-table-cell' }, 'Equipo') : null,
-        el('th', { scope: 'col', class: 'text-center d-none d-md-table-cell' }, el('abbr', { title: 'Partidos jugados' }, 'PJ')),
+        showPlayed ? el('th', { scope: 'col', class: 'text-center d-none d-md-table-cell' }, el('abbr', { title: 'Partidos jugados' }, 'PJ')) : null,
         el('th', { scope: 'col', class: 'text-center' }, 'Goles'))),
       el('tbody', {}, list.map((s) => {
         const tomba = showTeam && isTomba(s.team);
@@ -20,7 +22,7 @@ function scorersTable(list, caption, showTeam) {
             s.penalties ? el('small', { class: 'text-body-secondary ms-1', title: 'Goles de penal' }, `(${s.penalties} p)`) : null,
             showTeam ? el('small', { class: 'd-block d-sm-none text-body-secondary' }, s.team.name) : null),
           showTeam ? el('td', { class: 'd-none d-sm-table-cell' }, s.team.name) : null,
-          el('td', { class: 'text-center d-none d-md-table-cell' }, s.played ?? '-'),
+          showPlayed ? el('td', { class: 'text-center d-none d-md-table-cell' }, s.played ?? '-') : null,
           el('td', { class: 'text-center fw-bold' }, s.goals));
       }))));
 }
