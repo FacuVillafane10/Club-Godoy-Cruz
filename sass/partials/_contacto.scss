@@ -181,3 +181,36 @@
   color: $gris;
   font-size: 0.9rem;
 }
+
+// Página 404
+.no-encontrada { padding: 3rem 0; }
+
+.no-encontrada-codigo {
+  font-family: $stencil;
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 1;
+  color: $azul;
+  margin: 0 0 0.5rem;
+}
+
+.no-encontrada-enlaces {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  a {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid $azul;
+    color: $azul;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover { background: $azul; color: #fff; }
+  }
+
+  li:first-child a { background: $azul; color: #fff; }
+}
