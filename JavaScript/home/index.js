@@ -22,6 +22,11 @@ async function init() {
     $('col-partidos').hidden = true;
     $('col-goleadores-tomba').hidden = true;
     $('col-goleadores').className = 'col-lg-5';
+    // Sin goleadores cargados no se muestra una tarjeta vacía: la tabla ocupa todo el ancho.
+    if (data.scorers && !data.scorers.league.length) {
+      $('col-goleadores').hidden = true;
+      $('col-tabla').className = 'col-12';
+    }
   }
 
   renderMeta($('datos-meta'), data.meta);

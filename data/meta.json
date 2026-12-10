@@ -1,18 +1,15 @@
 {
   "schemaVersion": 1,
-  "season": 2027,
+  "season": 2026,
   "competition": {
     "id": "liga-profesional",
     "name": "Liga Profesional",
-    "phase": "Apertura 2027"
+    "phase": "Clausura 2026"
   },
-  "team": {
-    "id": "godoy-cruz",
-    "name": "Godoy Cruz"
-  },
-  "status": "ejemplo",
-  "startsAt": "2027-01-24",
+  "team": null,
+  "status": "en-curso",
+  "startsAt": null,
   "source": "manual",
-  "updatedAt": "2026-12-10T03:20:32.379Z",
-  "notice": "Datos de ejemplo para probar el diseño: el torneo 2027 todavía no empezó."
+  "updatedAt": "2026-12-10T03:30:56.704Z",
+  "notice": "Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027."
 }

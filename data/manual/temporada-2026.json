@@ -1,0 +1,91 @@
+{
+  "aviso": "Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.",
+  "temporada": 2026,
+  "torneo": "Liga Profesional",
+  "fase": "Clausura 2026",
+  "estado": "en-curso",
+  "equipoPropio": null,
+  "equipos": {
+    "INS": "Instituto",
+    "BOC": "Boca Juniors",
+    "VEL": "Vélez Sarsfield",
+    "DYJ": "Defensa y Justicia",
+    "LAN": "Lanús",
+    "NOB": "Newell's Old Boys",
+    "IND": "Independiente",
+    "GMZ": "Gimnasia y Esgrima (Mendoza)",
+    "UNI": "Unión",
+    "PLA": "Platense",
+    "SLO": "San Lorenzo",
+    "EST": "Estudiantes (LP)",
+    "TAL": "Talleres",
+    "RIE": "Deportivo Riestra",
+    "CCO": "Central Córdoba",
+    "CEN": "Rosario Central",
+    "ARG": "Argentinos Juniors",
+    "GLP": "Gimnasia y Esgrima (LP)",
+    "RIV": "River Plate",
+    "BAR": "Barracas Central",
+    "BEL": "Belgrano",
+    "IRV": "Independiente Rivadavia",
+    "HUR": "Huracán",
+    "SAR": "Sarmiento",
+    "TIG": "Tigre",
+    "ATU": "Atlético Tucumán",
+    "BAN": "Banfield",
+    "RAC": "Racing Club",
+    "ALD": "Aldosivi",
+    "ERC": "Estudiantes (RC)"
+  },
+  "tablas": [
+    {
+      "nombre": "Grupo A",
+      "zonas": [
+        { "desde": 1, "hasta": 8, "tipo": "clasifica", "texto": "Octavos de final" }
+      ],
+      "filas": [
+        { "equipo": "INS", "pj": 16, "g": 10, "e": 4, "p": 2, "gf": 26, "gc": 15 },
+        { "equipo": "BOC", "pj": 16, "g": 9, "e": 6, "p": 1, "gf": 24, "gc": 14 },
+        { "equipo": "VEL", "pj": 16, "g": 7, "e": 7, "p": 2, "gf": 25, "gc": 17 },
+        { "equipo": "DYJ", "pj": 16, "g": 8, "e": 4, "p": 4, "gf": 21, "gc": 15 },
+        { "equipo": "LAN", "pj": 16, "g": 7, "e": 5, "p": 4, "gf": 19, "gc": 12 },
+        { "equipo": "NOB", "pj": 16, "g": 5, "e": 8, "p": 3, "gf": 16, "gc": 13 },
+        { "equipo": "IND", "pj": 16, "g": 6, "e": 5, "p": 5, "gf": 15, "gc": 16 },
+        { "equipo": "GMZ", "pj": 16, "g": 6, "e": 4, "p": 6, "gf": 18, "gc": 17 },
+        { "equipo": "UNI", "pj": 16, "g": 6, "e": 3, "p": 7, "gf": 24, "gc": 24 },
+        { "equipo": "PLA", "pj": 16, "g": 5, "e": 5, "p": 6, "gf": 18, "gc": 20 },
+        { "equipo": "SLO", "pj": 16, "g": 5, "e": 4, "p": 7, "gf": 9, "gc": 16 },
+        { "equipo": "EST", "pj": 16, "g": 4, "e": 4, "p": 8, "gf": 21, "gc": 22 },
+        { "equipo": "TAL", "pj": 16, "g": 3, "e": 4, "p": 9, "gf": 17, "gc": 23 },
+        { "equipo": "RIE", "pj": 16, "g": 2, "e": 6, "p": 8, "gf": 11, "gc": 19 },
+        { "equipo": "CCO", "pj": 16, "g": 2, "e": 5, "p": 9, "gf": 12, "gc": 26 }
+      ]
+    },
+    {
+      "nombre": "Grupo B",
+      "zonas": [
+        { "desde": 1, "hasta": 8, "tipo": "clasifica", "texto": "Octavos de final" }
+      ],
+      "filas": [
+        { "equipo": "CEN", "pj": 16, "g": 10, "e": 4, "p": 2, "gf": 26, "gc": 12 },
+        { "equipo": "ARG", "pj": 16, "g": 9, "e": 4, "p": 3, "gf": 20, "gc": 14 },
+        { "equipo": "GLP", "pj": 16, "g": 9, "e": 4, "p": 3, "gf": 25, "gc": 20 },
+        { "equipo": "RIV", "pj": 16, "g": 8, "e": 2, "p": 6, "gf": 21, "gc": 14 },
+        { "equipo": "BAR", "pj": 16, "g": 7, "e": 5, "p": 4, "gf": 17, "gc": 13 },
+        { "equipo": "BEL", "pj": 16, "g": 6, "e": 5, "p": 5, "gf": 17, "gc": 15 },
+        { "equipo": "IRV", "pj": 16, "g": 6, "e": 5, "p": 5, "gf": 21, "gc": 24 },
+        { "equipo": "HUR", "pj": 16, "g": 6, "e": 4, "p": 6, "gf": 14, "gc": 16 },
+        { "equipo": "SAR", "pj": 16, "g": 6, "e": 3, "p": 7, "gf": 23, "gc": 24 },
+        { "equipo": "TIG", "pj": 16, "g": 5, "e": 4, "p": 7, "gf": 16, "gc": 16 },
+        { "equipo": "ATU", "pj": 16, "g": 4, "e": 6, "p": 6, "gf": 16, "gc": 17 },
+        { "equipo": "BAN", "pj": 16, "g": 3, "e": 6, "p": 7, "gf": 18, "gc": 25 },
+        { "equipo": "RAC", "pj": 16, "g": 4, "e": 3, "p": 9, "gf": 16, "gc": 24 },
+        { "equipo": "ALD", "pj": 16, "g": 3, "e": 2, "p": 11, "gf": 16, "gc": 26 },
+        { "equipo": "ERC", "pj": 16, "g": 2, "e": 3, "p": 11, "gf": 10, "gc": 23 }
+      ]
+    }
+  ],
+  "partidos": [],
+  "goleadores": [],
+  "goleadoresTomba": []
+}
