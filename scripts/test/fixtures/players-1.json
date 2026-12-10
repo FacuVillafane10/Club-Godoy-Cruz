@@ -1,0 +1,69 @@
+{
+  "get": "players",
+  "errors": [],
+  "results": 2,
+  "paging": {
+    "current": 1,
+    "total": 2
+  },
+  "response": [
+    {
+      "player": {
+        "id": 2,
+        "name": "A. Auzmendi",
+        "photo": null
+      },
+      "statistics": [
+        {
+          "team": {
+            "id": 439,
+            "name": "Godoy Cruz",
+            "logo": "https://media.api-sports.io/football/teams/439.png"
+          },
+          "league": {
+            "id": 128,
+            "season": 2027
+          },
+          "games": {
+            "appearences": 8
+          },
+          "goals": {
+            "total": 5
+          },
+          "penalty": {
+            "scored": 1
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 4,
+        "name": "F. Petroli",
+        "photo": null
+      },
+      "statistics": [
+        {
+          "team": {
+            "id": 439,
+            "name": "Godoy Cruz",
+            "logo": "https://media.api-sports.io/football/teams/439.png"
+          },
+          "league": {
+            "id": 128,
+            "season": 2027
+          },
+          "games": {
+            "appearences": 8
+          },
+          "goals": {
+            "total": null
+          },
+          "penalty": {
+            "scored": 0
+          }
+        }
+      ]
+    }
+  ]
+}

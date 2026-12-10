@@ -1,0 +1,40 @@
+{
+  "get": "players",
+  "errors": [],
+  "results": 1,
+  "paging": {
+    "current": 2,
+    "total": 2
+  },
+  "response": [
+    {
+      "player": {
+        "id": 5,
+        "name": "S. Andino",
+        "photo": null
+      },
+      "statistics": [
+        {
+          "team": {
+            "id": 439,
+            "name": "Godoy Cruz",
+            "logo": "https://media.api-sports.io/football/teams/439.png"
+          },
+          "league": {
+            "id": 128,
+            "season": 2027
+          },
+          "games": {
+            "appearences": 8
+          },
+          "goals": {
+            "total": 3
+          },
+          "penalty": {
+            "scored": 0
+          }
+        }
+      ]
+    }
+  ]
+}

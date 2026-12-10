@@ -1,6 +1,6 @@
 // Configuración de la sección de datos del inicio.
-// Fase 1: teamId pasará a ser el id del proveedor (como string) al conectar la API.
 export const CONFIG = {
+  // Valor por defecto: el id real se toma de data/meta.json (team.id), que escribe el workflow.
   teamId: 'godoy-cruz',
   // Relativo a este archivo, así funciona desde index.html y desde html/*.html.
   dataPath: new URL('../../data/', import.meta.url).href,

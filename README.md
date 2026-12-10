@@ -58,7 +58,23 @@ Antes de publicar cambios en los datos:
 npm run validate:data
 ```
 
-Por ahora los datos son **de ejemplo** (el torneo 2027 todavía no empezó). En la siguiente fase un workflow de GitHub Actions los va a actualizar automáticamente desde una API.
+### Actualización automática (API-Football)
+
+El workflow `.github/workflows/update-data.yml` descarga los datos de [API-Football](https://www.api-football.com/) cada 3 horas, los valida y, solo si cambiaron, hace commit en `data/`. Si la API falla o los datos no pasan la validación, `data/` queda como estaba.
+
+**Configuración (una sola vez):** en GitHub, *Settings → Secrets and variables → Actions → New repository secret*, con el nombre `API_FOOTBALL_KEY` y la key de la cuenta de api-sports.io como valor.
+
+Liga, temporada e id del equipo se configuran en `scripts/config.mjs`. Para ver qué ligas y temporadas cubre el plan, y cuál es el id de Godoy Cruz, correr el workflow a mano con el modo `probe` (*Actions → Actualizar datos de la temporada → Run workflow*).
+
+Mientras la temporada configurada no tenga fixture publicado, el workflow no toca `data/`: se siguen viendo los datos actuales.
+
+Localmente (con la key en la variable de entorno):
+
+```bash
+API_FOOTBALL_KEY=... npm run data:probe          # plan, cuota, ligas, id del equipo
+API_FOOTBALL_KEY=... node scripts/fetch-data.mjs --dry-run
+npm test                                          # tests del adaptador, sin red ni key
+```
 
 ### Estructura del código
 
@@ -69,6 +85,11 @@ JavaScript/home/
   dom.js             helpers de DOM y formato de fechas
   render*.js         un módulo por bloque de la sección
   index.js           punto de entrada
-scripts/validate-data.mjs   validación del formato y coherencia de los datos
+scripts/
+  config.mjs                liga, temporada, id y abreviatura del equipo
+  fetch-data.mjs            descarga → normaliza → valida → escribe data/
+  providers/apiFootball.mjs único archivo que conoce el formato del proveedor
+  lib/validate.mjs          validación del formato y coherencia de los datos
+  test/                     tests con respuestas simuladas de la API
 sass/partials/_datos.scss   estilos de la sección
 ```

@@ -1,0 +1,135 @@
+{
+  "get": "standings",
+  "parameters": {
+    "league": "128",
+    "season": "2027"
+  },
+  "errors": [],
+  "results": 1,
+  "paging": {
+    "current": 1,
+    "total": 1
+  },
+  "response": [
+    {
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "country": "Argentina",
+        "season": 2027,
+        "standings": [
+          [
+            {
+              "rank": 1,
+              "team": {
+                "id": 435,
+                "name": "River Plate",
+                "logo": "https://media.api-sports.io/football/teams/435.png"
+              },
+              "points": 19,
+              "goalsDiff": 9,
+              "group": "Liga Profesional Argentina: Apertura, Group A",
+              "form": "WWDLW",
+              "status": "same",
+              "description": "Promotion - Liga Profesional Argentina (Play Offs: 1/8-finals)",
+              "all": {
+                "played": 8,
+                "win": 6,
+                "draw": 1,
+                "lose": 1,
+                "goals": {
+                  "for": 14,
+                  "against": 5
+                }
+              },
+              "home": {},
+              "away": {},
+              "update": "2027-03-15T00:00:00+00:00"
+            },
+            {
+              "rank": 2,
+              "team": {
+                "id": 439,
+                "name": "Godoy Cruz",
+                "logo": "https://media.api-sports.io/football/teams/439.png"
+              },
+              "points": 15,
+              "goalsDiff": 6,
+              "group": "Liga Profesional Argentina: Apertura, Group A",
+              "form": "WWDLW",
+              "status": "same",
+              "description": "Promotion - Liga Profesional Argentina (Play Offs: 1/8-finals)",
+              "all": {
+                "played": 8,
+                "win": 4,
+                "draw": 3,
+                "lose": 1,
+                "goals": {
+                  "for": 12,
+                  "against": 6
+                }
+              },
+              "home": {},
+              "away": {},
+              "update": "2027-03-15T00:00:00+00:00"
+            },
+            {
+              "rank": 3,
+              "team": {
+                "id": 436,
+                "name": "Racing Club",
+                "logo": "https://media.api-sports.io/football/teams/436.png"
+              },
+              "points": 13,
+              "goalsDiff": 1,
+              "group": "Liga Profesional Argentina: Apertura, Group A",
+              "form": "WWDLW",
+              "status": "same",
+              "description": null,
+              "all": {
+                "played": 8,
+                "win": 4,
+                "draw": 1,
+                "lose": 3,
+                "goals": {
+                  "for": 9,
+                  "against": 8
+                }
+              },
+              "home": {},
+              "away": {},
+              "update": "2027-03-15T00:00:00+00:00"
+            },
+            {
+              "rank": 4,
+              "team": {
+                "id": 451,
+                "name": "Boca Juniors",
+                "logo": "https://media.api-sports.io/football/teams/451.png"
+              },
+              "points": 5,
+              "goalsDiff": -7,
+              "group": "Liga Profesional Argentina: Apertura, Group A",
+              "form": "WWDLW",
+              "status": "same",
+              "description": "Relegation",
+              "all": {
+                "played": 8,
+                "win": 1,
+                "draw": 2,
+                "lose": 5,
+                "goals": {
+                  "for": 5,
+                  "against": 12
+                }
+              },
+              "home": {},
+              "away": {},
+              "update": "2027-03-15T00:00:00+00:00"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

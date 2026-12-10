@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Los tests y el validador no tienen dependencias: no hace falta npm install.
+      - name: Tests del adaptador de datos
+        run: npm test
+      - name: Validar data/
+        run: npm run validate:data

@@ -1,0 +1,131 @@
+{
+  "get": "fixtures",
+  "errors": [],
+  "results": 3,
+  "paging": {
+    "current": 1,
+    "total": 1
+  },
+  "response": [
+    {
+      "fixture": {
+        "id": 1003,
+        "date": "2027-02-07T00:30:00+00:00",
+        "status": {
+          "long": "",
+          "short": "NS",
+          "elapsed": null
+        },
+        "venue": {
+          "id": 1,
+          "name": "Estadio Malvinas Argentinas",
+          "city": "Mendoza"
+        }
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "season": 2027,
+        "round": "Apertura - 3"
+      },
+      "teams": {
+        "home": {
+          "id": 439,
+          "name": "Godoy Cruz",
+          "logo": "https://media.api-sports.io/football/teams/439.png",
+          "winner": null
+        },
+        "away": {
+          "id": 436,
+          "name": "Racing Club",
+          "logo": "https://media.api-sports.io/football/teams/436.png",
+          "winner": null
+        }
+      },
+      "goals": {
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "fixture": {
+        "id": 1001,
+        "date": "2027-01-25T01:00:00+00:00",
+        "status": {
+          "long": "",
+          "short": "FT",
+          "elapsed": null
+        },
+        "venue": {
+          "id": 1,
+          "name": "Estadio Malvinas Argentinas",
+          "city": "Mendoza"
+        }
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "season": 2027,
+        "round": "Apertura - 1"
+      },
+      "teams": {
+        "home": {
+          "id": 439,
+          "name": "Godoy Cruz",
+          "logo": "https://media.api-sports.io/football/teams/439.png",
+          "winner": null
+        },
+        "away": {
+          "id": 451,
+          "name": "Boca Juniors",
+          "logo": "https://media.api-sports.io/football/teams/451.png",
+          "winner": null
+        }
+      },
+      "goals": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "fixture": {
+        "id": 1002,
+        "date": "2027-01-31T22:00:00+00:00",
+        "status": {
+          "long": "",
+          "short": "FT",
+          "elapsed": null
+        },
+        "venue": {
+          "id": 1,
+          "name": "Estadio Malvinas Argentinas",
+          "city": "Mendoza"
+        }
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "season": 2027,
+        "round": "Apertura - 2"
+      },
+      "teams": {
+        "home": {
+          "id": 435,
+          "name": "River Plate",
+          "logo": "https://media.api-sports.io/football/teams/435.png",
+          "winner": null
+        },
+        "away": {
+          "id": 439,
+          "name": "Godoy Cruz",
+          "logo": "https://media.api-sports.io/football/teams/439.png",
+          "winner": null
+        }
+      },
+      "goals": {
+        "home": 1,
+        "away": 1
+      }
+    }
+  ]
+}

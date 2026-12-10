@@ -8,6 +8,9 @@
   "scripts": {
     "sass:watch": "sass sass/estilos.scss css/estilos.css --watch",
     "sass:compile": "sass sass/estilos.scss css/estilos.css",
-    "validate:data": "node scripts/validate-data.mjs"
+    "validate:data": "node scripts/validate-data.mjs",
+    "test": "node --test scripts/test/*.test.mjs",
+    "data:fetch": "node scripts/fetch-data.mjs",
+    "data:probe": "node scripts/fetch-data.mjs --probe"
   }
 }

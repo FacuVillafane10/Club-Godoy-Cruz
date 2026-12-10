@@ -10,6 +10,8 @@ $ganado: #198754;
 $empatado: #6c757d;
 $perdido: #dc3545;
 $clasifica: #198754;
+$descenso: #dc3545;
+$otra-zona: #fd7e14;
 
 main .temporada {
   padding: 1rem 0.75rem 2rem;
@@ -193,6 +195,8 @@ main .temporada {
   tr.es-tomba > :first-child { box-shadow: inset 4px 0 0 $Tomba; }
 
   tr.zona--clasifica .tabla-pos { border-left: 3px solid $clasifica; }
+  tr.zona--descenso .tabla-pos { border-left: 3px solid $descenso; }
+  tr.zona--otro .tabla-pos { border-left: 3px solid $otra-zona; }
 
   .tabla-leyenda {
     list-style: none;
@@ -201,7 +205,16 @@ main .temporada {
     font-size: 0.8rem;
     color: #6c757d;
 
-    li.zona--clasifica { border-left: 3px solid $clasifica; padding-left: 0.5rem; }
+    li {
+      border-left: 3px solid transparent;
+      padding-left: 0.5rem;
+
+      & + li { margin-top: 0.2rem; }
+    }
+
+    li.zona--clasifica { border-left-color: $clasifica; }
+    li.zona--descenso { border-left-color: $descenso; }
+    li.zona--otro { border-left-color: $otra-zona; }
   }
 
   .nav-pills .nav-link {
