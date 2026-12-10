@@ -140,6 +140,21 @@ main .temporada {
     gap: 0.75rem;
   }
 
+  // Escudo junto al nombre del equipo (tablas, partidos y goleadores).
+  .escudo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  small .escudo {
+    width: 16px;
+    height: 16px;
+  }
+
   .partido-equipo {
     &--local { text-align: right; }
     &--visitante { text-align: left; }

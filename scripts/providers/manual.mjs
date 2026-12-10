@@ -37,7 +37,8 @@ export function average(points, played) {
   return q / 1000;
 }
 
-export function buildFromManual(src, { now = new Date() } = {}) {
+// logos: códigos de equipo con escudo en fotos/escudos/{CODIGO}.png (lo arma build-data).
+export function buildFromManual(src, { now = new Date(), logos = new Set() } = {}) {
   const errors = [];
   const warnings = [];
   const err = (m) => errors.push(m);
@@ -48,7 +49,7 @@ export function buildFromManual(src, { now = new Date() } = {}) {
       err(`${where}: el equipo "${code}" no está en "equipos"`);
       return { id: slug(String(code ?? 'desconocido')), name: String(code ?? '?'), shortName: String(code ?? '?'), logo: null };
     }
-    return { id: slug(equipos[code]), name: equipos[code], shortName: code, logo: null };
+    return { id: slug(equipos[code]), name: equipos[code], shortName: code, logo: logos.has(code) ? `fotos/escudos/${code}.png` : null };
   };
 
   if (!isInt(src.temporada)) err('"temporada" debe ser un año, por ejemplo 2027');

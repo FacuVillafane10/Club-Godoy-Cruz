@@ -1,0 +1,46 @@
+name: Bajar escudos
+
+# Manual: Actions → "Bajar escudos" → Run workflow.
+# Baja los escudos que faltan a fotos/escudos/ (1 consulta a API-Football),
+# regenera data/*.json para que los usen y publica todo con un commit.
+on:
+  workflow_dispatch:
+    inputs:
+      todos:
+        description: 'Volver a bajar todos (no solo los que faltan)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Bajar escudos
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: npm run data:logos -- ${{ inputs.todos && '--todos' || '' }}
+      - name: Generar data/
+        run: npm run data:build
+      - name: Publicar cambios
+        run: |
+          git add fotos/escudos data
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Agregar escudos de equipos"
+          git push

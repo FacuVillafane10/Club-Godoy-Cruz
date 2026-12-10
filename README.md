@@ -89,6 +89,12 @@ npm test               # tests de la carga manual y del adaptador de la API (sin
 npm run validate:data  # valida data/
 ```
 
+### Escudos
+
+Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.
+
+La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (nombres posibles o `id`). Si un nombre no coincide o coincide con más de uno, ese equipo queda sin escudo y el log del workflow muestra candidatos; se corrige ahí y se vuelve a correr. Un equipo sin escudo se muestra solo con el nombre.
+
 ### Estructura del código
 
 ```
@@ -102,6 +108,7 @@ scripts/
   config.mjs                archivo de carga manual y configuración de la API
   build-data.mjs            carga manual → valida → escribe data/
   fetch-data.mjs            API-Football → valida → escribe data/ (inactivo)
+  fetch-logos.mjs           baja escudos a fotos/escudos/ (workflow manual)
   providers/manual.mjs      convierte el formato de carga al de data/
   providers/apiFootball.mjs único archivo que conoce el formato de la API
   lib/                      validación y escritura compartidas

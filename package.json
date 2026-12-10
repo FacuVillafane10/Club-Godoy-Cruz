@@ -12,6 +12,7 @@
     "test": "node --test scripts/test/*.test.mjs",
     "data:fetch": "node scripts/fetch-data.mjs",
     "data:probe": "node scripts/fetch-data.mjs --probe",
-    "data:build": "node scripts/build-data.mjs"
+    "data:build": "node scripts/build-data.mjs",
+    "data:logos": "node scripts/fetch-logos.mjs"
   }
 }

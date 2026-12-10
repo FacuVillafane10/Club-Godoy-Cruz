@@ -1,4 +1,4 @@
-import { el, isTomba, message } from './dom.js';
+import { el, escudo, isTomba, message } from './dom.js';
 
 const COLS = [
   ['played', 'PJ', 'Partidos jugados', true],
@@ -40,6 +40,7 @@ function averagesRows(table) {
 }
 
 const teamHeader = (team) => el('th', { scope: 'row', class: 'tabla-equipo' },
+  escudo(team),
   el('span', { class: 'd-none d-sm-inline' }, team.name),
   el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
 
