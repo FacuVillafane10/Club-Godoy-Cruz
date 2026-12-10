@@ -288,3 +288,45 @@
   font-size: 0.875rem;
   color: $gris;
 }
+
+.colectivo-titulo {
+  font-family: $stencil;
+  color: $tinta;
+  font-size: 1.3rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.colectivo-texto {
+  max-width: 68ch;
+  margin: 0 0 0.75rem;
+}
+
+// Números de línea como carteles de parada
+.lineas {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    min-width: 3.5rem;
+    padding: 0.25rem 0.6rem;
+    background: $azul;
+    color: #fff;
+    font-family: $stencil;
+    font-size: 1.25rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.colectivo-aviso {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.9rem;
+  background: $azul-claro;
+  border-left: 4px solid $azul;
+  font-size: 0.9rem;
+}

@@ -1044,6 +1044,46 @@ main .temporada .nav-pills .nav-link.active {
   color: #56627a;
 }
 
+.colectivo-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #12223b;
+  font-size: 1.3rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.colectivo-texto {
+  max-width: 68ch;
+  margin: 0 0 0.75rem;
+}
+
+.lineas {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lineas li {
+  min-width: 3.5rem;
+  padding: 0.25rem 0.6rem;
+  background: #0a4d9e;
+  color: #fff;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.colectivo-aviso {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.9rem;
+  background: #e3ecf7;
+  border-left: 4px solid #0a4d9e;
+  font-size: 0.9rem;
+}
+
 .partidos-pagina .datos-mensaje {
   color: #56627a;
   margin: 0;
