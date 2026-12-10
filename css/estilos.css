@@ -922,4 +922,41 @@ main .temporada .nav-pills .nav-link.active {
   font-size: 0.9rem;
 }
 
+.no-encontrada {
+  padding: 3rem 0;
+}
+
+.no-encontrada-codigo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 1;
+  color: #0a4d9e;
+  margin: 0 0 0.5rem;
+}
+
+.no-encontrada-enlaces {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.no-encontrada-enlaces a {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid #0a4d9e;
+  color: #0a4d9e;
+  font-weight: 700;
+  text-decoration: none;
+}
+.no-encontrada-enlaces a:hover {
+  background: #0a4d9e;
+  color: #fff;
+}
+.no-encontrada-enlaces li:first-child a {
+  background: #0a4d9e;
+  color: #fff;
+}
+
 /*# sourceMappingURL=estilos.css.map */
