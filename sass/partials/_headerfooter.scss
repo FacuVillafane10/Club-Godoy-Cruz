@@ -125,6 +125,8 @@ body > main { flex: 1 0 auto; }
 // Pie
 .sitio-footer {
   margin-top: 4rem;
+
+  :focus-visible { outline-color: #fff; }
   background: $azul-noche;
   color: #fff;
 
@@ -156,6 +158,20 @@ body > main { flex: 1 0 auto; }
 .sitio-footer-nombre {
   font-family: $stencil;
   font-size: 1.25rem;
+}
+
+.sitio-footer-autor {
+  margin-top: 0.75rem !important;
+  font-size: 0.875rem;
+
+  a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: $azul-claro; }
+  }
 }
 
 .sitio-footer-nota {
