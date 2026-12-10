@@ -4,6 +4,7 @@ import { setTeamId } from './dom.js';
 import { renderStandings } from './renderStandings.js';
 import { renderFixtures } from './renderFixtures.js';
 import { renderLeader, renderScorers } from './renderScorers.js';
+import { renderProximo } from './renderProximo.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -30,8 +31,10 @@ async function init() {
     }
   }
 
-  renderMeta($('datos-meta'), data.meta);
-  renderFixtures($('datos-proximo'), $('datos-resultados'), data.fixtures);
+  // Sin el Tomba en el torneo, el aviso va en el bloque destacado de arriba y no se repite acá.
+  renderMeta($('datos-meta'), data.meta, { aviso: data.meta?.team !== null });
+  renderProximo($('proximo'), data.meta, data.fixtures);
+  renderFixtures(null, $('datos-resultados'), data.fixtures);
   renderStandings($('datos-tabla'), data.standings);
   renderScorers($('datos-goleadores'), $('datos-goleadores-tomba'), data.scorers);
   renderLeader($('datos-lider'), data.scorers);

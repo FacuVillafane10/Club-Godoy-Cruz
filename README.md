@@ -8,9 +8,11 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 
 ## Páginas
 
-- **Inicio**: presentación del club y sección *Temporada 2027*: próximo partido, últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado.
-- **Jugadores**: plantel con filtro por posición.
-- **Estadio**: historia del estadio Feliciano Gambarte.
+- **Inicio**: próximo partido destacado (con cuenta regresiva y Agendar), sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado) y accesos rápidos para el hincha.
+- **Partidos**: fixture completo, campaña y suscripción al calendario.
+- **Estadio**: historia del Feliciano Gambarte y cómo llegar.
+- **Plantel**: jugadores con filtro por posición.
+- **Historia**: momentos del club (por ahora, el primer ascenso a Primera).
 - **Contacto**: enlaces a las redes del club y a los viajes de la peña.
 
 ## Tecnologías

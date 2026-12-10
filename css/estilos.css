@@ -1,3 +1,4 @@
+@charset "UTF-8";
 *,
 *::before,
 *::after {
@@ -74,6 +75,7 @@ body > main {
 }
 
 .marca-nombre {
+  white-space: nowrap;
   font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
   font-size: 1.5rem;
   line-height: 1;
@@ -111,6 +113,18 @@ body > main {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
 }
 
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .marca-nota {
+    display: none;
+  }
+  .sitio-header .navbar-nav {
+    gap: 0;
+  }
+  .sitio-header .navbar-nav .nav-link {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.55rem;
+  }
+}
 @media (max-width: 767.98px) {
   .sitio-header .navbar-nav {
     padding: 0.5rem 0 1rem;
@@ -407,6 +421,202 @@ body > main {
 }
 .ascenso-marcador span {
   color: #56627a;
+}
+
+.proximo {
+  display: flex;
+  margin: 1rem 0 0;
+  border: 2px solid #0a4d9e;
+  background: #fff;
+}
+.proximo[hidden] {
+  display: none;
+}
+
+.proximo-bastones {
+  flex: 0 0 clamp(48px, 9vw, 96px);
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 clamp(8px, 1.5vw, 16px), #fff clamp(8px, 1.5vw, 16px) calc(clamp(8px, 1.5vw, 16px) * 2));
+}
+
+.proximo-cuerpo {
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.proximo-etiqueta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.proximo-fecha-torneo {
+  font-family: "Merriweather Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: #56627a;
+}
+
+.proximo-fila {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.proximo-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.6vw, 1.4rem);
+  line-height: 1.2;
+}
+.proximo-equipo.es-tomba {
+  color: #0a4d9e;
+}
+.proximo-equipo .escudo {
+  width: clamp(48px, 9vw, 72px);
+  height: clamp(48px, 9vw, 72px);
+  object-fit: contain;
+  margin: 0;
+}
+
+.proximo-vs,
+.proximo-marcador {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: #0a4d9e;
+}
+
+.proximo-marcador {
+  border: 2px solid #0a4d9e;
+  padding: 0 0.75rem;
+}
+
+.proximo-detalle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.25rem;
+  color: #12223b;
+}
+.proximo-detalle time::first-letter {
+  text-transform: uppercase;
+}
+.proximo-detalle span {
+  color: #56627a;
+}
+
+.proximo-cuenta {
+  text-align: center;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.proximo-aviso {
+  font-size: 1.15rem;
+  font-weight: 700;
+  max-width: 46ch;
+  margin: 0 0 1.25rem;
+}
+
+.proximo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+.proximo-fila ~ .proximo-acciones {
+  justify-content: center;
+}
+
+.proximo-boton {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid #0a4d9e;
+  background: #fff;
+  color: #0a4d9e;
+  font-weight: 700;
+  text-decoration: none;
+}
+.proximo-boton:hover {
+  background: #e3ecf7;
+  color: #0a4d9e;
+}
+.proximo-boton--lleno {
+  background: #0a4d9e;
+  color: #fff;
+}
+.proximo-boton--lleno:hover {
+  background: #062a57;
+  color: #fff;
+}
+
+.accesos {
+  padding-top: 3.5rem;
+}
+
+.accesos-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  margin: 0 0 1.25rem;
+}
+
+.accesos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.acceso {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.75rem;
+  height: 100%;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 1px solid #d5dce7;
+  border-top: 6px solid #0a4d9e;
+  color: #12223b;
+  text-decoration: none;
+}
+.acceso i {
+  grid-row: 1/span 2;
+  font-size: 1.6rem;
+  color: #0a4d9e;
+  padding-top: 0.15rem;
+}
+.acceso:hover {
+  background: #e3ecf7;
+  color: #12223b;
+}
+.acceso:hover .acceso-nombre {
+  text-decoration: underline;
+}
+
+.acceso-nombre {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #0a4d9e;
+}
+
+.acceso-texto {
+  color: #56627a;
+  font-size: 0.95rem;
 }
 
 main .temporada {
@@ -1372,6 +1582,287 @@ main .temporada .nav-pills .nav-link.active {
   .suscripcion {
     padding-left: 1.5rem;
   }
+}
+.historia-intro {
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  max-width: 66ch;
+  margin: 0 0 2rem;
+}
+
+.historia-indice {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0;
+  border-top: 2px solid #0a4d9e;
+  border-bottom: 1px solid #d5dce7;
+}
+.historia-indice ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.historia-indice a {
+  color: #0a4d9e;
+  font-weight: 700;
+  text-decoration: none;
+}
+.historia-indice a:hover {
+  text-decoration: underline;
+}
+
+.historia-seccion {
+  padding-top: 3.5rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.historia-subtitulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+  max-width: 24ch;
+}
+
+.historia-subtitulo-chico {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #12223b;
+  font-size: 1.35rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.apodos {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+@media (min-width: 768px) {
+  .apodos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.apodo {
+  border-left: 6px solid #0a4d9e;
+  padding-left: 1.25rem;
+}
+.apodo p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.apodo-nombre {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.cronologia--historia li {
+  padding-bottom: 2.25rem;
+}
+
+.hito-titulo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0.15rem 0 0;
+}
+
+.hito-fecha {
+  color: #56627a;
+  font-size: 0.875rem;
+  margin: 0 0 0.4rem !important;
+}
+
+.hito-mas {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: #0a4d9e;
+  font-weight: 700;
+}
+
+.titulos-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.titulos-tabla th,
+.titulos-tabla td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+.titulos-tabla thead th {
+  color: #56627a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-bottom: 2px solid #0a4d9e;
+}
+.titulos-tabla tbody th {
+  font-weight: 800;
+  color: #0a4d9e;
+}
+.titulos-tabla .titulos-logro {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.05rem;
+  color: #12223b;
+}
+@media (max-width: 767.98px) {
+  .titulos-tabla thead {
+    display: none;
+  }
+  .titulos-tabla tr {
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid #d5dce7;
+  }
+  .titulos-tabla th,
+  .titulos-tabla td {
+    display: block;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+  .titulos-tabla td[data-titulo=Ámbito] {
+    font-size: 0.8rem;
+    color: #56627a;
+  }
+}
+
+.partidos-iconicos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 2px solid #0a4d9e;
+}
+@media (min-width: 992px) {
+  .partidos-iconicos {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+}
+
+.partido-iconico {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+.partido-iconico p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.partido-iconico-marcador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.partido-iconico-marcador strong {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: #0a4d9e;
+  line-height: 1;
+}
+
+.partido-iconico-fecha {
+  color: #56627a;
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0.5rem !important;
+}
+
+.idolos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+@media (min-width: 768px) {
+  .idolos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.idolo {
+  border-top: 6px solid #0a4d9e;
+  padding-top: 0.9rem;
+}
+.idolo p {
+  margin: 0;
+}
+
+.idolo-nombre {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+
+.referentes {
+  margin: 0;
+  border-top: 2px solid #0a4d9e;
+}
+.referentes > div {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+@media (min-width: 768px) {
+  .referentes > div {
+    grid-template-columns: 13rem 1fr;
+  }
+}
+.referentes dt {
+  font-weight: 800;
+}
+.referentes dd {
+  margin: 0;
+  max-width: 70ch;
+}
+
+.clasicos {
+  list-style: none;
+  counter-reset: clasico;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+@media (min-width: 992px) {
+  .clasicos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.clasicos li {
+  counter-increment: clasico;
+  border: 1px solid #d5dce7;
+  border-top: 6px solid #0a4d9e;
+  padding: 1rem 1.1rem 1.2rem;
+}
+.clasicos li p {
+  margin: 0;
+}
+
+.clasico-nombre {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.clasico-tipo {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #56627a;
+  margin: 0.15rem 0 0.6rem !important;
 }
 
 /*# sourceMappingURL=estilos.css.map */
