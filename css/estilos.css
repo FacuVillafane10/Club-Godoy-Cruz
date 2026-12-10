@@ -1294,6 +1294,66 @@ main .temporada .nav-pills .nav-link.active {
   font-size: 0.9rem;
 }
 
+.apoyar-grilla {
+  display: grid;
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+@media (min-width: 992px) {
+  .apoyar-grilla {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.apoyar-subtitulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+
+.apoyar-donar {
+  border-top: 6px solid #0a4d9e;
+  padding-top: 1.25rem;
+}
+
+.apoyar-accion {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.apoyar-boton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: #0a4d9e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.apoyar-boton:hover {
+  background: #062a57;
+  color: #fff;
+}
+
+.apoyar-aviso {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.9rem;
+  color: #56627a;
+}
+
+.apoyar-club {
+  border: 1px solid #d5dce7;
+  border-top: 6px solid #0a4d9e;
+  padding: 1.25rem;
+}
+.apoyar-club p {
+  margin: 0 0 1rem;
+}
+.apoyar-club p:last-child {
+  margin: 0;
+}
+
 .partidos-pagina .datos-mensaje {
   color: #56627a;
   margin: 0;
