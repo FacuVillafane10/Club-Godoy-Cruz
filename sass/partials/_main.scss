@@ -292,3 +292,55 @@
   color: $gris;
   font-size: 0.95rem;
 }
+
+// Un día como hoy / Para recordar
+.efemeride {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: $cal;
+  border-left: 6px solid $azul;
+
+  &[hidden] { display: none; }
+}
+
+.efemeride-titulo {
+  font-family: $stencil;
+  color: $azul;
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.efemeride-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1.1rem;
+  align-items: baseline;
+
+  & + & { margin-top: 0.9rem; }
+
+  p { margin: 0; }
+}
+
+.efemeride-anio {
+  font-family: $stencil;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1;
+  color: $azul;
+}
+
+.efemeride-texto {
+  font-weight: 700;
+  max-width: 62ch;
+}
+
+.efemeride-meta {
+  color: $gris;
+  font-size: 0.9rem;
+  margin-top: 0.2rem !important;
+}
+
+.efemeride-mas {
+  margin: 0.9rem 0 0;
+
+  a { color: $azul; font-weight: 700; }
+}

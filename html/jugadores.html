@@ -24,6 +24,9 @@
 
     <link rel="icon" href="../fotos/iconoTomba.ico" sizes="any" />
     <link rel="apple-touch-icon" href="../fotos/icono-180.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Tomba" />
+    <script type="module" src="../JavaScript/lib/registrar-sw.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,6 +69,7 @@
       <div class="pagina-cabecera">
         <div class="container">
           <h1 class="pagina-titulo">Plantel profesional</h1>
+          <p class="aviso" role="note">Plantel 2026. Se actualiza cuando cierre el mercado de pases.</p>
         </div>
       </div>
       <div class="container">
@@ -157,36 +161,46 @@
         <h2 class="plantel-subtitulo">Plantel completo</h2>
 
         <!-- Filtros -->
-        <div class="filter-section">
+        <div class="filter-section" role="group" aria-label="Filtrar por posición">
           <div class="container text-center">
             <p class="filtro-titulo">Filtrar por posición</p>
             <button
-              class="btn btn-outline-light filter-btn"
-              onclick="filterPlayers('all')"
+              class="btn btn-outline-light filter-btn active"
+              type="button"
+              data-position="all"
+              aria-pressed="true"
             >
               <i class="fa-solid fa-users me-1"></i>Todos
             </button>
             <button
               class="btn btn-outline-light filter-btn"
-              onclick="filterPlayers('arquero')"
+              type="button"
+              data-position="arquero"
+              aria-pressed="false"
             >
               <i class="fa-solid fa-shield me-1"></i>Arqueros
             </button>
             <button
               class="btn btn-outline-light filter-btn"
-              onclick="filterPlayers('defensor')"
+              type="button"
+              data-position="defensor"
+              aria-pressed="false"
             >
               <i class="fa-solid fa-user-shield me-1"></i>Defensores
             </button>
             <button
               class="btn btn-outline-light filter-btn"
-              onclick="filterPlayers('mediocampista')"
+              type="button"
+              data-position="mediocampista"
+              aria-pressed="false"
             >
               <i class="fa-solid fa-running me-1"></i>Mediocampistas
             </button>
             <button
               class="btn btn-outline-light filter-btn"
-              onclick="filterPlayers('delantero')"
+              type="button"
+              data-position="delantero"
+              aria-pressed="false"
             >
               <i class="fa-solid fa-futbol me-1"></i>Delanteros
             </button>

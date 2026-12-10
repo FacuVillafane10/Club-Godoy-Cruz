@@ -224,3 +224,14 @@ body > main { flex: 1 0 auto; }
     font-size: 1.0625rem;
   }
 }
+
+// Aviso corto (por ejemplo, datos que todavía no se actualizaron)
+.aviso {
+  display: inline-block;
+  max-width: 52ch;
+  margin: 0.75rem 0 0;
+  padding: 0.45rem 0.9rem;
+  background: $azul-claro;
+  border-left: 4px solid $azul;
+  font-size: 0.95rem;
+}
