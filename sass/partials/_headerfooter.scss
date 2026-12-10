@@ -73,6 +73,7 @@ body > main { flex: 1 0 auto; }
 }
 
 .marca-nombre {
+  white-space: nowrap;
   font-family: $stencil;
   font-size: 1.5rem;
   line-height: 1;
@@ -106,6 +107,20 @@ body > main { flex: 1 0 auto; }
   border-color: rgba(255, 255, 255, 0.6);
 
   &:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
+}
+
+// Tablet: seis enlaces y la marca en una sola línea.
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .marca-nota { display: none; }
+
+  .sitio-header .navbar-nav {
+    gap: 0;
+
+    .nav-link {
+      font-size: 0.95rem;
+      padding: 0.5rem 0.55rem;
+    }
+  }
 }
 
 @media (max-width: 767.98px) {

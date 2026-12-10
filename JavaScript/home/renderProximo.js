@@ -1,0 +1,97 @@
+// Próximo partido destacado en la portada: rival, día, hora, cancha, cuenta regresiva y Agendar.
+// Si Godoy Cruz no juega el torneo, muestra el aviso de la temporada.
+import { CONFIG } from './config.js';
+import { el, escudo, isTomba } from './dom.js';
+import { horaAConfirmar } from '../lib/ics.js';
+import { agendarPartido } from '../lib/agendar.js';
+
+const fechaFmt = new Intl.DateTimeFormat(CONFIG.locale, {
+  weekday: 'long', day: 'numeric', month: 'long', timeZone: CONFIG.timeZone,
+});
+const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, {
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone,
+});
+const diaFmt = new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.timeZone }); // AAAA-MM-DD
+
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
+// "Faltan 3 días y 4 horas", "Hoy, 22:00", "Mañana, 19:00".
+export function cuentaRegresiva(iso, ahora = new Date()) {
+  const d = new Date(iso);
+  const hoy = diaFmt.format(ahora);
+  const manana = diaFmt.format(new Date(ahora.getTime() + 86400000));
+  const dia = diaFmt.format(d);
+  const sinHora = horaAConfirmar(iso);
+  if (dia === hoy) return sinHora ? 'Es hoy' : `Hoy, ${horaFmt.format(d)}`;
+  if (dia === manana) return sinHora ? 'Es mañana' : `Mañana, ${horaFmt.format(d)}`;
+  const min = Math.max(0, Math.round((d - ahora) / 60000));
+  const dias = Math.floor(min / 1440);
+  const horas = Math.floor((min % 1440) / 60);
+  return horas && !sinHora
+    ? `Faltan ${plural(dias, 'día', 'días')} y ${plural(horas, 'hora', 'horas')}`
+    : `Faltan ${plural(dias, 'día', 'días')}`;
+}
+
+function equipo(team) {
+  return el('span', { class: `proximo-equipo${isTomba(team) ? ' es-tomba' : ''}` },
+    escudo(team), el('span', { class: 'proximo-nombre' }, team.name));
+}
+
+let reloj = null;
+
+export function renderProximo(container, meta, fixtures) {
+  container.replaceChildren();
+  clearInterval(reloj);
+  container.hidden = true;
+  if (!meta || !fixtures) return;
+
+  // El Tomba no juega este torneo: el aviso de la temporada ocupa el lugar del partido.
+  if (meta.team === null) {
+    if (!meta.notice) return;
+    container.hidden = false;
+    container.append(
+      el('div', { class: 'proximo-bastones', 'aria-hidden': 'true' }),
+      el('div', { class: 'proximo-cuerpo' },
+        el('h2', { class: 'proximo-etiqueta' }, 'Próximo partido'),
+        el('p', { class: 'proximo-aviso' }, meta.notice),
+        el('p', { class: 'proximo-acciones' },
+          el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Ver la página de partidos'))));
+    return;
+  }
+
+  const orden = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const m = orden.find((x) => x.status === 'en-juego')
+    ?? orden.find((x) => !['finalizado', 'en-juego', 'suspendido'].includes(x.status));
+  if (!m) return;
+
+  const enJuego = m.status === 'en-juego';
+  const d = new Date(m.date);
+  const sinHora = horaAConfirmar(m.date);
+  const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
+  const centro = enJuego && m.score
+    ? el('span', { class: 'proximo-marcador', 'aria-label': `${m.score.home} a ${m.score.away}` }, `${m.score.home} - ${m.score.away}`)
+    : el('span', { class: 'proximo-vs', 'aria-label': 'contra' }, 'vs');
+
+  const cuenta = el('p', { class: 'proximo-cuenta' });
+  const actualizar = () => { cuenta.textContent = enJuego ? 'En juego' : cuentaRegresiva(m.date); };
+  actualizar();
+  if (!enJuego) reloj = setInterval(actualizar, 60000);
+
+  const agendar = enJuego ? null : el('button', { type: 'button', class: 'proximo-boton proximo-boton--lleno' }, 'Agendar');
+  agendar?.addEventListener('click', () => agendarPartido(m, competencia));
+
+  container.hidden = false;
+  container.append(
+    el('div', { class: 'proximo-bastones', 'aria-hidden': 'true' }),
+    el('div', { class: 'proximo-cuerpo' },
+      el('h2', { class: 'proximo-etiqueta' }, enJuego ? 'Partido en juego' : 'Próximo partido',
+        el('span', { class: 'proximo-fecha-torneo' }, m.round)),
+      el('div', { class: 'proximo-fila' }, equipo(m.home), centro, equipo(m.away)),
+      el('p', { class: 'proximo-detalle' },
+        el('time', { datetime: m.date }, fechaFmt.format(d), sinHora ? ', hora a confirmar' : `, ${horaFmt.format(d)}`),
+        m.venue ? el('span', {}, m.venue) : null),
+      cuenta,
+      el('p', { class: 'proximo-acciones' },
+        agendar,
+        el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos'))));
+}

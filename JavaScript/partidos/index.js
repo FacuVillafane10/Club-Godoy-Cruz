@@ -2,7 +2,8 @@
 import { CONFIG } from '../home/config.js';
 import { loadAll } from '../home/dataService.js';
 import { el, escudo, isTomba, message, setTeamId } from '../home/dom.js';
-import { calendario, horaAConfirmar } from '../lib/ics.js';
+import { horaAConfirmar } from '../lib/ics.js';
+import { agendarPartido } from '../lib/agendar.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -29,17 +30,6 @@ function equipo(team) {
     el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
 }
 
-// Descarga un .ics con un solo partido.
-function agendar(m, competencia) {
-  const blob = new Blob([calendario([m], { nombre: 'Godoy Cruz', competencia })], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = el('a', { href: url, download: `godoy-cruz-${m.id}.ics` });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function partido(m, competencia) {
   const res = resultado(m);
   const d = new Date(m.date);
@@ -59,7 +49,7 @@ function partido(m, competencia) {
   const boton = proximo
     ? el('button', { type: 'button', class: 'fixture-agendar', 'aria-label': `Agendar ${m.home.name} contra ${m.away.name}` }, 'Agendar')
     : null;
-  boton?.addEventListener('click', () => agendar(m, competencia));
+  boton?.addEventListener('click', () => agendarPartido(m, competencia));
 
   return el('li', { class: `fixture${res ? ` fixture--${res.key}` : ''}` },
     el('time', { class: 'fixture-fecha', datetime: m.date },

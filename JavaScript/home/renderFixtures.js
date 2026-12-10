@@ -37,11 +37,12 @@ function matchItem(match) {
     res ? el('span', { class: 'visually-hidden' }, res.label) : null);
 }
 
+// nextContainer es opcional: en la portada el próximo partido va en el bloque destacado.
 export function renderFixtures(nextContainer, lastContainer, fixtures) {
-  nextContainer.replaceChildren();
+  nextContainer?.replaceChildren();
   lastContainer.replaceChildren();
   if (!fixtures) {
-    nextContainer.append(message('No se pudieron cargar los partidos.', 'error'));
+    lastContainer.append(message('No se pudieron cargar los partidos.', 'error'));
     return;
   }
 
@@ -50,7 +51,7 @@ export function renderFixtures(nextContainer, lastContainer, fixtures) {
   const next = live ?? byDate.find((m) => !PLAYED.includes(m.status) && m.status !== 'suspendido');
   const last = byDate.filter((m) => m.status === 'finalizado').slice(-CONFIG.lastResults).reverse();
 
-  nextContainer.append(next
+  nextContainer?.append(next
     ? el('ul', { class: 'partidos partidos--proximo' }, matchItem(next))
     : message('No hay próximos partidos programados.'));
 
