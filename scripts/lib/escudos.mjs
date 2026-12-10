@@ -16,6 +16,9 @@ export const ESCUDOS = {
   BOC: { nombres: ['Boca Juniors'] },
   CCO: { nombres: ['Central Cordoba de Santiago', 'Central Cordoba SdE', 'Central Cordoba Santiago del Estero'] },
   CEN: { nombres: ['Rosario Central'] },
+  // Ascenso 2026: el segundo lugar se define entre Colón y Deportivo Madryn.
+  COL: { nombres: ['Colon Santa Fe', 'Colon de Santa Fe', 'Colon'] },
+  DMA: { nombres: ['Deportivo Madryn', 'Dep. Madryn'] },
   DYJ: { nombres: ['Defensa Y Justicia'] },
   ERC: { nombres: ['Estudiantes Rio Cuarto', 'Estudiantes de Rio Cuarto', 'Estudiantes RC'] },
   EST: { nombres: ['Estudiantes L.P.', 'Estudiantes de La Plata', 'Estudiantes La Plata'] },

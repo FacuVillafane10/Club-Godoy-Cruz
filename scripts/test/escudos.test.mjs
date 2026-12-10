@@ -28,6 +28,14 @@ test('matchTeams: descarta reservas y femenino, no adivina', () => {
   assert.ok(missing.find((m) => m.code === 'TAL').candidates.some((c) => c.includes('Talleres')));
 });
 
+test('matchTeams: los candidatos al segundo ascenso 2026 (Colón y Deportivo Madryn)', () => {
+  const teams = [t(10, 'Colon Santa Fe'), t(11, 'Deportivo Madryn'), t(12, 'Union Santa Fe')];
+  const { found, missing } = matchTeams(teams, ['COL', 'DMA']);
+  assert.deepEqual(Object.keys(found).sort(), ['COL', 'DMA']);
+  assert.equal(found.COL.id, 10);
+  assert.equal(missing.length, 0);
+});
+
 test('matchTeams: nombre repetido queda sin escudo', () => {
   const { found, missing } = matchTeams([t(1, 'Lanus'), t(2, 'Lanús')], ['LAN']);
   assert.deepEqual(found, {});
