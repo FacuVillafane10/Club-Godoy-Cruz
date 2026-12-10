@@ -95,6 +95,14 @@ npm run validate:data  # valida data/
 
 `html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
 
+### Instalable y sin señal
+
+El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal, se usa la última copia guardada; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
+
+### Efemérides
+
+"Un día como hoy" de la portada sale de `JavaScript/lib/efemerides.js` (las fechas de Historia). Si hoy no hay ninguna, muestra la próxima. Para sumar una, agregar `{ fecha, texto }` a la lista.
+
 ### Escudos
 
 Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.

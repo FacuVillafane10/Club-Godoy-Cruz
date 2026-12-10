@@ -225,6 +225,16 @@ body > main {
   font-size: 1.0625rem;
 }
 
+.aviso {
+  display: inline-block;
+  max-width: 52ch;
+  margin: 0.75rem 0 0;
+  padding: 0.45rem 0.9rem;
+  background: #e3ecf7;
+  border-left: 4px solid #0a4d9e;
+  font-size: 0.95rem;
+}
+
 .plantel-foto {
   display: block;
   width: 100%;
@@ -617,6 +627,62 @@ body > main {
 .acceso-texto {
   color: #56627a;
   font-size: 0.95rem;
+}
+
+.efemeride {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: #eef2f7;
+  border-left: 6px solid #0a4d9e;
+}
+.efemeride[hidden] {
+  display: none;
+}
+
+.efemeride-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.efemeride-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1.1rem;
+  align-items: baseline;
+}
+.efemeride-item + .efemeride-item {
+  margin-top: 0.9rem;
+}
+.efemeride-item p {
+  margin: 0;
+}
+
+.efemeride-anio {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1;
+  color: #0a4d9e;
+}
+
+.efemeride-texto {
+  font-weight: 700;
+  max-width: 62ch;
+}
+
+.efemeride-meta {
+  color: #56627a;
+  font-size: 0.9rem;
+  margin-top: 0.2rem !important;
+}
+
+.efemeride-mas {
+  margin: 0.9rem 0 0;
+}
+.efemeride-mas a {
+  color: #0a4d9e;
+  font-weight: 700;
 }
 
 main .temporada {

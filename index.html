@@ -24,6 +24,9 @@
 
     <link rel="icon" href="./fotos/iconoTomba.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./fotos/icono-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Tomba" />
+    <script type="module" src="./JavaScript/lib/registrar-sw.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,6 +75,7 @@
 
       <div class="container">
         <section id="proximo" class="proximo" aria-live="polite" hidden></section>
+        <section id="efemeride" class="efemeride" aria-labelledby="efemeride-titulo" hidden></section>
       </div>
 
       <section id="temporada" class="temporada container" aria-labelledby="temporada-titulo" aria-busy="true">
