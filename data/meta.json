@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "season": 2027,
+  "competition": {
+    "id": "liga-profesional",
+    "name": "Liga Profesional",
+    "phase": "Apertura 2027"
+  },
+  "team": {
+    "id": "godoy-cruz",
+    "name": "Godoy Cruz"
+  },
+  "status": "ejemplo",
+  "startsAt": "2027-01-24",
+  "source": "manual",
+  "updatedAt": "2026-12-10T12:00:00-03:00",
+  "notice": "Datos de ejemplo para probar el diseño: el torneo 2027 todavía no empezó."
+}

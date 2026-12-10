@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="./css/estilos.css">
     
     
-    <!-- <script defer src="./JavaScript/main.js"></script> -->
+    <script type="module" src="./JavaScript/home/index.js"></script>
     <title>Godoy Cruz Antonio Tomba | Proyecto de práctica</title>
   </head>
   <body>
@@ -97,6 +97,46 @@
             </h2>
         </div>
 
+      <section id="temporada" class="temporada container" aria-labelledby="temporada-titulo" aria-busy="true">
+        <h2 id="temporada-titulo" class="temporada-titulo">Temporada 2027</h2>
+        <div id="datos-meta" class="datos-meta"></div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <article class="datos-card">
+              <h3 class="datos-card-titulo">Próximo partido</h3>
+              <div id="datos-proximo"><p class="datos-mensaje">Cargando…</p></div>
+            </article>
+            <article class="datos-card">
+              <h3 class="datos-card-titulo">Últimos resultados</h3>
+              <div id="datos-resultados"><p class="datos-mensaje">Cargando…</p></div>
+            </article>
+          </div>
+
+          <div class="col-lg-7">
+            <article class="datos-card">
+              <h3 class="datos-card-titulo">Tabla de posiciones</h3>
+              <div id="datos-tabla"><p class="datos-mensaje">Cargando…</p></div>
+            </article>
+          </div>
+
+          <div class="col-lg-7">
+            <article class="datos-card">
+              <h3 class="datos-card-titulo">Goleadores del torneo</h3>
+              <div id="datos-goleadores"><p class="datos-mensaje">Cargando…</p></div>
+            </article>
+          </div>
+
+          <div class="col-lg-5">
+            <article class="datos-card datos-card--tomba">
+              <h3 class="datos-card-titulo">Goleadores del Tomba</h3>
+              <div id="datos-goleadores-tomba"><p class="datos-mensaje">Cargando…</p></div>
+            </article>
+          </div>
+        </div>
+        <noscript><p class="datos-mensaje">Activá JavaScript para ver la tabla, los resultados y los goleadores.</p></noscript>
+      </section>
+
       <div class="copaDiv">
         <img src="./fotos/imagenes/escudo.webp" alt="Escudo de Godoy Cruz de Mendoza" class="copa"/>
       </div>
@@ -150,14 +190,6 @@
       </div>
     </footer>
 
-    <!-- ✅ SOLUCIÓN 1: Bootstrap SIN integrity (más fácil) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    
-    <!-- ✅ SOLUCIÓN 2: Bootstrap CON integrity CORRECTO -->
-    <!-- <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-      crossorigin="anonymous"
-    ></script> -->
   </body>
 </html>
