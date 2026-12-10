@@ -126,6 +126,11 @@ body > main {
 }
 .sitio-footer {
   margin-top: 4rem;
+}
+.sitio-footer :focus-visible {
+  outline-color: #fff;
+}
+.sitio-footer {
   background: #062a57;
   color: #fff;
 }
@@ -157,6 +162,20 @@ body > main {
 .sitio-footer-nombre {
   font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
   font-size: 1.25rem;
+}
+
+.sitio-footer-autor {
+  margin-top: 0.75rem !important;
+  font-size: 0.875rem;
+}
+.sitio-footer-autor a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sitio-footer-autor a:hover {
+  color: #e3ecf7;
 }
 
 .sitio-footer-nota {
