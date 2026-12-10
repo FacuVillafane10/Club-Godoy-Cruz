@@ -13,7 +13,42 @@ const COLS = [
 
 const zoneFor = (table, pos) => (table.zones ?? []).find((z) => pos >= z.from && pos <= z.to);
 
+// Promedios: columnas propias (promedio, puntos, PJ y una columna por temporada).
+function averagesRows(table) {
+  const seasons = table.seasons ?? [];
+  const head = el('tr', {},
+    el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
+    el('th', { scope: 'col' }, 'Equipo'),
+    el('th', { scope: 'col', class: 'text-center' }, el('abbr', { title: 'Promedio' }, 'PROM')),
+    el('th', { scope: 'col', class: 'text-center d-none d-sm-table-cell' }, el('abbr', { title: 'Puntos' }, 'PTS')),
+    el('th', { scope: 'col', class: 'text-center d-none d-sm-table-cell' }, el('abbr', { title: 'Partidos jugados' }, 'PJ')),
+    seasons.map((y) => el('th', { scope: 'col', class: 'text-center d-none d-md-table-cell' },
+      el('abbr', { title: `Puntos ${y}` }, String(y)))));
+  const body = table.rows.map((r) => {
+    const zone = zoneFor(table, r.position);
+    const tomba = isTomba(r.team);
+    return el('tr', { class: [tomba ? 'es-tomba' : '', zone ? `zona--${zone.type}` : ''].join(' ').trim() || null,
+      'aria-current': tomba ? 'true' : null },
+    el('td', { class: 'tabla-pos' }, r.position),
+    teamHeader(r.team),
+    el('td', { class: 'text-center fw-bold' }, r.average.toFixed(3)),
+    el('td', { class: 'text-center d-none d-sm-table-cell' }, r.points),
+    el('td', { class: 'text-center d-none d-sm-table-cell' }, r.played),
+    r.seasonPoints.map((p) => el('td', { class: 'text-center d-none d-md-table-cell' }, p)));
+  });
+  return { head, body };
+}
+
+const teamHeader = (team) => el('th', { scope: 'row', class: 'tabla-equipo' },
+  el('span', { class: 'd-none d-sm-inline' }, team.name),
+  el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
+
 function renderTable(table) {
+  const { head, body } = table.type === 'promedios' ? averagesRows(table) : standardRows(table);
+  return wrapTable(table, head, body);
+}
+
+function standardRows(table) {
   const head = el('tr', {},
     el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
     el('th', { scope: 'col' }, 'Equipo'),
@@ -27,15 +62,16 @@ function renderTable(table) {
     return el('tr', { class: [tomba ? 'es-tomba' : '', zone ? `zona--${zone.type}` : ''].join(' ').trim() || null,
       'aria-current': tomba ? 'true' : null },
     el('td', { class: 'tabla-pos' }, r.position),
-    el('th', { scope: 'row', class: 'tabla-equipo' },
-      el('span', { class: 'd-none d-sm-inline' }, r.team.name),
-      el('abbr', { class: 'd-sm-none', title: r.team.name }, r.team.shortName ?? r.team.name)),
+    teamHeader(r.team),
     COLS.map(([key, , , always]) => {
       const v = key === 'goalDiff' && r[key] > 0 ? `+${r[key]}` : r[key];
       return el('td', { class: `text-center${always ? '' : ' d-none d-md-table-cell'}${key === 'points' ? ' fw-bold' : ''}` }, v);
     }));
   });
+  return { head, body };
+}
 
+function wrapTable(table, head, body) {
   const legend = (table.zones ?? []).map((z) =>
     el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
 

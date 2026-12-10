@@ -128,6 +128,50 @@
         { "equipo": "ALD", "pj": 32, "g": 3, "e": 10, "p": 19, "gf": 22, "gc": 45 },
         { "equipo": "ERC", "pj": 32, "g": 3, "e": 5, "p": 24, "gf": 15, "gc": 47 }
       ]
+    },
+    {
+      "nombre": "Promedios",
+      "tipo": "promedios",
+      "temporadas": [
+        2024,
+        2025,
+        2026
+      ],
+      "zonas": [
+        { "desde": 30, "hasta": 30, "tipo": "descenso", "texto": "Descenso" }
+      ],
+      "filas": [
+        { "equipo": "BOC", "pj": 105, "puntos": [ 67, 62, 63 ] },
+        { "equipo": "RIV", "pj": 105, "puntos": [ 70, 53, 55 ] },
+        { "equipo": "CEN", "pj": 105, "puntos": [ 47, 66, 62 ] },
+        { "equipo": "ARG", "pj": 105, "puntos": [ 56, 57, 60 ] },
+        { "equipo": "VEL", "pj": 105, "puntos": [ 76, 40, 56 ] },
+        { "equipo": "LAN", "pj": 105, "puntos": [ 59, 50, 50 ] },
+        { "equipo": "RAC", "pj": 105, "puntos": [ 70, 53, 36 ] },
+        { "equipo": "IND", "pj": 105, "puntos": [ 63, 47, 47 ] },
+        { "equipo": "HUR", "pj": 105, "puntos": [ 62, 47, 44 ] },
+        { "equipo": "EST", "pj": 105, "puntos": [ 63, 42, 47 ] },
+        { "equipo": "IRV", "pj": 105, "puntos": [ 46, 43, 57 ] },
+        { "equipo": "BAR", "pj": 105, "puntos": [ 49, 49, 47 ] },
+        { "equipo": "TAL", "pj": 105, "puntos": [ 72, 34, 39 ] },
+        { "equipo": "GLP", "pj": 105, "puntos": [ 48, 38, 57 ] },
+        { "equipo": "DYJ", "pj": 105, "puntos": [ 58, 38, 47 ] },
+        { "equipo": "INS", "pj": 105, "puntos": [ 53, 34, 55 ] },
+        { "equipo": "UNI", "pj": 105, "puntos": [ 60, 39, 42 ] },
+        { "equipo": "SLO", "pj": 105, "puntos": [ 45, 51, 41 ] },
+        { "equipo": "BEL", "pj": 105, "puntos": [ 49, 37, 49 ] },
+        { "equipo": "GMZ", "pj": 32, "puntos": [ 0, 0, 41 ] },
+        { "equipo": "PLA", "pj": 105, "puntos": [ 57, 35, 36 ] },
+        { "equipo": "TIG", "pj": 105, "puntos": [ 39, 49, 39 ] },
+        { "equipo": "RIE", "pj": 105, "puntos": [ 48, 52, 23 ] },
+        { "equipo": "NOB", "pj": 105, "puntos": [ 49, 33, 38 ] },
+        { "equipo": "ATU", "pj": 105, "puntos": [ 50, 34, 32 ] },
+        { "equipo": "CCO", "pj": 105, "puntos": [ 42, 42, 27 ] },
+        { "equipo": "SAR", "pj": 105, "puntos": [ 35, 35, 40 ] },
+        { "equipo": "BAN", "pj": 105, "puntos": [ 41, 35, 33 ] },
+        { "equipo": "ALD", "pj": 64, "puntos": [ 0, 33, 19 ] },
+        { "equipo": "ERC", "pj": 32, "puntos": [ 0, 0, 14 ] }
+      ]
     }
   ],
   "partidos": [],

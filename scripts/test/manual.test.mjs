@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildFromManual, parseDia, parseResultado } from '../providers/manual.mjs';
+import { average, buildFromManual, parseDia, parseResultado } from '../providers/manual.mjs';
 import { validateData } from '../lib/validate.mjs';
 
 const base = () => ({
@@ -178,4 +178,59 @@ test('equipoPropio mal escrito sigue siendo un error', () => {
   const src = base();
   src.equipoPropio = 'GDO';
   assert.match(buildFromManual(src).errors.join('\n'), /"equipoPropio" debe ser un código/);
+});
+
+const promedios = (filas) => ({ nombre: 'Promedios', tipo: 'promedios', temporadas: [2025, 2026],
+  zonas: [{ desde: 2, hasta: 2, tipo: 'descenso', texto: 'Descenso' }], filas });
+
+test('promedio con 3 decimales y redondeo al par en el empate exacto', () => {
+  assert.equal(average(192, 105), 1.829);
+  assert.equal(average(52, 64), 0.812); // 0,8125
+  assert.equal(average(14, 32), 0.438); // 0,4375
+  assert.equal(average(41, 32), 1.281); // 1,28125
+});
+
+test('tabla de promedios: suma, promedio y validación', () => {
+  const src = sinTomba();
+  src.tablas.push(promedios([
+    { equipo: 'RIV', pj: 3, puntos: [4, 3] },
+    { equipo: 'BOC', pj: 3, puntos: [3, 0] },
+  ]));
+  const { data, errors, warnings } = buildFromManual(src);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings, []);
+  const t = data.standings.tables[1];
+  assert.equal(t.type, 'promedios');
+  assert.deepEqual(t.seasons, [2025, 2026]);
+  assert.deepEqual(t.rows.map((r) => [r.points, r.average]), [[7, 2.333], [3, 1]]);
+  assert.deepEqual(validateData(data), []);
+});
+
+test('promedios: errores de carga y advertencia de orden', () => {
+  const src = sinTomba();
+  src.tablas.push(promedios([
+    { equipo: 'RIV', pj: 3, puntos: [1] },
+    { equipo: 'BOC', pj: 0, puntos: [3, 3] },
+  ]));
+  const all = buildFromManual(src).errors.join('\n');
+  assert.match(all, /"puntos" debe tener un número entero por cada temporada/);
+  assert.match(all, /"pj" debe ser un número entero mayor que 0/);
+
+  const ok = sinTomba();
+  ok.tablas.push(promedios([{ equipo: 'BOC', pj: 3, puntos: [0, 0] }, { equipo: 'RIV', pj: 3, puntos: [4, 3] }]));
+  assert.match(buildFromManual(ok).warnings.join('\n'), /mejor promedio que el equipo de arriba/);
+});
+
+test('promedios: la última temporada se controla contra la tabla anual', () => {
+  const src = sinTomba();
+  src.tablas[0].nombre = 'Tabla anual';
+  src.tablas.push(promedios([{ equipo: 'RIV', pj: 3, puntos: [4, 9] }, { equipo: 'BOC', pj: 3, puntos: [3, 0] }]));
+  assert.match(buildFromManual(src).warnings.join('\n'), /River Plate tiene 9 pts en 2026 y 3 en "Tabla anual"/);
+});
+
+test('el archivo de carga 2026 es válido y sin advertencias', () => {
+  const src = JSON.parse(readFileSync(new URL('../../data/manual/temporada-2026.json', import.meta.url), 'utf8'));
+  const { data, errors, warnings } = buildFromManual(src);
+  assert.deepEqual([...errors, ...validateData(data)], []);
+  assert.deepEqual(warnings, []);
 });
