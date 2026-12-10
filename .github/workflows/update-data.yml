@@ -12,6 +12,14 @@ on:
         type: choice
         options: [probe, dry-run, update]
         default: probe
+      temporada:
+        description: 'Solo probe y dry-run: temporada a consultar (por ejemplo 2026). Vacío = la de scripts/config.mjs'
+        required: false
+        default: ''
+      liga:
+        description: 'Solo probe y dry-run: id de liga (128 Liga Profesional, 129 Primera Nacional). Vacío = la de scripts/config.mjs'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -35,10 +43,18 @@ jobs:
 
       - name: Probe
         if: inputs.mode == 'probe'
+        # Permite probar otra temporada o liga sin tocar la configuración; no aplica a update.
+        env:
+          DATA_SEASON: ${{ inputs.temporada }}
+          DATA_LEAGUE_ID: ${{ inputs.liga }}
         run: node scripts/fetch-data.mjs --probe
 
       - name: Dry-run
         if: inputs.mode == 'dry-run'
+        # Permite probar otra temporada o liga sin tocar la configuración; no aplica a update.
+        env:
+          DATA_SEASON: ${{ inputs.temporada }}
+          DATA_LEAGUE_ID: ${{ inputs.liga }}
         run: node scripts/fetch-data.mjs --dry-run
 
       - name: Descargar y validar
