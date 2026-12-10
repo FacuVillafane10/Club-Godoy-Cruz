@@ -461,26 +461,43 @@ footer.footerEscudo .nombres-footer h3.balcarce {
   }
 }
 main .temporada {
-  padding: 1rem 0.75rem 2rem;
+  padding: 2rem 0.75rem 2.5rem;
+  color: #14213d;
+  font-family: "Merriweather Sans", sans-serif;
 }
 main .temporada * {
   font-weight: inherit;
 }
+main .temporada :focus-visible {
+  outline: 3px solid #1b3f8f;
+  outline-offset: 2px;
+}
+main .temporada .temporada-cabecera {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+@media (min-width: 768px) {
+  main .temporada .temporada-cabecera {
+    grid-template-columns: 1fr auto;
+  }
+}
 main .temporada .temporada-titulo {
-  color: #0d6efd;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  text-align: center;
-  letter-spacing: 1px;
-  margin-bottom: 0.5rem;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #1b3f8f;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1;
+  text-align: left;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.75rem;
+  padding: 0;
 }
 main .temporada .datos-meta {
-  text-align: center;
-  margin-bottom: 1.5rem;
+  text-align: left;
 }
 main .temporada .datos-meta p {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
 }
 main .temporada .datos-torneo {
   font-weight: 700;
@@ -488,53 +505,124 @@ main .temporada .datos-torneo {
 }
 main .temporada .datos-aviso {
   display: inline-block;
-  background: #fff3cd;
-  color: #664d03;
-  border: 1px solid #ffe69c;
-  border-radius: 8px;
-  padding: 0.35rem 0.9rem;
+  max-width: 46ch;
+  background: #e4eaf6;
+  color: #14213d;
+  border-left: 4px solid #1b3f8f;
+  padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
 }
+main .temporada .datos-aviso i {
+  color: #1b3f8f;
+}
 main .temporada .datos-actualizado {
-  color: #6c757d;
+  color: #5b6577;
   font-size: 0.85rem;
 }
+main .temporada .lider {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid #1b3f8f;
+  background: #fff;
+  max-width: 30rem;
+}
+main .temporada .lider[hidden] {
+  display: none;
+}
+main .temporada .lider-bastones {
+  background: repeating-linear-gradient(90deg, #1b3f8f 0 12px, #fff 12px 24px);
+  display: grid;
+  place-items: center;
+  min-width: 8.5rem;
+  padding: 0.5rem 1rem;
+}
+main .temporada .lider-numero {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 7px #1b3f8f;
+  paint-order: stroke fill;
+  font-variant-numeric: tabular-nums;
+}
+main .temporada .lider-texto {
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+main .temporada .lider-texto p {
+  margin: 0;
+}
+main .temporada .lider-etiqueta {
+  color: #5b6577;
+  font-size: 0.85rem;
+}
+main .temporada .lider-nombre {
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin-top: 0.15rem !important;
+}
+main .temporada .lider-nombre .escudo {
+  vertical-align: -3px;
+}
+main .temporada .lider-equipo {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #5b6577;
+}
+main .temporada .lider-goles {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #1b3f8f;
+  font-size: 1.05rem;
+  margin-top: 0.35rem !important;
+}
 main .temporada .datos-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-  padding: 1.25rem;
+  position: relative;
+  background: #fff;
+  padding: 1.1rem 1.1rem 1.25rem 1.6rem;
   margin-bottom: 1.5rem;
-  border-top: 4px solid #0d6efd;
+  border: 1px solid #d8dde6;
+}
+main .temporada .datos-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 8px;
+  background: repeating-linear-gradient(90deg, #1b3f8f 0 4px, #fff 4px 8px);
+  border-right: 1px solid #1b3f8f;
 }
 main .temporada .datos-card:last-child {
   margin-bottom: 0;
 }
 main .temporada .datos-card--tomba {
-  background: linear-gradient(180deg, rgba(13, 110, 253, 0.12) 0%, white 60%);
+  background: #e4eaf6;
 }
 main .temporada .datos-card-titulo,
 main .temporada .datos-subtitulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
   padding: 0;
   margin-bottom: 1rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0d6efd;
+  font-size: 1.35rem;
+  color: #1b3f8f;
   text-align: left;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: none;
+  letter-spacing: 0.01em;
 }
 main .temporada .datos-subtitulo {
+  font-family: "Merriweather Sans", sans-serif;
+  font-weight: 700;
   font-size: 1rem;
-  color: #333;
-  text-transform: none;
+  color: #14213d;
 }
 main .temporada .datos-mensaje {
-  color: #6c757d;
+  color: #5b6577;
   margin: 0;
 }
 main .temporada .datos-mensaje--error {
-  color: #dc3545;
+  color: #c8102e;
 }
 main .temporada .partidos {
   list-style: none;
@@ -544,23 +632,22 @@ main .temporada .partidos {
 main .temporada .partido {
   border-left: 4px solid transparent;
   padding: 0.6rem 0.75rem;
-  border-radius: 6px;
-  background: #f8f9fa;
+  background: #eef1f5;
 }
 main .temporada .partido + .partido {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 main .temporada .partido--g {
-  border-left-color: #198754;
+  border-left-color: #2e8b57;
 }
 main .temporada .partido--e {
-  border-left-color: #6c757d;
+  border-left-color: #8a94a6;
 }
 main .temporada .partido--p {
-  border-left-color: #dc3545;
+  border-left-color: #c8102e;
 }
 main .temporada .partidos--proximo .partido {
-  background: rgba(13, 110, 253, 0.12);
+  background: #e4eaf6;
   padding: 1rem;
 }
 main .temporada .partidos--proximo .partido .partido-fila {
@@ -571,7 +658,7 @@ main .temporada .partido-info {
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
   font-size: 0.8rem;
-  color: #6c757d;
+  color: #5b6577;
   margin-bottom: 0.25rem;
 }
 main .temporada .partido-fila {
@@ -585,7 +672,7 @@ main .temporada .escudo {
   height: 20px;
   object-fit: contain;
   vertical-align: middle;
-  margin-right: 0.4rem;
+  margin-right: 0.45rem;
   flex-shrink: 0;
 }
 main .temporada small .escudo {
@@ -600,27 +687,43 @@ main .temporada .partido-equipo--visitante {
 }
 main .temporada .partido-equipo.es-tomba {
   font-weight: 800;
-  color: #0d6efd;
+  color: #1b3f8f;
 }
 main .temporada .partido-equipo abbr {
   text-decoration: none;
 }
 main .temporada .partido-marcador {
-  font-weight: 800;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.15em;
   font-variant-numeric: tabular-nums;
-  background: white;
-  border-radius: 6px;
-  padding: 0.1rem 0.6rem;
+  background: #fff;
+  color: #1b3f8f;
+  border: 1px solid #1b3f8f;
+  padding: 0.05rem 0.6rem;
   min-width: 3.5rem;
   text-align: center;
 }
 main .temporada .partido-marcador--vs {
-  color: #6c757d;
-  font-weight: 600;
+  color: #5b6577;
+  border-color: #c5ccd8;
 }
 main .temporada .table {
+  --bs-table-color: #14213d;
+  --bs-table-hover-bg: #e4eaf6;
   font-size: 0.92rem;
   font-variant-numeric: tabular-nums;
+}
+main .temporada .table > :not(caption) > * > * {
+  border-bottom-color: #e3e7ee;
+}
+main .temporada .table thead th {
+  color: #5b6577;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-bottom: 2px solid #1b3f8f;
+}
+main .temporada .table tbody tr:nth-child(even) > * {
+  --bs-table-bg-type: #eef1f5;
 }
 main .temporada .table abbr[title] {
   text-decoration: none;
@@ -631,54 +734,71 @@ main .temporada .table th[scope=row] {
 }
 main .temporada .tabla-pos {
   width: 2.5rem;
-  color: #6c757d;
+  color: #5b6577;
 }
 main .temporada .table tr.es-tomba > * {
-  --bs-table-bg-state: rgba(13, 110, 253, 0.18);
+  --bs-table-bg-type: #1b3f8f;
+  --bs-table-bg-state: #1b3f8f;
+  --bs-table-color-type: #fff;
+  --bs-table-color-state: #fff;
+  color: #fff;
   font-weight: 700;
-  color: #0d6efd;
 }
-main .temporada tr.es-tomba > :first-child {
-  box-shadow: inset 4px 0 0 #0d6efd;
+main .temporada .table tr.es-tomba .tabla-pos,
+main .temporada .table tr.es-tomba .text-body-secondary {
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 main .temporada tr.zona--clasifica .tabla-pos {
-  border-left: 3px solid #198754;
+  border-left: 4px solid #2e8b57;
 }
 main .temporada tr.zona--descenso .tabla-pos {
-  border-left: 3px solid #dc3545;
+  border-left: 4px solid #c8102e;
 }
 main .temporada tr.zona--otro .tabla-pos {
-  border-left: 3px solid #fd7e14;
+  border-left: 4px solid #c76a00;
 }
 main .temporada .tabla-leyenda {
   list-style: none;
   padding: 0;
   margin: 0;
   font-size: 0.8rem;
-  color: #6c757d;
+  color: #5b6577;
 }
 main .temporada .tabla-leyenda li {
-  border-left: 3px solid transparent;
+  border-left: 4px solid transparent;
   padding-left: 0.5rem;
 }
 main .temporada .tabla-leyenda li + li {
   margin-top: 0.2rem;
 }
 main .temporada .tabla-leyenda li.zona--clasifica {
-  border-left-color: #198754;
+  border-left-color: #2e8b57;
 }
 main .temporada .tabla-leyenda li.zona--descenso {
-  border-left-color: #dc3545;
+  border-left-color: #c8102e;
 }
 main .temporada .tabla-leyenda li.zona--otro {
-  border-left-color: #fd7e14;
+  border-left-color: #c76a00;
+}
+main .temporada .nav-pills {
+  gap: 0.35rem;
 }
 main .temporada .nav-pills .nav-link {
-  padding: 0.25rem 0.9rem;
+  border-radius: 0;
+  border: 1px solid #c5ccd8;
+  color: #14213d;
+  padding: 0.3rem 0.9rem;
   font-size: 0.9rem;
+  background: #fff;
+}
+main .temporada .nav-pills .nav-link:hover {
+  border-color: #1b3f8f;
+  color: #1b3f8f;
 }
 main .temporada .nav-pills .nav-link.active {
-  background-color: #0d6efd;
+  background-color: #1b3f8f;
+  border-color: #1b3f8f;
+  color: #fff;
 }
 
 html {

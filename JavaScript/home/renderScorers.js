@@ -44,3 +44,22 @@ export function renderScorers(leagueContainer, teamContainer, scorers) {
     ? scorersTable(scorers.team, 'Goleadores de Godoy Cruz', false)
     : message('Godoy Cruz todavía no convirtió goles en el torneo.'));
 }
+
+// Goleador del torneo (o los empatados en el primer puesto): el bloque destacado
+// de la cabecera, con el número de goles sobre los bastones azul y blanco.
+export function renderLeader(container, scorers) {
+  container.replaceChildren();
+  const leaders = (scorers?.league ?? []).filter((s) => s.rank === 1);
+  container.hidden = !leaders.length;
+  if (!leaders.length) return;
+
+  const goals = leaders[0].goals;
+  container.append(
+    el('div', { class: 'lider-bastones', 'aria-hidden': 'true' },
+      el('span', { class: 'lider-numero' }, goals)),
+    el('div', { class: 'lider-texto' },
+      el('p', { class: 'lider-etiqueta' }, leaders.length > 1 ? 'Goleadores del torneo' : 'Goleador del torneo'),
+      leaders.map((s) => el('p', { class: `lider-nombre${isTomba(s.team) ? ' es-tomba' : ''}` },
+        escudo(s.team), s.player.name, el('span', { class: 'lider-equipo' }, s.team.name))),
+      el('p', { class: 'lider-goles' }, `${goals} ${goals === 1 ? 'gol' : 'goles'}`)));
+}
