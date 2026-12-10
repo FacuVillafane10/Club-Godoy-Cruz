@@ -724,23 +724,54 @@ main .temporada .nav-pills .nav-link.active {
   color: #fff;
 }
 
-.estadio-foto {
-  margin: 0 0 2.5rem;
+.estadio-portada {
+  margin: 0 0 3rem;
+  border-bottom: 8px solid #0a4d9e;
 }
-.estadio-foto img {
+.estadio-portada img {
   display: block;
   width: 100%;
-  height: auto;
-  border-bottom: 6px solid #0a4d9e;
+  height: clamp(240px, 52vw, 640px);
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.estadio-vuelta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid #d5dce7;
+}
+.estadio-vuelta p {
+  margin: 0;
+  font-size: 1.1rem;
+  max-width: 46ch;
+}
+
+.estadio-vuelta-numero {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: clamp(4.5rem, 12vw, 7.5rem) !important;
+  line-height: 0.9;
+  color: #0a4d9e;
+  flex-shrink: 0;
+}
+
+.estadio-vuelta-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #12223b;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0 0 0.35rem;
 }
 
 .estadio-grilla {
   display: grid;
-  gap: 2.5rem;
+  gap: 2.5rem 4rem;
 }
 @media (min-width: 992px) {
   .estadio-grilla {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 3fr 2fr;
   }
 }
 
@@ -748,14 +779,89 @@ main .temporada .nav-pills .nav-link.active {
   font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
   color: #0a4d9e;
   font-size: 1.6rem;
-  margin: 0 0 0.75rem;
-}
-.texto p + .estadio-subtitulo {
-  margin-top: 1.5rem;
+  margin: 0 0 1.25rem;
 }
 
-.estadio-video {
-  margin-bottom: 1.25rem;
+.cronologia {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 3px solid #0a4d9e;
+}
+.cronologia li {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+.cronologia li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 9px);
+  top: 0.55rem;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border: 3px solid #0a4d9e;
+  border-radius: 50%;
+}
+.cronologia li:last-child {
+  padding-bottom: 0;
+}
+.cronologia li:last-child::before {
+  background: #0a4d9e;
+}
+.cronologia p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.cronologia-anio {
+  display: block;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: #0a4d9e;
+}
+
+.ficha {
+  margin: 0;
+  border-top: 2px solid #0a4d9e;
+}
+.ficha > div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+.ficha dt {
+  font-weight: 400;
+  color: #56627a;
+  font-size: 0.9rem;
+  padding-top: 0.1rem;
+}
+.ficha dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.estadio-videos {
+  margin-top: 3.5rem;
+}
+
+.estadio-videos-grilla {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .estadio-videos-grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.estadio-videos-grilla figure {
+  margin: 0;
+}
+.estadio-videos-grilla .ratio {
+  border-bottom: 4px solid #0a4d9e;
 }
 
 .enlaces {
