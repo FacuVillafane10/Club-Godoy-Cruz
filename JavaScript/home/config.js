@@ -9,5 +9,5 @@ export const CONFIG = {
   timeZone: 'America/Argentina/Mendoza',
   locale: 'es-AR',
   lastResults: 3,
-  scorersLimit: 10,
+  scorersLimit: 25,
 };

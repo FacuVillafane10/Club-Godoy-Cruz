@@ -15,14 +15,14 @@
         "logo": "fotos/escudos/VEL.png"
       },
       "goals": 12,
-      "penalties": 0,
+      "penalties": 1,
       "played": null
     },
     {
       "rank": 2,
       "player": {
         "id": "agustin-modica",
-        "name": "Agustin Modica",
+        "name": "Agustín Módica",
         "photo": null
       },
       "team": {
@@ -32,14 +32,14 @@
         "logo": "fotos/escudos/GMZ.png"
       },
       "goals": 10,
-      "penalties": 0,
+      "penalties": 2,
       "played": null
     },
     {
       "rank": 3,
       "player": {
         "id": "angel-correa",
-        "name": "Angel Correa",
+        "name": "Ángel Correa",
         "photo": null
       },
       "team": {
@@ -49,7 +49,7 @@
         "logo": "fotos/escudos/RIV.png"
       },
       "goals": 9,
-      "penalties": 0,
+      "penalties": 1,
       "played": null
     },
     {
@@ -66,7 +66,7 @@
         "logo": "fotos/escudos/UNI.png"
       },
       "goals": 9,
-      "penalties": 0,
+      "penalties": 2,
       "played": null
     },
     {
@@ -83,14 +83,14 @@
         "logo": "fotos/escudos/SAR.png"
       },
       "goals": 8,
-      "penalties": 0,
+      "penalties": 2,
       "played": null
     },
     {
       "rank": 6,
       "player": {
         "id": "andres-vombergar",
-        "name": "Andres Vombergar",
+        "name": "Andrés Vombergar",
         "photo": null
       },
       "team": {
@@ -101,6 +101,261 @@
       },
       "goals": 7,
       "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 6,
+      "player": {
+        "id": "jordy-caicedo",
+        "name": "Jordy Caicedo",
+        "photo": null
+      },
+      "team": {
+        "id": "huracan",
+        "name": "Huracán",
+        "shortName": "HUR",
+        "logo": "fotos/escudos/HUR.png"
+      },
+      "goals": 7,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 6,
+      "player": {
+        "id": "alex-arce",
+        "name": "Alex Arce",
+        "photo": null
+      },
+      "team": {
+        "id": "independiente-rivadavia",
+        "name": "Independiente Rivadavia",
+        "shortName": "IRV",
+        "logo": "fotos/escudos/IRV.png"
+      },
+      "goals": 7,
+      "penalties": 2,
+      "played": null
+    },
+    {
+      "rank": 6,
+      "player": {
+        "id": "angel-di-maria",
+        "name": "Ángel Di María",
+        "photo": null
+      },
+      "team": {
+        "id": "rosario-central",
+        "name": "Rosario Central",
+        "shortName": "CEN",
+        "logo": "fotos/escudos/CEN.png"
+      },
+      "goals": 7,
+      "penalties": 4,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "gaston-avila",
+        "name": "Gastón Ávila",
+        "photo": null
+      },
+      "team": {
+        "id": "rosario-central",
+        "name": "Rosario Central",
+        "shortName": "CEN",
+        "logo": "fotos/escudos/CEN.png"
+      },
+      "goals": 6,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "jose-ignacio-florentin",
+        "name": "José Ignacio Florentín",
+        "photo": null
+      },
+      "team": {
+        "id": "independiente-rivadavia",
+        "name": "Independiente Rivadavia",
+        "shortName": "IRV",
+        "logo": "fotos/escudos/IRV.png"
+      },
+      "goals": 6,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "miguel-merentiel",
+        "name": "Miguel Merentiel",
+        "photo": null
+      },
+      "team": {
+        "id": "boca-juniors",
+        "name": "Boca Juniors",
+        "shortName": "BOC",
+        "logo": "fotos/escudos/BOC.png"
+      },
+      "goals": 6,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "agustin-auzmendi",
+        "name": "Agustín Auzmendi",
+        "photo": null
+      },
+      "team": {
+        "id": "gimnasia-y-esgrima-lp",
+        "name": "Gimnasia y Esgrima (LP)",
+        "shortName": "GLP",
+        "logo": "fotos/escudos/GLP.png"
+      },
+      "goals": 6,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "maximiliano-meza",
+        "name": "Maximiliano Meza",
+        "photo": null
+      },
+      "team": {
+        "id": "independiente",
+        "name": "Independiente",
+        "shortName": "IND",
+        "logo": "fotos/escudos/IND.png"
+      },
+      "goals": 6,
+      "penalties": 3,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "gaston-veron",
+        "name": "Gastón Verón",
+        "photo": null
+      },
+      "team": {
+        "id": "argentinos-juniors",
+        "name": "Argentinos Juniors",
+        "shortName": "ARG",
+        "logo": "fotos/escudos/ARG.png"
+      },
+      "goals": 5,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "leandro-fernandez",
+        "name": "Leandro Fernández",
+        "photo": null
+      },
+      "team": {
+        "id": "defensa-y-justicia",
+        "name": "Defensa y Justicia",
+        "shortName": "DYJ",
+        "logo": "fotos/escudos/DYJ.png"
+      },
+      "goals": 5,
+      "penalties": 0,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "lucas-passerini",
+        "name": "Lucas Passerini",
+        "photo": null
+      },
+      "team": {
+        "id": "belgrano",
+        "name": "Belgrano",
+        "shortName": "BEL",
+        "logo": "fotos/escudos/BEL.png"
+      },
+      "goals": 5,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "matias-coccaro",
+        "name": "Matías Cóccaro",
+        "photo": null
+      },
+      "team": {
+        "id": "newell-s-old-boys",
+        "name": "Newell's Old Boys",
+        "shortName": "NOB",
+        "logo": "fotos/escudos/NOB.png"
+      },
+      "goals": 5,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "michael-santos",
+        "name": "Michael Santos",
+        "photo": null
+      },
+      "team": {
+        "id": "central-cordoba",
+        "name": "Central Córdoba",
+        "shortName": "CCO",
+        "logo": "fotos/escudos/CCO.png"
+      },
+      "goals": 5,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "bruno-sepulveda",
+        "name": "Bruno Sepúlveda",
+        "photo": null
+      },
+      "team": {
+        "id": "platense",
+        "name": "Platense",
+        "shortName": "PLA",
+        "logo": "fotos/escudos/PLA.png"
+      },
+      "goals": 5,
+      "penalties": 2,
+      "played": null
+    },
+    {
+      "rank": 15,
+      "player": {
+        "id": "thiago-almada",
+        "name": "Thiago Almada",
+        "photo": null
+      },
+      "team": {
+        "id": "river-plate",
+        "name": "River Plate",
+        "shortName": "RIV",
+        "logo": "fotos/escudos/RIV.png"
+      },
+      "goals": 5,
+      "penalties": 2,
       "played": null
     }
   ],
