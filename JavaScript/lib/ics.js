@@ -71,7 +71,7 @@ export function calendario(matches, { nombre = 'Godoy Cruz', competencia = '' } 
   const lineas = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    `PRODID:-//Hinchas de Godoy Cruz//Partidos//ES`,
+    `PRODID:-//Un hincha de Godoy Cruz//Partidos//ES`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapar(nombre)}`,

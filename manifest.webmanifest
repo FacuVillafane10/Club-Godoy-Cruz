@@ -1,7 +1,7 @@
 {
-  "name": "Godoy Cruz · Sitio de hinchas",
+  "name": "Godoy Cruz · Sitio de un hincha",
   "short_name": "Tomba",
-  "description": "Partidos, tabla, goleadores e historia de Godoy Cruz. Sitio no oficial hecho por hinchas.",
+  "description": "Partidos, tabla, goleadores e historia de Godoy Cruz. Sitio no oficial hecho por un hincha.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
