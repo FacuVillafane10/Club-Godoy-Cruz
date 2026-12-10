@@ -1,0 +1,41 @@
+name: Generar datos de la temporada
+
+# Al editar data/manual/ en main (por ejemplo desde la web de GitHub),
+# regenera data/*.json y los publica con un commit automático.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/manual/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Si la carga tiene errores, el job falla con el detalle y data/ no cambia.
+      - name: Generar data/
+        run: npm run data:build
+      - name: Publicar cambios
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Sin cambios en data/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generar datos de la temporada"
+          git push

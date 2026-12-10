@@ -8,26 +8,17 @@
 // Requiere la variable API_FOOTBALL_KEY. Nunca escribe datos que no pasen la validación:
 // si algo falla, data/ queda como estaba.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
-import { FILES, validateData } from './lib/validate.mjs';
+import { validateData } from './lib/validate.mjs';
+import { readData, sameData, seasonStatus, writeData } from './lib/output.mjs';
 
 const args = new Set(process.argv.slice(2));
 const OUT_DIR = 'data';
 
 const dayIn = (iso, timeZone) =>
   new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
-
-export function seasonStatus(matches) {
-  if (matches.some((m) => m.status === 'en-juego')) return 'en-curso';
-  const played = matches.filter((m) => m.status === 'finalizado').length;
-  if (played === 0) return 'pretemporada';
-  const pending = matches.filter((m) => m.status === 'programado' || m.status === 'postergado').length;
-  return pending === 0 ? 'finalizado' : 'en-curso';
-}
 
 function buildMeta(result, config) {
   const { matches } = result.fixtures;
@@ -45,20 +36,6 @@ function buildMeta(result, config) {
     source: config.provider,
     updatedAt: new Date().toISOString(),
   };
-}
-
-function readCurrent() {
-  const out = {};
-  for (const name of FILES) {
-    try { out[name] = JSON.parse(readFileSync(join(OUT_DIR, `${name}.json`), 'utf8')); } catch { out[name] = null; }
-  }
-  return out;
-}
-
-// Compara ignorando updatedAt, para no generar un commit en cada corrida sin novedades.
-function sameData(a, b) {
-  const strip = (d) => ({ ...d, meta: d.meta ? { ...d.meta, updatedAt: null } : null });
-  return JSON.stringify(strip(a)) === JSON.stringify(strip(b));
 }
 
 function summary(data) {
@@ -116,12 +93,11 @@ async function main() {
       console.log('\n--dry-run: no se escribe data/.');
       return;
     }
-    if (sameData(data, readCurrent())) {
+    if (sameData(data, readData(OUT_DIR))) {
       console.log('\nSin cambios respecto de data/.');
       return;
     }
-    mkdirSync(OUT_DIR, { recursive: true });
-    for (const name of FILES) writeFileSync(join(OUT_DIR, `${name}.json`), JSON.stringify(data[name], null, 2) + '\n');
+    writeData(OUT_DIR, data);
     console.log('\n✓ data/ actualizado.');
   } catch (e) {
     console.error(`\n✗ ${e.message}`);
@@ -132,5 +108,5 @@ async function main() {
   }
 }
 
-// Solo corre al ejecutarlo directamente (los tests importan seasonStatus).
+// Solo corre al ejecutarlo directamente, no al importarlo.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

@@ -41,39 +41,49 @@ npm run sass:watch   # compila sass/estilos.scss en css/estilos.css
 
 ## Datos de la temporada
 
-Los datos viven en `data/` con un formato propio, independiente de la fuente:
+Los datos se cargan **a mano** en un solo archivo: `data/manual/temporada-2027.json`. A partir de él se generan los JSON que lee la página (`data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json`). Esos cuatro no se editan a mano.
 
-| Archivo | Contenido |
-|---|---|
-| `meta.json` | Temporada, torneo, estado (`ejemplo`, `pretemporada`, `en-curso`, `finalizado`) y fecha de actualización |
-| `standings.json` | Una o más tablas (zona, anual, promedios). Con más de una, se muestran pestañas |
-| `fixtures.json` | Partidos de Godoy Cruz: programados y finalizados |
-| `scorers.json` | `league`: goleadores del torneo; `team`: goleadores del plantel |
+### Cómo actualizar después de cada fecha
 
-Godoy Cruz se identifica por `team.id` (configurado en `JavaScript/home/config.js`), no por nombre.
+**Desde la web de GitHub (también desde el celular):**
 
-Antes de publicar cambios en los datos:
+1. Abrir `data/manual/temporada-2027.json` en GitHub y tocar el lápiz (*Edit*).
+2. Hacer los cambios (ver abajo) y confirmar con *Commit changes* directo en `main`.
+3. El workflow *Generar datos de la temporada* valida la carga y publica los datos en uno o dos minutos. Si hay un error, el workflow falla (aparece una cruz roja en el commit), el detalle está en *Actions* y el sitio sigue mostrando los datos anteriores.
+
+**Desde la computadora:**
 
 ```bash
-npm run validate:data
+npm run data:build     # valida y genera data/
 ```
 
-### Actualización automática (API-Football)
+### Qué cargar
 
-El workflow `.github/workflows/update-data.yml` descarga los datos de [API-Football](https://www.api-football.com/) cada 3 horas, los valida y, solo si cambiaron, hace commit en `data/`. Si la API falla o los datos no pasan la validación, `data/` queda como estaba.
+| Sección | Qué es | Ejemplo |
+|---|---|---|
+| `equipos` | Código de 3 letras → nombre. Los códigos se usan en el resto del archivo | `"GOD": "Godoy Cruz"` |
+| `tablas` | Una o más tablas (zona, anual, promedios), **en el orden oficial**. Los puntos se calculan (3 por ganado, 1 por empate); para una quita de puntos agregar `"pts"` | `{ "equipo": "GOD", "pj": 8, "g": 4, "e": 3, "p": 1, "gf": 12, "gc": 6 }` |
+| `tablas[].zonas` | Franjas de colores: `clasifica`, `descenso` u `otro` | `{ "desde": 1, "hasta": 8, "tipo": "clasifica", "texto": "Clasifica a octavos" }` |
+| `partidos` | Solo los de Godoy Cruz. `dia` en hora argentina; `resultado` en `null` hasta que se juegue. Para casos especiales, `"estado"`: `postergado`, `suspendido` o `en-juego` | `{ "fecha": "Fecha 9", "dia": "2027-03-21 22:00", "local": "GOD", "visitante": "RAC", "resultado": "2-1", "estadio": "Malvinas Argentinas" }` |
+| `goleadores` | Goleadores del torneo; los de Godoy Cruz se destacan solos | `{ "jugador": "Agustín Auzmendi", "equipo": "GOD", "goles": 5, "penales": 1, "pj": 8 }` |
+| `goleadoresTomba` | Goleadores del plantel | `{ "jugador": "Santino Andino", "goles": 3, "pj": 8 }` |
+| `ejemplo` / `aviso` | Muestran el cartel de datos de ejemplo. **Borrar las dos líneas al cargar datos reales** | |
 
-**Configuración (una sola vez):** en GitHub, *Settings → Secrets and variables → Actions → New repository secret*, con el nombre `API_FOOTBALL_KEY` y la key de la cuenta de api-sports.io como valor.
+El orden de los goleadores no importa: se ordenan por goles y los empatados comparten puesto.
 
-Liga, temporada e id del equipo se configuran en `scripts/config.mjs`. Para ver qué ligas y temporadas cubre el plan, y cuál es el id de Godoy Cruz, correr el workflow a mano con el modo `probe` (*Actions → Actualizar datos de la temporada → Run workflow*).
+### Controles automáticos
 
-Mientras la temporada configurada no tenga fixture publicado, el workflow no toca `data/`: se siguen viendo los datos actuales.
+- **Errores** (no se publica nada): un código de equipo que no está en `equipos`, un resultado o un día mal escritos, una fecha repetida, un partido que no es de Godoy Cruz, números que no cierran (G+E+P distinto de PJ).
+- **Advertencias** (se publica igual): la fila de Godoy Cruz no coincide con sus partidos cargados, o un equipo tiene más puntos que el de arriba.
+- Errores comunes de JSON: una coma de más después del último elemento de una lista, o una coma de menos entre dos elementos.
 
-Localmente (con la key en la variable de entorno):
+### API-Football (inactivo)
+
+`scripts/fetch-data.mjs` puede descargar los mismos datos desde [API-Football](https://www.api-football.com/), pero el plan gratuito solo permite las temporadas 2022 a 2024. Con un plan pago alcanza con cargar el secret `API_FOOTBALL_KEY` y volver a activar el `schedule` en `.github/workflows/update-data.yml`. El workflow se puede correr a mano en modo `probe` para ver qué cubre la cuenta.
 
 ```bash
-API_FOOTBALL_KEY=... npm run data:probe          # plan, cuota, ligas, id del equipo
-API_FOOTBALL_KEY=... node scripts/fetch-data.mjs --dry-run
-npm test                                          # tests del adaptador, sin red ni key
+npm test               # tests de la carga manual y del adaptador de la API (sin red)
+npm run validate:data  # valida data/
 ```
 
 ### Estructura del código
@@ -86,10 +96,11 @@ JavaScript/home/
   render*.js         un módulo por bloque de la sección
   index.js           punto de entrada
 scripts/
-  config.mjs                liga, temporada, id y abreviatura del equipo
-  fetch-data.mjs            descarga → normaliza → valida → escribe data/
-  providers/apiFootball.mjs único archivo que conoce el formato del proveedor
-  lib/validate.mjs          validación del formato y coherencia de los datos
-  test/                     tests con respuestas simuladas de la API
-sass/partials/_datos.scss   estilos de la sección
+  config.mjs                archivo de carga manual y configuración de la API
+  build-data.mjs            carga manual → valida → escribe data/
+  fetch-data.mjs            API-Football → valida → escribe data/ (inactivo)
+  providers/manual.mjs      convierte el formato de carga al de data/
+  providers/apiFootball.mjs único archivo que conoce el formato de la API
+  lib/                      validación y escritura compartidas
+  test/                     tests (sin red ni API key)
 ```

@@ -2,6 +2,8 @@
 // Solo este archivo conoce la forma de las respuestas del proveedor: todo lo
 // que sale de acá ya está en el formato propio de data/.
 
+import { withRanks } from '../lib/output.mjs';
+
 const BASE_URL = 'https://v3.football.api-sports.io';
 
 // ---------------------------------------------------------------------------
@@ -167,15 +169,6 @@ export function normalizeFixtures(body, mapTeam, teamId) {
     };
   }).sort((a, b) => new Date(a.date) - new Date(b.date));
   return { schemaVersion: 1, teamId: String(teamId), matches };
-}
-
-// Ranking "de competición": quienes empatan en goles comparten el puesto (1, 2, 2, 4).
-export function withRanks(list) {
-  let rank = 0;
-  return list.map((s, i) => {
-    if (i === 0 || list[i - 1].goals !== s.goals) rank = i + 1;
-    return { rank, ...s };
-  });
 }
 
 function scorerFrom(item, leagueId, mapTeam) {

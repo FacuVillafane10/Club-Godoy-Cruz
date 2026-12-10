@@ -11,6 +11,7 @@
     "validate:data": "node scripts/validate-data.mjs",
     "test": "node --test scripts/test/*.test.mjs",
     "data:fetch": "node scripts/fetch-data.mjs",
-    "data:probe": "node scripts/fetch-data.mjs --probe"
+    "data:probe": "node scripts/fetch-data.mjs --probe",
+    "data:build": "node scripts/build-data.mjs"
   }
 }

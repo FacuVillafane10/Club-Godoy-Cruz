@@ -1,21 +1,17 @@
-name: Actualizar datos de la temporada
+name: Datos desde API-Football (manual)
 
+# Inactivo: el plan gratuito de API-Football no cubre la temporada en curso
+# (solo 2022-2024). Los datos se cargan a mano en data/manual/ (ver README).
+# Para volver a la API con un plan pago: restaurar el `schedule` y fijar
+# la temporada en scripts/config.mjs.
 on:
-  # Cada 3 horas (UTC). Unas 6 llamadas por corrida → ~48 de las 100 diarias del plan gratuito.
-  schedule:
-    - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:
         description: 'update: descarga y publica · dry-run: descarga sin publicar · probe: muestra plan, ligas e id del equipo'
         type: choice
-        options: [update, dry-run, probe]
-        default: update
-  # En los PR que tocan la descarga: prueba real contra la API, sin escribir nada.
-  pull_request:
-    paths:
-      - 'scripts/**'
-      - '.github/workflows/update-data.yml'
+        options: [probe, dry-run, update]
+        default: probe
 
 permissions:
   contents: write
@@ -28,43 +24,7 @@ env:
   API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
 
 jobs:
-  pr-check:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - name: Verificar que exista el secret
-        id: key
-        run: |
-          if [ -z "$API_FOOTBALL_KEY" ]; then
-            echo "::warning::No está configurado el secret API_FOOTBALL_KEY: se saltea la prueba contra la API."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Probe (plan, cuota, ligas, id de Godoy Cruz)
-        if: steps.key.outputs.ok == 'true'
-        run: node scripts/fetch-data.mjs --probe
-      # Temporada ya jugada, para probar el mapeo con datos reales: Primera Nacional 2026.
-      - name: Dry-run con Primera Nacional 2026
-        if: steps.key.outputs.ok == 'true'
-        continue-on-error: true
-        env:
-          DATA_LEAGUE_ID: '129'
-          DATA_SEASON: '2026'
-        run: node scripts/fetch-data.mjs --dry-run
-      - name: Dry-run con la configuración actual
-        if: steps.key.outputs.ok == 'true'
-        run: node scripts/fetch-data.mjs --dry-run
-
   update:
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -82,12 +42,12 @@ jobs:
         run: node scripts/fetch-data.mjs --dry-run
 
       - name: Descargar y validar
-        if: github.event_name == 'schedule' || inputs.mode == 'update'
+        if: inputs.mode == 'update'
         run: node scripts/fetch-data.mjs
 
       # Solo hay commit si los datos cambiaron (fetch-data no reescribe si es todo igual).
       - name: Publicar cambios
-        if: github.event_name == 'schedule' || inputs.mode == 'update'
+        if: inputs.mode == 'update'
         run: |
           git add data
           if git diff --cached --quiet; then
@@ -96,5 +56,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Actualizar datos de la temporada"
+          git commit -m "Actualizar datos desde API-Football"
           git push

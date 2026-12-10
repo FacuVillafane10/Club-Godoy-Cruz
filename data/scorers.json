@@ -4,7 +4,7 @@
     {
       "rank": 1,
       "player": {
-        "id": "ej-r1",
+        "id": "goleador-de-ejemplo-1",
         "name": "Goleador de ejemplo 1",
         "photo": null
       },
@@ -21,7 +21,7 @@
     {
       "rank": 2,
       "player": {
-        "id": "gc-auzmendi",
+        "id": "agustin-auzmendi",
         "name": "Agustín Auzmendi",
         "photo": null
       },
@@ -36,9 +36,9 @@
       "played": 8
     },
     {
-      "rank": 3,
+      "rank": 2,
       "player": {
-        "id": "ej-ra1",
+        "id": "goleador-de-ejemplo-2",
         "name": "Goleador de ejemplo 2",
         "photo": null
       },
@@ -55,7 +55,7 @@
     {
       "rank": 4,
       "player": {
-        "id": "ej-b1",
+        "id": "goleador-de-ejemplo-3",
         "name": "Goleador de ejemplo 3",
         "photo": null
       },
@@ -70,9 +70,9 @@
       "played": 7
     },
     {
-      "rank": 5,
+      "rank": 4,
       "player": {
-        "id": "ej-v1",
+        "id": "goleador-de-ejemplo-4",
         "name": "Goleador de ejemplo 4",
         "photo": null
       },
@@ -89,7 +89,7 @@
     {
       "rank": 6,
       "player": {
-        "id": "gc-andino",
+        "id": "santino-andino",
         "name": "Santino Andino",
         "photo": null
       },
@@ -104,9 +104,9 @@
       "played": 8
     },
     {
-      "rank": 7,
+      "rank": 6,
       "player": {
-        "id": "ej-e1",
+        "id": "goleador-de-ejemplo-5",
         "name": "Goleador de ejemplo 5",
         "photo": null
       },
@@ -121,9 +121,9 @@
       "played": 8
     },
     {
-      "rank": 8,
+      "rank": 6,
       "player": {
-        "id": "ej-t1",
+        "id": "goleador-de-ejemplo-6",
         "name": "Goleador de ejemplo 6",
         "photo": null
       },
@@ -138,9 +138,9 @@
       "played": 7
     },
     {
-      "rank": 9,
+      "rank": 6,
       "player": {
-        "id": "ej-l1",
+        "id": "goleador-de-ejemplo-7",
         "name": "Goleador de ejemplo 7",
         "photo": null
       },
@@ -155,9 +155,9 @@
       "played": 8
     },
     {
-      "rank": 10,
+      "rank": 6,
       "player": {
-        "id": "ej-c1",
+        "id": "goleador-de-ejemplo-8",
         "name": "Goleador de ejemplo 8",
         "photo": null
       },
@@ -176,7 +176,7 @@
     {
       "rank": 1,
       "player": {
-        "id": "gc-auzmendi",
+        "id": "agustin-auzmendi",
         "name": "Agustín Auzmendi",
         "photo": null
       },
@@ -193,7 +193,7 @@
     {
       "rank": 2,
       "player": {
-        "id": "gc-andino",
+        "id": "santino-andino",
         "name": "Santino Andino",
         "photo": null
       },
@@ -210,7 +210,7 @@
     {
       "rank": 3,
       "player": {
-        "id": "gc-pol-fernandez",
+        "id": "pol-fernandez",
         "name": "Pol Fernández",
         "photo": null
       },
@@ -227,7 +227,7 @@
     {
       "rank": 4,
       "player": {
-        "id": "gc-nicolas-fernandez",
+        "id": "nicolas-fernandez",
         "name": "Nicolás Fernández",
         "photo": null
       },
@@ -242,9 +242,9 @@
       "played": 7
     },
     {
-      "rank": 5,
+      "rank": 4,
       "player": {
-        "id": "gc-rasmussen",
+        "id": "federico-rasmussen",
         "name": "Federico Rasmussen",
         "photo": null
       },

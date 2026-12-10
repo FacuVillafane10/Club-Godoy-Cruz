@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   createClient, fetchAll, makeTeamMapper, normalizeStandings, normalizeFixtures,
-  matchStatus, roundName, phaseName, tableName, withRanks,
+  matchStatus, roundName, phaseName, tableName,
 } from '../providers/apiFootball.mjs';
+import { withRanks, seasonStatus } from '../lib/output.mjs';
 import { validateData, loadDir } from '../lib/validate.mjs';
-import { seasonStatus } from '../fetch-data.mjs';
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8'));
 const config = {
