@@ -113,7 +113,7 @@ body {
       }
     }
 
-    // Contenedor de logos y formulario
+    // Contenedor de íconos sociales
     .contenedorLogos {
       @include flexbox(center, center, column);
       gap: 3rem;
@@ -203,17 +203,6 @@ body {
             }
           }
 
-          .fa-envelope {
-            color: #ea4335;
-            font-size: 45px;
-            @include transition(all, 0.3s);
-
-            &:hover {
-              color: #c5392b;
-              transform: scale(1.1);
-            }
-          }
-
           .fa-instagram {
             background: linear-gradient(
               45deg,
@@ -234,89 +223,6 @@ body {
             }
           }
         }
-      }
-
-      // Formulario mejorado
-      .formulario {
-        width: 100%;
-        max-width: 600px;
-        padding: 3rem 2rem;
-        background: linear-gradient(
-          135deg,
-          $Tomba 0%,
-          color.adjust($Tomba, $lightness: -10%) 100%
-        );
-        border-radius: 20px;
-        @include box-shadow(0, 10px, 40px, rgba(0, 102, 204, 0.3));
-        border: none;
-        margin: 2rem auto;
-
-        .formularioDentro {
-          width: 100%;
-          max-width: 500px;
-          padding: 1rem;
-          border-radius: 10px;
-          border: 2px solid rgba(255, 255, 255, 0.3);
-          background: rgba(255, 255, 255, 0.95);
-          @include transition(all, 0.3s);
-
-          &:focus {
-            border-color: white;
-            @include box-shadow(0, 0, 20px, rgba(255, 255, 255, 0.5));
-            outline: none;
-          }
-        }
-
-        .form-label {
-          font-size: clamp(1.3rem, 2.5vw, 2rem);
-          color: white;
-          font-weight: 700;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-          margin-bottom: 1rem;
-        }
-
-        .form-check-label {
-          font-size: clamp(1rem, 2vw, 1.3rem);
-          color: white;
-          font-weight: 500;
-        }
-
-        .check {
-          width: 20px;
-          height: 20px;
-          border: 2px solid white;
-          cursor: pointer;
-          @include transition(all, 0.3s);
-
-          &:checked {
-            background-color: white;
-            border-color: white;
-          }
-        }
-
-        .btn-dark {
-          padding: 1rem 3rem;
-          font-size: 1.2rem;
-          font-weight: 700;
-          border-radius: 50px;
-          border: 2px solid white;
-          background: #000;
-          color: white;
-          @include transition(all, 0.3s);
-          margin-top: 1rem;
-
-          &:hover {
-            background: white;
-            color: $Tomba;
-            transform: translateY(-3px);
-            @include box-shadow(0, 8px, 20px, rgba(0, 0, 0, 0.3));
-          }
-        }
-      }
-
-      .contraseña {
-        gap: 15px;
-        flex-direction: row !important;
       }
 
       // Derechos de autor
@@ -460,17 +366,12 @@ body {
         .fa-facebook,
         .fa-bus,
         .fa-whatsapp,
-        .fa-envelope,
         .fa-instagram {
           font-size: 35px;
           text-decoration: none;
         }
       }
 
-      .formulario {
-        padding: 2rem 1.5rem;
-        margin: 1.5rem 1rem;
-      }
     }
   }
 }
@@ -506,10 +407,6 @@ body {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.2rem;
 
-        li:last-child {
-          grid-column: 1 / -1;
-        }
-
         li a.iconos {
           width: 65px;
           height: 65px;
@@ -519,28 +416,9 @@ body {
         .fa-facebook,
         .fa-bus,
         .fa-whatsapp,
-        .fa-envelope,
         .fa-instagram {
           font-size: 32px;
           text-decoration: none;
-        }
-      }
-
-      .formulario {
-        padding: 1.5rem 1rem;
-        border-radius: 15px;
-
-        .form-label {
-          font-size: 1.2rem;
-        }
-
-        .form-check-label {
-          font-size: 1rem;
-        }
-
-        .btn-dark {
-          padding: 0.8rem 2rem;
-          font-size: 1rem;
         }
       }
 
@@ -571,7 +449,6 @@ body {
       .fa-facebook,
       .fa-bus,
       .fa-whatsapp,
-      .fa-envelope,
       .fa-instagram {
         font-size: 28px;
       }
