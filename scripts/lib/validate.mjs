@@ -42,7 +42,8 @@ export function validateData({ meta, standings, fixtures, scorers }) {
     check(isInt(meta.season), 'meta.json: season inválida');
     check(STATUSES.includes(meta.status), `meta.json: status debe ser uno de ${STATUSES.join(', ')}`);
     check(isDate(meta.updatedAt), 'meta.json: updatedAt no es una fecha');
-    check(meta.team && typeof meta.team.id === 'string', 'meta.json: falta team.id');
+    // team: null = Godoy Cruz no juega este torneo.
+    check(meta.team === null || (meta.team && typeof meta.team.id === 'string' && meta.team.id !== ''), 'meta.json: team debe tener id, o ser null');
     check(meta.competition && typeof meta.competition.name === 'string', 'meta.json: falta competition.name');
   }
 
