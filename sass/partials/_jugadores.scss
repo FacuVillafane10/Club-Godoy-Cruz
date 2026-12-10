@@ -1,216 +1,105 @@
 @use './variables' as *;
-@use 'sass:color';
 
-header {  
-  img.logoPrincipal {
-    width: 150px;
-    height: auto;
+// Plantel: foto grupal, filtro por posición y tarjetas de jugadores.
+
+.plantel-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 6px solid $azul;
+  margin-bottom: 3rem;
+}
+
+.plantel-subtitulo {
+  font-family: $stencil;
+  color: $azul;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  margin: 0 0 1.25rem;
+}
+
+// Filtro
+.filter-section {
+  background: $azul;
+  padding: 1.25rem 0 1.5rem;
+  margin-bottom: 2.5rem;
+
+  .container { text-align: left !important; }
+}
+
+.filtro-titulo {
+  color: #fff;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.filter-btn {
+  margin: 0 0.35rem 0.5rem 0;
+  border-radius: 0;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+
+  &.active {
+    background: #fff;
+    color: $azul;
   }
 }
 
-main {
-  h1.tituloPlantel {
-    font-size: 40px;
-    color: $Tomba;
+// Tarjetas
+.player-card {
+  height: 100%;
+  border: 1px solid $borde;
+  border-radius: 0;
+  border-top: 6px solid $azul;
+
+  .card-img-top {
+    height: 280px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0;
   }
 
-  .titulo-jugadores {
-    font-size: 40px;
-  }
+  .card-body { padding: 1.25rem; }
 
-  // Estilos existentes del carousel
-  .carousel {
-    .card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-      overflow: hidden; // para que no se salga nada de la card
-      
-      &:hover {
-        transform: scale(1.05); // agranda la carta
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); // le da sombra
-        color: rgb(0, 0, 0);
-
-        .info-extra {
-          max-height: 200px; // ajusta según el contenido
-          color: rgb(0, 0, 0);
-        }
-      }
-
-      .info-extra {
-        max-height: auto;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
-      }
-
-      // Tamaño fijo para imágenes del carousel
-      .card-img-top {
-        height: 400px;
-        width: 100%;
-        object-fit: cover;
-        object-position: center top;
-      }
-    }
-  }
-
-  // Nuevos estilos para las cards del plantel completo
-  .player-card {
-    transition: all 0.3s ease;
-    height: 100%;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-    &:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 35px rgba($Tomba, 0.2);
-    }
-
-    .card-img-top {
-      height: 280px !important;
-      width: 100% !important;
-      object-fit: cover !important;
-      object-position: center top !important;
-      position: relative;
-    }
-
-    .card-body {
-      background: linear-gradient(to bottom, #f8f9fa, #ffffff);
-      padding: 1.5rem;
-
-      .card-title {
-        color: $Tomba;
-        font-weight: 600;
-        margin-bottom: 0.8rem;
-      }
-    }
-  }
-
-  // Estilos para los números de camiseta
-  .player-number {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: linear-gradient(135deg, $Tomba, color.scale($Tomba, $lightness: -10%));
-    color: white;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 1.3rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  }
-
-  // Estilos para los badges de posición
-  .position-badge {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    text-transform: uppercase;
-
-    &.position-arquero { 
-      background: #28a745; 
-      color: white; 
-    }
-    &.position-defensor { 
-      background: #17a2b8; 
-      color: white; 
-    }
-    &.position-mediocampista { 
-      background: #ffc107; 
-      color: #212529; 
-    }
-    &.position-delantero { 
-      background: #dc3545; 
-      color: white; 
-    }
-  }
-
-  // Estilos para las estadísticas del jugador
-  .player-stats {
-    font-size: 0.9rem;
-    color: #6c757d;
-  }
-
-  // Sección de filtros
-  .filter-section {
-    background: linear-gradient(135deg, $Tomba, color.scale($Tomba, $lightness: -10%));
-    padding: 2rem 0;
-    margin-bottom: 3rem;
-  }
-
-  .filter-btn {
-    margin: 0.25rem;
-    border-radius: 25px;
-    padding: 0.5rem 1.5rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-
-    &.active {
-      background: white;
-      color: $Tomba;
-      transform: scale(1.05);
-    }
-  }
-
-  // Divisor entre secciones
-  .section-divider {
-    background: linear-gradient(90deg, transparent, $Tomba, transparent);
-    height: 3px;
-    margin: 3rem 0;
+  .card-title {
+    color: $azul;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
   }
 }
 
-// Media queries
-@media (min-width: 765px) {
-  // Carousel - tu estilo original exacto
-  .card-img, .card-img-top {
-    width: 55rem;
-  }
-  
-  // Solo las cards del grid mantienen su tamaño fijo
-  .player-item .card-img-top {
-    height: 280px !important;
-    width: 100% !important;
-  }
+// Número de camiseta: tipografía estampada sobre bastones
+.player-number {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  min-width: 3.25rem;
+  padding: 0.2rem 0.6rem;
+  background: $azul;
+  color: #fff;
+  font-family: $stencil;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: center;
 }
 
-// Media queries adicionales para mejor responsive
+.position-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background: #fff;
+  color: $azul;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid $azul;
+}
+
+.player-stats {
+  font-size: 0.9rem;
+  color: $gris;
+}
+
 @media (max-width: 576px) {
-  main {
-    h1.tituloPlantel {
-      font-size: 30px;
-    }
-
-    .titulo-jugadores {
-      font-size: 30px;
-    }
-
-    .player-card .card-img-top {
-      height: 250px !important;
-    }
-
-    .filter-btn {
-      font-size: 0.9rem;
-      padding: 0.4rem 1rem;
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .player-number {
-    width: 40px;
-    height: 40px;
-    font-size: 1.1rem;
-  }
-
-  .position-badge {
-    font-size: 0.7rem;
-    padding: 4px 8px;
-  }
+  .player-card .card-img-top { height: 250px; }
 }

@@ -1,13 +1,20 @@
+// Identidad del sitio: los colores del escudo y los bastones de la camiseta.
 
+$azul: #0a4d9e;          // azul del escudo
+$azul-noche: #062a57;    // fondo del pie
+$azul-claro: #e3ecf7;    // fondos suaves y hover
+$cal: #eef2f7;           // filas y bloques alternos
+$tinta: #12223b;         // texto
+$gris: #56627a;          // texto secundario (AA sobre blanco)
+$borde: #d5dce7;
 
-//Variables 
+// Compatibilidad con los parciales que usan el nombre anterior.
+$Tomba: $azul;
 
-$Tomba: #0d6efd;
+$stencil: 'Allerta Stencil', 'Merriweather Sans', sans-serif;
+$texto: 'Merriweather Sans', system-ui, sans-serif;
 
-
-
-
-
-
-
-
+// Bastones verticales azul y blanco, como la camiseta.
+@mixin bastones($ancho: 14px, $fondo: #fff) {
+  background: repeating-linear-gradient(90deg, $azul 0 $ancho, $fondo $ancho calc(#{$ancho} * 2));
+}

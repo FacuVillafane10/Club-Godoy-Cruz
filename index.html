@@ -10,7 +10,7 @@
       name="keywords"
       content="Estadio Feliciano Gambarte, Godoy Cruz, Fútbol, Mendocino, Argentina"
     />
-    <meta name="author" content="Club Deportivo Godoy Cruz Antonio Tomba" />
+    <meta name="author" content="Hinchas de Godoy Cruz" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
     <meta name="google" content="notranslate" />
@@ -30,10 +30,6 @@
       href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&display=swap"
       rel="stylesheet"
     />
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,53 +42,39 @@
     <title>Godoy Cruz Antonio Tomba | Proyecto de práctica</title>
   </head>
   <body>
-    <header>
-      
-            <nav class="navbar navbar-expand-md bg-body-secondary">
-                <div class="container-fluid bg-primary ">
-                    <a class="navbar-brand " href="./index.html">
-                    <img src="./fotos/logoTomba.jpeg" alt="Logo Godoy Cruz" class="logoPrincipal">
-                    </a>
-                    <button class="navbar-toggler bg-body" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100 justify-content-around">
-                        <li class="nav-item fs-3">
-                        <a href="./index.html" class="nav-link text-center w-100 text-black">Inicio</a>
-                        </li>
-                        <li class="nav-item fs-3">
-                        <a href="./html/estadio.html" class="nav-link text-center w-100 text-black">Estadio</a>
-                        </li>
-                        <li class="nav-item fs-3">
-                        <a href="./html/contacto.html" class="nav-link text-center w-100 text-black">Contacto</a>
-                        </li>
-                        <li class="nav-item fs-3">
-                        <a href="./html/jugadores.html" class="nav-link text-center w-100 text-black">Jugadores</a>
-                        </li>
-                    </ul>
-
-                    <form class="d-flex p-2" role="search">
-                        <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Buscar">
-                        <button class="btn btn-outline-success bg-success text-black text-center" type="submit">Buscar</button>
-                    </form>
-                    </div>
-                </div>
-            </nav>
-
-        
+    <header class="sitio-header">
+      <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Principal">
+        <div class="container">
+          <a class="marca" href="./index.html">
+            <img src="./fotos/logoTomba.jpeg" alt="" class="marca-escudo" width="48" height="48" />
+            <span>
+              <span class="marca-nombre">Godoy Cruz</span>
+              <span class="marca-nota">Sitio de hinchas</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="./index.html" aria-current="page">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./html/estadio.html">Estadio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./html/jugadores.html">Plantel</a></li>
+            <li class="nav-item"><a class="nav-link" href="./html/contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
     </header>
 
     <main>
-        <div class="titlesTomba">
-            <h1 class="nombre-club">SITIO NO OFICIAL</h1>
-            <h2 class="haceteSocio">
-              Club Deportivo Godoy Cruz Antonio Tomba
-            </h2>
-        </div>
+        <section class="portada" aria-labelledby="portada-titulo">
+        <div class="portada-bastones" aria-hidden="true"></div>
+        <img src="./fotos/logoTomba.jpeg" alt="Escudo de Godoy Cruz" class="portada-escudo" width="180" height="180" />
+        <h1 id="portada-titulo" class="portada-titulo">Godoy Cruz Antonio Tomba</h1>
+        <p class="portada-bajada">Sitio no oficial hecho por hinchas del Tomba, desde Mendoza.</p>
+      </section>
 
       <section id="temporada" class="temporada container" aria-labelledby="temporada-titulo" aria-busy="true">
         <header class="temporada-cabecera">
@@ -138,57 +120,36 @@
         </div>
         <noscript><p class="datos-mensaje">Activá JavaScript para ver la tabla, los resultados y los goleadores.</p></noscript>
       </section>
-
-      <div class="copaDiv">
-        <img src="./fotos/imagenes/escudo.webp" alt="Escudo de Godoy Cruz de Mendoza" class="copa"/>
-      </div>
-      <div >
-        <h3 class="ascenso">La noche que Ascendimos a 1ra División</h3>    
-      </div>
-      <div class="fotoCampeones">                                
-                  <img src="./fotos/jugadores/campeones-nacional-b.webp" alt="Campeones Nacional B" class="campeonesNacional" />
-      </div>                  
-      <div class="parrafoCampeones">
-          <p >
-                Luego de varios años de espera, lucha y esfuerzo, durante el año 2005, Godoy Cruz logró el campeonato Apertura del Torneo de Primera B Nacional, al haber obtenido 40 puntos, producto de 12 victorias, 4 empates y 3 derrotas, con 29 goles a favor y 14 en contra.
-
-                El Expreso luchó con Almagro hasta la última fecha. El 3 de diciembre de 2005, Godoy Cruz se consagró campeón al derrotar a Ben Hur 1 a 0, con gol de Mauro Poy, cuando quedaban 5 minutos para terminar el partido y el equipo jugaba con un hombre menos.
-
-                Ese año el equipo tuvo a tres goleadores con 5 tantos: Giménez, Torresi y Poy.
-
-                Ese triunfo le dio derecho a disputar dos finales contra Nueva Chicago, el campeón del Clausura.
-
-                El 16 de mayo de 2006, se disputó la primera final en Mataderos, con 7.000 hinchas tombinos apoyando al equipo. El encuentro terminó 1-1: Godoy Cruz se puso en ventaja con gol de Mariano Torresi y luego empató el local con tanto de Federico Higuaín.
-
-                El 20 de mayo de 2006 se jugó la revancha en el Malvinas Argentinas ante 40.000 personas.
-
-                Esa noche, en un dramático partido, Godoy Cruz venció a Chicago 3-1, con 2 goles de Daniel "Tanque" Giménez y uno de Diego Villar para el Bodeguero; el descuento fue de César Carranza para el Torito de Mataderos.
-
-                Así, el Tomba ganó el global 4-2 y logró su primer ascenso a Primera División.
-          </p>
-      </div>
+      <section class="ascenso container" aria-labelledby="ascenso-titulo">
+        <h2 id="ascenso-titulo" class="ascenso-titulo">La noche que ascendimos a Primera</h2>
+        <div class="ascenso-grilla">
+          <figure class="ascenso-foto">
+            <img src="./fotos/jugadores/campeones-nacional-b.webp" alt="El plantel de Godoy Cruz festeja el ascenso a Primera División en 2006" width="1000" height="600" loading="lazy" />
+            <figcaption>Malvinas Argentinas, 20 de mayo de 2006.</figcaption>
+          </figure>
+          <div class="texto">
+            <p class="ascenso-marcador"><strong>3-1</strong> <span>a Nueva Chicago, global 4-2</span></p>
+              <p>Luego de varios años de espera, lucha y esfuerzo, durante el año 2005, Godoy Cruz logró el campeonato Apertura del Torneo de Primera B Nacional, al haber obtenido 40 puntos, producto de 12 victorias, 4 empates y 3 derrotas, con 29 goles a favor y 14 en contra.</p>
+              <p>El Expreso luchó con Almagro hasta la última fecha. El 3 de diciembre de 2005, Godoy Cruz se consagró campeón al derrotar a Ben Hur 1 a 0, con gol de Mauro Poy, cuando quedaban 5 minutos para terminar el partido y el equipo jugaba con un hombre menos.</p>
+              <p>Ese año el equipo tuvo a tres goleadores con 5 tantos: Giménez, Torresi y Poy.</p>
+              <p>Ese triunfo le dio derecho a disputar dos finales contra Nueva Chicago, el campeón del Clausura.</p>
+              <p>El 16 de mayo de 2006, se disputó la primera final en Mataderos, con 7.000 hinchas tombinos apoyando al equipo. El encuentro terminó 1-1: Godoy Cruz se puso en ventaja con gol de Mariano Torresi y luego empató el local con tanto de Federico Higuaín.</p>
+              <p>El 20 de mayo de 2006 se jugó la revancha en el Malvinas Argentinas ante 40.000 personas.</p>
+              <p>Esa noche, en un dramático partido, Godoy Cruz venció a Chicago 3-1, con 2 goles de Daniel "Tanque" Giménez y uno de Diego Villar para el Bodeguero; el descuento fue de César Carranza para el Torito de Mataderos.</p>
+              <p>Así, el Tomba ganó el global 4-2 y logró su primer ascenso a Primera División.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="footerEscudo">
-      <div class="logo-footer">
-        <div class="logo-footer1">         
+    <footer class="sitio-footer">
+      <div class="container sitio-footer-contenido">
+        <img src="./fotos/logoTomba.jpeg" alt="" class="sitio-footer-escudo" width="64" height="64" />
+        <div>
+          <p class="sitio-footer-nombre">Godoy Cruz Antonio Tomba</p>
+          <p>Balcarce 477, Godoy Cruz, Mendoza</p>
+          <p class="sitio-footer-nota">Sitio no oficial hecho por hinchas. Sin relación con el club.</p>
         </div>
-        <div class="logo-footer2">
-          <a href="./index.html"
-            ><img 
-              src="./fotos/logoTomba.jpeg"
-              alt="Logo Godoy Cruz"
-              class="logoFooter"
-            />
-          </a>
-        </div>
-      </div>
-
-      <div class="nombres-footer">
-        <h3 class="balcarce">
-          Balcarce 477, Godoy Cruz <br /><br />
-          Proyecto de práctica, sin relación oficial con el club
-        </h3>
       </div>
     </footer>
 

@@ -1,457 +1,73 @@
-@use "./variables" as *;
-@use "sass:color";
+@use './variables' as *;
 
-// Mixin para Flexbox
-@mixin flexbox($justify: center, $align: center, $direction: row) {
-  display: flex;
-  justify-content: $justify;
-  align-items: $align;
-  flex-direction: $direction;
-}
+// Estadio y Contacto (páginas interiores).
 
-// Mixin para transiciones
-@mixin transition($property: all, $duration: 0.3s) {
-  transition: $property $duration ease-in-out;
-}
+// Estadio
+.estadio-foto {
+  margin: 0 0 2.5rem;
 
-// Mixin para sombras
-@mixin box-shadow($x: 0, $y: 5px, $blur: 20px, $color: rgba(0, 0, 0, 0.1)) {
-  box-shadow: $x $y $blur $color;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
-  font-family: "Merriweather Sans", sans-serif;
-
-  main {
-    // Sección principal de contacto
-    .main-contacto {
-      @include flexbox(center, center, column);
-      min-height: 300px;
-      padding: 4rem 2rem 2rem;
-      background: linear-gradient(
-        135deg,
-        rgba(0, 102, 204, 0.05) 0%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      position: relative;
-
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 150px;
-        height: 4px;
-        background: linear-gradient(90deg, transparent, $Tomba, transparent);
-        border-radius: 2px;
-      }
-
-      .tituloContacto {
-        color: #000;
-        text-align: center;
-        margin-bottom: 1.5rem;
-        font-size: clamp(1.5rem, 4vw, 2.5rem);
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        animation: fadeInDown 0.8s ease-out;
-      }
-
-      .redes {
-        @include flexbox(center, center);
-        padding-top: 1rem;
-        padding-bottom: 2rem;
-        color: $Tomba;
-        font-size: clamp(1.2rem, 3vw, 2rem);
-        text-align: center;
-        font-weight: 600;
-        animation: fadeInUp 0.8s ease-out;
-      }
-    }
-
-    // Contenedor de textos descriptivos
-    .contenedorTextos {
-      margin: 2rem 0;
-
-      ul {
-        list-style: none;
-        @include flexbox(center, center);
-        flex-wrap: wrap;
-        padding: 0 2rem 1rem;
-        gap: 2rem;
-
-        li {
-          color: #333;
-          padding: 0.8rem 2rem;
-          font-size: clamp(1.2rem, 2vw, 1.6rem);
-          text-align: center;
-          font-weight: 600;
-          background: white;
-          border-radius: 25px;
-          @include box-shadow(0, 3px, 10px, rgba(0, 102, 204, 0.15));
-          @include transition(all, 0.3s);
-
-          &:hover {
-            transform: translateY(-5px);
-            @include box-shadow(0, 8px, 20px, rgba(0, 102, 204, 0.25));
-            color: $Tomba;
-          }
-        }
-      }
-
-      .txt {
-        padding: 0 2rem 3rem;
-        color: #333;
-        text-align: center;
-        font-size: clamp(1rem, 2vw, 1.2rem);
-      }
-    }
-
-    // Contenedor de íconos sociales
-    .contenedorLogos {
-      @include flexbox(center, center, column);
-      gap: 3rem;
-      padding: 2rem 0;
-
-      // Grid de íconos sociales
-      ul {
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-        gap: 2rem;
-        padding: 2rem;
-        max-width: 800px;
-        width: 100%;
-
-        li {
-          @include flexbox(center, center);
-
-          a.iconos {
-            @include flexbox(center, center);
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: white;
-            @include box-shadow(0, 5px, 20px, rgba(0, 0, 0, 0.1));
-            @include transition(all, 0.4s);
-            position: relative;
-            overflow: hidden;
-            text-decoration: none;
-            &::before {
-              content: "";
-              position: absolute;
-              top: 0;
-              left: 0;
-              width: 100%;
-              height: 100%;
-              background: linear-gradient(
-                135deg,
-                transparent,
-                rgba(255, 255, 255, 0.3)
-              );
-              transform: translateX(-100%);
-              @include transition(transform, 0.4s);
-            }
-
-            &:hover {
-              transform: translateY(-10px) rotate(5deg);
-              @include box-shadow(0, 15px, 35px, rgba(0, 0, 0, 0.2));
-
-              &::before {
-                transform: translateX(100%);
-              }
-            }
-          }
-
-          // Colores individuales de íconos
-          .fa-facebook {
-            color: #1877f2;
-            font-size: 45px;
-            @include transition(all, 0.3s);
-
-            &:hover {
-              color: #145dbf;
-              transform: scale(1.1);
-            }
-          }
-
-          .fa-bus {
-            color: #c0392b;
-            font-size: 45px;
-            @include transition(all, 0.3s);
-
-            &:hover {
-              color: #922b21;
-              transform: scale(1.1);
-            }
-          }
-
-          .fa-whatsapp {
-            color: #25d366;
-            font-size: 45px;
-            @include transition(all, 0.3s);
-
-            &:hover {
-              color: #1da851;
-              transform: scale(1.1);
-            }
-          }
-
-          .fa-instagram {
-            background: linear-gradient(
-              45deg,
-              #f09433 0%,
-              #e6683c 25%,
-              #dc2743 50%,
-              #cc2366 75%,
-              #bc1888 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 45px;
-            @include transition(all, 0.3s);
-
-            &:hover {
-              transform: scale(1.1);
-            }
-          }
-        }
-      }
-
-      // Derechos de autor
-      .derechos {
-        color: #666;
-        @include flexbox(center, center);
-        padding: 3rem 2rem;
-        text-align: center;
-        font-size: clamp(0.9rem, 2vw, 1.2rem);
-        font-weight: 400;
-        letter-spacing: 0.5px;
-      }
-    }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 6px solid $azul;
   }
 }
 
-// Modal personalizado
-.modal-content {
-  border-radius: 20px;
-  border: none;
-  @include box-shadow(0, 10px, 40px, rgba(0, 0, 0, 0.2));
-  overflow: hidden;
+.estadio-grilla {
+  display: grid;
+  gap: 2.5rem;
 
-  .modal-header {
-    background: linear-gradient(
-      135deg,
-      $Tomba 0%,
-      color.adjust($Tomba, $lightness: -10%) 100%
-    );
-    color: white;
-    border: none;
-    padding: 1.5rem;
-
-    .modal-title {
-      font-weight: 700;
-      font-size: 1.5rem;
-    }
-
-    .btn-close {
-      filter: brightness(0) invert(1);
-    }
-  }
-
-  .modal-body {
-    padding: 2rem;
-
-    .alert {
-      border-radius: 15px;
-      border: none;
-      @include box-shadow(0, 5px, 15px, rgba(0, 0, 0, 0.1));
-      font-size: 1.1rem;
-    }
-  }
-
-  .modal-footer {
-    border: none;
-    padding: 1.5rem;
-
-    .btn-primary {
-      background: $Tomba;
-      border: none;
-      padding: 0.8rem 2rem;
-      border-radius: 50px;
-      font-weight: 600;
-      @include transition(all, 0.3s);
-
-      &:hover {
-        background: color.adjust($Tomba, $lightness: -10%);
-        transform: translateY(-2px);
-        @include box-shadow(0, 5px, 15px, rgba(0, 102, 204, 0.3));
-      }
-    }
-  }
+  @media (min-width: 992px) { grid-template-columns: 1fr 1fr; }
 }
 
-// Animaciones
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.estadio-subtitulo {
+  font-family: $stencil;
+  color: $azul;
+  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+
+  .texto p + & { margin-top: 1.5rem; }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.estadio-video { margin-bottom: 1.25rem; }
+
+// Contacto: una fila por enlace, con ícono, nombre y a dónde lleva
+.enlaces {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 40rem;
+  border-top: 2px solid $azul;
 }
 
-// Media Queries optimizadas
-@media (max-width: 768px) {
-  body main {
-    .main-contacto {
-      padding: 3rem 1.5rem 1.5rem;
-      min-height: 250px;
+.enlace {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  align-items: center;
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid $borde;
+  color: $tinta;
+  text-decoration: none;
 
-      .tituloContacto {
-        font-size: 1.5rem;
-      }
-
-      h2.redes {
-        font-size: 1.3rem;
-        padding-top: 1rem;
-        padding-bottom: 1.5rem;
-      }
-    }
-
-    .contenedorTextos ul {
-      padding: 0 1rem;
-      gap: 1rem;
-
-      li {
-        font-size: 1.1rem;
-        padding: 0.6rem 1.5rem;
-      }
-    }
-
-    .contenedorLogos {
-      padding: 1rem;
-
-      ul {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        padding: 1rem;
-
-        li a.iconos {
-          width: 70px;
-          height: 70px;
-          text-decoration: none;
-        }
-
-        .fa-facebook,
-        .fa-bus,
-        .fa-whatsapp,
-        .fa-instagram {
-          font-size: 35px;
-          text-decoration: none;
-        }
-      }
-
-    }
+  i {
+    grid-row: 1 / span 2;
+    font-size: 1.75rem;
+    color: $azul;
+    text-align: center;
   }
+
+  &:hover { background: $azul-claro; }
 }
 
-@media (max-width: 480px) {
-  body main {
-    .main-contacto {
-      padding: 2rem 1rem;
-
-      .tituloContacto {
-        font-size: 1.2rem;
-      }
-
-      h2.redes {
-        font-size: 1.1rem;
-      }
-    }
-
-    .contenedorTextos ul {
-      flex-direction: column;
-      padding: 0 1rem;
-      gap: 0.8rem;
-
-      li {
-        font-size: 1rem;
-        padding: 0.5rem 1.2rem;
-        width: 100%;
-      }
-    }
-
-    .contenedorLogos {
-      ul {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem;
-
-        li a.iconos {
-          width: 65px;
-          height: 65px;
-          text-decoration: none;
-        }
-
-        .fa-facebook,
-        .fa-bus,
-        .fa-whatsapp,
-        .fa-instagram {
-          font-size: 32px;
-          text-decoration: none;
-        }
-      }
-
-      .derechos {
-        font-size: 0.9rem;
-        padding: 2rem 1rem;
-      }
-    }
-  }
+.enlace-nombre {
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
-@media (max-width: 320px) {
-  body main {
-    .contenedorTextos ul li {
-      font-size: 0.9rem;
-      padding: 0.4rem 1rem;
-    }
-
-    .contenedorLogos ul {
-      gap: 1rem;
-
-      li a.iconos {
-        width: 60px;
-        height: 60px;
-        text-decoration: none;
-      }
-
-      .fa-facebook,
-      .fa-bus,
-      .fa-whatsapp,
-      .fa-instagram {
-        font-size: 28px;
-      }
-    }
-  }
+.enlace-destino {
+  color: $gris;
+  font-size: 0.9rem;
 }
