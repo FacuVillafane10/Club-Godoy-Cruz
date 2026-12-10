@@ -88,6 +88,10 @@ npm test               # tests de la carga manual y del adaptador de la API (sin
 npm run validate:data  # valida data/
 ```
 
+### Partidos y calendario
+
+`html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
+
 ### Escudos
 
 Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.
