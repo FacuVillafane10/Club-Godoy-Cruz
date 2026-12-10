@@ -12,7 +12,7 @@
         "id": "velez-sarsfield",
         "name": "Vélez Sarsfield",
         "shortName": "VEL",
-        "logo": null
+        "logo": "fotos/escudos/VEL.png"
       },
       "goals": 12,
       "penalties": 0,
@@ -29,7 +29,7 @@
         "id": "gimnasia-y-esgrima-mendoza",
         "name": "Gimnasia y Esgrima (Mendoza)",
         "shortName": "GMZ",
-        "logo": null
+        "logo": "fotos/escudos/GMZ.png"
       },
       "goals": 10,
       "penalties": 0,
@@ -46,7 +46,7 @@
         "id": "river-plate",
         "name": "River Plate",
         "shortName": "RIV",
-        "logo": null
+        "logo": "fotos/escudos/RIV.png"
       },
       "goals": 9,
       "penalties": 0,
@@ -63,7 +63,7 @@
         "id": "union",
         "name": "Unión",
         "shortName": "UNI",
-        "logo": null
+        "logo": "fotos/escudos/UNI.png"
       },
       "goals": 9,
       "penalties": 0,
@@ -80,7 +80,7 @@
         "id": "sarmiento",
         "name": "Sarmiento",
         "shortName": "SAR",
-        "logo": null
+        "logo": "fotos/escudos/SAR.png"
       },
       "goals": 8,
       "penalties": 0,
@@ -97,7 +97,7 @@
         "id": "aldosivi",
         "name": "Aldosivi",
         "shortName": "ALD",
-        "logo": null
+        "logo": "fotos/escudos/ALD.png"
       },
       "goals": 7,
       "penalties": 0,

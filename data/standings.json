@@ -12,7 +12,7 @@
             "id": "instituto",
             "name": "Instituto",
             "shortName": "INS",
-            "logo": null
+            "logo": "fotos/escudos/INS.png"
           },
           "played": 16,
           "won": 10,
@@ -29,7 +29,7 @@
             "id": "boca-juniors",
             "name": "Boca Juniors",
             "shortName": "BOC",
-            "logo": null
+            "logo": "fotos/escudos/BOC.png"
           },
           "played": 16,
           "won": 9,
@@ -46,7 +46,7 @@
             "id": "velez-sarsfield",
             "name": "Vélez Sarsfield",
             "shortName": "VEL",
-            "logo": null
+            "logo": "fotos/escudos/VEL.png"
           },
           "played": 16,
           "won": 7,
@@ -63,7 +63,7 @@
             "id": "defensa-y-justicia",
             "name": "Defensa y Justicia",
             "shortName": "DYJ",
-            "logo": null
+            "logo": "fotos/escudos/DYJ.png"
           },
           "played": 16,
           "won": 8,
@@ -80,7 +80,7 @@
             "id": "lanus",
             "name": "Lanús",
             "shortName": "LAN",
-            "logo": null
+            "logo": "fotos/escudos/LAN.png"
           },
           "played": 16,
           "won": 7,
@@ -97,7 +97,7 @@
             "id": "newell-s-old-boys",
             "name": "Newell's Old Boys",
             "shortName": "NOB",
-            "logo": null
+            "logo": "fotos/escudos/NOB.png"
           },
           "played": 16,
           "won": 5,
@@ -114,7 +114,7 @@
             "id": "independiente",
             "name": "Independiente",
             "shortName": "IND",
-            "logo": null
+            "logo": "fotos/escudos/IND.png"
           },
           "played": 16,
           "won": 6,
@@ -131,7 +131,7 @@
             "id": "gimnasia-y-esgrima-mendoza",
             "name": "Gimnasia y Esgrima (Mendoza)",
             "shortName": "GMZ",
-            "logo": null
+            "logo": "fotos/escudos/GMZ.png"
           },
           "played": 16,
           "won": 6,
@@ -148,7 +148,7 @@
             "id": "union",
             "name": "Unión",
             "shortName": "UNI",
-            "logo": null
+            "logo": "fotos/escudos/UNI.png"
           },
           "played": 16,
           "won": 6,
@@ -165,7 +165,7 @@
             "id": "platense",
             "name": "Platense",
             "shortName": "PLA",
-            "logo": null
+            "logo": "fotos/escudos/PLA.png"
           },
           "played": 16,
           "won": 5,
@@ -182,7 +182,7 @@
             "id": "san-lorenzo",
             "name": "San Lorenzo",
             "shortName": "SLO",
-            "logo": null
+            "logo": "fotos/escudos/SLO.png"
           },
           "played": 16,
           "won": 5,
@@ -199,7 +199,7 @@
             "id": "estudiantes-lp",
             "name": "Estudiantes (LP)",
             "shortName": "EST",
-            "logo": null
+            "logo": "fotos/escudos/EST.png"
           },
           "played": 16,
           "won": 4,
@@ -216,7 +216,7 @@
             "id": "talleres",
             "name": "Talleres",
             "shortName": "TAL",
-            "logo": null
+            "logo": "fotos/escudos/TAL.png"
           },
           "played": 16,
           "won": 3,
@@ -233,7 +233,7 @@
             "id": "deportivo-riestra",
             "name": "Deportivo Riestra",
             "shortName": "RIE",
-            "logo": null
+            "logo": "fotos/escudos/RIE.png"
           },
           "played": 16,
           "won": 2,
@@ -250,7 +250,7 @@
             "id": "central-cordoba",
             "name": "Central Córdoba",
             "shortName": "CCO",
-            "logo": null
+            "logo": "fotos/escudos/CCO.png"
           },
           "played": 16,
           "won": 2,
@@ -282,7 +282,7 @@
             "id": "rosario-central",
             "name": "Rosario Central",
             "shortName": "CEN",
-            "logo": null
+            "logo": "fotos/escudos/CEN.png"
           },
           "played": 16,
           "won": 10,
@@ -299,7 +299,7 @@
             "id": "argentinos-juniors",
             "name": "Argentinos Juniors",
             "shortName": "ARG",
-            "logo": null
+            "logo": "fotos/escudos/ARG.png"
           },
           "played": 16,
           "won": 9,
@@ -316,7 +316,7 @@
             "id": "gimnasia-y-esgrima-lp",
             "name": "Gimnasia y Esgrima (LP)",
             "shortName": "GLP",
-            "logo": null
+            "logo": "fotos/escudos/GLP.png"
           },
           "played": 16,
           "won": 9,
@@ -333,7 +333,7 @@
             "id": "river-plate",
             "name": "River Plate",
             "shortName": "RIV",
-            "logo": null
+            "logo": "fotos/escudos/RIV.png"
           },
           "played": 16,
           "won": 8,
@@ -350,7 +350,7 @@
             "id": "barracas-central",
             "name": "Barracas Central",
             "shortName": "BAR",
-            "logo": null
+            "logo": "fotos/escudos/BAR.png"
           },
           "played": 16,
           "won": 7,
@@ -367,7 +367,7 @@
             "id": "belgrano",
             "name": "Belgrano",
             "shortName": "BEL",
-            "logo": null
+            "logo": "fotos/escudos/BEL.png"
           },
           "played": 16,
           "won": 6,
@@ -384,7 +384,7 @@
             "id": "independiente-rivadavia",
             "name": "Independiente Rivadavia",
             "shortName": "IRV",
-            "logo": null
+            "logo": "fotos/escudos/IRV.png"
           },
           "played": 16,
           "won": 6,
@@ -401,7 +401,7 @@
             "id": "huracan",
             "name": "Huracán",
             "shortName": "HUR",
-            "logo": null
+            "logo": "fotos/escudos/HUR.png"
           },
           "played": 16,
           "won": 6,
@@ -418,7 +418,7 @@
             "id": "sarmiento",
             "name": "Sarmiento",
             "shortName": "SAR",
-            "logo": null
+            "logo": "fotos/escudos/SAR.png"
           },
           "played": 16,
           "won": 6,
@@ -435,7 +435,7 @@
             "id": "tigre",
             "name": "Tigre",
             "shortName": "TIG",
-            "logo": null
+            "logo": "fotos/escudos/TIG.png"
           },
           "played": 16,
           "won": 5,
@@ -452,7 +452,7 @@
             "id": "atletico-tucuman",
             "name": "Atlético Tucumán",
             "shortName": "ATU",
-            "logo": null
+            "logo": "fotos/escudos/ATU.png"
           },
           "played": 16,
           "won": 4,
@@ -469,7 +469,7 @@
             "id": "banfield",
             "name": "Banfield",
             "shortName": "BAN",
-            "logo": null
+            "logo": "fotos/escudos/BAN.png"
           },
           "played": 16,
           "won": 3,
@@ -486,7 +486,7 @@
             "id": "racing-club",
             "name": "Racing Club",
             "shortName": "RAC",
-            "logo": null
+            "logo": "fotos/escudos/RAC.png"
           },
           "played": 16,
           "won": 4,
@@ -503,7 +503,7 @@
             "id": "aldosivi",
             "name": "Aldosivi",
             "shortName": "ALD",
-            "logo": null
+            "logo": "fotos/escudos/ALD.png"
           },
           "played": 16,
           "won": 3,
@@ -520,7 +520,7 @@
             "id": "estudiantes-rc",
             "name": "Estudiantes (RC)",
             "shortName": "ERC",
-            "logo": null
+            "logo": "fotos/escudos/ERC.png"
           },
           "played": 16,
           "won": 2,
@@ -552,7 +552,7 @@
             "id": "boca-juniors",
             "name": "Boca Juniors",
             "shortName": "BOC",
-            "logo": null
+            "logo": "fotos/escudos/BOC.png"
           },
           "played": 32,
           "won": 17,
@@ -569,7 +569,7 @@
             "id": "rosario-central",
             "name": "Rosario Central",
             "shortName": "CEN",
-            "logo": null
+            "logo": "fotos/escudos/CEN.png"
           },
           "played": 32,
           "won": 18,
@@ -586,7 +586,7 @@
             "id": "argentinos-juniors",
             "name": "Argentinos Juniors",
             "shortName": "ARG",
-            "logo": null
+            "logo": "fotos/escudos/ARG.png"
           },
           "played": 32,
           "won": 17,
@@ -603,7 +603,7 @@
             "id": "independiente-rivadavia",
             "name": "Independiente Rivadavia",
             "shortName": "IRV",
-            "logo": null
+            "logo": "fotos/escudos/IRV.png"
           },
           "played": 32,
           "won": 16,
@@ -620,7 +620,7 @@
             "id": "gimnasia-y-esgrima-lp",
             "name": "Gimnasia y Esgrima (LP)",
             "shortName": "GLP",
-            "logo": null
+            "logo": "fotos/escudos/GLP.png"
           },
           "played": 32,
           "won": 17,
@@ -637,7 +637,7 @@
             "id": "velez-sarsfield",
             "name": "Vélez Sarsfield",
             "shortName": "VEL",
-            "logo": null
+            "logo": "fotos/escudos/VEL.png"
           },
           "played": 32,
           "won": 14,
@@ -654,7 +654,7 @@
             "id": "river-plate",
             "name": "River Plate",
             "shortName": "RIV",
-            "logo": null
+            "logo": "fotos/escudos/RIV.png"
           },
           "played": 32,
           "won": 17,
@@ -671,7 +671,7 @@
             "id": "instituto",
             "name": "Instituto",
             "shortName": "INS",
-            "logo": null
+            "logo": "fotos/escudos/INS.png"
           },
           "played": 32,
           "won": 16,
@@ -688,7 +688,7 @@
             "id": "lanus",
             "name": "Lanús",
             "shortName": "LAN",
-            "logo": null
+            "logo": "fotos/escudos/LAN.png"
           },
           "played": 32,
           "won": 13,
@@ -705,7 +705,7 @@
             "id": "belgrano",
             "name": "Belgrano",
             "shortName": "BEL",
-            "logo": null
+            "logo": "fotos/escudos/BEL.png"
           },
           "played": 32,
           "won": 13,
@@ -722,7 +722,7 @@
             "id": "estudiantes-lp",
             "name": "Estudiantes (LP)",
             "shortName": "EST",
-            "logo": null
+            "logo": "fotos/escudos/EST.png"
           },
           "played": 32,
           "won": 13,
@@ -739,7 +739,7 @@
             "id": "barracas-central",
             "name": "Barracas Central",
             "shortName": "BAR",
-            "logo": null
+            "logo": "fotos/escudos/BAR.png"
           },
           "played": 32,
           "won": 12,
@@ -756,7 +756,7 @@
             "id": "independiente",
             "name": "Independiente",
             "shortName": "IND",
-            "logo": null
+            "logo": "fotos/escudos/IND.png"
           },
           "played": 32,
           "won": 12,
@@ -773,7 +773,7 @@
             "id": "defensa-y-justicia",
             "name": "Defensa y Justicia",
             "shortName": "DYJ",
-            "logo": null
+            "logo": "fotos/escudos/DYJ.png"
           },
           "played": 32,
           "won": 12,
@@ -790,7 +790,7 @@
             "id": "huracan",
             "name": "Huracán",
             "shortName": "HUR",
-            "logo": null
+            "logo": "fotos/escudos/HUR.png"
           },
           "played": 32,
           "won": 11,
@@ -807,7 +807,7 @@
             "id": "union",
             "name": "Unión",
             "shortName": "UNI",
-            "logo": null
+            "logo": "fotos/escudos/UNI.png"
           },
           "played": 32,
           "won": 11,
@@ -824,7 +824,7 @@
             "id": "gimnasia-y-esgrima-mendoza",
             "name": "Gimnasia y Esgrima (Mendoza)",
             "shortName": "GMZ",
-            "logo": null
+            "logo": "fotos/escudos/GMZ.png"
           },
           "played": 32,
           "won": 11,
@@ -841,7 +841,7 @@
             "id": "san-lorenzo",
             "name": "San Lorenzo",
             "shortName": "SLO",
-            "logo": null
+            "logo": "fotos/escudos/SLO.png"
           },
           "played": 32,
           "won": 10,
@@ -858,7 +858,7 @@
             "id": "sarmiento",
             "name": "Sarmiento",
             "shortName": "SAR",
-            "logo": null
+            "logo": "fotos/escudos/SAR.png"
           },
           "played": 32,
           "won": 12,
@@ -875,7 +875,7 @@
             "id": "tigre",
             "name": "Tigre",
             "shortName": "TIG",
-            "logo": null
+            "logo": "fotos/escudos/TIG.png"
           },
           "played": 32,
           "won": 9,
@@ -892,7 +892,7 @@
             "id": "talleres",
             "name": "Talleres",
             "shortName": "TAL",
-            "logo": null
+            "logo": "fotos/escudos/TAL.png"
           },
           "played": 32,
           "won": 10,
@@ -909,7 +909,7 @@
             "id": "newell-s-old-boys",
             "name": "Newell's Old Boys",
             "shortName": "NOB",
-            "logo": null
+            "logo": "fotos/escudos/NOB.png"
           },
           "played": 32,
           "won": 8,
@@ -926,7 +926,7 @@
             "id": "racing-club",
             "name": "Racing Club",
             "shortName": "RAC",
-            "logo": null
+            "logo": "fotos/escudos/RAC.png"
           },
           "played": 32,
           "won": 9,
@@ -943,7 +943,7 @@
             "id": "platense",
             "name": "Platense",
             "shortName": "PLA",
-            "logo": null
+            "logo": "fotos/escudos/PLA.png"
           },
           "played": 32,
           "won": 8,
@@ -960,7 +960,7 @@
             "id": "banfield",
             "name": "Banfield",
             "shortName": "BAN",
-            "logo": null
+            "logo": "fotos/escudos/BAN.png"
           },
           "played": 32,
           "won": 8,
@@ -977,7 +977,7 @@
             "id": "atletico-tucuman",
             "name": "Atlético Tucumán",
             "shortName": "ATU",
-            "logo": null
+            "logo": "fotos/escudos/ATU.png"
           },
           "played": 32,
           "won": 7,
@@ -994,7 +994,7 @@
             "id": "central-cordoba",
             "name": "Central Córdoba",
             "shortName": "CCO",
-            "logo": null
+            "logo": "fotos/escudos/CCO.png"
           },
           "played": 32,
           "won": 6,
@@ -1011,7 +1011,7 @@
             "id": "deportivo-riestra",
             "name": "Deportivo Riestra",
             "shortName": "RIE",
-            "logo": null
+            "logo": "fotos/escudos/RIE.png"
           },
           "played": 32,
           "won": 3,
@@ -1028,7 +1028,7 @@
             "id": "aldosivi",
             "name": "Aldosivi",
             "shortName": "ALD",
-            "logo": null
+            "logo": "fotos/escudos/ALD.png"
           },
           "played": 32,
           "won": 3,
@@ -1045,7 +1045,7 @@
             "id": "estudiantes-rc",
             "name": "Estudiantes (RC)",
             "shortName": "ERC",
-            "logo": null
+            "logo": "fotos/escudos/ERC.png"
           },
           "played": 32,
           "won": 3,
@@ -1119,7 +1119,7 @@
             "id": "boca-juniors",
             "name": "Boca Juniors",
             "shortName": "BOC",
-            "logo": null
+            "logo": "fotos/escudos/BOC.png"
           },
           "seasonPoints": [
             67,
@@ -1136,7 +1136,7 @@
             "id": "river-plate",
             "name": "River Plate",
             "shortName": "RIV",
-            "logo": null
+            "logo": "fotos/escudos/RIV.png"
           },
           "seasonPoints": [
             70,
@@ -1153,7 +1153,7 @@
             "id": "rosario-central",
             "name": "Rosario Central",
             "shortName": "CEN",
-            "logo": null
+            "logo": "fotos/escudos/CEN.png"
           },
           "seasonPoints": [
             47,
@@ -1170,7 +1170,7 @@
             "id": "argentinos-juniors",
             "name": "Argentinos Juniors",
             "shortName": "ARG",
-            "logo": null
+            "logo": "fotos/escudos/ARG.png"
           },
           "seasonPoints": [
             56,
@@ -1187,7 +1187,7 @@
             "id": "velez-sarsfield",
             "name": "Vélez Sarsfield",
             "shortName": "VEL",
-            "logo": null
+            "logo": "fotos/escudos/VEL.png"
           },
           "seasonPoints": [
             76,
@@ -1204,7 +1204,7 @@
             "id": "lanus",
             "name": "Lanús",
             "shortName": "LAN",
-            "logo": null
+            "logo": "fotos/escudos/LAN.png"
           },
           "seasonPoints": [
             59,
@@ -1221,7 +1221,7 @@
             "id": "racing-club",
             "name": "Racing Club",
             "shortName": "RAC",
-            "logo": null
+            "logo": "fotos/escudos/RAC.png"
           },
           "seasonPoints": [
             70,
@@ -1238,7 +1238,7 @@
             "id": "independiente",
             "name": "Independiente",
             "shortName": "IND",
-            "logo": null
+            "logo": "fotos/escudos/IND.png"
           },
           "seasonPoints": [
             63,
@@ -1255,7 +1255,7 @@
             "id": "huracan",
             "name": "Huracán",
             "shortName": "HUR",
-            "logo": null
+            "logo": "fotos/escudos/HUR.png"
           },
           "seasonPoints": [
             62,
@@ -1272,7 +1272,7 @@
             "id": "estudiantes-lp",
             "name": "Estudiantes (LP)",
             "shortName": "EST",
-            "logo": null
+            "logo": "fotos/escudos/EST.png"
           },
           "seasonPoints": [
             63,
@@ -1289,7 +1289,7 @@
             "id": "independiente-rivadavia",
             "name": "Independiente Rivadavia",
             "shortName": "IRV",
-            "logo": null
+            "logo": "fotos/escudos/IRV.png"
           },
           "seasonPoints": [
             46,
@@ -1306,7 +1306,7 @@
             "id": "barracas-central",
             "name": "Barracas Central",
             "shortName": "BAR",
-            "logo": null
+            "logo": "fotos/escudos/BAR.png"
           },
           "seasonPoints": [
             49,
@@ -1323,7 +1323,7 @@
             "id": "talleres",
             "name": "Talleres",
             "shortName": "TAL",
-            "logo": null
+            "logo": "fotos/escudos/TAL.png"
           },
           "seasonPoints": [
             72,
@@ -1340,7 +1340,7 @@
             "id": "gimnasia-y-esgrima-lp",
             "name": "Gimnasia y Esgrima (LP)",
             "shortName": "GLP",
-            "logo": null
+            "logo": "fotos/escudos/GLP.png"
           },
           "seasonPoints": [
             48,
@@ -1357,7 +1357,7 @@
             "id": "defensa-y-justicia",
             "name": "Defensa y Justicia",
             "shortName": "DYJ",
-            "logo": null
+            "logo": "fotos/escudos/DYJ.png"
           },
           "seasonPoints": [
             58,
@@ -1374,7 +1374,7 @@
             "id": "instituto",
             "name": "Instituto",
             "shortName": "INS",
-            "logo": null
+            "logo": "fotos/escudos/INS.png"
           },
           "seasonPoints": [
             53,
@@ -1391,7 +1391,7 @@
             "id": "union",
             "name": "Unión",
             "shortName": "UNI",
-            "logo": null
+            "logo": "fotos/escudos/UNI.png"
           },
           "seasonPoints": [
             60,
@@ -1408,7 +1408,7 @@
             "id": "san-lorenzo",
             "name": "San Lorenzo",
             "shortName": "SLO",
-            "logo": null
+            "logo": "fotos/escudos/SLO.png"
           },
           "seasonPoints": [
             45,
@@ -1425,7 +1425,7 @@
             "id": "belgrano",
             "name": "Belgrano",
             "shortName": "BEL",
-            "logo": null
+            "logo": "fotos/escudos/BEL.png"
           },
           "seasonPoints": [
             49,
@@ -1442,7 +1442,7 @@
             "id": "gimnasia-y-esgrima-mendoza",
             "name": "Gimnasia y Esgrima (Mendoza)",
             "shortName": "GMZ",
-            "logo": null
+            "logo": "fotos/escudos/GMZ.png"
           },
           "seasonPoints": [
             0,
@@ -1459,7 +1459,7 @@
             "id": "platense",
             "name": "Platense",
             "shortName": "PLA",
-            "logo": null
+            "logo": "fotos/escudos/PLA.png"
           },
           "seasonPoints": [
             57,
@@ -1476,7 +1476,7 @@
             "id": "tigre",
             "name": "Tigre",
             "shortName": "TIG",
-            "logo": null
+            "logo": "fotos/escudos/TIG.png"
           },
           "seasonPoints": [
             39,
@@ -1493,7 +1493,7 @@
             "id": "deportivo-riestra",
             "name": "Deportivo Riestra",
             "shortName": "RIE",
-            "logo": null
+            "logo": "fotos/escudos/RIE.png"
           },
           "seasonPoints": [
             48,
@@ -1510,7 +1510,7 @@
             "id": "newell-s-old-boys",
             "name": "Newell's Old Boys",
             "shortName": "NOB",
-            "logo": null
+            "logo": "fotos/escudos/NOB.png"
           },
           "seasonPoints": [
             49,
@@ -1527,7 +1527,7 @@
             "id": "atletico-tucuman",
             "name": "Atlético Tucumán",
             "shortName": "ATU",
-            "logo": null
+            "logo": "fotos/escudos/ATU.png"
           },
           "seasonPoints": [
             50,
@@ -1544,7 +1544,7 @@
             "id": "central-cordoba",
             "name": "Central Córdoba",
             "shortName": "CCO",
-            "logo": null
+            "logo": "fotos/escudos/CCO.png"
           },
           "seasonPoints": [
             42,
@@ -1561,7 +1561,7 @@
             "id": "sarmiento",
             "name": "Sarmiento",
             "shortName": "SAR",
-            "logo": null
+            "logo": "fotos/escudos/SAR.png"
           },
           "seasonPoints": [
             35,
@@ -1578,7 +1578,7 @@
             "id": "banfield",
             "name": "Banfield",
             "shortName": "BAN",
-            "logo": null
+            "logo": "fotos/escudos/BAN.png"
           },
           "seasonPoints": [
             41,
@@ -1595,7 +1595,7 @@
             "id": "aldosivi",
             "name": "Aldosivi",
             "shortName": "ALD",
-            "logo": null
+            "logo": "fotos/escudos/ALD.png"
           },
           "seasonPoints": [
             0,
@@ -1612,7 +1612,7 @@
             "id": "estudiantes-rc",
             "name": "Estudiantes (RC)",
             "shortName": "ERC",
-            "logo": null
+            "logo": "fotos/escudos/ERC.png"
           },
           "seasonPoints": [
             0,
