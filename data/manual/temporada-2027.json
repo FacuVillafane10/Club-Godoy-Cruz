@@ -6,21 +6,35 @@
   "fase": "Apertura 2027",
   "equipoPropio": "GOD",
   "equipos": {
-    "RIV": "River Plate",
-    "RAC": "Racing Club",
-    "GOD": "Godoy Cruz",
-    "VEL": "Vélez Sarsfield",
-    "BOC": "Boca Juniors",
-    "EST": "Estudiantes (LP)",
-    "TAL": "Talleres",
-    "CEN": "Rosario Central",
-    "IND": "Independiente",
-    "LAN": "Lanús",
-    "HUR": "Huracán",
-    "SLO": "San Lorenzo",
+    "ARG": "Argentinos Juniors",
+    "ATU": "Atlético Tucumán",
+    "BAN": "Banfield",
+    "BAR": "Barracas Central",
     "BEL": "Belgrano",
+    "BOC": "Boca Juniors",
+    "CCO": "Central Córdoba",
+    "DYJ": "Defensa y Justicia",
+    "RIE": "Deportivo Riestra",
+    "EST": "Estudiantes (LP)",
+    "GLP": "Gimnasia y Esgrima (LP)",
+    "GMZ": "Gimnasia y Esgrima (Mendoza)",
+    "GOD": "Godoy Cruz",
+    "HUR": "Huracán",
+    "IND": "Independiente",
+    "IRV": "Independiente Rivadavia",
+    "INS": "Instituto",
+    "LAN": "Lanús",
     "NOB": "Newell's Old Boys",
-    "GIM": "Gimnasia (LP)"
+    "PLA": "Platense",
+    "RAC": "Racing Club",
+    "RIV": "River Plate",
+    "CEN": "Rosario Central",
+    "SLO": "San Lorenzo",
+    "SAR": "Sarmiento",
+    "TAL": "Talleres",
+    "TIG": "Tigre",
+    "UNI": "Unión",
+    "VEL": "Vélez Sarsfield"
   },
   "tablas": [
     {
@@ -43,12 +57,12 @@
         { "equipo": "SLO", "pj": 8, "g": 2, "e": 2, "p": 4, "gf": 6, "gc": 10 },
         { "equipo": "BEL", "pj": 8, "g": 1, "e": 4, "p": 3, "gf": 5, "gc": 9 },
         { "equipo": "NOB", "pj": 8, "g": 1, "e": 2, "p": 5, "gf": 5, "gc": 12 },
-        { "equipo": "GIM", "pj": 8, "g": 0, "e": 3, "p": 5, "gf": 4, "gc": 14 }
+        { "equipo": "GLP", "pj": 8, "g": 0, "e": 3, "p": 5, "gf": 4, "gc": 14 }
       ]
     }
   ],
   "partidos": [
-    { "fecha": "Fecha 1", "dia": "2027-01-24 22:00", "local": "GOD", "visitante": "GIM", "resultado": "2-0", "estadio": "Estadio Malvinas Argentinas" },
+    { "fecha": "Fecha 1", "dia": "2027-01-24 22:00", "local": "GOD", "visitante": "GLP", "resultado": "2-0", "estadio": "Estadio Malvinas Argentinas" },
     { "fecha": "Fecha 2", "dia": "2027-01-31 19:00", "local": "HUR", "visitante": "GOD", "resultado": "1-1", "estadio": "Estadio Tomás A. Ducó" },
     { "fecha": "Fecha 3", "dia": "2027-02-07 21:30", "local": "GOD", "visitante": "NOB", "resultado": "3-1", "estadio": "Estadio Malvinas Argentinas" },
     { "fecha": "Fecha 4", "dia": "2027-02-14 17:00", "local": "RIV", "visitante": "GOD", "resultado": "2-1", "estadio": "Estadio Monumental" },
