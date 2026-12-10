@@ -10,7 +10,7 @@
       name="keywords"
       content="Estadio Feliciano Gambarte, Godoy Cruz, Fútbol, Mendocino, Argentina"
     />
-    <meta name="author" content="Club Deportivo Godoy Cruz Antonio Tomba" />
+    <meta name="author" content="Hinchas de Godoy Cruz" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
     <meta name="google" content="notranslate" />
@@ -45,90 +45,41 @@
     <script defer src="../JavaScript/jugadores.js"></script>
   </head>
   <body>
-    <header>
-      <nav class="navbar navbar-expand-md bg-body-tertiary">
-        <div class="container-fluid bg-primary">
-          <a class="navbar-brand" href="../index.html">
-            <img
-              src="../fotos/logoTomba.jpeg"
-              alt="Logo Godoy Cruz"
-              class="logoPrincipal"
-            />
+    <header class="sitio-header">
+      <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Principal">
+        <div class="container">
+          <a class="marca" href="../index.html">
+            <img src="../fotos/logoTomba.jpeg" alt="" class="marca-escudo" width="48" height="48" />
+            <span>
+              <span class="marca-nombre">Godoy Cruz</span>
+              <span class="marca-nota">Sitio de hinchas</span>
+            </span>
           </a>
-          <button
-            class="navbar-toggler bg-body"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
           </button>
-
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul
-              class="navbar-nav me-auto mb-2 mb-lg-0 w-100 justify-content-around"
-            >
-              <li class="nav-item fs-3">
-                <a
-                  href="../index.html"
-                  class="nav-link text-center w-100 text-black"
-                  >Inicio</a
-                >
-              </li>
-              <li class="nav-item fs-3">
-                <a
-                  href="./estadio.html"
-                  class="nav-link text-center w-100 text-black"
-                  >Estadio</a
-                >
-              </li>
-              <li class="nav-item fs-3">
-                <a
-                  href="./contacto.html"
-                  class="nav-link text-center w-100 text-black"
-                  >Contacto</a
-                >
-              </li>
-              <li class="nav-item fs-3">
-                <a
-                  href="./jugadores.html"
-                  class="nav-link text-center w-100 text-black"
-                  >Jugadores</a
-                >
-              </li>
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./estadio.html">Estadio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./jugadores.html" aria-current="page">Plantel</a></li>
+            <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
             </ul>
-
-            <form class="d-flex p-2" role="search">
-              <input
-                class="form-control me-2"
-                type="search"
-                placeholder="Buscar"
-                aria-label="Buscar"
-              />
-              <button
-                class="btn btn-outline-success bg-success text-black text-center"
-                type="submit"
-              >
-                Buscar
-              </button>
-            </form>
           </div>
         </div>
       </nav>
     </header>
 
     <main class="jugadores">
-      <h1 class="container text-center pt-5 tituloPlantel">
-        PLANTEL PROFESIONAL
-      </h1>
-      <img
-        src="../fotos/imagenes/plantel-profesional.webp"
-        alt="Plantel Profesional"
-        class="container d-flex justify-content-center"
-      />
+      <div class="pagina-cabecera">
+        <div class="container">
+          <h1 class="pagina-titulo">Plantel profesional</h1>
+        </div>
+      </div>
+      <div class="container">
+        <img src="../fotos/imagenes/plantel-profesional.webp" alt="Foto grupal del plantel profesional en el estadio" class="plantel-foto" />
+      </div>
 
       <!-- Dejo para mas adelante realizar el carrousel si es necesario -->
 
@@ -210,22 +161,14 @@
   </button>
 </div> -->
 
-      <!-- Divisor -->
-      <div class="section-divider"></div>
-
       <!-- Nueva sección: Plantel completo -->
       <div class="container">
-        <h2
-          class="text-center mb-4"
-          style="color: var(--tomba-blue); font-size: 2.5rem"
-        >
-          <i class="fa-solid fa-users me-3"></i>PLANTEL COMPLETO
-        </h2>
+        <h2 class="plantel-subtitulo">Plantel completo</h2>
 
         <!-- Filtros -->
         <div class="filter-section">
           <div class="container text-center">
-            <h4 class="text-white mb-3">Filtrar por posición</h4>
+            <p class="filtro-titulo">Filtrar por posición</p>
             <button
               class="btn btn-outline-light filter-btn"
               onclick="filterPlayers('all')"
@@ -519,25 +462,14 @@
         </div>
       </div>
     </main>
-    <footer class="footerEscudo">
-      <div class="logo-footer">
-        <div class="logo-footer1"></div>
-        <div class="logo-footer2">
-          <a href="../index.html"
-            ><img
-              src="../fotos/logoTomba.jpeg"
-              alt="Logo Godoy Cruz"
-              class="logoFooter"
-            />
-          </a>
+    <footer class="sitio-footer">
+      <div class="container sitio-footer-contenido">
+        <img src="../fotos/logoTomba.jpeg" alt="" class="sitio-footer-escudo" width="64" height="64" />
+        <div>
+          <p class="sitio-footer-nombre">Godoy Cruz Antonio Tomba</p>
+          <p>Balcarce 477, Godoy Cruz, Mendoza</p>
+          <p class="sitio-footer-nota">Sitio no oficial hecho por hinchas. Sin relación con el club.</p>
         </div>
-      </div>
-
-      <div class="nombres-footer">
-        <h3 class="balcarce">
-          Balcarce 477, Godoy Cruz <br /><br />
-          Proyecto de práctica, sin relación oficial con el club
-        </h3>
       </div>
     </footer>
     <script

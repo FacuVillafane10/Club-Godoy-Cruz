@@ -4,13 +4,8 @@
 // Identidad: los bastones verticales azul y blanco de la camiseta. Se usan en un
 // solo lugar fuerte (el número del goleador) y como franja fina en cada bloque.
 // Los selectores van bajo `main .temporada` para ganarle a los estilos
-// generales de `main h3` definidos en _main.scss.
+// generales de `main h3`.
 
-$azul: #1b3f8f;          // azul de la camiseta (más profundo que el $Tomba de Bootstrap)
-$azul-claro: #e4eaf6;
-$cal: #eef1f5;           // filas alternas
-$tinta: #14213d;
-$gris: #5b6577;          // texto secundario (contraste AA sobre blanco)
 $clasifica: #2e8b57;
 $descenso: #c8102e;
 $otra-zona: #c76a00;
@@ -18,26 +13,10 @@ $ganado: $clasifica;
 $empatado: #8a94a6;
 $perdido: $descenso;
 
-$stencil: 'Allerta Stencil', 'Merriweather Sans', sans-serif;
-$texto: 'Merriweather Sans', sans-serif;
-
-@mixin bastones($ancho: 14px) {
-  background: repeating-linear-gradient(90deg, $azul 0 $ancho, #fff $ancho ($ancho * 2));
-}
-
 main .temporada {
-  padding: 2rem 0.75rem 2.5rem;
+  padding: 3rem 0.75rem 1rem;
   color: $tinta;
   font-family: $texto;
-
-  // _headerfooter.scss fija `* { font-weight: 400 }` para todo el sitio, lo que
-  // impide heredar la negrita. Dentro de esta sección se restaura la herencia.
-  * { font-weight: inherit; }
-
-  :focus-visible {
-    outline: 3px solid $azul;
-    outline-offset: 2px;
-  }
 
   // Cabecera: título y torneo a la izquierda, goleador a la derecha
   .temporada-cabecera {
@@ -103,13 +82,13 @@ main .temporada {
     @include bastones(12px);
     display: grid;
     place-items: center;
-    min-width: 8.5rem;
+    min-width: 7.5rem;
     padding: 0.5rem 1rem;
   }
 
   .lider-numero {
     font-family: $stencil;
-    font-size: 5.5rem;
+    font-size: 4.5rem;
     line-height: 1;
     color: #fff;
     -webkit-text-stroke: 7px $azul;
@@ -160,7 +139,7 @@ main .temporada {
     background: #fff;
     padding: 1.1rem 1.1rem 1.25rem 1.6rem;
     margin-bottom: 1.5rem;
-    border: 1px solid #d8dde6;
+    border: 1px solid $borde;
 
     &::before {
       content: '';
@@ -292,7 +271,7 @@ main .temporada {
   .table {
     --bs-table-color: #{$tinta};
     --bs-table-hover-bg: #{$azul-claro};
-    font-size: 0.92rem;
+    font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
 
     > :not(caption) > * > * { border-bottom-color: #e3e7ee; }

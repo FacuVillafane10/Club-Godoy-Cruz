@@ -1,475 +1,399 @@
-.base-footer, .footerEscudo .nombres-footer, .footerEscudo .logo-footer {
-  padding: 10px;
-  background-color: #0d6efd;
-}
-
-* {
-  margin: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: "Allerta Stencil", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-family: "Merriweather Sans", sans-serif;
-  font-optical-sizing: auto;
 }
 
 html {
-  font-size: 64.5%;
-}
-
-.footerEscudo {
-  padding-top: 100px;
-}
-.footerEscudo .logo-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-top: #000 solid 3px;
-  background-size: 1200px;
-  width: 100%;
-  height: 35px;
-  background-color: #0d6efd;
-}
-.footerEscudo .logo-footer .logo-footer2 a img.logoFooter {
-  height: 5.5rem;
-  width: auto;
-}
-.footerEscudo .nombres-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-size: 600px;
-  height: 90px;
-}
-.footerEscudo .nombres-footer .balcarce {
-  color: #000;
-}
-
-a.navInicio:hover {
-  color: #fff;
-}
-
-header img.logoPrincipal {
-  width: 150px;
-  height: auto;
-}
-
-main h1.tituloPlantel {
-  font-size: 40px;
-  color: #0d6efd;
-}
-main .titulo-jugadores {
-  font-size: 40px;
-}
-main .carousel .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-  overflow: hidden;
-}
-main .carousel .card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-  color: rgb(0, 0, 0);
-}
-main .carousel .card:hover .info-extra {
-  max-height: 200px;
-  color: rgb(0, 0, 0);
-}
-main .carousel .card .info-extra {
-  max-height: auto;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-main .carousel .card .card-img-top {
-  height: 400px;
-  width: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-main .player-card {
-  transition: all 0.3s ease;
-  height: 100%;
-  border: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-main .player-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 35px rgba(13, 110, 253, 0.2);
-}
-main .player-card .card-img-top {
-  height: 280px !important;
-  width: 100% !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-  position: relative;
-}
-main .player-card .card-body {
-  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
-  padding: 1.5rem;
-}
-main .player-card .card-body .card-title {
-  color: #0d6efd;
-  font-weight: 600;
-  margin-bottom: 0.8rem;
-}
-main .player-number {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  background: linear-gradient(135deg, #0d6efd, rgb(0.7695274831%, 38.0916104147%, 93.1128254581%));
-  color: white;
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: 1.3rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-main .position-badge {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-main .position-badge.position-arquero {
-  background: #28a745;
-  color: white;
-}
-main .position-badge.position-defensor {
-  background: #17a2b8;
-  color: white;
-}
-main .position-badge.position-mediocampista {
-  background: #ffc107;
-  color: #212529;
-}
-main .position-badge.position-delantero {
-  background: #dc3545;
-  color: white;
-}
-main .player-stats {
-  font-size: 0.9rem;
-  color: #6c757d;
-}
-main .filter-section {
-  background: linear-gradient(135deg, #0d6efd, rgb(0.7695274831%, 38.0916104147%, 93.1128254581%));
-  padding: 2rem 0;
-  margin-bottom: 3rem;
-}
-main .filter-btn {
-  margin: 0.25rem;
-  border-radius: 25px;
-  padding: 0.5rem 1.5rem;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-main .filter-btn.active {
-  background: white;
-  color: #0d6efd;
-  transform: scale(1.05);
-}
-main .section-divider {
-  background: linear-gradient(90deg, transparent, #0d6efd, transparent);
-  height: 3px;
-  margin: 3rem 0;
-}
-
-@media (min-width: 765px) {
-  .card-img, .card-img-top {
-    width: 55rem;
-  }
-  .player-item .card-img-top {
-    height: 280px !important;
-    width: 100% !important;
-  }
-}
-@media (max-width: 576px) {
-  main h1.tituloPlantel {
-    font-size: 30px;
-  }
-  main .titulo-jugadores {
-    font-size: 30px;
-  }
-  main .player-card .card-img-top {
-    height: 250px !important;
-  }
-  main .filter-btn {
-    font-size: 0.9rem;
-    padding: 0.4rem 1rem;
-  }
-}
-@media (max-width: 768px) {
-  .player-number {
-    width: 40px;
-    height: 40px;
-    font-size: 1.1rem;
-  }
-  .position-badge {
-    font-size: 0.7rem;
-    padding: 4px 8px;
-  }
-}
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  font-size: 100%;
 }
 
 body {
-  font-family: "Merriweather Sans", sans-serif;
+  margin: 0;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
   line-height: 1.6;
-  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+  color: #12223b;
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-header {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+body > main {
+  flex: 1 0 auto;
+}
+
+:focus-visible {
+  outline: 3px solid #0a4d9e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.sitio-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: white;
+  background: #0a4d9e;
 }
-header img.logoPrincipal {
-  width: 90px;
-  height: auto;
-  transition: transform 0.3s ease-in-out;
-}
-header img.logoPrincipal:hover {
-  transform: scale(1.05);
-}
-header .navbar {
-  padding: 0.5rem 1rem;
-}
-header .nav-link {
-  position: relative;
-  transition: color 0.3s ease-in-out;
-}
-header .nav-link::after {
+.sitio-header::after {
   content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: #0d6efd;
-  transform: translateX(-50%);
-  transition: width 0.3s ease-in-out;
+  display: block;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 6px, #fff 6px calc(6px * 2));
 }
-header .nav-link:hover {
-  color: #f8f9fa !important;
+.sitio-header .navbar {
+  padding: 0.5rem 0;
 }
-header .nav-link:hover::after {
-  width: 80%;
+.sitio-header :focus-visible {
+  outline-color: #fff;
 }
 
-main {
-  padding-bottom: 3rem;
-}
-main .titlesTomba {
+.marca {
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: column;
-  padding: 3rem 1rem;
-  background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  color: #fff;
+  text-decoration: none;
 }
-main .titlesTomba h1.nombre-club {
-  color: #000;
-  font-size: clamp(1.5rem, 5vw, 3rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  text-align: center;
-  margin-bottom: 1rem;
-  position: relative;
-  padding-bottom: 1rem;
+.marca:hover, .marca:focus {
+  color: #fff;
 }
-main .titlesTomba h1.nombre-club::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 4px;
-  background: #0d6efd;
-  border-radius: 2px;
+
+.marca-escudo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
-main .titlesTomba .haceteSocio {
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  color: #0d6efd;
-  text-align: center;
+
+.marca-nombre {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.marca-nota {
+  display: block;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
+  font-size: 0.75rem;
+  opacity: 0.85;
+  margin-top: 0.2rem;
+}
+
+.sitio-header .navbar-nav {
+  gap: 0.25rem;
+}
+.sitio-header .navbar-nav .nav-link {
+  color: #fff;
+  font-size: 1rem;
   font-weight: 600;
-  margin-top: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 3px solid transparent;
 }
-main .copaDiv {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  width: 100%;
-  padding: 2rem 1rem;
-  margin: 2rem 0;
+.sitio-header .navbar-nav .nav-link:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
 }
-main .copaDiv img.copa {
-  width: min(70%, 600px);
-  height: auto;
-  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
-  transition: transform 0.5s ease-in-out;
-  animation: float 3s ease-in-out infinite;
-}
-main .copaDiv img.copa:hover {
-  transform: scale(1.05);
-}
-main h3 {
-  padding: 2rem 1rem;
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  color: #0d6efd;
-  text-align: center;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-main .fotoCampeones {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  padding: 2rem 1rem;
-  margin: 2rem 0;
-}
-main .fotoCampeones img.campeonesNacional {
-  width: min(90%, 800px);
-  height: auto;
-  border-radius: 15px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-  transition: transform 0.5s ease-in-out;
-}
-main .fotoCampeones img.campeonesNacional:hover {
-  transform: scale(1.02);
-}
-main .parrafoCampeones {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem 3rem;
-}
-main .parrafoCampeones p {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  color: #333;
-  line-height: 1.8;
-  text-align: justify;
-  background: white;
-  padding: 2.5rem;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-  border-left: 5px solid #0d6efd;
+.sitio-header .navbar-nav .nav-link[aria-current=page] {
+  border-bottom-color: #fff;
 }
 
-footer.footerEscudo {
-  background: linear-gradient(135deg, #0066cc 0%, #004999 100%);
-  color: white;
-  padding: 3rem 1rem;
-  margin-top: 3rem;
+.sitio-header .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.6);
 }
-footer.footerEscudo .logo-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  margin-bottom: 2rem;
+.sitio-header .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
 }
-footer.footerEscudo .logo-footer .logo-footer2 a {
-  display: inline-block;
-  transition: transform 0.3s ease-in-out;
+
+@media (max-width: 767.98px) {
+  .sitio-header .navbar-nav {
+    padding: 0.5rem 0 1rem;
+  }
+  .sitio-header .navbar-nav .nav-link {
+    font-size: 1.15rem;
+    border-bottom: 0;
+    border-left: 4px solid transparent;
+  }
+  .sitio-header .navbar-nav .nav-link[aria-current=page] {
+    border-left-color: #fff;
+  }
 }
-footer.footerEscudo .logo-footer .logo-footer2 a:hover {
-  transform: rotate(360deg);
+.sitio-footer {
+  margin-top: 4rem;
+  background: #062a57;
+  color: #fff;
 }
-footer.footerEscudo .logo-footer .logo-footer2 img.logoFooter {
-  width: 100px;
-  height: auto;
-  border-radius: 50%;
-  border: 4px solid white;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+.sitio-footer::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 6px, #fff 6px calc(6px * 2));
 }
-footer.footerEscudo .nombres-footer {
-  text-align: center;
-  height: 90px;
-}
-footer.footerEscudo .nombres-footer h3.balcarce {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  font-weight: 400;
-  line-height: 1.8;
+.sitio-footer p {
   margin: 0;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
+.sitio-footer-contenido {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.sitio-footer-escudo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sitio-footer-nombre {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.25rem;
+}
+
+.sitio-footer-nota {
+  margin-top: 0.35rem !important;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pagina-cabecera {
+  padding: 3rem 0 2rem;
+}
+
+.pagina-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.05;
+  margin: 0 0 0.75rem;
+}
+
+.pagina-bajada {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  color: #12223b;
+  max-width: 40ch;
+  margin: 0;
+}
+
+.texto {
+  max-width: 68ch;
+}
+.texto p {
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+}
+
+.plantel-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 6px solid #0a4d9e;
+  margin-bottom: 3rem;
+}
+
+.plantel-subtitulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  margin: 0 0 1.25rem;
+}
+
+.filter-section {
+  background: #0a4d9e;
+  padding: 1.25rem 0 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.filter-section .container {
+  text-align: left !important;
+}
+
+.filtro-titulo {
+  color: #fff;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.filter-btn {
+  margin: 0 0.35rem 0.5rem 0;
+  border-radius: 0;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+}
+.filter-btn.active {
+  background: #fff;
+  color: #0a4d9e;
+}
+
+.player-card {
+  height: 100%;
+  border: 1px solid #d5dce7;
+  border-radius: 0;
+  border-top: 6px solid #0a4d9e;
+}
+.player-card .card-img-top {
+  height: 280px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 0;
+}
+.player-card .card-body {
+  padding: 1.25rem;
+}
+.player-card .card-title {
+  color: #0a4d9e;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.player-number {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  min-width: 3.25rem;
+  padding: 0.2rem 0.6rem;
+  background: #0a4d9e;
+  color: #fff;
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.position-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background: #fff;
+  color: #0a4d9e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #0a4d9e;
+}
+
+.player-stats {
+  font-size: 0.9rem;
+  color: #56627a;
+}
+
+@media (max-width: 576px) {
+  .player-card .card-img-top {
+    height: 250px;
   }
 }
-@media (max-width: 768px) {
-  header img.logoPrincipal {
-    width: 70px;
-  }
-  main .titlesTomba {
-    padding: 2rem 1rem;
-  }
-  main .parrafoCampeones p {
-    padding: 1.5rem;
-    text-align: left;
-  }
-  footer.footerEscudo {
-    padding: 2rem 1rem;
-  }
-  footer.footerEscudo .logo-footer2 img.logoFooter {
-    width: 80px;
+.portada {
+  text-align: center;
+  padding-bottom: 2.5rem;
+}
+
+.portada-bastones {
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 clamp(22px, 4vw, 44px), #fff clamp(22px, 4vw, 44px) calc(clamp(22px, 4vw, 44px) * 2));
+  height: clamp(140px, 22vw, 240px);
+  border-bottom: 6px solid #0a4d9e;
+}
+
+.portada-escudo {
+  display: block;
+  width: clamp(120px, 18vw, 180px);
+  height: auto;
+  margin: calc(clamp(120px, 18vw, 180px) / -2) auto 1.25rem;
+  background: #fff;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  outline: 4px solid #0a4d9e;
+  position: relative;
+}
+
+.portada-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: clamp(2.4rem, 7.5vw, 5rem);
+  line-height: 1;
+  margin: 0 auto 0.75rem;
+  padding: 0 1rem;
+  max-width: 14ch;
+}
+
+.portada-bajada {
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  color: #56627a;
+  margin: 0 auto;
+  padding: 0 1rem;
+  max-width: 40ch;
+}
+
+.ascenso {
+  padding-top: 3rem;
+}
+
+.ascenso-titulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+  max-width: 20ch;
+}
+
+.ascenso-grilla {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+@media (min-width: 992px) {
+  .ascenso-grilla {
+    grid-template-columns: 5fr 6fr;
   }
 }
-@media (max-width: 575px) {
-  header img.logoPrincipal {
-    width: 60px;
-  }
-  main .copaDiv img.copa {
-    width: 85%;
-  }
-  main .fotoCampeones img.campeonesNacional {
-    width: 95%;
-  }
-  main .parrafoCampeones p {
-    padding: 1.2rem;
-    font-size: 1rem;
-  }
+
+.ascenso-foto {
+  margin: 0;
 }
-@media (min-width: 1200px) {
-  main .copaDiv img.copa {
-    max-width: 700px;
-  }
-  main .fotoCampeones img.campeonesNacional {
-    max-width: 900px;
-  }
+.ascenso-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid #0a4d9e;
 }
+.ascenso-foto figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #56627a;
+}
+
+.ascenso-marcador {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-left: 6px solid #0a4d9e;
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 0 0 1.5rem;
+}
+.ascenso-marcador strong {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #0a4d9e;
+}
+.ascenso-marcador span {
+  color: #56627a;
+}
+
 main .temporada {
-  padding: 2rem 0.75rem 2.5rem;
-  color: #14213d;
-  font-family: "Merriweather Sans", sans-serif;
-}
-main .temporada * {
-  font-weight: inherit;
-}
-main .temporada :focus-visible {
-  outline: 3px solid #1b3f8f;
-  outline-offset: 2px;
+  padding: 3rem 0.75rem 1rem;
+  color: #12223b;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
 }
 main .temporada .temporada-cabecera {
   display: grid;
@@ -484,7 +408,7 @@ main .temporada .temporada-cabecera {
 }
 main .temporada .temporada-titulo {
   font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
-  color: #1b3f8f;
+  color: #0a4d9e;
   font-size: clamp(2.2rem, 6vw, 3.6rem);
   line-height: 1;
   text-align: left;
@@ -505,23 +429,23 @@ main .temporada .datos-torneo {
 main .temporada .datos-aviso {
   display: inline-block;
   max-width: 46ch;
-  background: #e4eaf6;
-  color: #14213d;
-  border-left: 4px solid #1b3f8f;
+  background: #e3ecf7;
+  color: #12223b;
+  border-left: 4px solid #0a4d9e;
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
 }
 main .temporada .datos-aviso i {
-  color: #1b3f8f;
+  color: #0a4d9e;
 }
 main .temporada .datos-actualizado {
-  color: #5b6577;
+  color: #56627a;
   font-size: 0.85rem;
 }
 main .temporada .lider {
   display: flex;
   align-items: stretch;
-  border: 2px solid #1b3f8f;
+  border: 2px solid #0a4d9e;
   background: #fff;
   max-width: 30rem;
 }
@@ -529,18 +453,18 @@ main .temporada .lider[hidden] {
   display: none;
 }
 main .temporada .lider-bastones {
-  background: repeating-linear-gradient(90deg, #1b3f8f 0 12px, #fff 12px 24px);
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 12px, #fff 12px calc(12px * 2));
   display: grid;
   place-items: center;
-  min-width: 8.5rem;
+  min-width: 7.5rem;
   padding: 0.5rem 1rem;
 }
 main .temporada .lider-numero {
   font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
-  font-size: 5.5rem;
+  font-size: 4.5rem;
   line-height: 1;
   color: #fff;
-  -webkit-text-stroke: 7px #1b3f8f;
+  -webkit-text-stroke: 7px #0a4d9e;
   paint-order: stroke fill;
   font-variant-numeric: tabular-nums;
 }
@@ -554,7 +478,7 @@ main .temporada .lider-texto p {
   margin: 0;
 }
 main .temporada .lider-etiqueta {
-  color: #5b6577;
+  color: #56627a;
   font-size: 0.85rem;
 }
 main .temporada .lider-nombre {
@@ -570,11 +494,11 @@ main .temporada .lider-equipo {
   display: block;
   font-weight: 400;
   font-size: 0.9rem;
-  color: #5b6577;
+  color: #56627a;
 }
 main .temporada .lider-goles {
   font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
-  color: #1b3f8f;
+  color: #0a4d9e;
   font-size: 1.05rem;
   margin-top: 0.35rem !important;
 }
@@ -583,21 +507,21 @@ main .temporada .datos-card {
   background: #fff;
   padding: 1.1rem 1.1rem 1.25rem 1.6rem;
   margin-bottom: 1.5rem;
-  border: 1px solid #d8dde6;
+  border: 1px solid #d5dce7;
 }
 main .temporada .datos-card::before {
   content: "";
   position: absolute;
   inset: -1px auto -1px -1px;
   width: 8px;
-  background: repeating-linear-gradient(90deg, #1b3f8f 0 4px, #fff 4px 8px);
-  border-right: 1px solid #1b3f8f;
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 4px, #fff 4px calc(4px * 2));
+  border-right: 1px solid #0a4d9e;
 }
 main .temporada .datos-card:last-child {
   margin-bottom: 0;
 }
 main .temporada .datos-card--tomba {
-  background: #e4eaf6;
+  background: #e3ecf7;
 }
 main .temporada .datos-card-titulo,
 main .temporada .datos-subtitulo {
@@ -605,19 +529,19 @@ main .temporada .datos-subtitulo {
   padding: 0;
   margin-bottom: 1rem;
   font-size: 1.35rem;
-  color: #1b3f8f;
+  color: #0a4d9e;
   text-align: left;
   text-transform: none;
   letter-spacing: 0.01em;
 }
 main .temporada .datos-subtitulo {
-  font-family: "Merriweather Sans", sans-serif;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
   font-weight: 700;
   font-size: 1rem;
-  color: #14213d;
+  color: #12223b;
 }
 main .temporada .datos-mensaje {
-  color: #5b6577;
+  color: #56627a;
   margin: 0;
 }
 main .temporada .datos-mensaje--error {
@@ -631,7 +555,7 @@ main .temporada .partidos {
 main .temporada .partido {
   border-left: 4px solid transparent;
   padding: 0.6rem 0.75rem;
-  background: #eef1f5;
+  background: #eef2f7;
 }
 main .temporada .partido + .partido {
   margin-top: 0.5rem;
@@ -646,7 +570,7 @@ main .temporada .partido--p {
   border-left-color: #c8102e;
 }
 main .temporada .partidos--proximo .partido {
-  background: #e4eaf6;
+  background: #e3ecf7;
   padding: 1rem;
 }
 main .temporada .partidos--proximo .partido .partido-fila {
@@ -657,7 +581,7 @@ main .temporada .partido-info {
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
   font-size: 0.8rem;
-  color: #5b6577;
+  color: #56627a;
   margin-bottom: 0.25rem;
 }
 main .temporada .partido-fila {
@@ -686,7 +610,7 @@ main .temporada .partido-equipo--visitante {
 }
 main .temporada .partido-equipo.es-tomba {
   font-weight: 800;
-  color: #1b3f8f;
+  color: #0a4d9e;
 }
 main .temporada .partido-equipo abbr {
   text-decoration: none;
@@ -696,33 +620,33 @@ main .temporada .partido-marcador {
   font-size: 1.15em;
   font-variant-numeric: tabular-nums;
   background: #fff;
-  color: #1b3f8f;
-  border: 1px solid #1b3f8f;
+  color: #0a4d9e;
+  border: 1px solid #0a4d9e;
   padding: 0.05rem 0.6rem;
   min-width: 3.5rem;
   text-align: center;
 }
 main .temporada .partido-marcador--vs {
-  color: #5b6577;
+  color: #56627a;
   border-color: #c5ccd8;
 }
 main .temporada .table {
-  --bs-table-color: #14213d;
-  --bs-table-hover-bg: #e4eaf6;
-  font-size: 0.92rem;
+  --bs-table-color: #12223b;
+  --bs-table-hover-bg: #e3ecf7;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 main .temporada .table > :not(caption) > * > * {
   border-bottom-color: #e3e7ee;
 }
 main .temporada .table thead th {
-  color: #5b6577;
+  color: #56627a;
   font-size: 0.78rem;
   font-weight: 700;
-  border-bottom: 2px solid #1b3f8f;
+  border-bottom: 2px solid #0a4d9e;
 }
 main .temporada .table tbody tr:nth-child(even) > * {
-  --bs-table-bg-type: #eef1f5;
+  --bs-table-bg-type: #eef2f7;
 }
 main .temporada .table abbr[title] {
   text-decoration: none;
@@ -733,11 +657,11 @@ main .temporada .table th[scope=row] {
 }
 main .temporada .tabla-pos {
   width: 2.5rem;
-  color: #5b6577;
+  color: #56627a;
 }
 main .temporada .table tr.es-tomba > * {
-  --bs-table-bg-type: #1b3f8f;
-  --bs-table-bg-state: #1b3f8f;
+  --bs-table-bg-type: #0a4d9e;
+  --bs-table-bg-state: #0a4d9e;
   --bs-table-color-type: #fff;
   --bs-table-color-state: #fff;
   color: #fff;
@@ -761,7 +685,7 @@ main .temporada .tabla-leyenda {
   padding: 0;
   margin: 0;
   font-size: 0.8rem;
-  color: #5b6577;
+  color: #56627a;
 }
 main .temporada .tabla-leyenda li {
   border-left: 4px solid transparent;
@@ -785,412 +709,92 @@ main .temporada .nav-pills {
 main .temporada .nav-pills .nav-link {
   border-radius: 0;
   border: 1px solid #c5ccd8;
-  color: #14213d;
+  color: #12223b;
   padding: 0.3rem 0.9rem;
   font-size: 0.9rem;
   background: #fff;
 }
 main .temporada .nav-pills .nav-link:hover {
-  border-color: #1b3f8f;
-  color: #1b3f8f;
+  border-color: #0a4d9e;
+  color: #0a4d9e;
 }
 main .temporada .nav-pills .nav-link.active {
-  background-color: #1b3f8f;
-  border-color: #1b3f8f;
+  background-color: #0a4d9e;
+  border-color: #0a4d9e;
   color: #fff;
 }
 
-html {
-  scroll-behavior: smooth;
+.estadio-foto {
+  margin: 0 0 2.5rem;
+}
+.estadio-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 6px solid #0a4d9e;
 }
 
-body {
-  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
-  font-family: "Merriweather Sans", sans-serif;
-}
-body main .main-contacto {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  min-height: 300px;
-  padding: 4rem 2rem 2rem;
-  background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
-  position: relative;
-}
-body main .main-contacto::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 150px;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, #0d6efd, transparent);
-  border-radius: 2px;
-}
-body main .main-contacto .tituloContacto {
-  color: #000;
-  text-align: center;
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  animation: fadeInDown 0.8s ease-out;
-}
-body main .main-contacto .redes {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  padding-top: 1rem;
-  padding-bottom: 2rem;
-  color: #0d6efd;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  text-align: center;
-  font-weight: 600;
-  animation: fadeInUp 0.8s ease-out;
-}
-body main .contenedorTextos {
-  margin: 2rem 0;
-}
-body main .contenedorTextos ul {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  flex-wrap: wrap;
-  padding: 0 2rem 1rem;
-  gap: 2rem;
-}
-body main .contenedorTextos ul li {
-  color: #333;
-  padding: 0.8rem 2rem;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  text-align: center;
-  font-weight: 600;
-  background: white;
-  border-radius: 25px;
-  box-shadow: 0 3px 10px rgba(0, 102, 204, 0.15);
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorTextos ul li:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 102, 204, 0.25);
-  color: #0d6efd;
-}
-body main .contenedorTextos .txt {
-  padding: 0 2rem 3rem;
-  color: #333;
-  text-align: center;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-}
-body main .contenedorLogos {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 3rem;
-  padding: 2rem 0;
-}
-body main .contenedorLogos ul {
-  list-style: none;
+.estadio-grilla {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 2rem;
-  padding: 2rem;
-  max-width: 800px;
-  width: 100%;
+  gap: 2.5rem;
 }
-body main .contenedorLogos ul li {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
+@media (min-width: 992px) {
+  .estadio-grilla {
+    grid-template-columns: 1fr 1fr;
+  }
 }
-body main .contenedorLogos ul li a.iconos {
-  display: flex;
-  justify-content: center;
+
+.estadio-subtitulo {
+  font-family: "Allerta Stencil", "Merriweather Sans", sans-serif;
+  color: #0a4d9e;
+  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+}
+.texto p + .estadio-subtitulo {
+  margin-top: 1.5rem;
+}
+
+.estadio-video {
+  margin-bottom: 1.25rem;
+}
+
+.enlaces {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 40rem;
+  border-top: 2px solid #0a4d9e;
+}
+
+.enlace {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
   align-items: center;
-  flex-direction: row;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.4s ease-in-out;
-  position: relative;
-  overflow: hidden;
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid #d5dce7;
+  color: #12223b;
   text-decoration: none;
 }
-body main .contenedorLogos ul li a.iconos::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.3));
-  transform: translateX(-100%);
-  transition: transform 0.4s ease-in-out;
-}
-body main .contenedorLogos ul li a.iconos:hover {
-  transform: translateY(-10px) rotate(5deg);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-}
-body main .contenedorLogos ul li a.iconos:hover::before {
-  transform: translateX(100%);
-}
-body main .contenedorLogos ul li .fa-facebook {
-  color: #1877f2;
-  font-size: 45px;
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos ul li .fa-facebook:hover {
-  color: #145dbf;
-  transform: scale(1.1);
-}
-body main .contenedorLogos ul li .fa-bus {
-  color: #c0392b;
-  font-size: 45px;
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos ul li .fa-bus:hover {
-  color: #922b21;
-  transform: scale(1.1);
-}
-body main .contenedorLogos ul li .fa-whatsapp {
-  color: #25d366;
-  font-size: 45px;
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos ul li .fa-whatsapp:hover {
-  color: #1da851;
-  transform: scale(1.1);
-}
-body main .contenedorLogos ul li .fa-instagram {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-size: 45px;
-  transition: all 0.3s ease-in-out;
-}
-body main .contenedorLogos ul li .fa-instagram:hover {
-  transform: scale(1.1);
-}
-body main .contenedorLogos .derechos {
-  color: #666;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  padding: 3rem 2rem;
+.enlace i {
+  grid-row: 1/span 2;
+  font-size: 1.75rem;
+  color: #0a4d9e;
   text-align: center;
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
-  font-weight: 400;
-  letter-spacing: 0.5px;
+}
+.enlace:hover {
+  background: #e3ecf7;
 }
 
-.modal-content {
-  border-radius: 20px;
-  border: none;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
-}
-.modal-content .modal-header {
-  background: linear-gradient(135deg, #0d6efd 0%, rgb(0.6910961106%, 34.2092574735%, 83.6226293796%) 100%);
-  color: white;
-  border: none;
-  padding: 1.5rem;
-}
-.modal-content .modal-header .modal-title {
+.enlace-nombre {
   font-weight: 700;
-  font-size: 1.5rem;
-}
-.modal-content .modal-header .btn-close {
-  filter: brightness(0) invert(1);
-}
-.modal-content .modal-body {
-  padding: 2rem;
-}
-.modal-content .modal-body .alert {
-  border-radius: 15px;
-  border: none;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   font-size: 1.1rem;
 }
-.modal-content .modal-footer {
-  border: none;
-  padding: 1.5rem;
-}
-.modal-content .modal-footer .btn-primary {
-  background: #0d6efd;
-  border: none;
-  padding: 0.8rem 2rem;
-  border-radius: 50px;
-  font-weight: 600;
-  transition: all 0.3s ease-in-out;
-}
-.modal-content .modal-footer .btn-primary:hover {
-  background: rgb(0.6910961106%, 34.2092574735%, 83.6226293796%);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
-}
 
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@media (max-width: 768px) {
-  body main .main-contacto {
-    padding: 3rem 1.5rem 1.5rem;
-    min-height: 250px;
-  }
-  body main .main-contacto .tituloContacto {
-    font-size: 1.5rem;
-  }
-  body main .main-contacto h2.redes {
-    font-size: 1.3rem;
-    padding-top: 1rem;
-    padding-bottom: 1.5rem;
-  }
-  body main .contenedorTextos ul {
-    padding: 0 1rem;
-    gap: 1rem;
-  }
-  body main .contenedorTextos ul li {
-    font-size: 1.1rem;
-    padding: 0.6rem 1.5rem;
-  }
-  body main .contenedorLogos {
-    padding: 1rem;
-  }
-  body main .contenedorLogos ul {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    padding: 1rem;
-  }
-  body main .contenedorLogos ul li a.iconos {
-    width: 70px;
-    height: 70px;
-    text-decoration: none;
-  }
-  body main .contenedorLogos ul .fa-facebook,
-  body main .contenedorLogos ul .fa-bus,
-  body main .contenedorLogos ul .fa-whatsapp,
-  body main .contenedorLogos ul .fa-instagram {
-    font-size: 35px;
-    text-decoration: none;
-  }
-}
-@media (max-width: 480px) {
-  body main .main-contacto {
-    padding: 2rem 1rem;
-  }
-  body main .main-contacto .tituloContacto {
-    font-size: 1.2rem;
-  }
-  body main .main-contacto h2.redes {
-    font-size: 1.1rem;
-  }
-  body main .contenedorTextos ul {
-    flex-direction: column;
-    padding: 0 1rem;
-    gap: 0.8rem;
-  }
-  body main .contenedorTextos ul li {
-    font-size: 1rem;
-    padding: 0.5rem 1.2rem;
-    width: 100%;
-  }
-  body main .contenedorLogos ul {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
-  }
-  body main .contenedorLogos ul li a.iconos {
-    width: 65px;
-    height: 65px;
-    text-decoration: none;
-  }
-  body main .contenedorLogos ul .fa-facebook,
-  body main .contenedorLogos ul .fa-bus,
-  body main .contenedorLogos ul .fa-whatsapp,
-  body main .contenedorLogos ul .fa-instagram {
-    font-size: 32px;
-    text-decoration: none;
-  }
-  body main .contenedorLogos .derechos {
-    font-size: 0.9rem;
-    padding: 2rem 1rem;
-  }
-}
-@media (max-width: 320px) {
-  body main .contenedorTextos ul li {
-    font-size: 0.9rem;
-    padding: 0.4rem 1rem;
-  }
-  body main .contenedorLogos ul {
-    gap: 1rem;
-  }
-  body main .contenedorLogos ul li a.iconos {
-    width: 60px;
-    height: 60px;
-    text-decoration: none;
-  }
-  body main .contenedorLogos ul .fa-facebook,
-  body main .contenedorLogos ul .fa-bus,
-  body main .contenedorLogos ul .fa-whatsapp,
-  body main .contenedorLogos ul .fa-instagram {
-    font-size: 28px;
-  }
-}
-.navbar-nav .nav-link {
-  padding: 12px 0;
-  font-size: 1.2rem;
-}
-
-form.d-flex {
-  padding-bottom: 2rem;
-}
-
-.contenedorLogos {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.contenedorLogos img.copa {
-  max-width: 100%;
-  height: auto;
-}
-.contenedorLogos a.iconos {
-  height: 75px;
-  padding: 10px;
-}
-
-@media (max-width: 600px) {
-  .contenedorLogos {
-    flex-direction: column;
-    align-items: center;
-  }
+.enlace-destino {
+  color: #56627a;
+  font-size: 0.9rem;
 }
 
 /*# sourceMappingURL=estilos.css.map */
