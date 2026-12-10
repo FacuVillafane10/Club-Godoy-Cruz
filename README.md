@@ -124,7 +124,7 @@ En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partido
 
 Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.
 
-**Temporada 2027:** ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. Los dos códigos ya están en `scripts/lib/escudos.mjs`: cuando se sepa, agregar el que corresponda en `equipos` de `temporada-2027.json` (por ejemplo `"COL": "Colón"`) y correr **Bajar escudos**.
+**Temporada 2027:** descendieron Aldosivi y Estudiantes de Río Cuarto; ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. `equipos` de `temporada-2027.json` ya tiene los 29 confirmados (los partidos y tablas de ese archivo siguen siendo de ejemplo). Los dos códigos ya están en `scripts/lib/escudos.mjs`: cuando se sepa, agregar el que corresponda en `equipos` de `temporada-2027.json` (por ejemplo `"COL": "Colón"`) y correr **Bajar escudos**.
 
 La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (nombres posibles o `id`). Si un nombre no coincide o coincide con más de uno, ese equipo queda sin escudo y el log del workflow muestra candidatos; se corrige ahí y se vuelve a correr. Un equipo sin escudo se muestra solo con el nombre.
 
