@@ -1,6 +1,6 @@
 name: Datos desde ESPN
 
-# Baja tabla, partidos de Godoy Cruz y goleadores de la fuente pública de ESPN
+# Baja tabla, partidos de toda la temporada de la liga y goleadores de la fuente pública de ESPN
 # (gratis, no oficial) y publica data/ solo si algo cambió. Si ESPN cambia el
 # formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
 on:
@@ -36,7 +36,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # La primera corrida de una temporada baja todos los días de la liga (unos 150 pedidos).
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -48,9 +49,9 @@ jobs:
           DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.mode == 'dry-run') && '--dry-run' || '' }}
         run: node scripts/fetch-data.mjs $DRY_RUN
 
-      # Solo en PRs: el camino con el Tomba (fixture, goleadores, calendario) contra datos reales,
-      # con la Primera Nacional 2026, donde jugó.
-      - name: Prueba con el Tomba (Primera Nacional 2026)
+      # Solo en PRs: la misma descarga con otra liga y temporada (Primera Nacional 2026), para
+      # probar la temporada completa con datos reales de otro formato de torneo.
+      - name: Prueba con otra liga (Primera Nacional 2026)
         if: github.event_name == 'pull_request'
         env:
           DATA_ESPN_LEAGUE: arg.2

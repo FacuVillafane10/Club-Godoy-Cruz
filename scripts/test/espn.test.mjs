@@ -143,7 +143,7 @@ test('goleadores: tope, sin ceros, y los del Tomba por id de equipo', () => {
 
 const config = {
   espn: {
-    league: 'arg.1', teamId: '6756', season: null, scorersLimit: 25,
+    league: 'arg.1', season: null, scorersLimit: 25,
     zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
     avisos: { 2026: 'Godoy Cruz no jugó la Liga Profesional 2026.' },
   },
@@ -157,22 +157,25 @@ const fakeClient = (bodies) => createClient({
   },
 });
 
-test('descarga completa con el Tomba: datos válidos para el sitio', async () => {
-  const client = fakeClient({ '/standings': standingsBody, '/scoreboard': scoreboardBody, '/schedule': scheduleBody, '/statistics': statsBody });
+test('descarga completa: sin equipo propio (el club lo elige quien visita), datos válidos', async () => {
+  const client = fakeClient({ '/standings': standingsBody, '/scoreboard': scoreboardBody, '/statistics': statsBody });
   const { data } = await fetchData(client, config, { now: new Date('2027-02-02T12:00:00Z'), logos: new Set(['GOD']) });
   assert.deepEqual(validateData(data), []);
   assert.equal(data.meta.season, 2027);
   assert.equal(data.meta.competition.phase, 'Apertura 2027');
-  assert.deepEqual(data.meta.team, { id: 'godoy-cruz', name: 'Godoy Cruz' });
+  assert.equal(data.meta.team, null);
   assert.equal(data.meta.status, 'en-curso');
   assert.equal(data.meta.notice, undefined);
-  assert.equal(data.fixtures.teamId, 'godoy-cruz');
-  assert.equal(client.stats().calls, 4);
+  assert.equal(data.fixtures.teamId, null);
+  assert.deepEqual(data.fixtures.matches, []);
+  assert.deepEqual(data.scorers.team, []);
+  // Sin consulta del fixture de un equipo: tabla, marcador y estadísticas.
+  assert.equal(client.stats().calls, 3);
 });
 
-test('sin el Tomba en la liga: team null, aviso del año y estado de la liga', async () => {
+test('liga terminada: aviso del año y estado finalizado', async () => {
   const sb = { leagues: [{ season: { type: { name: 'Clausura - Final' } } }], events: [{ status: { type: { state: 'post' } } }] };
-  const client = fakeClient({ '/standings': { ...standingsBody, season: { year: 2026 } }, '/scoreboard': sb, '/schedule': { events: [] }, '/statistics': statsBody });
+  const client = fakeClient({ '/standings': { ...standingsBody, season: { year: 2026 } }, '/scoreboard': sb, '/statistics': statsBody });
   const { data } = await fetchData(client, config);
   assert.deepEqual(validateData(data), []);
   assert.equal(data.meta.team, null);
@@ -182,7 +185,7 @@ test('sin el Tomba en la liga: team null, aviso del año y estado de la liga', a
 });
 
 test('pretemporada sin datos: no se pisa lo publicado', async () => {
-  const client = fakeClient({ '/standings': { season: { year: 2027 }, children: [] }, '/scoreboard': {}, '/schedule': { events: [] }, '/statistics': {} });
+  const client = fakeClient({ '/standings': { season: { year: 2027 }, children: [] }, '/scoreboard': {}, '/statistics': {} });
   const r = await fetchData(client, config);
   assert.equal(r.empty, true);
   assert.equal(r.data, undefined);
@@ -248,51 +251,71 @@ test('slug de fase de ESPN a nombre', () => {
   assert.equal(roundName(typeNameFromSlug('clausura---round-of-16')), 'Clausura · Octavos de final');
 });
 
-test('liga: partidos del torneo actual, día por día, hasta el torneo anterior', async () => {
+test('liga: partidos de toda la temporada, día por día, con el torneo de cada uno', async () => {
   const pedidos = [];
   const r = await fetchLeagueMatches(clienteDias(pedidos), 'arg.1', ligaScoreboard, mapTeam, { now: new Date('2026-12-11T12:00:00Z') });
   assert.equal(r.nombre, 'Clausura 2026');
-  assert.deepEqual(r.matches.map((m) => [m.id, m.round]), [['r', 'Clausura · Fecha 1'], ['q', 'Clausura · Cuartos de final'], ['f', 'Clausura · Final']]);
-  assert.equal(r.matches[0].matchday, 1);
-  assert.equal(r.matches[1].matchday, undefined);
-  assert.equal(r.matches[1].detail, 'Instituto ganó 3-2 en los penales');
+  assert.equal(r.torneo, 'clausura');
+  assert.deepEqual(r.matches.map((m) => [m.id, m.tournament, m.round]), [
+    ['a', 'apertura', 'Apertura · Fecha 1'],
+    ['r', 'clausura', 'Clausura · Fecha 1'],
+    ['q', 'clausura', 'Clausura · Cuartos de final'],
+    ['f', 'clausura', 'Clausura · Final'],
+  ]);
+  assert.equal(r.matches[1].matchday, 1);
+  assert.equal(r.matches[2].matchday, undefined);
+  assert.equal(r.matches[2].detail, 'Instituto ganó 3-2 en los penales');
   // Goles: sin los de la definición por penales ni las tarjetas; el en contra suma para quien lo recibe a favor.
-  assert.deepEqual(r.matches[1].goals, [
+  assert.deepEqual(r.matches[2].goals, [
     { team: 'home', player: 'A. Luna', minute: "15'" },
     { team: 'away', player: 'F. Sartori', minute: "40'", penalty: true },
     { team: 'home', player: 'X. Rival', minute: "70'", ownGoal: true },
     { team: 'away', player: 'J. Pérez', minute: "90'+2'" },
   ]);
-  assert.equal(r.matches[0].goals, undefined);
-  assert.equal(r.matches[2].score, null);
-  // Se detiene al llegar a un día del Apertura (lo pide, ve que es de otro torneo y corta).
+  assert.equal(r.matches[1].goals, undefined);
+  assert.equal(r.matches[3].score, null);
   assert.deepEqual(pedidos, ['20261212', '20261129', '20261107', '20260503']);
-  assert.deepEqual(Object.keys(r.cache.dias).sort(), ['20261107', '20261129', '20261212']);
-  assert.ok(!('torneo' in r.matches[0]));
+  assert.deepEqual(Object.keys(r.cache.dias).sort(), ['20260503', '20261107', '20261129', '20261212']);
+  // El caché guarda los partidos como vienen de ESPN (sin el número de fecha).
+  assert.equal(r.cache.dias['20261107'][0].round, 'Clausura');
+  assert.equal(r.cache.dias['20261107'][0].matchday, undefined);
 });
 
 test('liga: con caché, solo se piden los días recientes o sin terminar', async () => {
-  const primera = await fetchLeagueMatches(clienteDias([]), 'arg.1', ligaScoreboard, mapTeam, { now: new Date('2026-12-11T12:00:00Z') });
+  const now = new Date('2026-12-11T12:00:00Z');
+  const primera = await fetchLeagueMatches(clienteDias([]), 'arg.1', ligaScoreboard, mapTeam, { now });
   const pedidos = [];
   const r = await fetchLeagueMatches(clienteDias(pedidos), 'arg.1', ligaScoreboard, mapTeam,
-    { cache: JSON.parse(JSON.stringify(primera.cache)), now: new Date('2026-12-11T12:00:00Z') });
-  // 12/12: futuro y sin jugar; 03/05: del Apertura (no está en el caché, se pide y corta).
-  assert.deepEqual(pedidos, ['20261212', '20260503']);
-  assert.equal(r.matches.length, 3);
+    { cache: JSON.parse(JSON.stringify(primera.cache)), now });
+  // 12/12: futuro y sin jugar. El resto sale del caché, con las mismas fechas numeradas.
+  assert.deepEqual(pedidos, ['20261212']);
+  assert.deepEqual(r.matches.map((m) => m.round), primera.matches.map((m) => m.round));
 
-  // Caché de otro torneo: se descarta.
+  // Caché de otra temporada: se descarta.
   const otro = await fetchLeagueMatches(clienteDias([]), 'arg.1', ligaScoreboard, mapTeam,
-    { cache: { year: 2026, torneo: 'apertura', dias: { 20261107: [] } }, now: new Date('2026-12-11T12:00:00Z') });
-  assert.equal(otro.matches.length, 3);
+    { cache: { version: 3, year: 2025, dias: { 20261107: [] } }, now });
+  assert.equal(otro.matches.length, 4);
 
-  // Caché de una versión anterior (sin goles): se descarta y se vuelve a bajar todo.
+  // Caché de una versión anterior (solo el torneo actual): se descarta y se vuelve a bajar todo.
   const pedidosViejo = [];
-  const viejo = { ...JSON.parse(JSON.stringify(primera.cache)), version: 1 };
-  await fetchLeagueMatches(clienteDias(pedidosViejo), 'arg.1', ligaScoreboard, mapTeam, { cache: viejo, now: new Date('2026-12-11T12:00:00Z') });
+  const viejo = { ...JSON.parse(JSON.stringify(primera.cache)), version: 2 };
+  await fetchLeagueMatches(clienteDias(pedidosViejo), 'arg.1', ligaScoreboard, mapTeam, { cache: viejo, now });
   assert.equal(pedidosViejo.length, 4);
 });
 
-test('descarga completa: los partidos de la liga van en fixtures.league y validan', async () => {
+test('liga: con tope de días por corrida, conserva lo guardado y completa en la siguiente', async () => {
+  const now = new Date('2026-12-11T12:00:00Z');
+  const pedidos = [];
+  const r1 = await fetchLeagueMatches(clienteDias(pedidos), 'arg.1', ligaScoreboard, mapTeam, { now, maxDias: 2 });
+  assert.deepEqual(pedidos, ['20261212', '20261129']);
+  assert.equal(r1.matches.length, 2);
+  const pedidos2 = [];
+  const r2 = await fetchLeagueMatches(clienteDias(pedidos2), 'arg.1', ligaScoreboard, mapTeam, { now, maxDias: 2, cache: r1.cache });
+  assert.deepEqual(pedidos2, ['20261212', '20261107']);
+  assert.equal(r2.matches.length, 3);
+});
+
+test('descarga completa: la temporada de la liga va en fixtures.league y valida', async () => {
   const client = createClient({
     log: () => {},
     fetchImpl: async (url) => {
@@ -301,7 +324,6 @@ test('descarga completa: los partidos de la liga van en fixtures.league y valida
       if (d) body = { events: porDia[d] ?? [] };
       else if (url.includes('/standings')) body = { ...standingsBody, season: { year: 2026 } };
       else if (url.includes('/scoreboard')) body = ligaScoreboard;
-      else if (url.includes('/schedule')) body = { events: [] };
       else if (url.includes('/statistics')) body = statsBody;
       return { ok: true, json: async () => body };
     },
@@ -309,8 +331,10 @@ test('descarga completa: los partidos de la liga van en fixtures.league y valida
   const r = await fetchData(client, config, { now: new Date('2026-12-11T12:00:00Z') });
   assert.deepEqual(validateData(r.data), []);
   assert.equal(r.data.fixtures.league.name, 'Clausura 2026');
-  assert.equal(r.data.fixtures.league.matches.length, 3);
-  assert.equal(r.cache.torneo, 'clausura');
+  assert.equal(r.data.fixtures.league.tournament, 'clausura');
+  assert.equal(r.data.fixtures.league.matches.length, 4);
+  assert.equal(r.data.meta.startsAt, '2026-05-03');
+  assert.equal(r.cache.year, 2026);
 });
 
 test('fechas de la fase regular: un partido por equipo y por fecha, con postergados', () => {

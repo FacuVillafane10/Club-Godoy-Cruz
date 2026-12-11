@@ -3,7 +3,7 @@
 // Uso:
 //   node scripts/fetch-data.mjs            descarga y escribe data/ (solo si algo cambió)
 //   node scripts/fetch-data.mjs --dry-run  descarga y valida, pero no escribe
-//   node scripts/fetch-data.mjs --probe    (API-Football) muestra plan, cuota, ligas y el id de Godoy Cruz
+//   node scripts/fetch-data.mjs --probe    (API-Football) muestra plan, cuota, ligas y el id del equipo
 //
 // Fuente: ESPN (sin clave) si scripts/config.mjs tiene source 'espn'; API-Football con
 // DATA_PROVIDER=api-football (requiere API_FOOTBALL_KEY). Nunca escribe datos que no pasen
@@ -44,16 +44,17 @@ function buildMeta(result, config) {
 }
 
 function summary(data) {
-  const tomba = data.meta.team?.id;
   console.log(`\nResumen: ${data.meta.competition.name} · ${data.meta.competition.phase} · estado ${data.meta.status}`);
-  for (const t of data.standings.tables) {
-    const row = t.rows.find((r) => r.team.id === tomba);
-    console.log(`  Tabla "${t.name}": ${t.rows.length} equipos${row ? `, Godoy Cruz ${row.position}° con ${row.points} pts` : ''}`);
+  for (const t of data.standings.tables) console.log(`  Tabla "${t.name}": ${t.rows.length} equipos`);
+  if (data.fixtures.matches.length) console.log(`  Partidos del equipo propio: ${data.fixtures.matches.length}`);
+  const liga = data.fixtures.league;
+  if (liga) {
+    const torneos = [...new Set(liga.matches.map((m) => m.tournament).filter(Boolean))];
+    const next = liga.matches.find((m) => m.status === 'programado');
+    console.log(`  Liga (${liga.name}): ${liga.matches.length} partidos de la temporada${torneos.length ? ` (${torneos.join(', ')})` : ''}`
+      + `${next ? `, próximo: ${next.home.name} vs ${next.away.name} (${next.date})` : ''}`);
   }
-  const next = data.fixtures.matches.find((m) => m.status !== 'finalizado');
-  console.log(`  Partidos: ${data.fixtures.matches.length}${next ? `, próximo: ${next.home.name} vs ${next.away.name} (${next.date})` : ''}`);
-  if (data.fixtures.league) console.log(`  Liga (${data.fixtures.league.name}): ${data.fixtures.league.matches.length} partidos`);
-  console.log(`  Goleadores: ${data.scorers.league.length} en el torneo, ${data.scorers.team.length} de Godoy Cruz`);
+  console.log(`  Goleadores del torneo: ${data.scorers.league.length}`);
 }
 
 // Escudos propios disponibles: fotos/escudos/{CODIGO}.png.
@@ -91,10 +92,10 @@ async function downloadEspn(config) {
   const result = await espn.fetchData(client, config, { logos: localLogos(), cache });
   if (result.empty) {
     console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
-    return { client, data: null };
+    return { client, data: null, cache: result.cache };
   }
   const { data } = result;
-  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, Boolean(data.meta.team));
+  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year);
   return { client, data, cache: result.cache };
 }
 
@@ -111,8 +112,9 @@ function guardarCache(cache) {
   writeFileSync(CACHE_FILE, txt);
 }
 
-// Goleadores cargados a mano (panel /admin/) en data/manual/temporada-AAAA.json del año de ESPN.
-function goleadoresDelPanel(year, participa) {
+// Goleadores del torneo cargados a mano (panel /admin/) en data/manual/temporada-AAAA.json
+// del año de ESPN. Los de cada club los arma el sitio con los goles de cada partido.
+function goleadoresDelPanel(year) {
   const file = `data/manual/temporada-${year}.json`;
   if (!existsSync(file)) {
     console.log(`  Goleadores: no existe ${file}; la sección queda vacía.`);
@@ -120,8 +122,8 @@ function goleadoresDelPanel(year, participa) {
   }
   const { scorers, errors } = goleadoresManuales(JSON.parse(readFileSync(file, 'utf8')), { logos: localLogos() });
   if (errors.length) throw new Error(`Goleadores de ${file} con errores:\n  - ${errors.join('\n  - ')}`);
-  console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde ${file}.`);
-  return participa ? scorers : { ...scorers, team: [] };
+  console.log(`  Goleadores: ${scorers.league.length} del torneo, desde ${file}.`);
+  return { ...scorers, team: [] };
 }
 
 async function main() {
@@ -132,7 +134,10 @@ async function main() {
     const out = provider === 'espn' ? await downloadEspn(config) : await downloadApiFootball(config);
     client = out.client;
     const { data } = out;
-    if (!data) return;
+    if (!data) {
+      if (!args.has('--dry-run')) guardarCache(out.cache);
+      return;
+    }
 
     const errors = validateData(data);
     if (errors.length) {

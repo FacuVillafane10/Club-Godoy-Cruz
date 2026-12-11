@@ -15,20 +15,18 @@ export const DATA_CONFIG = {
   espn: {
     league: process.env.DATA_ESPN_LEAGUE ?? 'arg.1', // arg.1 = Liga Profesional, arg.2 = Primera Nacional
     competitionName: 'Liga Profesional',
-    teamId: '6756', // Godoy Cruz en ESPN
     // null = la temporada que ESPN tenga como actual. Fijar un año solo para forzar otra.
     season: envInt('DATA_SEASON'),
     scorersLimit: 25,
-    // 'manual': los goleadores salen de la carga manual del año (panel /admin/), porque los
-    // de ESPN no coinciden con los reales. 'espn': los de ESPN.
+    // Goleadores del torneo. 'manual': salen de la carga manual del año (panel /admin/), porque
+    // los de ESPN no coinciden con los reales. 'espn': los de ESPN. Los de cada club los cuenta
+    // el sitio con los goles de cada partido.
     goleadores: 'manual',
     // Franjas de las tablas por grupo (formato 2026: los 8 primeros de cada grupo a octavos).
     // ESPN no las informa: revisar al empezar cada torneo.
     zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
-    // Aviso arriba de la temporada, por año.
-    avisos: {
-      2026: 'Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.',
-    },
+    // Aviso arriba de la temporada, por año (por ejemplo: un cambio de formato). Vacío = sin aviso.
+    avisos: {},
   },
 
   // API-Football (sin uso: el plan gratuito no cubre la temporada en curso).

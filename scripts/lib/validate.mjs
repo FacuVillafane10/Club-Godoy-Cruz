@@ -46,7 +46,7 @@ export function validateData({ meta, standings, fixtures, scorers }) {
     check(isInt(meta.season), 'meta.json: season inválida');
     check(STATUSES.includes(meta.status), `meta.json: status debe ser uno de ${STATUSES.join(', ')}`);
     check(isDate(meta.updatedAt), 'meta.json: updatedAt no es una fecha');
-    // team: null = Godoy Cruz no juega este torneo.
+    // team: el equipo propio (carga manual o API-Football) o null (ESPN: el club lo elige quien visita).
     check(meta.team === null || (meta.team && typeof meta.team.id === 'string' && meta.team.id !== ''), 'meta.json: team debe tener id, o ser null');
     check(meta.competition && typeof meta.competition.name === 'string', 'meta.json: falta competition.name');
   }
@@ -94,10 +94,13 @@ export function validateData({ meta, standings, fixtures, scorers }) {
   if (fixtures) {
     checkVersion(fixtures, 'fixtures.json');
     check(Array.isArray(fixtures.matches), 'fixtures.json: matches debe ser un array');
-    // league (opcional): todos los partidos del torneo de la liga, con el mismo formato.
+    // league (opcional): todos los partidos de la temporada de la liga, con el mismo formato.
+    // tournament (opcional): torneo actual; cada partido indica el suyo.
     if (fixtures.league !== undefined) {
       check(fixtures.league && typeof fixtures.league.name === 'string' && Array.isArray(fixtures.league.matches),
         'fixtures.json: league debe tener name y matches');
+      check(fixtures.league?.tournament === undefined || typeof fixtures.league.tournament === 'string',
+        'fixtures.json: league.tournament debe ser texto');
     }
     const todos = [
       ...(fixtures.matches ?? []).map((m, i) => [m, `fixtures.json matches[${i}]`]),
@@ -109,6 +112,7 @@ export function validateData({ meta, standings, fixtures, scorers }) {
       check(MATCH_STATUSES.includes(m.status), `${w}: status inválido (${m.status})`);
       checkTeam(m.home, `${w}.home`);
       checkTeam(m.away, `${w}.away`);
+      check(m.tournament === undefined || typeof m.tournament === 'string', `${w}: tournament debe ser texto`);
       if (m.goals !== undefined) {
         check(Array.isArray(m.goals) && m.goals.every((g) => ['home', 'away'].includes(g.team) && typeof g.player === 'string'),
           `${w}: goals inválidos`);

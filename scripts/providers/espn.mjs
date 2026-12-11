@@ -5,7 +5,7 @@
 // Solo este archivo conoce la forma de las respuestas de ESPN: lo que sale de acá ya está
 // en el formato propio de data/.
 
-import { seasonStatus, withRanks } from '../lib/output.mjs';
+import { withRanks } from '../lib/output.mjs';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const STANDINGS = 'https://site.api.espn.com/apis/v2/sports/soccer';
@@ -267,13 +267,15 @@ export function normalizeScorers(body, mapTeam, espnTeamId, limit) {
 }
 
 // ---------------------------------------------------------------------------
-// Partidos de toda la liga en el torneo actual. ESPN no acepta rangos de fechas: se
-// pide día por día (los días con partidos vienen en el calendario del marcador). Los
-// días ya terminados quedan en un caché y no se vuelven a pedir.
+// Partidos de toda la liga en la temporada (todos los torneos del año). ESPN no acepta
+// rangos de fechas: se pide día por día (los días con partidos vienen en el calendario
+// del marcador). Los días ya terminados quedan en un caché y no se vuelven a pedir.
+// De acá sale todo lo de cada club: el sitio filtra los partidos del equipo elegido.
 // ---------------------------------------------------------------------------
 
 // Subir al cambiar lo que se guarda de cada partido: el caché viejo se descarta y se vuelve a bajar.
-export const CACHE_VERSION = 2;
+// 3: la temporada completa (antes solo el torneo actual).
+export const CACHE_VERSION = 3;
 
 const ymd = (iso) => String(iso).slice(0, 10).replace(/-/g, '');
 const hoyAr = (now) => ymd(new Date(now.getTime() - 3 * 3600 * 1000).toISOString());
@@ -318,14 +320,16 @@ export function asignarFechas(regulares) {
   return regulares;
 }
 
-export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache = null, now = new Date(), maxDias = 150 } = {}) {
+// Devuelve { nombre: 'Clausura 2026', torneo: 'clausura', matches } con los partidos de todo
+// el año; cada uno lleva tournament (slug del torneo: 'apertura', 'clausura'...).
+export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache = null, now = new Date(), maxDias = 200 } = {}) {
   const year = scoreboard?.leagues?.[0]?.season?.year ?? scoreboard?.season?.year ?? null;
   const torneoActual = torneo(scoreboard?.leagues?.[0]?.season?.type?.name);
   const clave = slug(torneoActual);
-  const vigente = cache && cache.version === CACHE_VERSION && cache.year === year && cache.torneo === clave;
+  const vigente = cache && cache.version === CACHE_VERSION && cache.year === year;
   const base = vigente ? cache : { dias: {} };
-  const out = { version: CACHE_VERSION, year, torneo: clave, dias: {} };
-  if (!clave) return { nombre: '', matches: [], cache: out };
+  const out = { version: CACHE_VERSION, year, dias: {} };
+  if (!year) return { nombre: '', torneo: '', matches: [], cache: out, pedidos: 0 };
 
   const hoy = hoyAr(now);
   const desdeRefrescar = sumarDias(hoy, -2);
@@ -338,45 +342,64 @@ export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { 
     const refrescar = !guardado || d >= desdeRefrescar || guardado.some((x) => x.status !== 'finalizado' && x.status !== 'suspendido');
     let partidos = guardado;
     if (refrescar) {
-      if (pedidos >= maxDias) break;
+      // Tope por corrida: lo que falte se baja en las corridas siguientes (el caché avanza).
+      if (pedidos >= maxDias) {
+        if (guardado) out.dias[d] = guardado;
+        continue;
+      }
       pedidos += 1;
       const body = await client.get(`${SITE}/${league}/scoreboard?dates=${d}`);
-      partidos = (body?.events ?? []).map((e) => ({ ...eventToMatch(e, mapTeam), torneo: slug(torneo(typeNameFromSlug(e.season?.slug))) }));
+      partidos = (body?.events ?? [])
+        .filter((e) => !e.season?.year || e.season.year === year)
+        .map((e) => ({ ...eventToMatch(e, mapTeam), tournament: slug(torneo(typeNameFromSlug(e.season?.slug))) }));
     }
-    const propios = partidos.filter((x) => x.torneo === clave);
-    // Un día con partidos solo del torneo anterior: se llegó al principio del actual.
-    if (partidos.length && !propios.length) break;
-    out.dias[d] = propios;
+    out.dias[d] = partidos;
   }
-  const matches = Object.values(out.dias).flat().map(({ torneo: _t, ...m }) => m).sort(byDate);
-  // Fase regular: la instancia es solo el nombre del torneo (las eliminatorias llevan "· Semifinal", etc.).
-  asignarFechas(matches.filter((m) => m.round === torneoActual));
-  return { nombre: year ? `${torneoActual} ${year}` : torneoActual, matches, cache: out, pedidos };
+  // Copias: asignarFechas modifica los partidos y el caché tiene que quedar como vino de ESPN.
+  const matches = Object.values(out.dias).flat().map((m) => ({ ...m })).sort(byDate);
+  // Fase regular de cada torneo: la instancia es solo el nombre del torneo (las eliminatorias
+  // llevan "· Semifinal", etc.). Las fechas se numeran por torneo.
+  const regulares = new Map();
+  for (const m of matches) {
+    if (!m.tournament || m.round !== torneo(typeNameFromSlug(m.tournament))) continue;
+    if (!regulares.has(m.tournament)) regulares.set(m.tournament, []);
+    regulares.get(m.tournament).push(m);
+  }
+  for (const lista of regulares.values()) asignarFechas(lista);
+  return { nombre: torneoActual ? `${torneoActual} ${year}` : String(year), torneo: clave, matches, cache: out, pedidos };
 }
 
 // ---------------------------------------------------------------------------
-// Descarga completa: 4 consultas más los días de la liga que falten en el caché.
+// Descarga completa: 3 consultas más los días de la liga que falten en el caché.
+// No hay equipo propio: el sitio elige el club en el navegador y filtra estos datos.
 // ---------------------------------------------------------------------------
 
+// Estado de la temporada visto desde la liga (sin un equipo propio).
+export function leagueStatus(matches, ligaTerminada) {
+  if (matches.some((m) => m.status === 'en-juego')) return 'en-curso';
+  if (ligaTerminada) return 'finalizado';
+  if (matches.length && !matches.some((m) => m.status === 'finalizado')) return 'pretemporada';
+  return 'en-curso';
+}
+
 export async function fetchData(client, config, { now = new Date(), logos = new Set(), cache = null } = {}) {
-  const { league, teamId, zonas = [], avisos = {}, scorersLimit = 25 } = config.espn;
+  const { league, zonas = [], avisos = {}, scorersLimit = 25 } = config.espn;
   const mapTeam = makeTeamMapper(logos);
 
   const standingsBody = await client.get(`${STANDINGS}/${league}/standings${config.espn.season ? `?season=${config.espn.season}` : ''}`);
   const year = standingsBody?.season?.year ?? config.espn.season;
   if (!year) throw new Error('ESPN no informa la temporada en la tabla: revisar la respuesta.');
   const scoreboard = await client.get(`${SITE}/${league}/scoreboard`);
-  const scheduleBody = await client.get(`${SITE}/${league}/teams/${teamId}/schedule?season=${year}`);
   const statsBody = await client.get(`${SITE}/${league}/statistics?season=${year}`);
 
   const standings = normalizeStandings(standingsBody, mapTeam, zonas);
-  const matches = normalizeFixtures(scheduleBody, mapTeam);
-  const participa = matches.length > 0;
-  const scorers = normalizeScorers(statsBody, mapTeam, participa ? teamId : null, scorersLimit);
-  const tomba = mapTeam({ id: teamId });
+  const scorers = normalizeScorers(statsBody, mapTeam, null, scorersLimit);
+
+  // Todos los partidos de la temporada de la liga.
+  const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache, now });
 
   // Sin tabla ni partidos (pretemporada sin datos todavía): no se pisan los datos actuales.
-  if (!standings.tables.length && !participa) return { empty: true, year };
+  if (!standings.tables.length && !liga.matches.length) return { empty: true, year, cache: liga.cache };
 
   // Fase actual según la liga ("Clausura - Semifinals" → "Clausura").
   const tipo = scoreboard?.leagues?.[0]?.season?.type?.name ?? '';
@@ -385,26 +408,13 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const ligaTerminada = /\bfinal\b/i.test(tipo) && eventos.length > 0
     && eventos.every((e) => (e.status?.type?.state ?? e.competitions?.[0]?.status?.type?.state) === 'post');
 
-  // Todos los partidos del torneo actual de la liga (para la página de Partidos).
-  const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache, now });
-  // Los partidos del Tomba del torneo actual toman el número de fecha de la liga.
-  const fechaDe = new Map(liga.matches.filter((m) => m.matchday).map((m) => [m.id, m]));
-  for (const m of matches) {
-    const l = fechaDe.get(m.id);
-    if (l) {
-      m.matchday = l.matchday;
-      m.round = l.round;
-      if (l.goals && !m.goals) m.goals = l.goals;
-    }
-  }
-
   const meta = {
     schemaVersion: 1,
     season: year,
     competition: { id: `espn-${league}`, name: config.espn.competitionName ?? 'Liga Profesional', phase: fase ? `${fase} ${year}` : String(year) },
-    team: participa ? { id: tomba.id, name: tomba.name } : null,
-    status: participa ? seasonStatus(matches) : (ligaTerminada ? 'finalizado' : 'en-curso'),
-    startsAt: matches[0]?.date?.slice(0, 10) ?? null,
+    team: null,
+    status: leagueStatus(liga.matches, ligaTerminada),
+    startsAt: liga.matches[0]?.date?.slice(0, 10) ?? null,
     source: 'espn',
     updatedAt: now.toISOString(),
   };
@@ -418,9 +428,9 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
       standings,
       fixtures: {
         schemaVersion: 1,
-        teamId: participa ? tomba.id : null,
-        matches,
-        league: { name: liga.nombre, matches: liga.matches },
+        teamId: null,
+        matches: [],
+        league: { name: liga.nombre, tournament: liga.torneo, matches: liga.matches },
       },
       scorers,
     },

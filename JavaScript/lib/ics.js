@@ -1,6 +1,6 @@
-// Calendario iCalendar (.ics) con los partidos de Godoy Cruz.
-// Sin dependencias: lo usan la página de Partidos (un partido) y scripts/build-data.mjs
-// (data/partidos.ics, al que se suscriben los calendarios para recibir cambios de horario).
+// Calendario iCalendar (.ics) con los partidos de un club.
+// Sin dependencias: lo usan la página de Partidos (un partido) y los generadores de data/
+// (data/calendarios/{club}.ics, al que se suscriben los calendarios para recibir cambios de horario).
 
 const DURACION_MIN = 120;
 const DOMINIO = 'clubgodoycruz.netlify.app';
@@ -67,11 +67,11 @@ export function evento(match, { competencia = '' } = {}) {
   return lineas;
 }
 
-export function calendario(matches, { nombre = 'Godoy Cruz', competencia = '' } = {}) {
+export function calendario(matches, { nombre = 'Partidos', competencia = '' } = {}) {
   const lineas = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    `PRODID:-//Un hincha de Godoy Cruz//Partidos//ES`,
+    'PRODID:-//Sitio de un hincha//Partidos//ES',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapar(nombre)}`,

@@ -54,7 +54,8 @@ collections:
           - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
 
       - name: goleadoresTomba
-        label: Goleadores del Tomba
+        label: Goleadores del Tomba (solo carga manual)
+        hint: Con ESPN no se usan; los goleadores de cada club se cuentan solos con los goles de cada partido.
         label_singular: goleador
         widget: list
         required: false
