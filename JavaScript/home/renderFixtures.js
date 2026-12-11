@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
 import { el, escudo, isTomba, message, formatDateTime } from './dom.js';
+import { textoEnJuego } from '../lib/envivo.js';
 
 const PLAYED = ['finalizado', 'en-juego'];
 
@@ -31,7 +32,7 @@ function matchItem(match) {
     el('div', { class: 'partido-info' },
       el('span', {}, match.round),
       el('time', { datetime: match.date }, formatDateTime(match.date)),
-      match.status === 'en-juego' ? el('span', { class: 'badge text-bg-danger' }, 'En juego') : null,
+      match.status === 'en-juego' ? el('span', { class: 'badge text-bg-danger', 'data-reloj': match.id }, textoEnJuego(match)) : null,
       match.status === 'postergado' ? el('span', { class: 'badge text-bg-warning' }, 'Postergado') : null),
     el('div', { class: 'partido-fila' }, teamCell(match.home, 'local'), score, teamCell(match.away, 'visitante')),
     res ? el('span', { class: 'visually-hidden' }, res.label) : null);

@@ -6,6 +6,7 @@ import { renderFixtures } from './renderFixtures.js';
 import { renderLeader, renderScorers } from './renderScorers.js';
 import { renderProximo } from './renderProximo.js';
 import { renderEfemeride } from './renderEfemeride.js';
+import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -41,6 +42,19 @@ async function init() {
   renderStandings($('datos-tabla'), data.standings);
   renderScorers($('datos-goleadores'), $('datos-goleadores-tomba'), data.scorers);
   renderLeader($('datos-lider'), data.scorers);
+
+  // Mientras se juega un partido, el marcador se actualiza sin esperar a data/.
+  seguirEnVivo({
+    meta: data.meta,
+    fixtures: data.fixtures,
+    onCambio: ({ cambios }) => {
+      if (cambios) {
+        renderProximo($('proximo'), data.meta, data.fixtures);
+        renderFixtures(null, $('datos-resultados'), data.fixtures);
+      }
+      pintarRelojes(document, data.fixtures.matches);
+    },
+  });
 }
 
 init();
