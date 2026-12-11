@@ -15,7 +15,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 21,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     },
     {
@@ -32,7 +32,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18260.png"
       },
       "goals": 18,
-      "penalties": null,
+      "penalties": 1,
       "played": null
     },
     {
@@ -66,7 +66,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png"
       },
       "goals": 14,
-      "penalties": null,
+      "penalties": 4,
       "played": null
     },
     {
@@ -83,7 +83,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7845.png"
       },
       "goals": 13,
-      "penalties": null,
+      "penalties": 1,
       "played": null
     },
     {
@@ -151,7 +151,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18284.png"
       },
       "goals": 10,
-      "penalties": null,
+      "penalties": 1,
       "played": null
     },
     {
@@ -168,7 +168,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10162.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -185,7 +185,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13913.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -202,7 +202,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 1,
       "played": null
     },
     {
@@ -219,7 +219,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2741.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     },
     {
@@ -236,7 +236,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9743.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     },
     {
@@ -253,7 +253,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11963.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     },
     {
@@ -270,7 +270,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2741.png"
       },
       "goals": 9,
-      "penalties": null,
+      "penalties": 3,
       "played": null
     },
     {
@@ -287,7 +287,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -355,7 +355,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10149.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -372,7 +372,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 1,
       "played": null
     },
     {
@@ -389,7 +389,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21799.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -406,7 +406,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10151.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     },
     {
@@ -423,7 +423,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     }
   ],
@@ -442,7 +442,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 21,
-      "penalties": null,
+      "penalties": 2,
       "played": null
     },
     {
@@ -459,7 +459,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 8,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -476,7 +476,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 7,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -510,7 +510,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 3,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -527,7 +527,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 3,
-      "penalties": null,
+      "penalties": 1,
       "played": null
     },
     {
@@ -544,7 +544,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 2,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -561,7 +561,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 2,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -578,7 +578,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 2,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -595,7 +595,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 1,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -612,7 +612,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 1,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -629,7 +629,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 1,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     },
     {
@@ -646,7 +646,7 @@
         "logo": "fotos/escudos/GOD.png"
       },
       "goals": 1,
-      "penalties": null,
+      "penalties": 0,
       "played": null
     }
   ]
