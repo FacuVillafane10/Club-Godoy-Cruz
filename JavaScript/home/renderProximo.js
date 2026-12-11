@@ -40,7 +40,8 @@ function equipo(team) {
 
 let reloj = null;
 
-export function renderProximo(container, meta, fixtures) {
+// omitirEnJuego: el partido en juego ya está en el tablero de la portada; acá va el siguiente.
+export function renderProximo(container, meta, fixtures, { omitirEnJuego = false } = {}) {
   container.replaceChildren();
   clearInterval(reloj);
   container.hidden = true;
@@ -61,7 +62,7 @@ export function renderProximo(container, meta, fixtures) {
   }
 
   const orden = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
-  const m = orden.find((x) => x.status === 'en-juego')
+  const m = (omitirEnJuego ? null : orden.find((x) => x.status === 'en-juego'))
     ?? orden.find((x) => !['finalizado', 'en-juego', 'suspendido'].includes(x.status));
   if (!m) return;
 
