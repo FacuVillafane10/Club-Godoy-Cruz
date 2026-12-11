@@ -13,7 +13,7 @@ export const DATA_CONFIG = {
   manualFile: process.env.DATA_MANUAL_FILE ?? 'data/manual/temporada-2026.json',
 
   espn: {
-    league: 'arg.1', // arg.1 = Liga Profesional, arg.2 = Primera Nacional
+    league: process.env.DATA_ESPN_LEAGUE ?? 'arg.1', // arg.1 = Liga Profesional, arg.2 = Primera Nacional
     competitionName: 'Liga Profesional',
     teamId: '6756', // Godoy Cruz en ESPN
     // null = la temporada que ESPN tenga como actual. Fijar un año solo para forzar otra.

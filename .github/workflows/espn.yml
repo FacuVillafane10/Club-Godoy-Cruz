@@ -43,6 +43,15 @@ jobs:
           DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.mode == 'dry-run') && '--dry-run' || '' }}
         run: node scripts/fetch-data.mjs $DRY_RUN
 
+      # Solo en PRs: el camino con el Tomba (fixture, goleadores, calendario) contra datos reales,
+      # con la Primera Nacional 2026, donde jugó.
+      - name: Prueba con el Tomba (Primera Nacional 2026)
+        if: github.event_name == 'pull_request'
+        env:
+          DATA_ESPN_LEAGUE: arg.2
+          DATA_SEASON: '2026'
+        run: node scripts/fetch-data.mjs --dry-run
+
       - name: Publicar cambios
         if: github.event_name != 'pull_request' && inputs.mode != 'dry-run'
         run: |
