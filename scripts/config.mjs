@@ -12,35 +12,65 @@ export const DATA_CONFIG = {
 
   manualFile: process.env.DATA_MANUAL_FILE ?? 'data/manual/temporada-2026.json',
 
+  // Lo común a las ligas que se bajan de ESPN.
   espn: {
-    league: process.env.DATA_ESPN_LEAGUE ?? 'arg.1', // arg.1 = Liga Profesional, arg.2 = Primera Nacional
-    competitionName: 'Liga Profesional',
     teamId: '6756', // Godoy Cruz en ESPN
     // null = la temporada que ESPN tenga como actual. Fijar un año solo para forzar otra.
     season: envInt('DATA_SEASON'),
     scorersLimit: 25,
     // De dónde salen los goleadores (los de ESPN no coinciden con los reales):
-    // - 'promiedos': automáticos desde Promiedos (ver `promiedos` abajo). Si Promiedos falla,
-    //   quedan los ya publicados.
-    // - 'manual': la carga manual del año (panel /admin/).
+    // - 'promiedos': automáticos desde Promiedos (con la tabla anual y los promedios). Si
+    //   Promiedos falla, quedan los ya publicados.
+    // - 'manual': la carga manual del año (panel /admin/); solo para la Liga Profesional.
     // - 'espn': los de ESPN.
     goleadores: process.env.DATA_GOLEADORES ?? 'promiedos',
-    // Franjas de las tablas por grupo (formato 2026: los 8 primeros de cada grupo a octavos).
-    // ESPN no las informa: revisar al empezar cada torneo.
-    zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
-    // Aviso arriba de la temporada, por año.
-    avisos: {
-      2026: 'Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.',
-    },
   },
 
-  // Páginas de Promiedos para los goleadores (rutas de www.promiedos.com.ar). Tienen que ser
-  // de la misma liga que espn.league: Liga Profesional = league/liga-profesional/hc,
-  // Primera Nacional = league/primera-nacional/ebj.
+  // Página del Tomba en Promiedos (goleadores del Tomba, si juega el torneo).
   promiedos: {
-    liga: process.env.DATA_PROMIEDOS_LIGA ?? 'league/liga-profesional/hc',
     equipo: 'team/godoy-cruz/ihd',
   },
+
+  // Ligas que se publican, cada una en su carpeta. El sitio muestra las dos; el Tomba (próximo
+  // partido, sus resultados y el calendario data/partidos.ics) sale de la liga en la que juega.
+  // DATA_LIGAS=nacional (o primera) baja solo esa, por ejemplo para una prueba.
+  // Las franjas (zonas) ESPN no las informa: revisarlas al empezar cada torneo.
+  ligas: [
+    {
+      clave: 'primera',
+      dir: 'data',
+      cache: 'data/cache/espn-liga.json',
+      espn: {
+        league: 'arg.1',
+        competitionName: 'Liga Profesional',
+        // Formato 2026: los 8 primeros de cada grupo a octavos.
+        zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
+        // Aviso arriba de la temporada, por año.
+        avisos: {
+          2026: 'Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.',
+        },
+      },
+      promiedos: 'league/liga-profesional/hc',
+    },
+    {
+      clave: 'nacional',
+      dir: 'data/nacional',
+      cache: 'data/cache/espn-liga-nacional.json',
+      espn: {
+        league: 'arg.2',
+        competitionName: 'Primera Nacional',
+        // Formato 2026 (dos zonas de 18): el 1° de cada zona juega la final por el ascenso,
+        // del 2° al 8° el reducido y los dos últimos descienden.
+        zonas: [
+          { from: 1, to: 1, type: 'clasifica', label: 'Final por el ascenso' },
+          { from: 2, to: 8, type: 'otro', label: 'Reducido por el segundo ascenso' },
+          { from: 17, to: 18, type: 'descenso', label: 'Descenso' },
+        ],
+        avisos: {},
+      },
+      promiedos: 'league/primera-nacional/ebj',
+    },
+  ].filter((l) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(l.clave)),
 
   // API-Football (sin uso: el plan gratuito no cubre la temporada en curso).
   provider: 'api-football',

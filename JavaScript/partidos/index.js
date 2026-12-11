@@ -1,6 +1,6 @@
 // Página de Partidos: fixture completo de Godoy Cruz, campaña y calendario.
 import { CONFIG } from '../home/config.js';
-import { loadAll } from '../home/dataService.js';
+import { ligaDelTomba, loadLigas } from '../home/dataService.js';
 import { el, escudo, isTomba, message, setTeamId } from '../home/dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
@@ -109,7 +109,7 @@ function lista(titulo, id, matches, competencia) {
     el('ol', { class: 'fixture-lista' }, matches.map((m) => partido(m, competencia))));
 }
 
-// Pestaña Primera: toda la liga, una fecha (o instancia de la fase final) a la vez,
+// Pestañas de las ligas (Primera, Nacional): toda la liga, una fecha (o instancia de la fase final) a la vez,
 // con los partidos agrupados por día, como las tablas de resultados de siempre.
 const diaCortoFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: CONFIG.timeZone });
 const diaClave = new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.timeZone });
@@ -190,12 +190,13 @@ function partidosDeEtapa(etapa) {
       el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
 }
 
-// Al redibujar por el marcador en vivo se mantiene la fecha que se estaba mirando, y el
-// listener del documento del render anterior se descarta.
-let etapaElegida = null;
-let listeners = null;
+// Al redibujar por el marcador en vivo se mantiene la fecha que se estaba mirando en cada
+// liga, y el listener del documento del render anterior se descarta.
+const etapaElegida = {};
+const listeners = {};
 
-function panelPrimera(league) {
+// Pestaña de una liga (clave: 'primera' o 'nacional'): todos sus partidos, una fecha a la vez.
+function panelLiga(league, clave) {
   if (!league?.matches?.length) {
     return [el('div', { class: 'partidos-vacio' },
       el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
@@ -204,7 +205,7 @@ function panelPrimera(league) {
   const lista = etapas(league.matches);
   // Se abre en la etapa del próximo partido (o del que se está jugando); si terminó todo, la última.
   const proxima = lista.findIndex((e) => e.partidos.some((m) => !['finalizado', 'suspendido'].includes(m.status)));
-  const elegida = lista.findIndex((e) => e.clave === etapaElegida);
+  const elegida = lista.findIndex((e) => e.clave === etapaElegida[clave]);
   let actual = elegida >= 0 ? elegida : (proxima >= 0 ? proxima : lista.length - 1);
 
   const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha anterior' }, '‹');
@@ -213,7 +214,7 @@ function panelPrimera(league) {
   // y fila con las instancias de la fase final.
   const textoBoton = el('span', {});
   const selector = el('button', {
-    type: 'button', class: 'liga-selector', 'aria-expanded': 'false', 'aria-controls': 'liga-menu', 'aria-haspopup': 'true',
+    type: 'button', class: 'liga-selector', 'aria-expanded': 'false', 'aria-controls': `liga-menu-${clave}`, 'aria-haspopup': 'true',
   }, textoBoton, el('span', { class: 'liga-selector-flecha', 'aria-hidden': 'true' }));
   const corto = (n) => n.replace(/ de final$/, '');
   const opcion = (e, i) => {
@@ -230,7 +231,7 @@ function panelPrimera(league) {
     const bs = items.map(([e, i]) => { const b = opcion(e, i); opciones[i] = b; return b; });
     return el('div', { class: 'liga-menu-grupo' }, el('p', { class: 'liga-menu-titulo' }, titulo), el('div', { class: cls }, bs));
   };
-  const menu = el('div', { id: 'liga-menu', class: 'liga-menu', hidden: true },
+  const menu = el('div', { id: `liga-menu-${clave}`, class: 'liga-menu', hidden: true },
     grupo('Fase regular', regulares, 'liga-menu-fechas'),
     grupo('Fase final', finales, 'liga-menu-fases'));
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
@@ -248,15 +249,15 @@ function panelPrimera(league) {
   }
   selector.addEventListener('click', () => (abierto() ? cerrar() : abrir()));
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(true); });
-  listeners?.abort();
-  listeners = new AbortController();
+  listeners[clave]?.abort();
+  listeners[clave] = new AbortController();
   document.addEventListener('click', (e) => {
     if (abierto() && !menu.contains(e.target) && !selector.contains(e.target)) cerrar();
-  }, { signal: listeners.signal });
+  }, { signal: listeners[clave].signal });
 
   function mostrar(i) {
     actual = Math.min(Math.max(i, 0), lista.length - 1);
-    etapaElegida = lista[actual].clave;
+    etapaElegida[clave] = lista[actual].clave;
     textoBoton.textContent = lista[actual].nombre;
     opciones.forEach((b, j) => b?.setAttribute('aria-current', j === actual ? 'true' : 'false'));
     anterior.disabled = actual === 0;
@@ -275,7 +276,7 @@ function panelTomba(meta, fixtures, competencia) {
   if (meta.team === null) {
     return [el('div', { class: 'partidos-vacio' },
       el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? 'Godoy Cruz no juega este torneo.'),
-      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Los partidos de la liga están en la pestaña Primera.'))];
+      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Los partidos de las ligas están en las pestañas Primera y Nacional.'))];
   }
   if (!fixtures.matches.length) {
     return [el('div', { class: 'partidos-vacio' },
@@ -324,25 +325,30 @@ function pestanias(paneles, inicial) {
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
-  const { meta, fixtures } = await loadAll();
+  const ligas = (await loadLigas()).filter((l) => l.data.meta && l.data.fixtures);
   root.setAttribute('aria-busy', 'false');
   cont.replaceChildren();
 
-  if (!meta || !fixtures) {
+  if (!ligas.length) {
     cont.append(message('No se pudieron cargar los partidos. Probá recargar la página.', 'error'));
     return;
   }
+  // La pestaña Godoy Cruz sale de la liga en la que juega; si no juega ninguna, la primera
+  // liga muestra su aviso.
+  const tomba = ligaDelTomba(ligas);
+  const { meta, fixtures } = (tomba ?? ligas[0]).data;
   setTeamId(meta.team?.id);
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
   $('partidos-torneo').textContent = competencia;
 
-  // La pestaña abierta queda en la dirección (#tomba, #primera): al redibujar se conserva.
+  // La pestaña abierta queda en la dirección (#tomba, #primera, #nacional): al redibujar se conserva.
+  const ids = ['tomba', ...ligas.map((l) => l.clave)];
   const dibujar = () => {
     const pedida = location.hash.slice(1);
-    const inicial = ['tomba', 'primera'].includes(pedida) ? pedida : (meta.team === null ? 'primera' : 'tomba');
+    const inicial = ids.includes(pedida) ? pedida : (tomba ? 'tomba' : ligas[0].clave);
     cont.replaceChildren(...pestanias([
       { id: 'tomba', titulo: 'Godoy Cruz', contenido: panelTomba(meta, fixtures, competencia) },
-      { id: 'primera', titulo: 'Primera', contenido: panelPrimera(fixtures.league) },
+      ...ligas.map((l) => ({ id: l.clave, titulo: l.nombre, contenido: panelLiga(l.data.fixtures.league, l.clave) })),
     ], inicial));
   };
   dibujar();
@@ -350,19 +356,22 @@ async function init() {
   // Mientras se juega un partido, el marcador se actualiza sin esperar a data/. Si se está
   // eligiendo una fecha (menú abierto), el redibujo espera a la próxima consulta.
   let pendiente = false;
-  seguirEnVivo({
-    meta,
-    fixtures,
-    onCambio: ({ cambios }) => {
-      pendiente ||= cambios;
-      const menuAbierto = document.getElementById('liga-menu')?.hidden === false;
-      if (pendiente && !menuAbierto) {
-        dibujar();
-        pendiente = false;
-      }
-      pintarRelojes(cont, [...fixtures.matches, ...(fixtures.league?.matches ?? [])]);
-    },
-  });
+  for (const liga of ligas) {
+    const { fixtures: f } = liga.data;
+    seguirEnVivo({
+      meta: liga.data.meta,
+      fixtures: f,
+      onCambio: ({ cambios }) => {
+        pendiente ||= cambios;
+        const menuAbierto = [...cont.querySelectorAll('.liga-menu')].some((m) => !m.hidden);
+        if (pendiente && !menuAbierto) {
+          dibujar();
+          pendiente = false;
+        }
+        pintarRelojes(cont, [...f.matches, ...(f.league?.matches ?? [])]);
+      },
+    });
+  }
 }
 
 init();

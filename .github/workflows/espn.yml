@@ -1,8 +1,9 @@
 name: Datos desde ESPN
 
-# Baja tabla y partidos de la fuente pública de ESPN y goleadores de Promiedos
-# (gratis, no oficiales) y publica data/ solo si algo cambió. Si ESPN cambia el
-# formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
+# Baja tabla y partidos de la fuente pública de ESPN y goleadores, tabla anual y promedios
+# de Promiedos (gratis, no oficiales), para la Liga Profesional (data/) y la Primera Nacional
+# (data/nacional/), y publica solo si algo cambió. Si una liga falla, la otra se publica igual.
+# Si ESPN cambia el formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
 on:
   schedule:
     - cron: '23 * * * *' # cada hora, al minuto 23
@@ -55,13 +56,13 @@ jobs:
       - name: Prueba con el Tomba (Primera Nacional 2026)
         if: github.event_name == 'pull_request'
         env:
-          DATA_ESPN_LEAGUE: arg.2
+          DATA_LIGAS: nacional
           DATA_SEASON: '2026'
-          DATA_PROMIEDOS_LIGA: league/primera-nacional/ebj
         run: node scripts/fetch-data.mjs --dry-run
 
+      # También si falló una liga: se publica la otra (el job queda en rojo y GitHub avisa).
       - name: Publicar cambios
-        if: github.event_name != 'pull_request' && inputs.mode != 'dry-run'
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -77,7 +78,7 @@ jobs:
             # así que no se mezclan; se vuelven a generar sobre lo último de main.
             git fetch -q origin main
             git reset -q --hard origin/main
-            node scripts/fetch-data.mjs
+            node scripts/fetch-data.mjs || true
             sleep 3
           done
           exit 1

@@ -6,7 +6,7 @@
 // - Imágenes y fuentes: primero la copia guardada (no cambian), y se completa desde la red.
 // Al cambiar VERSION se descarta la caché anterior.
 
-const VERSION = 'tomba-v3';
+const VERSION = 'tomba-v4';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
 const BASE = [
@@ -45,6 +45,10 @@ const BASE = [
   'data/standings.json',
   'data/fixtures.json',
   'data/scorers.json',
+  'data/nacional/meta.json',
+  'data/nacional/standings.json',
+  'data/nacional/fixtures.json',
+  'data/nacional/scorers.json',
 ];
 
 // Recursos de terceros que el sitio necesita para verse bien (estilos, fuentes, íconos).
