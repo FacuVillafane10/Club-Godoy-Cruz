@@ -196,6 +196,25 @@ function detalle(comp, status, mapTeam) {
   return null;
 }
 
+// Goles del partido (sin los de una definición por penales). El equipo del detalle es el
+// que suma el gol, también en los goles en contra.
+function golesDe(comp, home, away) {
+  const lado = { [home?.team?.id]: 'home', [away?.team?.id]: 'away' };
+  return (comp.details ?? [])
+    .filter((x) => x.scoringPlay && !x.shootout && lado[x.team?.id])
+    .map((x) => {
+      const a = x.athletesInvolved?.[0];
+      const g = {
+        team: lado[x.team.id],
+        player: a?.shortName ?? a?.displayName ?? '?',
+        minute: x.clock?.displayValue ?? '',
+      };
+      if (x.penaltyKick || /penalty/i.test(x.type?.text ?? '')) g.penalty = true;
+      if (x.ownGoal || /own goal/i.test(x.type?.text ?? '')) g.ownGoal = true;
+      return g;
+    });
+}
+
 export function eventToMatch(e, mapTeam) {
   const comp = e.competitions?.[0] ?? {};
   const status = matchStatus(comp.status?.type ?? e.status?.type);
@@ -215,6 +234,8 @@ export function eventToMatch(e, mapTeam) {
   };
   const d = detalle(comp, status, mapTeam);
   if (d) m.detail = d;
+  const goles = golesDe(comp, home, away);
+  if (goles.length) m.goals = goles;
   return m;
 }
 
@@ -250,6 +271,9 @@ export function normalizeScorers(body, mapTeam, espnTeamId, limit) {
 // pide día por día (los días con partidos vienen en el calendario del marcador). Los
 // días ya terminados quedan en un caché y no se vuelven a pedir.
 // ---------------------------------------------------------------------------
+
+// Subir al cambiar lo que se guarda de cada partido: el caché viejo se descarta y se vuelve a bajar.
+export const CACHE_VERSION = 2;
 
 const ymd = (iso) => String(iso).slice(0, 10).replace(/-/g, '');
 const hoyAr = (now) => ymd(new Date(now.getTime() - 3 * 3600 * 1000).toISOString());
@@ -298,8 +322,9 @@ export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { 
   const year = scoreboard?.leagues?.[0]?.season?.year ?? scoreboard?.season?.year ?? null;
   const torneoActual = torneo(scoreboard?.leagues?.[0]?.season?.type?.name);
   const clave = slug(torneoActual);
-  const base = cache && cache.year === year && cache.torneo === clave ? cache : { year, torneo: clave, dias: {} };
-  const out = { year, torneo: clave, dias: {} };
+  const vigente = cache && cache.version === CACHE_VERSION && cache.year === year && cache.torneo === clave;
+  const base = vigente ? cache : { dias: {} };
+  const out = { version: CACHE_VERSION, year, torneo: clave, dias: {} };
   if (!clave) return { nombre: '', matches: [], cache: out };
 
   const hoy = hoyAr(now);
@@ -366,7 +391,11 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const fechaDe = new Map(liga.matches.filter((m) => m.matchday).map((m) => [m.id, m]));
   for (const m of matches) {
     const l = fechaDe.get(m.id);
-    if (l) { m.matchday = l.matchday; m.round = l.round; }
+    if (l) {
+      m.matchday = l.matchday;
+      m.round = l.round;
+      if (l.goals && !m.goals) m.goals = l.goals;
+    }
   }
 
   const meta = {

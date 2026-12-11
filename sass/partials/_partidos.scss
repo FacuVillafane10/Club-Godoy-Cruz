@@ -434,6 +434,20 @@
   white-space: nowrap;
 }
 
+// Goleadores debajo de cada equipo
+.liga-goles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: $gris;
+
+  &--local { grid-column: 2; text-align: right; }
+  &--visitante { grid-column: 4; text-align: left; }
+}
+
 .liga-detalle {
   grid-column: 2 / -1;
   font-size: 0.8rem;
