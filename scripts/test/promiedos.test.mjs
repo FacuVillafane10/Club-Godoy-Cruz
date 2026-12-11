@@ -141,3 +141,10 @@ test('agregarPenales: no mezcla a dos jugadores con la misma inicial y apellido'
   const mas = [pj('1', 'irv', 'x', [g('home', 'M. Fernández'), g('home', 'M. Fernández'), g('home', 'M. Fernández')])];
   assert.equal(agregarPenales(scorers, mas).league[0].penalties, null);
 });
+
+test('agregarPenales: si los partidos de ESPN cubren menos goles que Promiedos, sin penales', () => {
+  const s = (goals) => ({ schemaVersion: 1, team: [], league: [{ player: { name: 'Martín Pino' }, team: { id: 'godoy-cruz' }, goals, penalties: null }] });
+  const matches = [pj('1', 'godoy-cruz', 'x', [g('home', 'M. Pino', { penalty: true }), g('home', 'M. Pino')])];
+  assert.equal(agregarPenales(s(3), matches).league[0].penalties, 1); // falta 1 gol: se tolera
+  assert.equal(agregarPenales(s(21), matches).league[0].penalties, null); // Promiedos cuenta otra cosa
+});

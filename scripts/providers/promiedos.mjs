@@ -194,6 +194,10 @@ export function penalesDe(s, porJugador) {
       penales += g.penales;
     }
   }
+  // Los partidos de ESPN tienen que cubrir sus goles (se tolera uno que ESPN no tenga): si
+  // cubren menos (por ejemplo Promiedos cuenta toda la temporada y ESPN solo el torneo en
+  // curso), los penales saldrían de menos.
+  if (goles < s.goals - 1) return null;
   return penales;
 }
 
