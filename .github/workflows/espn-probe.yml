@@ -2,6 +2,9 @@ name: Probar datos de ESPN
 
 # Solo lee la fuente pública de ESPN y muestra un resumen en el log. No publica nada.
 on:
+  push:
+    branches: ['claude/espn-prueba-*']
+    paths: ['scripts/probe-espn.mjs', '.github/workflows/espn-probe.yml']
   workflow_dispatch:
     inputs:
       temporada:
@@ -24,4 +27,4 @@ jobs:
       - name: Consultar ESPN
         env:
           TEMPORADA: ${{ inputs.temporada }}
-        run: node scripts/probe-espn.mjs "$TEMPORADA"
+        run: node scripts/probe-espn.mjs "${TEMPORADA:-2026}"
