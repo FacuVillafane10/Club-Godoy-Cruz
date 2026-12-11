@@ -15,6 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
 import * as espn from './providers/espn.mjs';
+import * as promiedos from './providers/promiedos.mjs';
 import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
 import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
@@ -94,8 +95,43 @@ async function downloadEspn(config) {
     return { client, data: null };
   }
   const { data } = result;
-  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, Boolean(data.meta.team));
+  const participa = Boolean(data.meta.team);
+  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, participa);
+  if (config.espn.goleadores === 'promiedos') data.scorers = await goleadoresDePromiedos(config, participa, equiposDe(data));
   return { client, data, cache: result.cache };
+}
+
+// Goleadores desde Promiedos. Si Promiedos falla o cambió la página, no se frena la
+// actualización de tabla y partidos: quedan los goleadores ya publicados y el workflow
+// muestra un aviso. Con --dry-run (prueba de los PR) el error sí hace fallar la corrida.
+async function goleadoresDePromiedos(config, participa, equipos) {
+  const client = promiedos.createClient();
+  const mapTeam = espn.makeTeamMapper(localLogos());
+  // El mismo equipo que en la tabla y los partidos (con el escudo de ESPN si no hay uno propio).
+  const mapear = (t) => {
+    const m = mapTeam(t);
+    return equipos.get(m.id) ?? m;
+  };
+  try {
+    const scorers = await promiedos.fetchGoleadores(client, config, mapear, { participa });
+    console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde Promiedos.`);
+    return scorers;
+  } catch (e) {
+    if (args.has('--dry-run')) throw e;
+    const anteriores = readData(OUT_DIR).scorers;
+    console.log(`::warning title=Goleadores de Promiedos::${e.message}. Quedan los goleadores ya publicados.`);
+    return anteriores ?? { schemaVersion: 1, league: [], team: [] };
+  }
+}
+
+// Equipos de la tabla y los partidos, por id.
+function equiposDe(data) {
+  const out = new Map();
+  for (const t of data.standings?.tables ?? []) for (const r of t.rows) out.set(r.team.id, r.team);
+  for (const m of [...(data.fixtures?.matches ?? []), ...(data.fixtures?.league?.matches ?? [])]) {
+    for (const t of [m.home, m.away]) if (!out.has(t.id)) out.set(t.id, t);
+  }
+  return out;
 }
 
 // Caché de los partidos de la liga por día (data/cache/): evita volver a pedir días terminados.

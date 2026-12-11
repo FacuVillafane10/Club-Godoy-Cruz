@@ -19,9 +19,12 @@ export const DATA_CONFIG = {
     // null = la temporada que ESPN tenga como actual. Fijar un año solo para forzar otra.
     season: envInt('DATA_SEASON'),
     scorersLimit: 25,
-    // 'manual': los goleadores salen de la carga manual del año (panel /admin/), porque los
-    // de ESPN no coinciden con los reales. 'espn': los de ESPN.
-    goleadores: 'manual',
+    // De dónde salen los goleadores (los de ESPN no coinciden con los reales):
+    // - 'promiedos': automáticos desde Promiedos (ver `promiedos` abajo). Si Promiedos falla,
+    //   quedan los ya publicados.
+    // - 'manual': la carga manual del año (panel /admin/).
+    // - 'espn': los de ESPN.
+    goleadores: process.env.DATA_GOLEADORES ?? 'promiedos',
     // Franjas de las tablas por grupo (formato 2026: los 8 primeros de cada grupo a octavos).
     // ESPN no las informa: revisar al empezar cada torneo.
     zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
@@ -29,6 +32,14 @@ export const DATA_CONFIG = {
     avisos: {
       2026: 'Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.',
     },
+  },
+
+  // Páginas de Promiedos para los goleadores (rutas de www.promiedos.com.ar). Tienen que ser
+  // de la misma liga que espn.league: Liga Profesional = league/liga-profesional/hc,
+  // Primera Nacional = league/primera-nacional/ebj.
+  promiedos: {
+    liga: process.env.DATA_PROMIEDOS_LIGA ?? 'league/liga-profesional/hc',
+    equipo: 'team/godoy-cruz/ihd',
   },
 
   // API-Football (sin uso: el plan gratuito no cubre la temporada en curso).

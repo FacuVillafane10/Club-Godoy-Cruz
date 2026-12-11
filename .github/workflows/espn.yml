@@ -1,7 +1,7 @@
 name: Datos desde ESPN
 
-# Baja tabla, partidos de Godoy Cruz y goleadores de la fuente pública de ESPN
-# (gratis, no oficial) y publica data/ solo si algo cambió. Si ESPN cambia el
+# Baja tabla y partidos de la fuente pública de ESPN y goleadores de Promiedos
+# (gratis, no oficiales) y publica data/ solo si algo cambió. Si ESPN cambia el
 # formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
 on:
   schedule:
@@ -15,6 +15,8 @@ on:
   pull_request:
     paths:
       - 'scripts/providers/espn.mjs'
+      - 'scripts/providers/promiedos.mjs'
+      - 'JavaScript/lib/espn-partido.js'
       - 'scripts/fetch-data.mjs'
       - 'scripts/config.mjs'
       - '.github/workflows/espn.yml'
@@ -55,6 +57,7 @@ jobs:
         env:
           DATA_ESPN_LEAGUE: arg.2
           DATA_SEASON: '2026'
+          DATA_PROMIEDOS_LIGA: league/primera-nacional/ebj
         run: node scripts/fetch-data.mjs --dry-run
 
       - name: Publicar cambios
