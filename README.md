@@ -2,7 +2,7 @@
 
 Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo Godoy Cruz Antonio Tomba de Mendoza, el club del que soy hincha.
 
-**Ver sitio:** https://facuvillafane10.github.io/Club-Godoy-Cruz/
+**Ver sitio:** https://clubgodoycruz.netlify.app/
 
 > Proyecto personal de aprendizaje, **sin relación oficial con el club**. Los nombres, escudos e imágenes pertenecen a sus respectivos dueños.
 
@@ -22,7 +22,7 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 - **Bootstrap 5** para la grilla y los componentes.
 - **JavaScript** sin frameworks para el filtro de jugadores.
 - Diseño adaptable con media queries.
-- Publicado con GitHub Pages.
+- Publicado con **Netlify**: cada push a `main` se publica solo y cada PR tiene su vista previa (`deploy-preview-<número>--clubgodoycruz.netlify.app`).
 
 ## Cómo correrlo
 
@@ -32,7 +32,7 @@ La página principal lee los datos de `data/*.json` con `fetch`, que no funciona
 python3 -m http.server 8000   # y abrir http://localhost:8000
 ```
 
-También sirve la extensión *Live Server* de VS Code. En GitHub Pages funciona sin cambios.
+También sirve la extensión *Live Server* de VS Code. En Netlify funciona sin cambios.
 
 Para modificar los estilos hay que compilar Sass:
 
@@ -150,7 +150,7 @@ En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partido
 
 ### Escudos
 
-Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.
+Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr. Antes de publicar, el workflow los achica con `scripts/optimizar-escudos.py` (paleta de 256 colores: de ~90 KB a ~5 KB, mismo nombre); para hacerlo a mano: `pip install pillow && python3 scripts/optimizar-escudos.py`.
 
 **Temporada 2027:** descendieron Aldosivi y Estudiantes de Río Cuarto; ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. Tabla y partidos los trae ESPN (el ascendido aparece solo, con nombre y escudo de ESPN). `temporada-2027.json` tiene los 29 equipos confirmados y está vacío para cargar los goleadores: si un goleador es del ascendido, agregar antes su código en `equipos` (por ejemplo `"COL": "Colón"`).
 
