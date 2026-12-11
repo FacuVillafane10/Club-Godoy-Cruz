@@ -7,7 +7,7 @@
     "matches": [
       {
         "id": "401841435",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-23T19:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -26,11 +26,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 1
       },
       {
         "id": "401841437",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-23T19:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -49,11 +50,12 @@
           "home": 2,
           "away": 3
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 1
       },
       {
         "id": "401841448",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-23T21:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -72,11 +74,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 1
       },
       {
         "id": "401841444",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-24T16:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -95,11 +98,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 1
       },
       {
         "id": "401841439",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-24T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -118,11 +122,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 1
       },
       {
         "id": "401841436",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-24T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -141,11 +146,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 1
       },
       {
         "id": "401841443",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-24T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -164,11 +170,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 1
       },
       {
         "id": "401841440",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-24T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -187,11 +194,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 1
       },
       {
         "id": "401841446",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-25T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -210,11 +218,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 1
       },
       {
         "id": "401841441",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-25T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -233,11 +242,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 1
       },
       {
         "id": "401841438",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-25T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -256,11 +266,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 1
       },
       {
         "id": "401841442",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-25T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -279,11 +290,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 1
       },
       {
         "id": "401841434",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-26T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -302,11 +314,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 1
       },
       {
         "id": "401841445",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-26T17:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -325,11 +338,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 1
       },
       {
         "id": "401841447",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 1",
         "date": "2026-07-26T19:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -348,11 +362,12 @@
           "home": 3,
           "away": 0
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 1
       },
       {
         "id": "401841462",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-28T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -371,11 +386,12 @@
           "home": 3,
           "away": 2
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 2
       },
       {
         "id": "401841452",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-28T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -394,11 +410,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 2
       },
       {
         "id": "401841449",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-28T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -417,11 +434,12 @@
           "home": 3,
           "away": 0
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 2
       },
       {
         "id": "401841453",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-28T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -440,11 +458,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 2
       },
       {
         "id": "401841461",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-29T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -463,11 +482,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 2
       },
       {
         "id": "401841458",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-29T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -486,11 +506,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 2
       },
       {
         "id": "401841457",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-29T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -509,11 +530,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 2
       },
       {
         "id": "401841454",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-29T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -532,11 +554,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 2
       },
       {
         "id": "401841455",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-30T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -555,11 +578,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 2
       },
       {
         "id": "401841451",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-30T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -578,11 +602,12 @@
           "home": 1,
           "away": 3
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 2
       },
       {
         "id": "401841459",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-30T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -601,11 +626,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "'Estadio Único Madre de Ciudades"
+        "venue": "'Estadio Único Madre de Ciudades",
+        "matchday": 2
       },
       {
         "id": "401841456",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-07-30T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -624,11 +650,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 2
       },
       {
         "id": "401841466",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-01T15:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -647,11 +674,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 3
       },
       {
         "id": "401841464",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-01T15:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -670,11 +698,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 3
       },
       {
         "id": "401841469",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-01T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -693,11 +722,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 3
       },
       {
         "id": "401841478",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-01T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -716,11 +746,12 @@
           "home": 3,
           "away": 0
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 3
       },
       {
         "id": "401841475",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-01T20:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -739,11 +770,12 @@
           "home": 1,
           "away": 3
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 3
       },
       {
         "id": "401841470",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-02T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -762,11 +794,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 3
       },
       {
         "id": "401841467",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-02T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -785,11 +818,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 3
       },
       {
         "id": "401841473",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-02T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -808,11 +842,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 3
       },
       {
         "id": "401841476",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-02T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -831,11 +866,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 3
       },
       {
         "id": "401841472",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-02T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -854,11 +890,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 3
       },
       {
         "id": "401841477",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-03T16:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -877,11 +914,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 3
       },
       {
         "id": "401841474",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-03T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -900,11 +938,12 @@
           "home": 0,
           "away": 4
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 3
       },
       {
         "id": "401841465",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-03T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -923,11 +962,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 3
       },
       {
         "id": "401841468",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-03T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -946,11 +986,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Alfredo Terrera"
+        "venue": "Alfredo Terrera",
+        "matchday": 3
       },
       {
         "id": "401841471",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 3",
         "date": "2026-08-03T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -969,11 +1010,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 3
       },
       {
         "id": "401841460",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-08-05T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -992,11 +1034,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 2
       },
       {
         "id": "401841463",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-08-05T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1015,11 +1058,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 2
       },
       {
         "id": "401841450",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 2",
         "date": "2026-08-06T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1038,11 +1082,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 2
       },
       {
         "id": "401841491",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-07T19:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1061,11 +1106,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 4
       },
       {
         "id": "401841493",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-07T21:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1084,11 +1130,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 4
       },
       {
         "id": "401841484",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-08T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1107,11 +1154,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 4
       },
       {
         "id": "401841480",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-08T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1130,11 +1178,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 4
       },
       {
         "id": "401841488",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-08T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1153,11 +1202,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 4
       },
       {
         "id": "401841482",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-08T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1176,11 +1226,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 4
       },
       {
         "id": "401841486",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-08T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1199,11 +1250,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 4
       },
       {
         "id": "401841492",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-08T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1222,11 +1274,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 4
       },
       {
         "id": "401841490",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-09T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1245,11 +1298,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 4
       },
       {
         "id": "401841481",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-09T17:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1268,11 +1322,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 4
       },
       {
         "id": "401841479",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-09T17:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1291,11 +1346,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 4
       },
       {
         "id": "401841485",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-09T20:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1314,11 +1370,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 4
       },
       {
         "id": "401841483",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-10T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1337,11 +1394,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 4
       },
       {
         "id": "401841487",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-10T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1360,11 +1418,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 4
       },
       {
         "id": "401841489",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 4",
         "date": "2026-08-11T21:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1383,11 +1442,12 @@
           "home": 0,
           "away": 3
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 4
       },
       {
         "id": "401841504",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-14T20:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1406,11 +1466,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 5
       },
       {
         "id": "401841494",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-15T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1429,11 +1490,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 5
       },
       {
         "id": "401841502",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-15T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1452,11 +1514,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 5
       },
       {
         "id": "401841499",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-15T16:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1475,11 +1538,12 @@
           "home": 4,
           "away": 0
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 5
       },
       {
         "id": "401841496",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-15T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1498,11 +1562,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 5
       },
       {
         "id": "401841506",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-15T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1521,11 +1586,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 5
       },
       {
         "id": "401841505",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-15T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1544,11 +1610,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 5
       },
       {
         "id": "401841501",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-16T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1567,11 +1634,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 5
       },
       {
         "id": "401841503",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-16T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1590,11 +1658,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 5
       },
       {
         "id": "401841508",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-16T20:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1613,11 +1682,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 5
       },
       {
         "id": "401841497",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-16T20:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1636,11 +1706,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Alfredo Terrera"
+        "venue": "Alfredo Terrera",
+        "matchday": 5
       },
       {
         "id": "401841498",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-17T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1659,11 +1730,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 5
       },
       {
         "id": "401841507",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-17T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1682,11 +1754,12 @@
           "home": 1,
           "away": 3
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 5
       },
       {
         "id": "401841495",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-17T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1705,11 +1778,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 5
       },
       {
         "id": "401841500",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 5",
         "date": "2026-08-17T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1728,11 +1802,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 5
       },
       {
         "id": "401841522",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-21T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1751,11 +1826,12 @@
           "home": 1,
           "away": 3
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 6
       },
       {
         "id": "401841511",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-21T20:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1774,11 +1850,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 6
       },
       {
         "id": "401841523",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-22T16:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1797,11 +1874,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 6
       },
       {
         "id": "401841512",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-22T16:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1820,11 +1898,12 @@
           "home": 2,
           "away": 3
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 6
       },
       {
         "id": "401841514",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-22T18:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1843,11 +1922,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 6
       },
       {
         "id": "401841513",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-22T21:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1866,11 +1946,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 6
       },
       {
         "id": "401841516",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-22T21:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1889,11 +1970,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 6
       },
       {
         "id": "401841509",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-23T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1912,11 +1994,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 6
       },
       {
         "id": "401841519",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-23T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1935,11 +2018,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 6
       },
       {
         "id": "401841510",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-23T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1958,11 +2042,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 6
       },
       {
         "id": "401841518",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-23T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -1981,11 +2066,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 6
       },
       {
         "id": "401841517",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-23T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2004,11 +2090,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 6
       },
       {
         "id": "401841521",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-24T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2027,11 +2114,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 6
       },
       {
         "id": "401841515",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-24T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2050,11 +2138,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 6
       },
       {
         "id": "401841520",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 6",
         "date": "2026-08-24T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2073,11 +2162,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 6
       },
       {
         "id": "401841525",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-28T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2096,11 +2186,12 @@
           "home": 4,
           "away": 1
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 7
       },
       {
         "id": "401841527",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-28T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2119,11 +2210,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "matchday": 7
       },
       {
         "id": "401841529",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-29T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2142,11 +2234,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 7
       },
       {
         "id": "401841535",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-29T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2165,11 +2258,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 7
       },
       {
         "id": "401841531",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-29T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2188,11 +2282,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 7
       },
       {
         "id": "401841538",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-29T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2211,11 +2306,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 7
       },
       {
         "id": "401841536",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-29T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2234,11 +2330,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 7
       },
       {
         "id": "401841526",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-30T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2257,11 +2354,12 @@
           "home": 2,
           "away": 3
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 7
       },
       {
         "id": "401841524",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-30T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2280,11 +2378,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 7
       },
       {
         "id": "401841532",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-30T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2303,11 +2402,12 @@
           "home": 0,
           "away": 3
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 7
       },
       {
         "id": "401841533",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-30T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2326,11 +2426,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 7
       },
       {
         "id": "401841528",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-31T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2349,11 +2450,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 7
       },
       {
         "id": "401841530",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-31T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2372,11 +2474,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 7
       },
       {
         "id": "401841534",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-31T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2395,11 +2498,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 7
       },
       {
         "id": "401841537",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 7",
         "date": "2026-08-31T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2418,11 +2522,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 7
       },
       {
         "id": "401841541",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-04T16:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2441,11 +2546,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 8
       },
       {
         "id": "401841543",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-04T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2464,11 +2570,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 8
       },
       {
         "id": "401841547",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-04T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2487,11 +2594,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 8
       },
       {
         "id": "401841545",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-05T13:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2510,11 +2618,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 8
       },
       {
         "id": "401841553",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-05T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2533,11 +2642,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 8
       },
       {
         "id": "401841539",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-05T16:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2556,11 +2666,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 8
       },
       {
         "id": "401841551",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-05T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2579,11 +2690,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 8
       },
       {
         "id": "401841540",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-05T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2602,11 +2714,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 8
       },
       {
         "id": "401841550",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-06T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2625,11 +2738,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 8
       },
       {
         "id": "401841542",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-06T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2648,11 +2762,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Alfredo Terrera"
+        "venue": "Alfredo Terrera",
+        "matchday": 8
       },
       {
         "id": "401841546",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-06T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2671,11 +2786,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 8
       },
       {
         "id": "401841549",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-06T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2694,11 +2810,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 8
       },
       {
         "id": "401841548",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-06T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2717,11 +2834,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 8
       },
       {
         "id": "401841544",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-07T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2740,11 +2858,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 8
       },
       {
         "id": "401841552",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 8",
         "date": "2026-09-07T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2763,11 +2882,12 @@
           "home": 3,
           "away": 2
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 8
       },
       {
         "id": "401841565",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-11T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2786,11 +2906,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 9
       },
       {
         "id": "401841556",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-11T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2809,11 +2930,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 9
       },
       {
         "id": "401841557",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-11T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2832,11 +2954,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "matchday": 9
       },
       {
         "id": "401841554",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-12T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2855,11 +2978,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 9
       },
       {
         "id": "401841567",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-12T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2878,11 +3002,12 @@
           "home": 4,
           "away": 3
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 9
       },
       {
         "id": "401841559",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-12T17:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2901,11 +3026,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 9
       },
       {
         "id": "401841563",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-12T20:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2924,11 +3050,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 9
       },
       {
         "id": "401841564",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-13T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2947,11 +3074,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 9
       },
       {
         "id": "401841562",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-13T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2970,11 +3098,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 9
       },
       {
         "id": "401841560",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-13T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -2993,11 +3122,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 9
       },
       {
         "id": "401841568",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-13T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3016,11 +3146,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 9
       },
       {
         "id": "401841561",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-13T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3039,11 +3170,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 9
       },
       {
         "id": "401841558",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-14T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3062,11 +3194,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 9
       },
       {
         "id": "401841555",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-14T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3085,11 +3218,12 @@
           "home": 0,
           "away": 3
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 9
       },
       {
         "id": "401841566",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 9",
         "date": "2026-09-14T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3108,11 +3242,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 9
       },
       {
         "id": "401841572",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-18T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3131,11 +3266,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Alfredo Terrera"
+        "venue": "Alfredo Terrera",
+        "matchday": 10
       },
       {
         "id": "401841580",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-18T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3154,11 +3290,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 10
       },
       {
         "id": "401841574",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-19T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3177,11 +3314,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 10
       },
       {
         "id": "401841573",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-19T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3200,11 +3338,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 10
       },
       {
         "id": "401841576",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-19T16:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3223,11 +3362,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 10
       },
       {
         "id": "401841579",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-19T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3246,11 +3386,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 10
       },
       {
         "id": "401841575",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-19T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3269,11 +3410,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 10
       },
       {
         "id": "401841577",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-20T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3292,11 +3434,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 10
       },
       {
         "id": "401841581",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-20T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3315,11 +3458,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 10
       },
       {
         "id": "401841578",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-20T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3338,11 +3482,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 10
       },
       {
         "id": "401841571",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-20T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3361,11 +3506,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 10
       },
       {
         "id": "401841570",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-20T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3384,11 +3530,12 @@
           "home": 3,
           "away": 2
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 10
       },
       {
         "id": "401841569",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-21T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3407,11 +3554,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 10
       },
       {
         "id": "401841583",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-21T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3430,11 +3578,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 10
       },
       {
         "id": "401841582",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 10",
         "date": "2026-09-21T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3453,11 +3602,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 10
       },
       {
         "id": "401841588",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-02T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3476,11 +3626,12 @@
           "home": 1,
           "away": 4
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 11
       },
       {
         "id": "401841594",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-02T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3499,11 +3650,12 @@
           "home": 3,
           "away": 0
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "matchday": 11
       },
       {
         "id": "401841587",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-02T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3522,11 +3674,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 11
       },
       {
         "id": "401841593",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-03T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3545,11 +3698,12 @@
           "home": 3,
           "away": 0
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 11
       },
       {
         "id": "401841596",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-03T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3568,11 +3722,12 @@
           "home": 2,
           "away": 3
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 11
       },
       {
         "id": "401841586",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-03T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3591,11 +3746,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 11
       },
       {
         "id": "401841589",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-04T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3614,11 +3770,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 11
       },
       {
         "id": "401841584",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-04T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3637,11 +3794,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 11
       },
       {
         "id": "401841597",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-04T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3660,11 +3818,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 11
       },
       {
         "id": "401841591",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-04T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3683,11 +3842,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 11
       },
       {
         "id": "401841592",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-05T16:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3706,11 +3866,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 11
       },
       {
         "id": "401841590",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-05T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3729,11 +3890,12 @@
           "home": 3,
           "away": 0
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 11
       },
       {
         "id": "401841585",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-05T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3752,11 +3914,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 11
       },
       {
         "id": "401841595",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-05T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3775,11 +3938,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 11
       },
       {
         "id": "401841612",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-09T14:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3798,11 +3962,12 @@
           "home": 1,
           "away": 3
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 12
       },
       {
         "id": "401841609",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-09T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3821,11 +3986,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 12
       },
       {
         "id": "401841607",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-09T19:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3844,11 +4010,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 12
       },
       {
         "id": "401841613",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-09T21:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3867,11 +4034,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 12
       },
       {
         "id": "401841611",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-10T15:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3890,11 +4058,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 12
       },
       {
         "id": "401841610",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-10T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3913,11 +4082,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Alfredo Terrera"
+        "venue": "Alfredo Terrera",
+        "matchday": 12
       },
       {
         "id": "401841599",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-10T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3936,11 +4106,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 12
       },
       {
         "id": "401841603",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-10T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3959,11 +4130,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 12
       },
       {
         "id": "401841601",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-11T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -3982,11 +4154,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 12
       },
       {
         "id": "401841605",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-11T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4005,11 +4178,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 12
       },
       {
         "id": "401841602",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-11T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4028,11 +4202,12 @@
           "home": 5,
           "away": 0
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 12
       },
       {
         "id": "401841604",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-11T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4051,11 +4226,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 12
       },
       {
         "id": "401841600",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-11T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4074,11 +4250,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 12
       },
       {
         "id": "401841606",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-12T16:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4097,11 +4274,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 12
       },
       {
         "id": "401841608",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 12",
         "date": "2026-10-12T18:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4120,11 +4298,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 12
       },
       {
         "id": "401841598",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 11",
         "date": "2026-10-14T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4143,11 +4322,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 11
       },
       {
         "id": "401841622",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-15T20:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4166,11 +4346,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 13
       },
       {
         "id": "401841626",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-16T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4189,11 +4370,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 13
       },
       {
         "id": "401841627",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-16T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4212,11 +4394,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "matchday": 13
       },
       {
         "id": "401841615",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-17T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4235,11 +4418,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 13
       },
       {
         "id": "401841621",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-17T17:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4258,11 +4442,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 13
       },
       {
         "id": "401841619",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-17T17:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4281,11 +4466,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 13
       },
       {
         "id": "401841614",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-17T20:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4304,11 +4490,12 @@
           "home": 2,
           "away": 3
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 13
       },
       {
         "id": "401841616",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-17T20:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4327,11 +4514,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 13
       },
       {
         "id": "401841618",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-18T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4350,11 +4538,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 13
       },
       {
         "id": "401841623",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-18T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4373,11 +4562,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 13
       },
       {
         "id": "401841624",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-18T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4396,11 +4586,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 13
       },
       {
         "id": "401841628",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-18T20:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4419,11 +4610,12 @@
           "home": 0,
           "away": 3
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 13
       },
       {
         "id": "401841620",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-19T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4442,11 +4634,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 13
       },
       {
         "id": "401841617",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-19T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4465,11 +4658,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 13
       },
       {
         "id": "401841625",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 13",
         "date": "2026-10-19T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4488,11 +4682,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 13
       },
       {
         "id": "401841638",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-23T18:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4511,11 +4706,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 14
       },
       {
         "id": "401841637",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-23T18:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4534,11 +4730,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 14
       },
       {
         "id": "401841643",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-23T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4557,11 +4754,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 14
       },
       {
         "id": "401841641",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-24T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4580,11 +4778,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 14
       },
       {
         "id": "401841631",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-24T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4603,11 +4802,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 14
       },
       {
         "id": "401841632",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-24T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4626,11 +4826,12 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 14
       },
       {
         "id": "401841633",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-24T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4649,11 +4850,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 14
       },
       {
         "id": "401841629",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-25T14:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4672,11 +4874,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 14
       },
       {
         "id": "401841636",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-25T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4695,11 +4898,12 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 14
       },
       {
         "id": "401841634",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-25T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4718,11 +4922,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "matchday": 14
       },
       {
         "id": "401841640",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-25T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4741,11 +4946,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 14
       },
       {
         "id": "401841639",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-25T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4764,11 +4970,12 @@
           "home": 0,
           "away": 5
         },
-        "venue": "'Estadio Único Madre de Ciudades"
+        "venue": "'Estadio Único Madre de Ciudades",
+        "matchday": 14
       },
       {
         "id": "401841630",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-26T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4787,11 +4994,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 14
       },
       {
         "id": "401841635",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-26T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4810,11 +5018,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 14
       },
       {
         "id": "401841642",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 14",
         "date": "2026-10-27T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4833,11 +5042,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 14
       },
       {
         "id": "401841655",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-30T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4856,11 +5066,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Ciudad de Río Cuarto Antonio Candini"
+        "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "matchday": 15
       },
       {
         "id": "401841653",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-30T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4879,11 +5090,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Estadio Tomás Adolfo Ducó"
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "matchday": 15
       },
       {
         "id": "401841648",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-30T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4902,11 +5114,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+        "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "matchday": 15
       },
       {
         "id": "401841647",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-30T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4925,11 +5138,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Eva Perón"
+        "venue": "Eva Perón",
+        "matchday": 15
       },
       {
         "id": "401841656",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-31T17:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4948,11 +5162,12 @@
           "home": 0,
           "away": 3
         },
-        "venue": "Guillermo Laza"
+        "venue": "Guillermo Laza",
+        "matchday": 15
       },
       {
         "id": "401841646",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-31T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4971,11 +5186,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "José Amalfitani"
+        "venue": "José Amalfitani",
+        "matchday": 15
       },
       {
         "id": "401841654",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-10-31T21:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -4994,11 +5210,12 @@
           "home": 3,
           "away": 3
         },
-        "venue": "Estadio Jorge Luis Hirschi"
+        "venue": "Estadio Jorge Luis Hirschi",
+        "matchday": 15
       },
       {
         "id": "401841658",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-01T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5017,11 +5234,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "matchday": 15
       },
       {
         "id": "401841645",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-01T18:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5040,11 +5258,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "El Gigante de Alberdi"
+        "venue": "El Gigante de Alberdi",
+        "matchday": 15
       },
       {
         "id": "401841650",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-01T18:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5063,11 +5282,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Marcelo Bielsa"
+        "venue": "Marcelo Bielsa",
+        "matchday": 15
       },
       {
         "id": "401841651",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-01T20:45:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5086,11 +5306,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Ciudad de Lanús"
+        "venue": "Ciudad de Lanús",
+        "matchday": 15
       },
       {
         "id": "401841657",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-02T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5109,11 +5330,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "matchday": 15
       },
       {
         "id": "401841649",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-02T19:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5132,11 +5354,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Ciudad de Vicente López"
+        "venue": "Ciudad de Vicente López",
+        "matchday": 15
       },
       {
         "id": "401841644",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-02T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5155,11 +5378,12 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Monumental Presidente José Fierro"
+        "venue": "Monumental Presidente José Fierro",
+        "matchday": 15
       },
       {
         "id": "401841652",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 15",
         "date": "2026-11-02T21:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5178,11 +5402,12 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Bautista Gargantini"
+        "venue": "Bautista Gargantini",
+        "matchday": 15
       },
       {
         "id": "401841659",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-05T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5201,11 +5426,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "José María Minella"
+        "venue": "José María Minella",
+        "matchday": 16
       },
       {
         "id": "401841667",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-05T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5224,11 +5450,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Juan Carmelo Zerillo (El Bosque)"
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "matchday": 16
       },
       {
         "id": "401841670",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-06T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5247,11 +5474,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Estadio Claudio Chiqui Tapia"
+        "venue": "Estadio Claudio Chiqui Tapia",
+        "matchday": 16
       },
       {
         "id": "401841665",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-06T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5270,11 +5498,12 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Estadio Libertadores de América"
+        "venue": "Estadio Libertadores de América",
+        "matchday": 16
       },
       {
         "id": "401841662",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-06T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5293,11 +5522,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Estadio Pedro Bidegain"
+        "venue": "Estadio Pedro Bidegain",
+        "matchday": 16
       },
       {
         "id": "401841660",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-06T19:15:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5316,11 +5546,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "15 de Abril"
+        "venue": "15 de Abril",
+        "matchday": 16
       },
       {
         "id": "401841671",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-06T22:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5339,11 +5570,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Florencio Solá"
+        "venue": "Florencio Solá",
+        "matchday": 16
       },
       {
         "id": "401841673",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-06T22:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5362,11 +5594,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Monumental de Victoria (José Dellagiovanna)"
+        "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "matchday": 16
       },
       {
         "id": "401841666",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-07T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5385,11 +5618,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Estadio Víctor Antonio Legrotaglie"
+        "venue": "Estadio Víctor Antonio Legrotaglie",
+        "matchday": 16
       },
       {
         "id": "401841661",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-07T15:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5408,11 +5642,12 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "matchday": 16
       },
       {
         "id": "401841672",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-07T17:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5431,11 +5666,12 @@
           "home": 0,
           "away": 2
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "matchday": 16
       },
       {
         "id": "401841669",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-07T17:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5454,11 +5690,12 @@
           "home": 1,
           "away": 0
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "matchday": 16
       },
       {
         "id": "401841663",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-07T17:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5477,11 +5714,12 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "matchday": 16
       },
       {
         "id": "401841664",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-07T22:00:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5500,11 +5738,12 @@
           "home": 2,
           "away": 2
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "matchday": 16
       },
       {
         "id": "401841668",
-        "round": "Clausura",
+        "round": "Clausura · Fecha 16",
         "date": "2026-11-08T19:30:00-03:00",
         "status": "finalizado",
         "home": {
@@ -5523,7 +5762,8 @@
           "home": 1,
           "away": 1
         },
-        "venue": "Alfredo Terrera"
+        "venue": "Alfredo Terrera",
+        "matchday": 16
       },
       {
         "id": "401933760",
