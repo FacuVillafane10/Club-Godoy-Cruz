@@ -371,14 +371,16 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, {
     cache, now, anual: Boolean(config.espn.anual), nombreAnual: config.espn.competitionName ?? '', fechasDe,
   });
-  // Los partidos del Tomba del torneo actual toman el número de fecha de la liga.
-  const fechaDe = new Map(liga.matches.filter((m) => m.matchday).map((m) => [m.id, m]));
+  // Los partidos del Tomba toman de la liga los goles (el fixture de un equipo no los trae)
+  // y, en la fase regular, el número de fecha.
+  const deLiga = new Map(liga.matches.map((m) => [m.id, m]));
   for (const m of matches) {
-    const l = fechaDe.get(m.id);
-    if (l) {
+    const l = deLiga.get(m.id);
+    if (!l) continue;
+    if (l.goals && !m.goals) m.goals = l.goals;
+    if (l.matchday) {
       m.matchday = l.matchday;
       m.round = l.round;
-      if (l.goals && !m.goals) m.goals = l.goals;
     }
   }
 
