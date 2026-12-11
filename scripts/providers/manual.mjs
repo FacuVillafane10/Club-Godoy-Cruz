@@ -251,3 +251,16 @@ export function buildFromManual(original, { now = new Date(), logos = new Set() 
     },
   };
 }
+
+// Solo los goleadores de la carga manual, para combinarlos con otra fuente (ESPN).
+// Devuelve los errores de esas secciones; los del resto del archivo no importan acá.
+// Un archivo con "ejemplo": true no aporta goleadores.
+export function goleadoresManuales(src, { logos = new Set() } = {}) {
+  const vacio = { schemaVersion: 1, league: [], team: [] };
+  if (!src || src.ejemplo) return { scorers: vacio, errors: [] };
+  const { data, errors } = buildFromManual(src, { logos });
+  return {
+    scorers: data?.scorers ?? vacio,
+    errors: errors.filter((e) => /^goleadores/.test(e)),
+  };
+}

@@ -27,8 +27,9 @@ collections:
     label: Temporadas
     label_singular: Temporada
     description: >-
-      Respaldo: hoy los datos del sitio salen solos de ESPN y lo que se guarde acá
-      no se publica. Solo se usa si en scripts/config.mjs la fuente pasa a 'manual'.
+      Los goleadores se cargan acá (de Promiedos) y se publican en 1 o 2 minutos.
+      La tabla y los partidos salen solos de ESPN: lo demás de este formulario solo
+      se usa si en scripts/config.mjs la fuente pasa a 'manual'.
     folder: data/manual
     extension: json
     format: json
@@ -38,8 +39,35 @@ collections:
     summary: 'Temporada {{temporada}} · {{fase}}'
     sortable_fields: [temporada]
     fields:
+      - name: goleadores
+        label: Goleadores del torneo
+        label_singular: goleador
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.jugador}} ({{fields.equipo}}) · {{fields.goles}}'
+        fields:
+          - { name: jugador, label: Jugador, widget: string }
+          - { widget: string, pattern: ['^[A-Z0-9]{2,4}$', 'Código en mayúsculas, como figura en Equipos (por ejemplo GOD)'], name: equipo, label: Equipo }
+          - { widget: number, value_type: int, min: 0, name: goles, label: Goles }
+          - { widget: number, value_type: int, min: 0, name: penales, label: De penal, required: false }
+          - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
+
+      - name: goleadoresTomba
+        label: Goleadores del Tomba
+        label_singular: goleador
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.jugador}} · {{fields.goles}}'
+        fields:
+          - { name: jugador, label: Jugador, widget: string }
+          - { widget: number, value_type: int, min: 0, name: goles, label: Goles }
+          - { widget: number, value_type: int, min: 0, name: penales, label: De penal, required: false }
+          - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
+
       - name: partidos
-        label: Partidos del Tomba
+        label: Partidos del Tomba (solo carga manual)
         label_singular: partido
         widget: list
         required: false
@@ -68,21 +96,8 @@ collections:
             hint: Dejalo vacío. Solo hace falta si el partido está en juego, se posterga o se suspende.
           - { name: estadio, label: Estadio, widget: string, required: false }
 
-      - name: goleadoresTomba
-        label: Goleadores del Tomba
-        label_singular: goleador
-        widget: list
-        required: false
-        collapsed: true
-        summary: '{{fields.jugador}} · {{fields.goles}}'
-        fields:
-          - { name: jugador, label: Jugador, widget: string }
-          - { widget: number, value_type: int, min: 0, name: goles, label: Goles }
-          - { widget: number, value_type: int, min: 0, name: penales, label: De penal, required: false }
-          - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
-
       - name: tablas
-        label: Tablas de posiciones
+        label: Tablas de posiciones (solo carga manual)
         label_singular: tabla
         widget: list
         required: false
@@ -133,20 +148,6 @@ collections:
             widget: list
             required: false
             field: { widget: number, value_type: int, min: 0, name: anio, label: Año }
-
-      - name: goleadores
-        label: Goleadores del torneo
-        label_singular: goleador
-        widget: list
-        required: false
-        collapsed: true
-        summary: '{{fields.jugador}} ({{fields.equipo}}) · {{fields.goles}}'
-        fields:
-          - { name: jugador, label: Jugador, widget: string }
-          - { widget: string, pattern: ['^[A-Z0-9]{2,4}$', 'Código en mayúsculas, como figura en Equipos (por ejemplo GOD)'], name: equipo, label: Equipo }
-          - { widget: number, value_type: int, min: 0, name: goles, label: Goles }
-          - { widget: number, value_type: int, min: 0, name: penales, label: De penal, required: false }
-          - { widget: number, value_type: int, min: 0, name: pj, label: Partidos jugados, required: false }
 
       - name: equipos
         label: Equipos

@@ -9,11 +9,12 @@
 // DATA_PROVIDER=api-football (requiere API_FOOTBALL_KEY). Nunca escribe datos que no pasen
 // la validación: si algo falla, data/ queda como estaba.
 
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
 import * as espn from './providers/espn.mjs';
+import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
 import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
 
@@ -89,7 +90,22 @@ async function downloadEspn(config) {
     console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
     return { client, data: null };
   }
-  return { client, data: result.data };
+  const { data } = result;
+  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, Boolean(data.meta.team));
+  return { client, data };
+}
+
+// Goleadores cargados a mano (panel /admin/) en data/manual/temporada-AAAA.json del año de ESPN.
+function goleadoresDelPanel(year, participa) {
+  const file = `data/manual/temporada-${year}.json`;
+  if (!existsSync(file)) {
+    console.log(`  Goleadores: no existe ${file}; la sección queda vacía.`);
+    return { schemaVersion: 1, league: [], team: [] };
+  }
+  const { scorers, errors } = goleadoresManuales(JSON.parse(readFileSync(file, 'utf8')), { logos: localLogos() });
+  if (errors.length) throw new Error(`Goleadores de ${file} con errores:\n  - ${errors.join('\n  - ')}`);
+  console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde ${file}.`);
+  return participa ? scorers : { ...scorers, team: [] };
 }
 
 async function main() {
