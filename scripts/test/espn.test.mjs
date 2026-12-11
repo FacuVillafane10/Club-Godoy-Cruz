@@ -378,6 +378,34 @@ test('descarga completa: los partidos de la liga van en fixtures.league y valida
   assert.equal(r.cache.torneo, 'clausura');
 });
 
+test('descarga completa: los partidos del Tomba toman los goles de la liga, también en la fase final', async () => {
+  const gol = { scoringPlay: true, team: { id: '6756' }, clock: { displayValue: "12'" }, type: { text: 'Penalty - Scored' }, penaltyKick: true, athletesInvolved: [{ shortName: 'E. Burgos' }] };
+  const finalConGoles = sbEvent('fa', '2026-11-15T20:00Z', 'championship-final', TOMBA, INSTITUTO, [1, 0], FT, { details: [gol] });
+  const dias = { ...nacionalPorDia, 20261115: [nacionalPorDia[20261115][0], finalConGoles] };
+  const client = createClient({
+    log: () => {},
+    fetchImpl: async (url) => {
+      const d = /dates=(\d{8})/.exec(url)?.[1];
+      let body = {};
+      if (d) body = { events: dias[d] ?? [] };
+      else if (url.includes('/standings')) body = { ...standingsBody, season: { year: 2026 } };
+      else if (url.includes('/scoreboard')) body = nacionalScoreboard;
+      // El fixture del equipo no trae los goles.
+      else if (url.includes('/schedule')) body = { events: [sbEvent('fa', '2026-11-15T20:00Z', 'championship-final', TOMBA, INSTITUTO, [1, 0], FT), sbEvent('r1', '2026-02-14T20:00Z', 'regular-season', TOMBA, BOCA, [2, 0], FT)] };
+      else if (url.includes('/statistics')) body = statsBody;
+      return { ok: true, json: async () => body };
+    },
+  });
+  const conf = { ...config, espn: { ...config.espn, league: 'arg.2', anual: true, competitionName: 'Primera Nacional' } };
+  const r = await fetchData(client, conf, { now: new Date('2026-12-11T12:00:00Z') });
+  const fa = r.data.fixtures.matches.find((m) => m.id === 'fa');
+  assert.deepEqual(fa.goals, [{ team: 'home', player: 'E. Burgos', minute: "12'", penalty: true }]);
+  assert.equal(fa.round, 'Final');
+  assert.equal(fa.matchday, undefined);
+  assert.equal(r.data.fixtures.matches.find((m) => m.id === 'r1').round, 'Fecha 1');
+  assert.equal(r.data.meta.competition.phase, '2026');
+});
+
 test('fechas de la fase regular: un partido por equipo y por fecha, con postergados', () => {
   const p = (id, dia, a, b) => ({ id, date: `2026-08-${dia}T20:00:00-03:00`, round: 'Clausura', home: { id: a }, away: { id: b } });
   // 4 equipos, 3 fechas. A-B de la fecha 1 se posterga y se juega después de la fecha 3.

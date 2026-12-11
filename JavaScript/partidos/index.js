@@ -65,7 +65,10 @@ function partido(m, competencia) {
         sinHora ? el('span', {}, 'Hora a confirmar') : null,
         estado,
         m.detail ? el('span', { class: 'fixture-detalle' }, m.detail) : null),
-      el('div', { class: 'fixture-fila' }, equipo(m.home), centro, equipo(m.away)),
+      el('div', { class: 'fixture-fila' }, equipo(m.home), centro, equipo(m.away),
+        // Goleadores debajo de cada equipo (los de ESPN: inicial y apellido, minuto, penal o en contra).
+        jugado && m.goals?.length ? el('span', { class: 'fixture-goles fixture-goles--local' }, golesDeLado(m.goals, 'home')) : null,
+        jugado && m.goals?.length ? el('span', { class: 'fixture-goles fixture-goles--visitante' }, golesDeLado(m.goals, 'away')) : null),
       m.venue ? el('p', { class: 'fixture-cancha' }, m.venue) : null,
       res ? el('span', { class: 'visually-hidden' }, res.label) : null),
     boton);
