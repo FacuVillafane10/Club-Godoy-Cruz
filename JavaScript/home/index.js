@@ -80,7 +80,14 @@ async function init() {
   const principal = tomba ?? ligas[0];
   setTeamId(principal.data.meta?.team?.id);
 
-  const dibujarProximo = () => renderProximo($('proximo'), principal.data.meta, principal.data.fixtures);
+  // Si en la liga del Tomba ya no le quedan partidos (torneo terminado) y otra liga tiene un
+  // aviso (por ejemplo "vuelve a Primera en 2027"), el bloque muestra ese aviso.
+  const quedanPartidos = (l) => (l?.data.fixtures?.matches ?? []).some((m) => !['finalizado', 'suspendido'].includes(m.status));
+  const conAviso = ligas.find((l) => l.data.meta?.notice);
+  const dibujarProximo = () => {
+    if (tomba && !quedanPartidos(tomba) && conAviso) renderProximo($('proximo'), { ...conAviso.data.meta, team: null }, conAviso.data.fixtures);
+    else renderProximo($('proximo'), principal.data.meta, principal.data.fixtures);
+  };
   dibujarProximo();
 
   let actual = principal;
