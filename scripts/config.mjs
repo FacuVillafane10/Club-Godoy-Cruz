@@ -19,6 +19,9 @@ export const DATA_CONFIG = {
     // null = la temporada que ESPN tenga como actual. Fijar un año solo para forzar otra.
     season: envInt('DATA_SEASON'),
     scorersLimit: 25,
+    // 'manual': los goleadores salen de la carga manual del año (panel /admin/), porque los
+    // de ESPN no coinciden con los reales. 'espn': los de ESPN.
+    goleadores: 'manual',
     // Franjas de las tablas por grupo (formato 2026: los 8 primeros de cada grupo a octavos).
     // ESPN no las informa: revisar al empezar cada torneo.
     zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],

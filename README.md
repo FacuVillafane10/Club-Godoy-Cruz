@@ -47,10 +47,11 @@ La página lee `data/meta.json`, `standings.json`, `fixtures.json` y `scorers.js
 
 ### Fuente automática: ESPN (activa)
 
-El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos, los partidos de Godoy Cruz del año y los goleadores, valida y publica solo si algo cambió. Gratis y sin clave.
+El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos y los partidos de Godoy Cruz del año, valida y publica solo si algo cambió. Gratis y sin clave.
+
+**Goleadores: a mano.** Los de ESPN no coinciden con los reales, así que salen de la carga manual del año (`data/manual/temporada-AAAA.json`, secciones `goleadores` y `goleadoresTomba`), que se edita desde el panel `/admin/` copiando de Promiedos. Al guardar, el workflow corre enseguida y los publica en 1 o 2 minutos. Si el archivo del año no existe o tiene `"ejemplo": true`, la sección queda vacía. Para volver a los de ESPN: `goleadores: 'espn'` en `scripts/config.mjs`.
 
 - Es una fuente **no oficial ni documentada**: ESPN la puede cambiar sin aviso. Si pasa, el workflow falla (GitHub avisa por mail) y el sitio sigue con los últimos datos. Mientras tanto se puede pasar a la carga manual con `source: 'manual'`.
-- Los goleadores son los de ESPN y pueden no coincidir con otras fuentes (por ejemplo Promiedos). "Goleadores del Tomba" son los que aparecen entre los 50 primeros de ESPN.
 - No hay tabla anual ni promedios.
 - Configuración en `scripts/config.mjs` → `espn`: liga, id de Godoy Cruz en ESPN, franjas de la tabla (ESPN no las informa: revisarlas al empezar cada torneo) y el aviso de cada año. La temporada la toma de ESPN; para forzar una, `season`.
 - Equipos: `EQUIPOS_ESPN` en `scripts/providers/espn.mjs` relaciona el id de ESPN con el código y nombre del sitio (y su escudo en `fotos/escudos/`). Un equipo que no está ahí (por ejemplo un ascendido) se muestra igual, con el nombre y el escudo de ESPN.
@@ -58,7 +59,7 @@ El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de 
 
 ### Carga manual (respaldo)
 
-Con `source: 'manual'`, los datos salen de un archivo por temporada, por ejemplo `data/manual/temporada-2027.json` (el activo se elige con `manualFile`). Con ESPN activo, la carga manual se sigue validando pero **no se publica**.
+Con `source: 'manual'`, todos los datos salen de un archivo por temporada, por ejemplo `data/manual/temporada-2027.json` (el activo se elige con `manualFile`). Con ESPN activo, de la carga manual solo se publican los goleadores.
 
 ### Cómo actualizar la carga manual después de cada fecha
 
@@ -139,7 +140,7 @@ En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partido
 
 Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr.
 
-**Temporada 2027:** descendieron Aldosivi y Estudiantes de Río Cuarto; ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. `equipos` de `temporada-2027.json` ya tiene los 29 confirmados (los partidos y tablas de ese archivo siguen siendo de ejemplo). Los dos códigos ya están en `scripts/lib/escudos.mjs`: cuando se sepa, agregar el que corresponda en `equipos` de `temporada-2027.json` (por ejemplo `"COL": "Colón"`) y correr **Bajar escudos**.
+**Temporada 2027:** descendieron Aldosivi y Estudiantes de Río Cuarto; ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. Tabla y partidos los trae ESPN (el ascendido aparece solo, con nombre y escudo de ESPN). `temporada-2027.json` tiene los 29 equipos confirmados y está vacío para cargar los goleadores: si un goleador es del ascendido, agregar antes su código en `equipos` (por ejemplo `"COL": "Colón"`).
 
 La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (nombres posibles o `id`). Si un nombre no coincide o coincide con más de uno, ese equipo queda sin escudo y el log del workflow muestra candidatos; se corrige ahí y se vuelve a correr. Un equipo sin escudo se muestra solo con el nombre.
 

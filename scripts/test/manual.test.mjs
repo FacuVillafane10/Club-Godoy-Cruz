@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { average, buildFromManual, parseDia, parseResultado } from '../providers/manual.mjs';
+import { average, buildFromManual, goleadoresManuales, parseDia, parseResultado } from '../providers/manual.mjs';
 import { validateData } from '../lib/validate.mjs';
 
 const base = () => ({
@@ -255,4 +255,22 @@ test('el archivo de carga 2026 es válido y sin advertencias', () => {
   const { data, errors, warnings } = buildFromManual(src);
   assert.deepEqual([...errors, ...validateData(data)], []);
   assert.deepEqual(warnings, []);
+});
+
+test('goleadoresManuales: solo los goleadores, con sus errores', () => {
+  const { scorers, errors } = goleadoresManuales(base());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(scorers.league.map((s) => [s.rank, s.player.name, s.goals]), [[1, 'Jugador River', 2], [1, 'Agustín Auzmendi', 2]]);
+  assert.equal(scorers.team[0].team.id, 'godoy-cruz');
+
+  // Un error en otra sección (tabla) no importa; uno en goleadores sí.
+  const src = base();
+  src.tablas[0].filas[0].pj = 'x';
+  src.goleadores.push({ jugador: 'Sin equipo', equipo: 'XXX', goles: 1 });
+  const r = goleadoresManuales(src);
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0], /goleadores\[2\].*XXX/);
+
+  // Datos de ejemplo: no aportan goleadores.
+  assert.deepEqual(goleadoresManuales({ ...base(), ejemplo: true }).scorers.league, []);
 });

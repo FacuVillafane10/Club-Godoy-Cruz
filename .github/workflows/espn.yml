@@ -6,6 +6,11 @@ name: Datos desde ESPN
 on:
   schedule:
     - cron: '23 * * * *' # cada hora, al minuto 23
+  # Al guardar goleadores en el panel: se publican enseguida, sin esperar la hora.
+  push:
+    branches: [main]
+    paths:
+      - 'data/manual/**'
   # En un PR que toque el adaptador: prueba contra ESPN real, sin publicar.
   pull_request:
     paths:
