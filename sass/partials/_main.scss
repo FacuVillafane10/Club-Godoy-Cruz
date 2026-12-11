@@ -30,7 +30,7 @@
   font-family: $titulos;
   font-weight: 700;
   color: $azul;
-  font-size: clamp(2.4rem, 7.5vw, 5rem);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
   line-height: 1;
   margin: 0 auto 0.75rem;
   padding: 0 1rem;
@@ -92,6 +92,235 @@
   margin: 0 auto;
   padding: 0 1rem;
   max-width: 40ch;
+}
+
+// Tablero: el partido del Tomba en grande, como el marcador de la cancha, y la racha.
+// Es lo único fuerte de la portada: azul noche, números condensados en blanco.
+$tablero-fondo: $azul-noche;
+$condensada: 'Barlow Condensed', 'Barlow', sans-serif;
+$ganado: #2e8b57;
+$perdido: #c8102e;
+
+.tablero {
+  max-width: 860px;
+  margin: 2rem auto 0;
+  padding: 0;
+  text-align: left;
+  color: #fff;
+  background: $tablero-fondo;
+  border-top: 8px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #fff 0 16px, $azul 16px 32px) 8;
+
+  &[hidden] { display: none; }
+}
+
+.tablero-partido {
+  padding: 1.25rem 1.5rem 1.5rem;
+
+  &.cambia .tablero-digito { animation: cartel 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+  &.cambia .tablero-digito + .tablero-guion + .tablero-digito { animation-delay: 0.08s; }
+}
+
+@keyframes cartel {
+  from { transform: rotateX(90deg); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+
+.tablero-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: #c9d6ea;
+}
+
+.tablero-estado {
+  font-family: $condensada;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.tablero-estado--vivo {
+  padding: 0 0.5rem;
+  background: $perdido;
+}
+
+.tablero-fecha {
+  margin-left: auto;
+
+  &::first-letter { text-transform: uppercase; }
+}
+
+.tablero-fila {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.tablero-lado {
+  min-width: 0;
+
+  &--away { text-align: right; }
+}
+
+.tablero-equipo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+  line-height: 1.15;
+
+  .tablero-lado--away & { flex-direction: row-reverse; }
+
+  .escudo {
+    flex: none;
+    width: clamp(36px, 6vw, 56px);
+    height: clamp(36px, 6vw, 56px);
+    object-fit: contain;
+    margin: 0;
+    padding: 3px;
+    background: #fff;
+    border-radius: 50%;
+  }
+}
+
+.tablero-lado:not(.es-tomba) .tablero-nombre { color: #c9d6ea; }
+
+.tablero-goles {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #c9d6ea;
+}
+
+.tablero-marcador {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  perspective: 400px;
+}
+
+.tablero-digito {
+  display: block;
+  min-width: 1.1ch;
+  padding: 0.05em 0.2em;
+  font-family: $condensada;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 11vw, 6.5rem);
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: $azul-noche;
+  background: #fff;
+  box-shadow: inset 0 -0.5em 0 rgba($azul, 0.07);
+}
+
+.tablero-guion {
+  width: 0.9rem;
+  height: 0.3rem;
+  background: #fff;
+}
+
+.tablero-titulo {
+  margin: 1.25rem 0 0;
+  font-family: $condensada;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.tablero-detalle,
+.tablero-cancha {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #c9d6ea;
+}
+
+.tablero-detalle + .tablero-cancha { margin-top: 0.15rem; }
+
+// Racha: una ficha por partido, del más viejo al más nuevo.
+.racha {
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 1px solid rgba(#fff, 0.15);
+}
+
+.racha-titulo {
+  margin: 0 0 0.6rem;
+  font-family: $texto;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.racha-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.racha-ficha {
+  width: 2.4rem;
+  height: 2.4rem;
+  font-family: $condensada;
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #fff;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s;
+
+  &--g { background: $ganado; }
+  &--e { background: #6b7891; }
+  &--p { background: $perdido; }
+
+  &:hover { transform: translateY(-2px); }
+
+  &[aria-pressed='true'] {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px $tablero-fondo, 0 0 0 4px #fff;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffd54a;
+    outline-offset: 3px;
+  }
+}
+
+.racha-ayuda {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: #c9d6ea;
+}
+
+@media (max-width: 767.98px) {
+  .tablero { margin: 1rem 0.75rem 0; width: auto; }
+  .tablero-partido { padding: 1rem 1rem 1.25rem; }
+  .tablero-fila { gap: 0.6rem; }
+  .tablero-equipo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+
+    .tablero-lado--away & { flex-direction: column; align-items: flex-end; }
+  }
+  .tablero-goles { font-size: 0.78rem; }
+  .racha { padding: 0.9rem 1rem 1rem; }
+  // Las diez fichas en una sola fila, repartidas a lo ancho.
+  .racha-lista { flex-wrap: nowrap; gap: 0.3rem; }
+  .racha-lista li { flex: 1 1 0; max-width: 2.4rem; }
+  .racha-ficha { width: 100%; height: 2.1rem; font-size: 1.15rem; }
 }
 
 // Historia del ascenso

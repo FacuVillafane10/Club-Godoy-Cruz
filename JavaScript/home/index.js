@@ -6,6 +6,7 @@ import { renderFixtures } from './renderFixtures.js';
 import { renderLeader, renderScorers } from './renderScorers.js';
 import { renderProximo } from './renderProximo.js';
 import { renderEfemeride } from './renderEfemeride.js';
+import { renderTablero } from './renderTablero.js';
 import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
 
 const $ = (id) => document.getElementById(id);
@@ -98,9 +99,11 @@ async function init() {
   // aviso (por ejemplo "vuelve a Primera en 2027"), el bloque muestra ese aviso.
   const quedanPartidos = (l) => (l?.data.fixtures?.matches ?? []).some((m) => !['finalizado', 'suspendido'].includes(m.status));
   const conAviso = ligas.find((l) => l.data.meta?.notice);
+  // El partido en juego va en el tablero de la portada: el bloque de abajo muestra el siguiente.
   const dibujarProximo = () => {
+    if (tomba) renderTablero($('tablero'), tomba.data.meta, tomba.data.fixtures);
     if (tomba && !quedanPartidos(tomba) && conAviso) renderProximo($('proximo'), { ...conAviso.data.meta, team: null }, conAviso.data.fixtures);
-    else renderProximo($('proximo'), principal.data.meta, principal.data.fixtures);
+    else renderProximo($('proximo'), principal.data.meta, principal.data.fixtures, { omitirEnJuego: Boolean(tomba) });
   };
   dibujarProximo();
 
