@@ -2,10 +2,13 @@
 // documentada: no pide clave ni tiene costo, pero ESPN la puede cambiar sin aviso. Si una
 // respuesta no tiene la forma esperada, la validación de data/ falla y no se escribe nada.
 //
-// Solo este archivo conoce la forma de las respuestas de ESPN: lo que sale de acá ya está
-// en el formato propio de data/.
+// Solo este archivo (y JavaScript/lib/espn-partido.js, que comparte con el marcador en vivo)
+// conoce la forma de las respuestas de ESPN: lo que sale de acá ya está en el formato propio de data/.
 
 import { seasonStatus, withRanks } from '../lib/output.mjs';
+import { estadoPartido, matchStatus, toInt } from '../../JavaScript/lib/espn-partido.js';
+
+export { matchStatus };
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const STANDINGS = 'https://site.api.espn.com/apis/v2/sports/soccer';
@@ -123,7 +126,6 @@ export function roundName(typeName) {
 // ---------------------------------------------------------------------------
 
 const stat = (entry, name) => entry.stats?.find((s) => s.name === name)?.value;
-const toInt = (v) => (Number.isFinite(Number(v)) ? Math.trunc(Number(v)) : null);
 
 export function normalizeStandings(body, mapTeam, zonas = []) {
   const groups = (body?.children ?? []).filter((g) => g.standings?.entries?.length);
@@ -156,15 +158,6 @@ export function normalizeStandings(body, mapTeam, zonas = []) {
   return { schemaVersion: 1, tables };
 }
 
-export function matchStatus(type) {
-  const name = type?.name ?? '';
-  if (/POSTPONED|DELAYED/.test(name)) return 'postergado';
-  if (/CANCEL|SUSPEND|ABANDON|FORFEIT/.test(name)) return 'suspendido';
-  if (type?.state === 'in') return 'en-juego';
-  if (type?.state === 'post' || type?.completed) return 'finalizado';
-  return 'programado';
-}
-
 const pad = (n) => String(n).padStart(2, '0');
 // Hora argentina (UTC-3 fijo, sin horario de verano desde 2009), como la carga manual.
 // Sin hora confirmada: el día a las 00:00, que el sitio muestra como "hora a confirmar".
@@ -174,8 +167,6 @@ export function fechaLocal(iso, timeValid = true) {
   return timeValid === false ? `${dia}T00:00:00-03:00` : `${dia}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:00-03:00`;
 }
 
-const scoreOf = (c) => toInt(c?.score?.value ?? c?.score?.displayValue ?? c?.score);
-
 // "clausura---quarterfinals" → "Clausura - Quarterfinals"; "torneo-clausura" → "Torneo Clausura"
 // (el partido del marcador de la liga trae el slug; el fixture de un equipo, el nombre).
 export function typeNameFromSlug(slugTxt) {
@@ -183,45 +174,12 @@ export function typeNameFromSlug(slugTxt) {
   return String(slugTxt ?? '').split('---').map((p) => p.split('-').filter(Boolean).map(cap).join(' ')).join(' - ');
 }
 
-// Detalle de un partido definido en el alargue o por penales.
-function detalle(comp, status, mapTeam) {
-  const name = comp.status?.type?.name ?? '';
-  const pen = /(\d+)\s*-\s*(\d+) on penalties/i.exec((comp.notes ?? []).map((n) => n.headline ?? n.text ?? '').join(' '));
-  if (pen) {
-    const ganador = comp.competitors?.find((c) => c.winner);
-    return ganador ? `${mapTeam(ganador.team).name} ganó ${pen[1]}-${pen[2]} en los penales` : `Penales ${pen[1]}-${pen[2]}`;
-  }
-  if (/PEN/.test(name) && status === 'finalizado') return 'Definido por penales';
-  if (/AET|EXTRA/.test(name) && status === 'finalizado') return 'Alargue';
-  return null;
-}
-
-// Goles del partido (sin los de una definición por penales). El equipo del detalle es el
-// que suma el gol, también en los goles en contra.
-function golesDe(comp, home, away) {
-  const lado = { [home?.team?.id]: 'home', [away?.team?.id]: 'away' };
-  return (comp.details ?? [])
-    .filter((x) => x.scoringPlay && !x.shootout && lado[x.team?.id])
-    .map((x) => {
-      const a = x.athletesInvolved?.[0];
-      const g = {
-        team: lado[x.team.id],
-        player: a?.shortName ?? a?.displayName ?? '?',
-        minute: x.clock?.displayValue ?? '',
-      };
-      if (x.penaltyKick || /penalty/i.test(x.type?.text ?? '')) g.penalty = true;
-      if (x.ownGoal || /own goal/i.test(x.type?.text ?? '')) g.ownGoal = true;
-      return g;
-    });
-}
-
 export function eventToMatch(e, mapTeam) {
   const comp = e.competitions?.[0] ?? {};
-  const status = matchStatus(comp.status?.type ?? e.status?.type);
   const home = comp.competitors?.find((c) => c.homeAway === 'home');
   const away = comp.competitors?.find((c) => c.homeAway === 'away');
-  const sh = scoreOf(home);
-  const sa = scoreOf(away);
+  // El minuto de juego solo lo usa el marcador en vivo: no va a data/.
+  const { status, score, detail, goals } = estadoPartido(e, mapTeam);
   const m = {
     id: String(e.id),
     round: roundName(e.seasonType?.name ?? typeNameFromSlug(e.season?.slug)),
@@ -229,13 +187,11 @@ export function eventToMatch(e, mapTeam) {
     status,
     home: mapTeam(home?.team),
     away: mapTeam(away?.team),
-    score: (status === 'finalizado' || status === 'en-juego') && sh !== null && sa !== null ? { home: sh, away: sa } : null,
+    score,
     venue: comp.venue?.fullName ?? null,
   };
-  const d = detalle(comp, status, mapTeam);
-  if (d) m.detail = d;
-  const goles = golesDe(comp, home, away);
-  if (goles.length) m.goals = goles;
+  if (detail) m.detail = detail;
+  if (goals) m.goals = goals;
   return m;
 }
 

@@ -4,6 +4,7 @@ import { CONFIG } from './config.js';
 import { el, escudo, isTomba } from './dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
+import { textoEnJuego } from '../lib/envivo.js';
 
 const fechaFmt = new Intl.DateTimeFormat(CONFIG.locale, {
   weekday: 'long', day: 'numeric', month: 'long', timeZone: CONFIG.timeZone,
@@ -72,9 +73,10 @@ export function renderProximo(container, meta, fixtures) {
     ? el('span', { class: 'proximo-marcador', 'aria-label': `${m.score.home} a ${m.score.away}` }, `${m.score.home} - ${m.score.away}`)
     : el('span', { class: 'proximo-vs', 'aria-label': 'contra' }, 'vs');
 
-  const cuenta = el('p', { class: 'proximo-cuenta' });
+  // En juego, el minuto lo actualiza el marcador en vivo (data-reloj).
+  const cuenta = el('p', { class: 'proximo-cuenta', 'data-reloj': enJuego ? m.id : null });
   const actualizar = () => {
-    const texto = enJuego ? 'En juego' : cuentaRegresiva(m.date);
+    const texto = enJuego ? textoEnJuego(m) : cuentaRegresiva(m.date);
     if (texto === cuenta.textContent) return;
     // Cuando cambia (cada minuto que pasa una hora o un día), el texto entra desde arriba.
     if (cuenta.textContent) {

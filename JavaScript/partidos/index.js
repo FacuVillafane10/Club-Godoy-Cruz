@@ -4,6 +4,7 @@ import { loadAll } from '../home/dataService.js';
 import { el, escudo, isTomba, message, setTeamId } from '../home/dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
+import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -42,7 +43,7 @@ function partido(m, competencia) {
     : el('span', { class: 'fixture-marcador fixture-marcador--hora' }, sinHora ? 'A conf.' : horaFmt.format(d));
 
   const estado = {
-    'en-juego': el('span', { class: 'fixture-estado fixture-estado--vivo' }, 'En juego'),
+    'en-juego': el('span', { class: 'fixture-estado fixture-estado--vivo', 'data-reloj': m.id }, textoEnJuego(m)),
     postergado: el('span', { class: 'fixture-estado' }, 'Postergado'),
     suspendido: el('span', { class: 'fixture-estado' }, 'Suspendido'),
   }[m.status] ?? null;
@@ -142,7 +143,7 @@ function estadoCorto(m) {
   const d = new Date(m.date);
   return {
     finalizado: 'Final',
-    'en-juego': 'En juego',
+    'en-juego': textoEnJuego(m, true),
     postergado: 'Post.',
     suspendido: 'Susp.',
   }[m.status] ?? (horaAConfirmar(m.date) ? 'A conf.' : horaFmt.format(d));
@@ -166,7 +167,7 @@ function filaLiga(m) {
   const lado = (t, cls) => el('span', { class: `liga-equipo ${cls}${isTomba(t) ? ' es-tomba' : ''}` },
     cls === 'liga-local' ? [el('span', { class: 'liga-nombre' }, t.name), escudo(t)] : [escudo(t), el('span', { class: 'liga-nombre' }, t.name)]);
   return el('li', { class: `liga-partido${tomba ? ' liga-partido--tomba' : ''}${m.status === 'en-juego' ? ' liga-partido--vivo' : ''}` },
-    el('span', { class: 'liga-estado' }, estadoCorto(m)),
+    el('span', { class: 'liga-estado', 'data-reloj': m.status === 'en-juego' ? m.id : null, 'data-reloj-corto': true }, estadoCorto(m)),
     lado(m.home, 'liga-local'),
     el('span', { class: 'liga-marcador', 'aria-label': jugado ? `${m.score.home} a ${m.score.away}` : 'contra' },
       jugado ? `${m.score.home} - ${m.score.away}` : '-'),
@@ -189,6 +190,11 @@ function partidosDeEtapa(etapa) {
       el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
 }
 
+// Al redibujar por el marcador en vivo se mantiene la fecha que se estaba mirando, y el
+// listener del documento del render anterior se descarta.
+let etapaElegida = null;
+let listeners = null;
+
 function panelPrimera(league) {
   if (!league?.matches?.length) {
     return [el('div', { class: 'partidos-vacio' },
@@ -198,7 +204,8 @@ function panelPrimera(league) {
   const lista = etapas(league.matches);
   // Se abre en la etapa del próximo partido (o del que se está jugando); si terminó todo, la última.
   const proxima = lista.findIndex((e) => e.partidos.some((m) => !['finalizado', 'suspendido'].includes(m.status)));
-  let actual = proxima >= 0 ? proxima : lista.length - 1;
+  const elegida = lista.findIndex((e) => e.clave === etapaElegida);
+  let actual = elegida >= 0 ? elegida : (proxima >= 0 ? proxima : lista.length - 1);
 
   const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha anterior' }, '‹');
   const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha siguiente' }, '›');
@@ -241,12 +248,15 @@ function panelPrimera(league) {
   }
   selector.addEventListener('click', () => (abierto() ? cerrar() : abrir()));
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(true); });
+  listeners?.abort();
+  listeners = new AbortController();
   document.addEventListener('click', (e) => {
     if (abierto() && !menu.contains(e.target) && !selector.contains(e.target)) cerrar();
-  });
+  }, { signal: listeners.signal });
 
   function mostrar(i) {
     actual = Math.min(Math.max(i, 0), lista.length - 1);
+    etapaElegida = lista[actual].clave;
     textoBoton.textContent = lista[actual].nombre;
     opciones.forEach((b, j) => b?.setAttribute('aria-current', j === actual ? 'true' : 'false'));
     anterior.disabled = actual === 0;
@@ -326,12 +336,33 @@ async function init() {
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
   $('partidos-torneo').textContent = competencia;
 
-  const pedida = location.hash.slice(1);
-  const inicial = ['tomba', 'primera'].includes(pedida) ? pedida : (meta.team === null ? 'primera' : 'tomba');
-  cont.append(...pestanias([
-    { id: 'tomba', titulo: 'Godoy Cruz', contenido: panelTomba(meta, fixtures, competencia) },
-    { id: 'primera', titulo: 'Primera', contenido: panelPrimera(fixtures.league) },
-  ], inicial));
+  // La pestaña abierta queda en la dirección (#tomba, #primera): al redibujar se conserva.
+  const dibujar = () => {
+    const pedida = location.hash.slice(1);
+    const inicial = ['tomba', 'primera'].includes(pedida) ? pedida : (meta.team === null ? 'primera' : 'tomba');
+    cont.replaceChildren(...pestanias([
+      { id: 'tomba', titulo: 'Godoy Cruz', contenido: panelTomba(meta, fixtures, competencia) },
+      { id: 'primera', titulo: 'Primera', contenido: panelPrimera(fixtures.league) },
+    ], inicial));
+  };
+  dibujar();
+
+  // Mientras se juega un partido, el marcador se actualiza sin esperar a data/. Si se está
+  // eligiendo una fecha (menú abierto), el redibujo espera a la próxima consulta.
+  let pendiente = false;
+  seguirEnVivo({
+    meta,
+    fixtures,
+    onCambio: ({ cambios }) => {
+      pendiente ||= cambios;
+      const menuAbierto = document.getElementById('liga-menu')?.hidden === false;
+      if (pendiente && !menuAbierto) {
+        dibujar();
+        pendiente = false;
+      }
+      pintarRelojes(cont, [...fixtures.matches, ...(fixtures.league?.matches ?? [])]);
+    },
+  });
 }
 
 init();
