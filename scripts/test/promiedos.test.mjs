@@ -1,7 +1,7 @@
 // Tests de los goleadores de Promiedos, con páginas armadas según las reales (diciembre de 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { agregarPenales, createClient, datosDePagina, fetchGoleadores, normalizarGoleadores } from '../providers/promiedos.mjs';
+import { agregarPenales, createClient, datosDePagina, fetchPromiedos, normalizarGoleadores, tablaAnual, tablaPromedios } from '../providers/promiedos.mjs';
 import { makeTeamMapper } from '../providers/espn.mjs';
 import { validateData } from '../lib/validate.mjs';
 
@@ -77,7 +77,7 @@ test('normalizarGoleadores: falla con un mensaje claro si cambió la forma', () 
   assert.throws(() => normalizarGoleadores(malGol, null, mapTeam), /sin goles/);
 });
 
-test('fetchGoleadores: pide la página del equipo solo si el Tomba juega el torneo', async () => {
+test('fetchPromiedos: pide la página del equipo solo si el Tomba juega el torneo', async () => {
   const pedidos = [];
   const fetchImpl = async (url) => {
     pedidos.push(url);
@@ -86,11 +86,11 @@ test('fetchGoleadores: pide la página del equipo solo si el Tomba juega el torn
   const config = { espn: { scorersLimit: 25 }, promiedos: { liga: 'league/liga-profesional/hc', equipo: 'team/godoy-cruz/ihd' } };
   const client = createClient({ fetchImpl, log: () => {} });
 
-  const sin = await fetchGoleadores(client, config, mapTeam, { participa: false });
+  const { scorers: sin } = await fetchPromiedos(client, config, mapTeam, { participa: false });
   assert.deepEqual(pedidos, ['https://www.promiedos.com.ar/league/liga-profesional/hc']);
   assert.equal(sin.team.length, 0);
 
-  const con = await fetchGoleadores(client, config, mapTeam, { participa: true });
+  const { scorers: con } = await fetchPromiedos(client, config, mapTeam, { participa: true });
   assert.equal(pedidos[2], 'https://www.promiedos.com.ar/team/godoy-cruz/ihd');
   assert.equal(con.team.length, 3);
 });
@@ -147,4 +147,79 @@ test('agregarPenales: si los partidos de ESPN cubren menos goles que Promiedos, 
   const matches = [pj('1', 'godoy-cruz', 'x', [g('home', 'M. Pino', { penalty: true }), g('home', 'M. Pino')])];
   assert.equal(agregarPenales(s(3), matches).league[0].penalties, 1); // falta 1 gol: se tolera
   assert.equal(agregarPenales(s(21), matches).league[0].penalties, null); // Promiedos cuenta otra cosa
+});
+
+// Tabla anual y promedios como en la página real (las claves de las temporadas no tienen que ver).
+const filaTabla = (name, url_name, color, values) => ({
+  entity: { type: 1, object: { name, url_name } },
+  values: Object.entries(values).map(([key, value]) => ({ key, value: String(value) })),
+  destination_color: color,
+});
+const LIGA_TABLAS = {
+  ...LIGA,
+  tables_groups: [
+    ...LIGA.tables_groups,
+    { name: '', tables: [{ name: 'Promedios - Relegation', table: {
+      destinations: [{ color: '#E61034', name: 'Descenso' }],
+      columns: [{ key: 'Pct', title: 'Prom' }, { key: 'Points', title: 'Pts' }, { key: 'GamePlayed', title: 'PJ' },
+        { key: 'GamesWon', title: '24' }, { key: 'GamesEven', title: '25' }, { key: 'GamesLost', title: '26' }],
+      rows: [
+        filaTabla('Vélez Sarsfield', 'velez-sarsfield', null, { Points: 172, GamePlayed: 105, Pct: '1.638', GamesWon: 76, GamesEven: 40, GamesLost: 56 }),
+        filaTabla('Estudiantes', 'estudiantes-rio-cuarto', '#E61034', { Points: 14, GamePlayed: 32, Pct: '0.438', GamesWon: 0, GamesEven: 0, GamesLost: 14 }),
+      ],
+    } }] },
+    { name: '', tables: [{ name: 'Tabla Anual - Tabla Anual', table: {
+      destinations: [{ color: '#0CF737', name: 'Campeón de Liga. Clasificado a Copa Libertadores 2027' },
+        { color: '#F5CB25', name: 'CONMEBOL Libertadores' }, { color: '#23EBE4', name: 'CONMEBOL Sudamericana' }, { color: '#E61034', name: 'Descenso' }],
+      columns: [],
+      rows: [
+        filaTabla('Boca Juniors', 'boca-juniors', '#0CF737', { GamePlayed: 32, Goals: '46:23', Ratio: 23, Points: 63, GamesWon: 17, GamesEven: 12, GamesLost: 3 }),
+        filaTabla('Rosario Central', 'rosario-central', '#F5CB25', { GamePlayed: 32, Goals: '46:28', Ratio: 18, Points: 62, GamesWon: 18, GamesEven: 8, GamesLost: 6 }),
+        filaTabla('River Plate', 'river-plate', '#F5CB25', { GamePlayed: 32, Goals: '40:30', Ratio: 10, Points: 55, GamesWon: 15, GamesEven: 10, GamesLost: 7 }),
+        filaTabla('Lanús', 'lanus', '#23EBE4', { GamePlayed: 32, Goals: '30:30', Ratio: 0, Points: 50, GamesWon: 14, GamesEven: 8, GamesLost: 10 }),
+        filaTabla('Godoy Cruz', 'godoy-cruz', null, { GamePlayed: 32, Goals: '30:31', Ratio: -1, Points: 40, GamesWon: 10, GamesEven: 10, GamesLost: 12 }),
+        filaTabla('Estudiantes', 'estudiantes-rio-cuarto', '#E61034', { GamePlayed: 32, Goals: '15:47', Ratio: -32, Points: 14, GamesWon: 3, GamesEven: 5, GamesLost: 24 }),
+      ],
+    } }] },
+  ],
+};
+
+test('tablaAnual: filas, goles "46:23" y franjas por color de destino', () => {
+  const t = tablaAnual(LIGA_TABLAS, mapTeam);
+  assert.equal(t.id, 'tabla-anual');
+  assert.deepEqual(t.rows[0], {
+    position: 1, team: mapTeam({ id: '5' }), played: 32, won: 17, drawn: 12, lost: 3, goalsFor: 46, goalsAgainst: 23, goalDiff: 23, points: 63,
+  });
+  assert.equal(t.rows[4].team.id, 'godoy-cruz');
+  assert.deepEqual(t.zones, [
+    { from: 1, to: 1, type: 'clasifica', label: 'Campeón de Liga. Clasificado a Copa Libertadores 2027' },
+    { from: 2, to: 3, type: 'clasifica', label: 'Copa Libertadores' },
+    { from: 4, to: 4, type: 'otro', label: 'Copa Sudamericana' },
+    { from: 6, to: 6, type: 'descenso', label: 'Descenso' },
+  ]);
+  assert.deepEqual(validateData({ standings: { schemaVersion: 1, tables: [t] } }), []);
+});
+
+test('tablaPromedios: temporadas por el título de la columna, promedio de Promiedos controlado', () => {
+  const t = tablaPromedios(LIGA_TABLAS, mapTeam);
+  assert.deepEqual(t.seasons, [2024, 2025, 2026]);
+  assert.deepEqual(t.rows.map((r) => [r.team.shortName, r.seasonPoints, r.points, r.played, r.average]), [
+    ['VEL', [76, 40, 56], 172, 105, 1.638],
+    ['ERC', [0, 0, 14], 14, 32, 0.438],
+  ]);
+  assert.deepEqual(t.zones, [{ from: 2, to: 2, type: 'descenso', label: 'Descenso' }]);
+  assert.deepEqual(validateData({ standings: { schemaVersion: 1, tables: [t] } }), []);
+});
+
+test('tablas extra: sin tabla en la página no hay tabla; datos rotos fallan con mensaje', () => {
+  assert.equal(tablaAnual(LIGA, mapTeam), null);
+  assert.equal(tablaPromedios(LIGA, mapTeam), null);
+  const roto = JSON.parse(JSON.stringify(LIGA_TABLAS));
+  roto.tables_groups[1].tables[0].table.rows[0].values.find((v) => v.key === 'Points').value = '999';
+  assert.throws(() => tablaPromedios(roto, mapTeam), /no suman el total/);
+  const promMal = JSON.parse(JSON.stringify(LIGA_TABLAS));
+  promMal.tables_groups[1].tables[0].table.rows[0].values.find((v) => v.key === 'Pct').value = '1.9';
+  assert.throws(() => tablaPromedios(promMal, mapTeam), /no coincide con puntos/);
+  roto.tables_groups[2].tables[0].table.rows[0].values.find((v) => v.key === 'Goals').value = '';
+  assert.throws(() => tablaAnual(roto, mapTeam), /goles inválidos/);
 });

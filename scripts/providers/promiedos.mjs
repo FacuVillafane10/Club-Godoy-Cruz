@@ -139,6 +139,105 @@ export function normalizarGoleadores(liga, equipo, mapTeam, { limit = 25, nombre
 }
 
 // ---------------------------------------------------------------------------
+// Tabla anual y promedios (ESPN no las tiene). Salen de la página de la liga.
+// ---------------------------------------------------------------------------
+
+const valor = (r, key) => r.values?.find((v) => v.key === key)?.value;
+const entero = (r, key, donde) => {
+  const n = Number.parseInt(valor(r, key) ?? '', 10);
+  if (!Number.isInteger(n)) throw new Error(`Promiedos: ${donde}: falta ${key} de ${r.entity?.object?.name ?? '?'}`);
+  return n;
+};
+
+// "CONMEBOL Libertadores (2da Fase)" → tipo de zona del sitio y texto.
+function zonaDe(nombre) {
+  const label = String(nombre ?? '').replace(/CONMEBOL\s+(Copa\s+)?/gi, 'Copa ').replace(/\s+/g, ' ').trim();
+  const type = /descenso/i.test(label) ? 'descenso' : /libertadores|campe[oó]n/i.test(label) ? 'clasifica' : 'otro';
+  return { type, label };
+}
+
+// Franjas de la tabla: filas seguidas con el mismo color de destino.
+function zonasDe(table) {
+  const nombres = new Map((table.destinations ?? []).map((d) => [d.color, d.name]));
+  const zonas = [];
+  table.rows.forEach((r, i) => {
+    const color = r.destination_color;
+    if (!color || !nombres.has(color)) return;
+    const ultima = zonas[zonas.length - 1];
+    if (ultima && ultima.color === color && ultima.to === i) ultima.to = i + 1;
+    else zonas.push({ color, from: i + 1, to: i + 1 });
+  });
+  return zonas.map(({ color, from, to }) => ({ from, to, ...zonaDe(nombres.get(color)) }));
+}
+
+const tablaPorNombre = (liga, re) => (liga.tables_groups ?? []).flatMap((g) => g.tables ?? []).find((t) => re.test(t.name ?? ''))?.table;
+
+export function tablaAnual(liga, mapTeam) {
+  const t = tablaPorNombre(liga, /anual/i);
+  if (!t) return null;
+  const donde = 'tabla anual';
+  return {
+    id: 'tabla-anual',
+    name: 'Tabla anual',
+    type: 'general',
+    rows: t.rows.map((r, i) => {
+      const [gf, gc] = String(valor(r, 'Goals') ?? '').split(':').map((x) => Number.parseInt(x, 10));
+      if (!Number.isInteger(gf) || !Number.isInteger(gc)) throw new Error(`Promiedos: ${donde}: goles inválidos de ${r.entity?.object?.name}`);
+      return {
+        position: i + 1,
+        team: equipoDelSitio(r.entity?.object, mapTeam),
+        played: entero(r, 'GamePlayed', donde),
+        won: entero(r, 'GamesWon', donde),
+        drawn: entero(r, 'GamesEven', donde),
+        lost: entero(r, 'GamesLost', donde),
+        goalsFor: gf,
+        goalsAgainst: gc,
+        goalDiff: gf - gc,
+        points: entero(r, 'Points', donde),
+      };
+    }),
+    zones: zonasDe(t),
+  };
+}
+
+// Promedios: Promiedos pone los puntos de cada temporada en columnas tituladas "24", "25", "26"
+// (con claves que no tienen que ver, como GamesWon): se leen por el título de la columna.
+export function tablaPromedios(liga, mapTeam) {
+  const t = tablaPorNombre(liga, /promedios/i);
+  if (!t) return null;
+  const donde = 'promedios';
+  const columnas = (t.columns ?? []).filter((c) => /^\d{2}$/.test(c.title ?? ''));
+  if (!columnas.length) throw new Error('Promiedos: promedios sin columnas de temporadas (¿cambió la página?)');
+  return {
+    id: 'promedios',
+    name: 'Promedios',
+    type: 'promedios',
+    seasons: columnas.map((c) => 2000 + Number(c.title)),
+    rows: t.rows.map((r, i) => {
+      const seasonPoints = columnas.map((c) => entero(r, c.key, donde));
+      const points = seasonPoints.reduce((a, b) => a + b, 0);
+      const played = entero(r, 'GamePlayed', donde);
+      if (points !== entero(r, 'Points', donde)) throw new Error(`Promiedos: promedios: los puntos por temporada de ${r.entity?.object?.name} no suman el total`);
+      // El promedio que publica Promiedos (redondea 0,8125 a 0,812, como la carga manual),
+      // controlado contra puntos / partidos.
+      const average = Number.parseFloat(valor(r, 'Pct') ?? '');
+      if (!Number.isFinite(average) || Math.abs(average - points / played) > 0.0005 + 1e-9) {
+        throw new Error(`Promiedos: promedios: el promedio de ${r.entity?.object?.name} no coincide con puntos / partidos`);
+      }
+      return {
+        position: i + 1,
+        team: equipoDelSitio(r.entity?.object, mapTeam),
+        seasonPoints,
+        points,
+        played,
+        average,
+      };
+    }),
+    zones: zonasDe(t),
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Penales. Promiedos los muestra en cada partido pero no en la tabla de goleadores; los
 // partidos de ESPN (los de data/fixtures.json) marcan cada gol de penal. Se cruzan por
 // jugador: "Ronaldo Martínez" de Promiedos es "R. Martínez" en ESPN.
@@ -208,8 +307,9 @@ export function agregarPenales(scorers, matches) {
 }
 
 // Descarga: 1 página (liga) o 2 (liga y equipo, si el Tomba juega el torneo).
+// Goleadores (con penales) y tablas extra (anual y promedios, las que haya).
 // matches: partidos de ESPN con goles, para los penales.
-export async function fetchGoleadores(client, config, mapTeam, { participa, matches = [] }) {
+export async function fetchPromiedos(client, config, mapTeam, { participa, matches = [] }) {
   const { liga, equipo } = config.promiedos;
   const ligaData = await client.page(liga);
   const equipoData = participa ? await client.page(equipo) : null;
@@ -217,5 +317,6 @@ export async function fetchGoleadores(client, config, mapTeam, { participa, matc
     limit: config.espn.scorersLimit ?? 25,
     nombreLiga: ligaData.league?.name ?? null,
   });
-  return agregarPenales(scorers, matches);
+  const tablas = [tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean);
+  return { scorers: agregarPenales(scorers, matches), tablas };
 }
