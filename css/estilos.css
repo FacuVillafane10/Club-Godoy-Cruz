@@ -1327,6 +1327,10 @@ main .temporada .nav-pills .nav-link.active {
   }
 }
 
+.estadio-ficha-original {
+  margin-top: 2.5rem;
+}
+
 .estadio-subtitulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
