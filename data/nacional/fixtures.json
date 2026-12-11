@@ -24,7 +24,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 1,
       "goals": [
         {
           "team": "away",
@@ -36,7 +35,8 @@
           "player": "M. Pino",
           "minute": "86'"
         }
-      ]
+      ],
+      "matchday": 1
     },
     {
       "id": "401843641",
@@ -60,7 +60,6 @@
         "away": 1
       },
       "venue": "Juan Pasquale",
-      "matchday": 2,
       "goals": [
         {
           "team": "home",
@@ -72,7 +71,8 @@
           "player": "T. Pozzo",
           "minute": "31'"
         }
-      ]
+      ],
+      "matchday": 2
     },
     {
       "id": "401843665",
@@ -120,7 +120,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 5,
       "goals": [
         {
           "team": "home",
@@ -137,7 +136,8 @@
           "player": "F. Garcia",
           "minute": "83'"
         }
-      ]
+      ],
+      "matchday": 5
     },
     {
       "id": "401843708",
@@ -161,7 +161,6 @@
         "away": 1
       },
       "venue": "Estadio Juan Alberto García",
-      "matchday": 6,
       "goals": [
         {
           "team": "away",
@@ -173,7 +172,8 @@
           "player": "L. Marinucci",
           "minute": "56'"
         }
-      ]
+      ],
+      "matchday": 6
     },
     {
       "id": "401843738",
@@ -197,14 +197,14 @@
         "away": 1
       },
       "venue": "Estadio Omar Higinio Sperdutti",
-      "matchday": 7,
       "goals": [
         {
           "team": "away",
           "player": "V. Poggi",
           "minute": "48'"
         }
-      ]
+      ],
+      "matchday": 7
     },
     {
       "id": "401843743",
@@ -228,7 +228,6 @@
         "away": 0
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 8,
       "goals": [
         {
           "team": "home",
@@ -241,7 +240,8 @@
           "player": "V. Poggi",
           "minute": "84'"
         }
-      ]
+      ],
+      "matchday": 8
     },
     {
       "id": "401843774",
@@ -265,7 +265,6 @@
         "away": 0
       },
       "venue": "Dr. Osvaldo Baletto",
-      "matchday": 9,
       "goals": [
         {
           "team": "home",
@@ -278,7 +277,8 @@
           "minute": "66'",
           "ownGoal": true
         }
-      ]
+      ],
+      "matchday": 9
     },
     {
       "id": "401843792",
@@ -350,7 +350,6 @@
         "away": 2
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 12,
       "goals": [
         {
           "team": "home",
@@ -373,7 +372,8 @@
           "player": "F. Fagúndez",
           "minute": "47'"
         }
-      ]
+      ],
+      "matchday": 12
     },
     {
       "id": "401843840",
@@ -397,7 +397,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 13,
       "goals": [
         {
           "team": "home",
@@ -414,7 +413,8 @@
           "player": "P. Chavarría",
           "minute": "80'"
         }
-      ]
+      ],
+      "matchday": 13
     },
     {
       "id": "401843862",
@@ -438,14 +438,14 @@
         "away": 0
       },
       "venue": "Eduardo Gallardón",
-      "matchday": 14,
       "goals": [
         {
           "team": "home",
           "player": "M. Asenjo",
           "minute": "33'"
         }
-      ]
+      ],
+      "matchday": 14
     },
     {
       "id": "401843882",
@@ -469,7 +469,6 @@
         "away": 0
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 15,
       "goals": [
         {
           "team": "home",
@@ -491,7 +490,8 @@
           "player": "S. Ulariaga",
           "minute": "66'"
         }
-      ]
+      ],
+      "matchday": 15
     },
     {
       "id": "401843885",
@@ -515,14 +515,14 @@
         "away": 0
       },
       "venue": "Estadio Ciudad de Caseros",
-      "matchday": 16,
       "goals": [
         {
           "team": "home",
           "player": "E. Almirón",
           "minute": "47'"
         }
-      ]
+      ],
+      "matchday": 16
     },
     {
       "id": "401843913",
@@ -546,7 +546,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 17,
       "goals": [
         {
           "team": "away",
@@ -564,7 +563,8 @@
           "minute": "90'+3'",
           "penalty": true
         }
-      ]
+      ],
+      "matchday": 17
     },
     {
       "id": "401843922",
@@ -588,14 +588,14 @@
         "away": 0
       },
       "venue": "Fragata Presidente Sarmiento",
-      "matchday": 18,
       "goals": [
         {
           "team": "home",
           "player": "L. Pascual",
           "minute": "59'"
         }
-      ]
+      ],
+      "matchday": 18
     },
     {
       "id": "401843680",
@@ -619,14 +619,14 @@
         "away": 0
       },
       "venue": "Padre Ernesto Martearena",
-      "matchday": 4,
       "goals": [
         {
           "team": "home",
           "player": "F. Vedoya",
           "minute": "32'"
         }
-      ]
+      ],
+      "matchday": 4
     },
     {
       "id": "401843952",
@@ -650,7 +650,6 @@
         "away": 1
       },
       "venue": "Estadio Municipal Eva Perón",
-      "matchday": 19,
       "goals": [
         {
           "team": "home",
@@ -672,7 +671,8 @@
           "player": "G. Sánchez",
           "minute": "90'+4'"
         }
-      ]
+      ],
+      "matchday": 19
     },
     {
       "id": "401843967",
@@ -696,14 +696,14 @@
         "away": 0
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 20,
       "goals": [
         {
           "team": "home",
           "player": "B. Schamine",
           "minute": "52'"
         }
-      ]
+      ],
+      "matchday": 20
     },
     {
       "id": "401844009",
@@ -727,7 +727,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 22,
       "goals": [
         {
           "team": "home",
@@ -744,7 +743,8 @@
           "player": "E. Calderón",
           "minute": "39'"
         }
-      ]
+      ],
+      "matchday": 22
     },
     {
       "id": "401844024",
@@ -768,7 +768,6 @@
         "away": 3
       },
       "venue": "Estadio Arquitecto Ricardo Etcheverri",
-      "matchday": 23,
       "goals": [
         {
           "team": "away",
@@ -790,7 +789,8 @@
           "player": "S. Ulariaga",
           "minute": "90'+2'"
         }
-      ]
+      ],
+      "matchday": 23
     },
     {
       "id": "401844031",
@@ -814,7 +814,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 24,
       "goals": [
         {
           "team": "home",
@@ -831,7 +830,8 @@
           "player": "M. Romero",
           "minute": "57'"
         }
-      ]
+      ],
+      "matchday": 24
     },
     {
       "id": "401844057",
@@ -855,7 +855,6 @@
         "away": 2
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 25,
       "goals": [
         {
           "team": "home",
@@ -872,7 +871,8 @@
           "player": "J. Gobetto",
           "minute": "90'+3'"
         }
-      ]
+      ],
+      "matchday": 25
     },
     {
       "id": "401844072",
@@ -896,14 +896,14 @@
         "away": 1
       },
       "venue": "La Quema",
-      "matchday": 26,
       "goals": [
         {
           "team": "away",
           "player": "B. Schamine",
           "minute": "82'"
         }
-      ]
+      ],
+      "matchday": 26
     },
     {
       "id": "401843984",
@@ -927,7 +927,6 @@
         "away": 0
       },
       "venue": "Coliseo del Golfo",
-      "matchday": 21,
       "goals": [
         {
           "team": "home",
@@ -939,7 +938,8 @@
           "player": "F. Giacopuzzi",
           "minute": "77'"
         }
-      ]
+      ],
+      "matchday": 21
     },
     {
       "id": "401844096",
@@ -963,7 +963,6 @@
         "away": 0
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 27,
       "goals": [
         {
           "team": "home",
@@ -980,7 +979,8 @@
           "player": "N. Brunet",
           "minute": "87'"
         }
-      ]
+      ],
+      "matchday": 27
     },
     {
       "id": "401844105",
@@ -1004,7 +1004,6 @@
         "away": 2
       },
       "venue": "Malvinas Argentinas (Los Polvorines)",
-      "matchday": 28,
       "goals": [
         {
           "team": "away",
@@ -1022,7 +1021,8 @@
           "player": "B. Nasta",
           "minute": "76'"
         }
-      ]
+      ],
+      "matchday": 28
     },
     {
       "id": "401844130",
@@ -1046,7 +1046,6 @@
         "away": 0
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 29,
       "goals": [
         {
           "team": "home",
@@ -1058,7 +1057,8 @@
           "player": "N. Brunet",
           "minute": "82'"
         }
-      ]
+      ],
+      "matchday": 29
     },
     {
       "id": "401844146",
@@ -1082,7 +1082,6 @@
         "away": 2
       },
       "venue": "Estadio Nuevo Francisco Urbano",
-      "matchday": 30,
       "goals": [
         {
           "team": "away",
@@ -1100,7 +1099,8 @@
           "player": "G. Gil Romero",
           "minute": "71'"
         }
-      ]
+      ],
+      "matchday": 30
     },
     {
       "id": "401844164",
@@ -1124,7 +1124,6 @@
         "away": 2
       },
       "venue": "Estadio Miguel Sancho",
-      "matchday": 31,
       "goals": [
         {
           "team": "away",
@@ -1146,7 +1145,8 @@
           "player": "L. Avila",
           "minute": "85'"
         }
-      ]
+      ],
+      "matchday": 31
     },
     {
       "id": "401844188",
@@ -1170,7 +1170,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 32,
       "goals": [
         {
           "team": "away",
@@ -1187,7 +1186,8 @@
           "player": "M. Pino",
           "minute": "90'+1'"
         }
-      ]
+      ],
+      "matchday": 32
     },
     {
       "id": "401844199",
@@ -1235,7 +1235,6 @@
         "away": 3
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 34,
       "goals": [
         {
           "team": "away",
@@ -1283,7 +1282,8 @@
           "player": "M. Pino",
           "minute": "87'"
         }
-      ]
+      ],
+      "matchday": 34
     },
     {
       "id": "401844242",
@@ -1307,7 +1307,6 @@
         "away": 3
       },
       "venue": "Estadio Castiglione",
-      "matchday": 35,
       "goals": [
         {
           "team": "away",
@@ -1324,7 +1323,8 @@
           "player": "S. Martínez",
           "minute": "88'"
         }
-      ]
+      ],
+      "matchday": 35
     },
     {
       "id": "401844252",
@@ -1348,7 +1348,6 @@
         "away": 1
       },
       "venue": "Estadio Feliciano Gambarte",
-      "matchday": 36,
       "goals": [
         {
           "team": "home",
@@ -1365,7 +1364,8 @@
           "player": "D. Viera",
           "minute": "90'+3'"
         }
-      ]
+      ],
+      "matchday": 36
     },
     {
       "id": "401932779",
@@ -1388,7 +1388,30 @@
         "home": 3,
         "away": 1
       },
-      "venue": "El Gigante de Alberdi"
+      "venue": "El Gigante de Alberdi",
+      "goals": [
+        {
+          "team": "home",
+          "player": "E. Burgos",
+          "minute": "12'",
+          "penalty": true
+        },
+        {
+          "team": "home",
+          "player": "A. Rodriguez",
+          "minute": "32'"
+        },
+        {
+          "team": "away",
+          "player": "M. Enrique",
+          "minute": "40'"
+        },
+        {
+          "team": "home",
+          "player": "M. Pino",
+          "minute": "68'"
+        }
+      ]
     }
   ],
   "league": {
