@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "season": 2026,
   "competition": {
-    "id": "liga-profesional",
+    "id": "espn-arg.1",
     "name": "Liga Profesional",
     "phase": "Clausura 2026"
   },
   "team": null,
   "status": "en-curso",
   "startsAt": null,
-  "source": "manual",
-  "updatedAt": "2026-12-10T03:50:56.164Z",
+  "source": "espn",
+  "updatedAt": "2026-12-11T00:15:41.319Z",
   "notice": "Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027."
 }
