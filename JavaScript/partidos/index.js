@@ -15,6 +15,8 @@ const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute
 
 function resultado(m) {
   if (m.status !== 'finalizado' || !m.score) return null;
+  // Ganado/empatado/perdido solo tiene sentido en partidos del Tomba.
+  if (!isTomba(m.home) && !isTomba(m.away)) return null;
   const local = isTomba(m.home);
   const propio = local ? m.score.home : m.score.away;
   const rival = local ? m.score.away : m.score.home;
@@ -60,7 +62,8 @@ function partido(m, competencia) {
         el('span', {}, m.round),
         el('span', {}, semanaFmt.format(d)),
         sinHora ? el('span', {}, 'Hora a confirmar') : null,
-        estado),
+        estado,
+        m.detail ? el('span', { class: 'fixture-detalle' }, m.detail) : null),
       el('div', { class: 'fixture-fila' }, equipo(m.home), centro, equipo(m.away)),
       m.venue ? el('p', { class: 'fixture-cancha' }, m.venue) : null,
       res ? el('span', { class: 'visually-hidden' }, res.label) : null),
@@ -105,6 +108,93 @@ function lista(titulo, id, matches, competencia) {
     el('ol', { class: 'fixture-lista' }, matches.map((m) => partido(m, competencia))));
 }
 
+// Pestaña Primera: toda la liga. Fase final arriba, después los próximos de la fase
+// regular y los resultados de lo más nuevo a lo más viejo, con los anteriores plegados.
+const VISIBLES = 15;
+const plegable = (ms, competencia, texto) => (ms.length
+  ? el('details', { class: 'fixture-mas' },
+    el('summary', {}, texto(ms.length)),
+    el('ol', { class: 'fixture-lista' }, ms.map((m) => partido(m, competencia))))
+  : '');
+
+function seccionLiga(titulo, id, ms, competencia, textoResto) {
+  if (!ms.length) return '';
+  return el('section', { class: 'fixture-seccion', 'aria-labelledby': id },
+    el('h2', { id, class: 'partidos-subtitulo' }, titulo),
+    el('ol', { class: 'fixture-lista' }, ms.slice(0, VISIBLES).map((m) => partido(m, competencia))),
+    plegable(ms.slice(VISIBLES), competencia, textoResto));
+}
+
+function panelPrimera(league) {
+  if (!league?.matches?.length) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
+      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
+  }
+  const competencia = `Liga Profesional ${league.name}`.trim();
+  const fecha = (m) => new Date(m.date);
+  const final = league.matches.filter((m) => m.round.includes('·')).sort((a, b) => fecha(b) - fecha(a));
+  const regular = league.matches.filter((m) => !m.round.includes('·'));
+  const proximos = regular.filter((m) => !JUGADOS.includes(m.status) || m.status === 'en-juego').sort((a, b) => fecha(a) - fecha(b));
+  const jugados = regular.filter((m) => m.status === 'finalizado').sort((a, b) => fecha(b) - fecha(a));
+  return [
+    final.length ? lista('Fase final', 'liga-final-titulo', final, competencia) : '',
+    seccionLiga('Próximos partidos', 'liga-proximos-titulo', proximos, competencia, (n) => `Ver ${n} partidos más`),
+    seccionLiga(final.length ? 'Fase regular' : 'Resultados', 'liga-resultados-titulo', jugados, competencia, (n) => `Ver los ${n} partidos anteriores`),
+  ];
+}
+
+// Pestaña Godoy Cruz: fixture, campaña y calendario del Tomba.
+function panelTomba(meta, fixtures, competencia) {
+  if (meta.team === null) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? 'Godoy Cruz no juega este torneo.'),
+      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Los partidos de la liga están en la pestaña Primera.'))];
+  }
+  if (!fixtures.matches.length) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'El fixture todavía no se publicó.'),
+      el('p', {}, 'Los partidos aparecen acá apenas se carguen.'))];
+  }
+  const orden = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const proximos = orden.filter((m) => !JUGADOS.includes(m.status) || m.status === 'en-juego');
+  const jugados = orden.filter((m) => m.status === 'finalizado').reverse();
+  return [
+    meta.status === 'ejemplo' || meta.notice ? el('p', { class: 'datos-aviso', role: 'note' }, meta.notice ?? 'Datos de ejemplo.') : '',
+    campania(orden) ?? '',
+    suscripcion(),
+    proximos.length ? lista('Próximos', 'proximos-titulo', proximos, competencia) : '',
+    jugados.length ? lista('Jugados', 'jugados-titulo', jugados, competencia) : '',
+  ];
+}
+
+// Pestañas. Se recuerdan en la dirección (#tomba, #primera) para poder compartir el link.
+function pestanias(paneles, inicial) {
+  const botones = paneles.map(({ id, titulo }) => el('button', {
+    type: 'button', role: 'tab', id: `tab-${id}`, class: 'partidos-tab', 'aria-controls': `panel-${id}`,
+  }, titulo));
+  const cuerpos = paneles.map(({ id, contenido }) => el('div', {
+    role: 'tabpanel', id: `panel-${id}`, class: 'partidos-panel', 'aria-labelledby': `tab-${id}`,
+  }, ...contenido));
+  const mostrar = (i, foco = false) => {
+    botones.forEach((b, j) => {
+      b.setAttribute('aria-selected', String(i === j));
+      b.tabIndex = i === j ? 0 : -1;
+      cuerpos[j].hidden = i !== j;
+    });
+    if (foco) botones[i].focus();
+    history.replaceState(null, '', `#${paneles[i].id}`);
+  };
+  botones.forEach((b, i) => {
+    b.addEventListener('click', () => mostrar(i));
+    b.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') mostrar((i + (e.key === 'ArrowRight' ? 1 : -1) + botones.length) % botones.length, true);
+    });
+  });
+  mostrar(Math.max(0, paneles.findIndex((p) => p.id === inicial)));
+  return [el('div', { class: 'partidos-tabs', role: 'tablist', 'aria-label': 'Partidos' }, botones), ...cuerpos];
+}
+
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
@@ -120,33 +210,12 @@ async function init() {
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
   $('partidos-torneo').textContent = competencia;
 
-  if (meta.team === null) {
-    cont.append(el('div', { class: 'partidos-vacio' },
-      el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? 'Godoy Cruz no juega este torneo.'),
-      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Mientras tanto, la tabla y los goleadores están en el ',
-        el('a', { href: '../index.html#temporada' }, 'inicio'), '.')));
-    return;
-  }
-  if (!fixtures.matches.length) {
-    cont.append(el('div', { class: 'partidos-vacio' },
-      el('p', { class: 'partidos-vacio-titulo' }, 'El fixture todavía no se publicó.'),
-      el('p', {}, 'Los partidos aparecen acá apenas se carguen.')));
-    return;
-  }
-
-  const orden = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
-  const proximos = orden.filter((m) => !JUGADOS.includes(m.status) || m.status === 'en-juego');
-  const jugados = orden.filter((m) => m.status === 'finalizado').reverse();
-
-  if (meta.status === 'ejemplo' || meta.notice) {
-    cont.append(el('p', { class: 'datos-aviso', role: 'note' }, meta.notice ?? 'Datos de ejemplo.'));
-  }
-  cont.append(
-    campania(orden) ?? '',
-    suscripcion(),
-    proximos.length ? lista('Próximos', 'proximos-titulo', proximos, competencia) : '',
-    jugados.length ? lista('Jugados', 'jugados-titulo', jugados, competencia) : '',
-  );
+  const pedida = location.hash.slice(1);
+  const inicial = ['tomba', 'primera'].includes(pedida) ? pedida : (meta.team === null ? 'primera' : 'tomba');
+  cont.append(...pestanias([
+    { id: 'tomba', titulo: 'Godoy Cruz', contenido: panelTomba(meta, fixtures, competencia) },
+    { id: 'primera', titulo: 'Primera', contenido: panelPrimera(fixtures.league) },
+  ], inicial));
 }
 
 init();

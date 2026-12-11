@@ -1974,6 +1974,80 @@ main .temporada .nav-pills .nav-link.active {
     padding-left: 1.5rem;
   }
 }
+.fixture-detalle {
+  font-weight: 700;
+  color: #0a4d9e;
+}
+
+.fixture-mas {
+  margin-top: 1rem;
+}
+.fixture-mas summary {
+  display: block;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 2px solid #0a4d9e;
+  color: #0a4d9e;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+.fixture-mas summary::-webkit-details-marker {
+  display: none;
+}
+.fixture-mas summary:hover {
+  background: #e3ecf7;
+}
+.fixture-mas[open] summary {
+  margin-bottom: 1rem;
+}
+.fixture-mas[open] .fixture-lista {
+  animation: aparecer 0.25s ease-out;
+}
+
+.partidos-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid #0a4d9e;
+}
+
+.partidos-tab {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border: 2px solid #0a4d9e;
+  border-bottom: 0;
+  background: #fff;
+  color: #0a4d9e;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+.partidos-tab[aria-selected=true] {
+  background: #0a4d9e;
+  color: #fff;
+}
+.partidos-tab:not([aria-selected=true]):hover {
+  background: #e3ecf7;
+}
+@media (min-width: 768px) {
+  .partidos-tab {
+    flex: 0 0 auto;
+    min-width: 12rem;
+  }
+}
+
+.partidos-panel[hidden] {
+  display: none;
+}
+
+.partidos-panel {
+  animation: aparecer 0.2s ease-out;
+}
+
 .historia-intro {
   font-size: clamp(1.05rem, 2.2vw, 1.2rem);
   max-width: 66ch;

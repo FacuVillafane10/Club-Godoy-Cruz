@@ -9,7 +9,8 @@
 // DATA_PROVIDER=api-football (requiere API_FOOTBALL_KEY). Nunca escribe datos que no pasen
 // la validación: si algo falla, data/ queda como estaba.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
@@ -51,6 +52,7 @@ function summary(data) {
   }
   const next = data.fixtures.matches.find((m) => m.status !== 'finalizado');
   console.log(`  Partidos: ${data.fixtures.matches.length}${next ? `, próximo: ${next.home.name} vs ${next.away.name} (${next.date})` : ''}`);
+  if (data.fixtures.league) console.log(`  Liga (${data.fixtures.league.name}): ${data.fixtures.league.matches.length} partidos`);
   console.log(`  Goleadores: ${data.scorers.league.length} en el torneo, ${data.scorers.team.length} de Godoy Cruz`);
 }
 
@@ -85,14 +87,28 @@ async function downloadApiFootball(config) {
 async function downloadEspn(config) {
   const client = espn.createClient();
   console.log(`ESPN · ${config.espn.league} · temporada ${config.espn.season ?? 'actual'}`);
-  const result = await espn.fetchData(client, config, { logos: localLogos() });
+  const cache = leerCache();
+  const result = await espn.fetchData(client, config, { logos: localLogos(), cache });
   if (result.empty) {
     console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
     return { client, data: null };
   }
   const { data } = result;
   if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, Boolean(data.meta.team));
-  return { client, data };
+  return { client, data, cache: result.cache };
+}
+
+// Caché de los partidos de la liga por día (data/cache/): evita volver a pedir días terminados.
+const CACHE_FILE = 'data/cache/espn-liga.json';
+function leerCache() {
+  try { return JSON.parse(readFileSync(CACHE_FILE, 'utf8')); } catch { return null; }
+}
+function guardarCache(cache) {
+  if (!cache) return;
+  const txt = JSON.stringify(cache) + '\n';
+  if (existsSync(CACHE_FILE) && readFileSync(CACHE_FILE, 'utf8') === txt) return;
+  mkdirSync(dirname(CACHE_FILE), { recursive: true });
+  writeFileSync(CACHE_FILE, txt);
 }
 
 // Goleadores cargados a mano (panel /admin/) en data/manual/temporada-AAAA.json del año de ESPN.
@@ -131,6 +147,7 @@ async function main() {
       console.log('\n--dry-run: no se escribe data/.');
       return;
     }
+    guardarCache(out.cache);
     if (sameData(data, readData(OUT_DIR))) {
       console.log('\nSin cambios respecto de data/.');
     } else {

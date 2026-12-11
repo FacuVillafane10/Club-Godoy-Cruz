@@ -94,8 +94,16 @@ export function validateData({ meta, standings, fixtures, scorers }) {
   if (fixtures) {
     checkVersion(fixtures, 'fixtures.json');
     check(Array.isArray(fixtures.matches), 'fixtures.json: matches debe ser un array');
-    for (const [i, m] of (fixtures.matches ?? []).entries()) {
-      const w = `fixtures.json matches[${i}]`;
+    // league (opcional): todos los partidos del torneo de la liga, con el mismo formato.
+    if (fixtures.league !== undefined) {
+      check(fixtures.league && typeof fixtures.league.name === 'string' && Array.isArray(fixtures.league.matches),
+        'fixtures.json: league debe tener name y matches');
+    }
+    const todos = [
+      ...(fixtures.matches ?? []).map((m, i) => [m, `fixtures.json matches[${i}]`]),
+      ...(fixtures.league?.matches ?? []).map((m, i) => [m, `fixtures.json league.matches[${i}]`]),
+    ];
+    for (const [m, w] of todos) {
       check(typeof m.id === 'string', `${w}: falta id`);
       check(isDate(m.date), `${w}: date no es una fecha`);
       check(MATCH_STATUSES.includes(m.status), `${w}: status inválido (${m.status})`);

@@ -49,6 +49,8 @@ La página lee `data/meta.json`, `standings.json`, `fixtures.json` y `scorers.js
 
 El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos y los partidos de Godoy Cruz del año, valida y publica solo si algo cambió. Gratis y sin clave.
 
+**Partidos de la liga.** Además de los del Tomba, se bajan todos los partidos del torneo actual (`fixtures.league`): la página de Partidos los muestra cuando el Tomba no juega. ESPN no acepta rangos de fechas, así que se piden día por día; los días terminados quedan en `data/cache/espn-liga.json` y no se vuelven a pedir (cada hora solo se consultan los días recientes y los que vienen).
+
 **Goleadores: a mano.** Los de ESPN no coinciden con los reales, así que salen de la carga manual del año (`data/manual/temporada-AAAA.json`, secciones `goleadores` y `goleadoresTomba`), que se edita desde el panel `/admin/` copiando de Promiedos. Al guardar, el workflow corre enseguida y los publica en 1 o 2 minutos. Si el archivo del año no existe o tiene `"ejemplo": true`, la sección queda vacía. Para volver a los de ESPN: `goleadores: 'espn'` en `scripts/config.mjs`.
 
 - Es una fuente **no oficial ni documentada**: ESPN la puede cambiar sin aviso. Si pasa, el workflow falla (GitHub avisa por mail) y el sitio sigue con los últimos datos. Mientras tanto se puede pasar a la carga manual con `source: 'manual'`.
