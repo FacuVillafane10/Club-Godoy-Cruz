@@ -1,20 +1,20 @@
 import { CONFIG } from './config.js';
-import { el, escudo, isTomba, message, formatDateTime } from './dom.js';
+import { el, escudo, esClub, message, formatDateTime } from './dom.js';
 
 const PLAYED = ['finalizado', 'en-juego'];
 
 function outcome(match) {
   if (match.status !== 'finalizado' || !match.score) return null;
-  const tombaHome = isTomba(match.home);
-  const own = tombaHome ? match.score.home : match.score.away;
-  const rival = tombaHome ? match.score.away : match.score.home;
+  const clubLocal = esClub(match.home);
+  const own = clubLocal ? match.score.home : match.score.away;
+  const rival = clubLocal ? match.score.away : match.score.home;
   if (own > rival) return { key: 'g', label: 'Ganado' };
   if (own < rival) return { key: 'p', label: 'Perdido' };
   return { key: 'e', label: 'Empatado' };
 }
 
 function teamCell(team, side) {
-  return el('span', { class: `partido-equipo partido-equipo--${side}${isTomba(team) ? ' es-tomba' : ''}` },
+  return el('span', { class: `partido-equipo partido-equipo--${side}${esClub(team) ? ' es-club' : ''}` },
     escudo(team),
     el('span', { class: 'd-none d-sm-inline' }, team.name),
     el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));

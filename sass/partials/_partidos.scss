@@ -24,7 +24,7 @@
   margin: 0 0 1rem;
 }
 
-// Sin partidos (torneo sin el Tomba o fixture sin publicar)
+// Sin partidos (sin club, el club no juega el torneo o fixture sin publicar)
 .partidos-vacio {
   border-left: 6px solid $azul;
   padding: 0.5rem 0 0.5rem 1.25rem;
@@ -33,6 +33,16 @@
   p { margin: 0 0 0.5rem; }
 
   a { color: $azul; font-weight: 700; }
+
+  // "Elegir mi club" sobre fondo blanco.
+  .boton--lleno {
+    margin-top: 0.5rem;
+    border-color: $azul;
+    background: $azul;
+    color: #fff;
+
+    &:hover { background: $azul-noche; color: #fff; }
+  }
 }
 
 .partidos-vacio-titulo {
@@ -211,7 +221,7 @@
 .fixture-equipo {
   &:first-child { text-align: right; }
 
-  &.es-tomba {
+  &.es-club {
     font-weight: 800;
     color: $azul;
   }
@@ -452,7 +462,7 @@
   padding: 0.45rem 0;
   border-bottom: 1px solid $borde;
 
-  &--tomba { background: $azul-claro; }
+  &--club { background: $azul-claro; }
   &--vivo .liga-estado { color: #c8102e; }
 }
 
@@ -473,7 +483,7 @@
   overflow-wrap: break-word;
   hyphens: auto;
 
-  &.es-tomba { color: $azul; }
+  &.es-club { color: $azul; }
 
   .escudo {
     flex: 0 0 auto;

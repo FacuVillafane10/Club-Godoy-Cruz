@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { botonVerMas, el, escudo, isTomba, message } from './dom.js';
+import { botonVerMas, el, escudo, esClub, message } from './dom.js';
 
 // En el celular, el torneo muestra el top 5 y el resto con "Ver todos".
 const TOP_CELULAR = 5;
@@ -17,9 +17,9 @@ function scorersTable(list, caption, showTeam, recortar = false) {
         showPlayed ? el('th', { scope: 'col', class: 'text-center d-none d-md-table-cell' }, el('abbr', { title: 'Partidos jugados' }, 'PJ')) : null,
         el('th', { scope: 'col', class: 'text-center' }, 'Goles'))),
       el('tbody', {}, list.map((s, i) => {
-        const tomba = showTeam && isTomba(s.team);
-        const extra = recortar && i >= TOP_CELULAR && !tomba;
-        return el('tr', { class: [tomba ? 'es-tomba' : '', extra ? 'fila-extra' : ''].join(' ').trim() || null },
+        const propio = showTeam && esClub(s.team);
+        const extra = recortar && i >= TOP_CELULAR && !propio;
+        return el('tr', { class: [propio ? 'es-club' : '', extra ? 'fila-extra' : ''].join(' ').trim() || null },
           el('td', { class: 'tabla-pos' }, s.rank),
           el('th', { scope: 'row' },
             s.player.name,
@@ -31,7 +31,7 @@ function scorersTable(list, caption, showTeam, recortar = false) {
       }))));
 }
 
-export function renderScorers(leagueContainer, teamContainer, scorers) {
+export function renderScorers(leagueContainer, teamContainer, scorers, nombreClub = 'tu club') {
   leagueContainer.replaceChildren();
   teamContainer.replaceChildren();
   if (!scorers) {
@@ -47,13 +47,14 @@ export function renderScorers(leagueContainer, teamContainer, scorers) {
       recortar ? botonVerMas('Ver todos los goleadores') : null)
     : message('Todavía no hay goleadores.'));
 
+  // Los del club salen de los goles de cada partido (ESPN): nombres abreviados.
   teamContainer.append(scorers.team.length
-    ? scorersTable(scorers.team, 'Goleadores de Godoy Cruz', false)
-    : message('Godoy Cruz todavía no convirtió goles en el torneo.'));
+    ? scorersTable(scorers.team, `Goleadores de ${nombreClub}`, false)
+    : message(`${nombreClub} todavía no convirtió goles en la temporada.`));
 }
 
 // Goleador del torneo (o los empatados en el primer puesto): el bloque destacado
-// de la cabecera, con el número de goles sobre los bastones azul y blanco.
+// de la cabecera, con el número de goles sobre las franjas del club.
 export function renderLeader(container, scorers) {
   container.replaceChildren();
   const leaders = (scorers?.league ?? []).filter((s) => s.rank === 1);
@@ -66,7 +67,7 @@ export function renderLeader(container, scorers) {
       el('span', { class: 'lider-numero' }, goals)),
     el('div', { class: 'lider-texto' },
       el('p', { class: 'lider-etiqueta' }, leaders.length > 1 ? 'Goleadores del torneo' : 'Goleador del torneo'),
-      leaders.map((s) => el('p', { class: `lider-nombre${isTomba(s.team) ? ' es-tomba' : ''}` },
+      leaders.map((s) => el('p', { class: `lider-nombre${esClub(s.team) ? ' es-club' : ''}` },
         escudo(s.team), s.player.name, el('span', { class: 'lider-equipo' }, s.team.name))),
       el('p', { class: 'lider-goles' }, `${goals} ${goals === 1 ? 'gol' : 'goles'}`)));
 }

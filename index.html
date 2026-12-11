@@ -3,30 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Godoy Cruz Antonio Tomba · Sitio de un hincha</title>
-    <meta name="description" content="Tabla de posiciones, resultados y goleadores de la temporada, y la historia del Tomba. Sitio no oficial hecho por un hincha de Godoy Cruz." />
-    <meta name="author" content="Un hincha de Godoy Cruz" />
-    <meta name="theme-color" content="#0a4d9e" />
+    <title>Primera · Sitio de un hincha</title>
+    <meta name="description" content="Tabla de posiciones, partidos y goleadores de la Primera argentina, con los colores de tu club. Sitio no oficial hecho por un hincha." />
+    <meta name="author" content="Un hincha" />
+    <meta name="theme-color" content="#2b3a55" />
+    <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
+    <script>try{var t=JSON.parse(localStorage.getItem('club-tema'));if(t){var r=document.documentElement;for(var k in t.v)r.style.setProperty(k,t.v[k]);r.dataset.patron=t.p;document.querySelector('meta[name="theme-color"]').content=t.v['--club-primario']}}catch(e){}</script>
     <link rel="canonical" href="https://clubgodoycruz.netlify.app/" />
 
     <!-- Vista previa al compartir (WhatsApp, redes) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Godoy Cruz · Sitio de un hincha" />
-    <meta property="og:title" content="Godoy Cruz Antonio Tomba · Sitio de un hincha" />
-    <meta property="og:description" content="Tabla de posiciones, resultados y goleadores de la temporada, y la historia del Tomba. Sitio no oficial hecho por un hincha de Godoy Cruz." />
+    <meta property="og:site_name" content="Primera · Sitio de un hincha" />
+    <meta property="og:title" content="Primera · Sitio de un hincha" />
+    <meta property="og:description" content="Tabla de posiciones, partidos y goleadores de la Primera argentina, con los colores de tu club. Sitio no oficial hecho por un hincha." />
     <meta property="og:url" content="https://clubgodoycruz.netlify.app/" />
-    <meta property="og:image" content="https://clubgodoycruz.netlify.app/fotos/compartir-2.png" />
+    <meta property="og:image" content="https://clubgodoycruz.netlify.app/fotos/compartir.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Escudo de Godoy Cruz sobre bastones azules y blancos" />
+    <meta property="og:image:alt" content="Primera · Sitio de un hincha, con franjas de colores de camisetas" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="./fotos/iconoTomba.ico" sizes="any" />
+    <link rel="icon" href="./fotos/icono-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="./fotos/icono-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <meta name="apple-mobile-web-app-title" content="Tomba" />
+    <meta name="apple-mobile-web-app-title" content="Primera" />
     <script type="module" src="./JavaScript/lib/registrar-sw.js"></script>
+    <script type="module" src="./JavaScript/lib/sitio.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,9 +45,9 @@
       <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Principal">
         <div class="container">
           <a class="marca" href="./index.html">
-            <img src="./fotos/logoTomba.jpeg" alt="" class="marca-escudo" width="48" height="48" />
+            <img src="./fotos/icono-192.png" alt="" class="marca-escudo" width="48" height="48" />
             <span>
-              <span class="marca-nombre">Godoy Cruz</span>
+              <span class="marca-nombre">Primera</span>
               <span class="marca-nota">Sitio de un hincha</span>
             </span>
           </a>
@@ -56,6 +59,7 @@
             <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="./index.html" aria-current="page">Inicio</a></li>
             <li class="nav-item"><a class="nav-link" href="./html/partidos.html">Partidos</a></li>
+            <li class="nav-item"><button type="button" class="nav-link boton-club" data-elegir-club><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span class="club-boton-texto">Tu club</span></button></li>
             </ul>
           </div>
         </div>
@@ -65,15 +69,18 @@
     <main>
         <section class="portada" aria-labelledby="portada-titulo">
         <div class="portada-bastones" aria-hidden="true"></div>
-        <img src="./fotos/logoTomba.jpeg" alt="Escudo de Godoy Cruz" class="portada-escudo" width="180" height="180" />
-        <h1 id="portada-titulo" class="portada-titulo">Godoy Cruz <span class="portada-titulo-sub">Antonio Tomba</span></h1>
-        <p class="portada-bajada">Sitio no oficial hecho por un hincha del Tomba.</p>
+        <img src="./fotos/icono-192.png" alt="" class="portada-escudo" width="180" height="180" />
+        <h1 id="portada-titulo" class="portada-titulo">Primera <span class="portada-titulo-sub">Liga Profesional</span></h1>
+        <p class="portada-bajada">Tabla, partidos y goleadores de toda la Primera.</p>
       </section>
 
       <nav class="accesos container" aria-labelledby="accesos-titulo">
         <h2 id="accesos-titulo" class="visually-hidden">Para el hincha</h2>
         <ul class="accesos-lista">
           <li><a class="acceso" href="./html/partidos.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Partidos</a></li>
+          <li><a class="acceso" href="./html/partidos.html#primera"><i class="fa-solid fa-futbol" aria-hidden="true"></i>Toda la Primera</a></li>
+          <li><a class="acceso" href="#temporada"><i class="fa-solid fa-table-list" aria-hidden="true"></i>Tabla</a></li>
+          <li><button type="button" class="acceso" data-elegir-club><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="club-boton-texto">Tu club</span></button></li>
         </ul>
       </nav>
 
@@ -113,10 +120,10 @@
             </article>
           </div>
 
-          <div id="col-goleadores-tomba" class="col-lg-5">
-            <article class="datos-card datos-card--tomba">
-              <h3 class="datos-card-titulo">Goleadores del Tomba</h3>
-              <div id="datos-goleadores-tomba"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
+          <div id="col-goleadores-club" class="col-lg-5">
+            <article class="datos-card datos-card--club">
+              <h3 id="goleadores-club-titulo" class="datos-card-titulo">Goleadores del club</h3>
+              <div id="datos-goleadores-club"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
         </div>
@@ -128,16 +135,16 @@
       <ul>
         <li><a href="./index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span></a></li>
         <li><a href="./html/partidos.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Partidos</span></a></li>
+        <li><button type="button" data-elegir-club><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="club-boton-texto">Tu club</span></button></li>
       </ul>
     </nav>
 
     <footer class="sitio-footer">
       <div class="container sitio-footer-contenido">
-        <img src="./fotos/logoTomba.jpeg" alt="" class="sitio-footer-escudo" width="64" height="64" />
+        <img src="./fotos/icono-192.png" alt="" class="sitio-footer-escudo" width="64" height="64" />
         <div>
-          <p class="sitio-footer-nombre">Godoy Cruz Antonio Tomba</p>
-          <p>Balcarce 477, Godoy Cruz, Mendoza</p>
-          <p class="sitio-footer-nota">Sitio no oficial hecho por un hincha. Sin relación con el club.</p>
+          <p class="sitio-footer-nombre">Primera</p>
+          <p class="sitio-footer-nota">Sitio no oficial hecho por un hincha. Sin relación con los clubes ni con la Liga. Escudos y colores de sus dueños.</p>
           <p class="sitio-footer-autor">Hecho por <a href="https://github.com/FacuVillafane10" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> FacuVillafane10</a></p>
           <p class="sitio-footer-autor"><a href="./html/apoyar.html">¿Te sirve el sitio? Apoyalo</a></p>
         </div>

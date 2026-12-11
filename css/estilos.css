@@ -24,7 +24,7 @@ body > main {
 }
 
 :focus-visible {
-  outline: 3px solid #0a4d9e;
+  outline: 3px solid var(--club-primario, #2b3a55);
   outline-offset: 2px;
 }
 
@@ -40,6 +40,8 @@ body > main {
 .proximo-boton,
 .tabla-mas,
 .nav-inferior a,
+.nav-inferior button,
+.club-opcion,
 .filter-btn,
 .nav-pills .nav-link {
   transition: transform 0.1s;
@@ -48,6 +50,8 @@ body > main {
 .proximo-boton:active,
 .tabla-mas:active,
 .nav-inferior a:active,
+.nav-inferior button:active,
+.club-opcion:active,
 .filter-btn:active,
 .nav-pills .nav-link:active {
   transform: scale(0.96);
@@ -100,13 +104,25 @@ body > main {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
 }
 .sitio-header::after {
   content: "";
   display: block;
   height: 6px;
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 6px, #fff 6px calc(6px * 2));
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 6px, var(--club-c2, #fff) 6px calc(6px * 2));
+}
+:root[data-patron=franja] .sitio-header::after {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] .sitio-header::after {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] .sitio-header::after {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] .sitio-header::after {
+  background: var(--club-c1, #2b3a55);
 }
 .sitio-header .navbar {
   padding: 0.5rem 0;
@@ -164,6 +180,11 @@ body > main {
 .sitio-header .navbar-nav .nav-link[aria-current=page] {
   border-bottom-color: #fff;
 }
+.sitio-header .navbar-nav button.nav-link {
+  background: none;
+  border-top: 0;
+  border-inline: 0;
+}
 
 .sitio-header .navbar-toggler {
   border-color: rgba(255, 255, 255, 0.6);
@@ -204,14 +225,26 @@ body > main {
   outline-color: #fff;
 }
 .sitio-footer {
-  background: #062a57;
+  background: var(--club-oscuro, #18202f);
   color: #fff;
 }
 .sitio-footer::before {
   content: "";
   display: block;
   height: 6px;
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 6px, #fff 6px calc(6px * 2));
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 6px, var(--club-c2, #fff) 6px calc(6px * 2));
+}
+:root[data-patron=franja] .sitio-footer::before {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] .sitio-footer::before {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] .sitio-footer::before {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] .sitio-footer::before {
+  background: var(--club-c1, #2b3a55);
 }
 .sitio-footer p {
   margin: 0;
@@ -249,7 +282,7 @@ body > main {
   text-underline-offset: 3px;
 }
 .sitio-footer-autor a:hover {
-  color: #e3ecf7;
+  color: var(--club-claro, #e8eaee);
 }
 
 .sitio-footer-nota {
@@ -265,7 +298,7 @@ body > main {
 .pagina-titulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: clamp(2.25rem, 6vw, 3.75rem);
   line-height: 1.05;
   margin: 0 0 0.75rem;
@@ -291,8 +324,8 @@ body > main {
   max-width: 52ch;
   margin: 0.75rem 0 0;
   padding: 0.45rem 0.9rem;
-  background: #e3ecf7;
-  border-left: 4px solid #0a4d9e;
+  background: var(--club-claro, #e8eaee);
+  border-left: 4px solid var(--club-primario, #2b3a55);
   font-size: 0.95rem;
 }
 
@@ -308,7 +341,7 @@ body > main {
     z-index: 1010;
     background: #fff;
     border-top: 1px solid #d5dce7;
-    box-shadow: 0 -2px 10px rgba(6, 42, 87, 0.08);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .nav-inferior ul {
@@ -316,9 +349,15 @@ body > main {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
-  .nav-inferior a {
+  .nav-inferior button {
+    width: 100%;
+    background: none;
+    border: 0;
+  }
+  .nav-inferior a,
+  .nav-inferior button {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -330,20 +369,23 @@ body > main {
     text-decoration: none;
     position: relative;
   }
-  .nav-inferior a i {
+  .nav-inferior a i,
+  .nav-inferior button i {
     font-size: 1.15rem;
   }
-  .nav-inferior a[aria-current=page] {
-    color: #0a4d9e;
+  .nav-inferior a[aria-current=page],
+  .nav-inferior button[aria-current=page] {
+    color: var(--club-primario, #2b3a55);
   }
-  .nav-inferior a[aria-current=page]::before {
+  .nav-inferior a[aria-current=page]::before,
+  .nav-inferior button[aria-current=page]::before {
     content: "";
     position: absolute;
     top: 0;
     left: 25%;
     right: 25%;
     height: 3px;
-    background: #0a4d9e;
+    background: var(--club-primario, #2b3a55);
     border-radius: 0 0 3px 3px;
   }
 }
@@ -353,15 +395,137 @@ body > main {
     padding-bottom: calc(58px + env(safe-area-inset-bottom));
   }
 }
+.club-dialogo {
+  width: min(44rem, 100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-top: 6px solid var(--club-primario, #2b3a55);
+  border-radius: 6px;
+  color: #12223b;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  overflow: auto;
+}
+.club-dialogo::backdrop {
+  background: rgba(10, 18, 32, 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .club-dialogo[open] {
+    animation: aparecer 0.18s ease-out;
+  }
+}
+
+.club-dialogo-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.club-dialogo-titulo {
+  margin: 0;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--club-primario, #2b3a55);
+}
+
+.club-cerrar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: #12223b;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.club-cerrar:hover {
+  background: #d5dce7;
+}
+
+.club-dialogo-bajada {
+  margin: 0.5rem 1.25rem 1rem;
+  color: #56627a;
+}
+
+.club-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+}
+
+.club-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d5dce7;
+  border-radius: 6px;
+  background: #fff;
+  color: #12223b;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: left;
+}
+.club-opcion img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.club-opcion:hover {
+  border-color: var(--club-primario, #2b3a55);
+  background: var(--club-claro, #e8eaee);
+}
+.club-opcion[aria-pressed=true] {
+  border: 2px solid var(--club-primario, #2b3a55);
+  background: var(--club-claro, #e8eaee);
+}
+
+.club-ninguno {
+  display: block;
+  margin: 1rem 1.25rem 1.25rem;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  border: 2px solid #56627a;
+  border-radius: 999px;
+  background: #fff;
+  color: #12223b;
+  font-weight: 700;
+}
+.club-ninguno:hover, .club-ninguno[aria-pressed=true] {
+  background: #eef2f7;
+}
+
 .portada {
   text-align: center;
   padding-bottom: 2.5rem;
 }
 
 .portada-bastones {
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 clamp(22px, 4vw, 44px), #fff clamp(22px, 4vw, 44px) calc(clamp(22px, 4vw, 44px) * 2));
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 clamp(22px, 4vw, 44px), var(--club-c2, #fff) clamp(22px, 4vw, 44px) calc(clamp(22px, 4vw, 44px) * 2));
+}
+:root[data-patron=franja] .portada-bastones {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] .portada-bastones {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] .portada-bastones {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] .portada-bastones {
+  background: var(--club-c1, #2b3a55);
+}
+.portada-bastones {
   height: clamp(140px, 22vw, 240px);
-  border-bottom: 6px solid #0a4d9e;
+  border-bottom: 6px solid var(--club-primario, #2b3a55);
 }
 
 .portada-escudo {
@@ -372,14 +536,14 @@ body > main {
   background: #fff;
   border-radius: 50%;
   border: 6px solid #fff;
-  outline: 4px solid #0a4d9e;
+  outline: 4px solid var(--club-primario, #2b3a55);
   position: relative;
 }
 
 .portada-titulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: clamp(2.4rem, 7.5vw, 5rem);
   line-height: 1;
   margin: 0 auto 0.75rem;
@@ -475,7 +639,7 @@ body > main {
 .ascenso-titulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: clamp(1.9rem, 5vw, 3rem);
   line-height: 1.1;
   margin: 0 0 1.5rem;
@@ -500,7 +664,7 @@ body > main {
   display: block;
   width: 100%;
   height: auto;
-  border: 4px solid #0a4d9e;
+  border: 4px solid var(--club-primario, #2b3a55);
 }
 .ascenso-foto figcaption {
   margin-top: 0.5rem;
@@ -512,7 +676,7 @@ body > main {
   display: inline-flex;
   align-items: baseline;
   gap: 0.75rem;
-  border-left: 6px solid #0a4d9e;
+  border-left: 6px solid var(--club-primario, #2b3a55);
   padding: 0.25rem 0 0.25rem 1rem;
   margin: 0 0 1.5rem;
 }
@@ -521,7 +685,7 @@ body > main {
   font-weight: 700;
   font-size: 2.5rem;
   line-height: 1;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 .ascenso-marcador span {
   color: #56627a;
@@ -530,7 +694,7 @@ body > main {
 .proximo {
   display: flex;
   margin: 1rem 0 0;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   background: #fff;
 }
 .proximo[hidden] {
@@ -539,7 +703,19 @@ body > main {
 
 .proximo-bastones {
   flex: 0 0 clamp(48px, 9vw, 96px);
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 clamp(8px, 1.5vw, 16px), #fff clamp(8px, 1.5vw, 16px) calc(clamp(8px, 1.5vw, 16px) * 2));
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 clamp(8px, 1.5vw, 16px), var(--club-c2, #fff) clamp(8px, 1.5vw, 16px) calc(clamp(8px, 1.5vw, 16px) * 2));
+}
+:root[data-patron=franja] .proximo-bastones {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] .proximo-bastones {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] .proximo-bastones {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] .proximo-bastones {
+  background: var(--club-c1, #2b3a55);
 }
 
 .proximo-cuerpo {
@@ -555,7 +731,7 @@ body > main {
   align-items: baseline;
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.5rem;
   margin: 0 0 1rem;
 }
@@ -584,8 +760,8 @@ body > main {
   font-size: clamp(1rem, 2.6vw, 1.4rem);
   line-height: 1.2;
 }
-.proximo-equipo.es-tomba {
-  color: #0a4d9e;
+.proximo-equipo.es-club {
+  color: var(--club-primario, #2b3a55);
 }
 .proximo-equipo .escudo {
   width: clamp(48px, 9vw, 72px);
@@ -599,11 +775,11 @@ body > main {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
   font-size: clamp(1.5rem, 4vw, 2.5rem);
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 
 .proximo-marcador {
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   padding: 0 0.75rem;
 }
 
@@ -626,7 +802,7 @@ body > main {
   text-align: center;
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.25rem;
   margin: 0 0 1.25rem;
 }
@@ -651,22 +827,22 @@ body > main {
 .proximo-boton {
   display: inline-block;
   padding: 0.5rem 1.1rem;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   background: #fff;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
   text-decoration: none;
 }
 .proximo-boton:hover {
-  background: #e3ecf7;
-  color: #0a4d9e;
+  background: var(--club-claro, #e8eaee);
+  color: var(--club-primario, #2b3a55);
 }
 .proximo-boton--lleno {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 .proximo-boton--lleno:hover {
-  background: #062a57;
+  background: var(--club-oscuro, #18202f);
   color: #fff;
 }
 
@@ -706,10 +882,10 @@ body > main {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.45rem 1rem;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   border-radius: 999px;
   background: #fff;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
   font-size: 0.95rem;
   white-space: nowrap;
@@ -720,15 +896,19 @@ body > main {
   font-size: 1rem;
 }
 .acceso:hover {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
+}
+
+button.acceso {
+  font-family: inherit;
 }
 
 .efemeride {
   margin-top: 1.5rem;
   padding: 1.1rem 1.25rem 1.25rem;
   background: #eef2f7;
-  border-left: 6px solid #0a4d9e;
+  border-left: 6px solid var(--club-primario, #2b3a55);
 }
 .efemeride[hidden] {
   display: none;
@@ -737,7 +917,7 @@ body > main {
 .efemeride-titulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.35rem;
   margin: 0 0 0.75rem;
 }
@@ -760,7 +940,7 @@ body > main {
   font-weight: 700;
   font-size: clamp(2rem, 6vw, 2.75rem);
   line-height: 1;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 
 .efemeride-texto {
@@ -778,7 +958,7 @@ body > main {
   margin: 0.9rem 0 0;
 }
 .efemeride-mas a {
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
 }
 
@@ -815,7 +995,7 @@ main .temporada .temporada-cabecera {
 main .temporada .temporada-titulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: clamp(2.2rem, 6vw, 3.6rem);
   line-height: 1;
   text-align: left;
@@ -836,14 +1016,14 @@ main .temporada .datos-torneo {
 main .temporada .datos-aviso {
   display: inline-block;
   max-width: 46ch;
-  background: #e3ecf7;
+  background: var(--club-claro, #e8eaee);
   color: #12223b;
-  border-left: 4px solid #0a4d9e;
+  border-left: 4px solid var(--club-primario, #2b3a55);
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
 }
 main .temporada .datos-aviso i {
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 main .temporada .datos-actualizado {
   color: #56627a;
@@ -852,7 +1032,7 @@ main .temporada .datos-actualizado {
 main .temporada .lider {
   display: flex;
   align-items: stretch;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   background: #fff;
   max-width: 30rem;
 }
@@ -860,7 +1040,21 @@ main .temporada .lider[hidden] {
   display: none;
 }
 main .temporada .lider-bastones {
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 12px, #fff 12px calc(12px * 2));
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 12px, var(--club-c2, #fff) 12px calc(12px * 2));
+}
+:root[data-patron=franja] main .temporada .lider-bastones {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] main .temporada .lider-bastones {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] main .temporada .lider-bastones {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] main .temporada .lider-bastones {
+  background: var(--club-c1, #2b3a55);
+}
+main .temporada .lider-bastones {
   display: grid;
   place-items: center;
   min-width: 7.5rem;
@@ -872,7 +1066,7 @@ main .temporada .lider-numero {
   font-size: 4.5rem;
   line-height: 1;
   color: #fff;
-  -webkit-text-stroke: 7px #0a4d9e;
+  -webkit-text-stroke: 7px var(--club-primario, #2b3a55);
   paint-order: stroke fill;
   font-variant-numeric: tabular-nums;
 }
@@ -907,7 +1101,7 @@ main .temporada .lider-equipo {
 main .temporada .lider-goles {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.05rem;
   margin-top: 0.35rem !important;
 }
@@ -923,14 +1117,28 @@ main .temporada .datos-card::before {
   position: absolute;
   inset: -1px auto -1px -1px;
   width: 8px;
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 4px, #fff 4px calc(4px * 2));
-  border-right: 1px solid #0a4d9e;
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 4px, var(--club-c2, #fff) 4px calc(4px * 2));
+}
+:root[data-patron=franja] main .temporada .datos-card::before {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] main .temporada .datos-card::before {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] main .temporada .datos-card::before {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] main .temporada .datos-card::before {
+  background: var(--club-c1, #2b3a55);
+}
+main .temporada .datos-card::before {
+  border-right: 1px solid var(--club-primario, #2b3a55);
 }
 main .temporada .datos-card:last-child {
   margin-bottom: 0;
 }
-main .temporada .datos-card--tomba {
-  background: #e3ecf7;
+main .temporada .datos-card--club {
+  background: var(--club-claro, #e8eaee);
 }
 main .temporada .datos-card-titulo,
 main .temporada .datos-subtitulo {
@@ -939,7 +1147,7 @@ main .temporada .datos-subtitulo {
   padding: 0;
   margin-bottom: 1rem;
   font-size: 1.35rem;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   text-align: left;
   text-transform: none;
   letter-spacing: 0.01em;
@@ -954,7 +1162,7 @@ main .temporada .datos-ver-todos {
   margin: 1rem 0 0;
 }
 main .temporada .datos-ver-todos a {
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
 }
 main .temporada .datos-mensaje {
@@ -987,7 +1195,7 @@ main .temporada .partido--p {
   border-left-color: #c8102e;
 }
 main .temporada .partidos--proximo .partido {
-  background: #e3ecf7;
+  background: var(--club-claro, #e8eaee);
   padding: 1rem;
 }
 main .temporada .partidos--proximo .partido .partido-fila {
@@ -1025,9 +1233,9 @@ main .temporada .partido-equipo--local {
 main .temporada .partido-equipo--visitante {
   text-align: left;
 }
-main .temporada .partido-equipo.es-tomba {
+main .temporada .partido-equipo.es-club {
   font-weight: 800;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 main .temporada .partido-equipo abbr {
   text-decoration: none;
@@ -1038,8 +1246,8 @@ main .temporada .partido-marcador {
   font-size: 1.15em;
   font-variant-numeric: tabular-nums;
   background: #fff;
-  color: #0a4d9e;
-  border: 1px solid #0a4d9e;
+  color: var(--club-primario, #2b3a55);
+  border: 1px solid var(--club-primario, #2b3a55);
   padding: 0.05rem 0.6rem;
   min-width: 3.5rem;
   text-align: center;
@@ -1050,7 +1258,7 @@ main .temporada .partido-marcador--vs {
 }
 main .temporada .table {
   --bs-table-color: #12223b;
-  --bs-table-hover-bg: #e3ecf7;
+  --bs-table-hover-bg: var(--club-claro, #e8eaee);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1061,7 +1269,7 @@ main .temporada .table thead th {
   color: #56627a;
   font-size: 0.78rem;
   font-weight: 700;
-  border-bottom: 2px solid #0a4d9e;
+  border-bottom: 2px solid var(--club-primario, #2b3a55);
 }
 main .temporada .table tbody tr:nth-child(even) > * {
   --bs-table-bg-type: #eef2f7;
@@ -1077,16 +1285,16 @@ main .temporada .tabla-pos {
   width: 2.5rem;
   color: #56627a;
 }
-main .temporada .table tr.es-tomba > * {
-  --bs-table-bg-type: #0a4d9e;
-  --bs-table-bg-state: #0a4d9e;
+main .temporada .table tr.es-club > * {
+  --bs-table-bg-type: var(--club-primario, #2b3a55);
+  --bs-table-bg-state: var(--club-primario, #2b3a55);
   --bs-table-color-type: #fff;
   --bs-table-color-state: #fff;
   color: #fff;
   font-weight: 700;
 }
-main .temporada .table tr.es-tomba .tabla-pos,
-main .temporada .table tr.es-tomba .text-body-secondary {
+main .temporada .table tr.es-club .tabla-pos,
+main .temporada .table tr.es-club .text-body-secondary {
   color: rgba(255, 255, 255, 0.85) !important;
 }
 main .temporada tr.zona--clasifica .tabla-pos {
@@ -1133,12 +1341,12 @@ main .temporada .nav-pills .nav-link {
   background: #fff;
 }
 main .temporada .nav-pills .nav-link:hover {
-  border-color: #0a4d9e;
-  color: #0a4d9e;
+  border-color: var(--club-primario, #2b3a55);
+  color: var(--club-primario, #2b3a55);
 }
 main .temporada .nav-pills .nav-link.active {
-  background-color: #0a4d9e;
-  border-color: #0a4d9e;
+  background-color: var(--club-primario, #2b3a55);
+  border-color: var(--club-primario, #2b3a55);
   color: #fff;
 }
 
@@ -1163,18 +1371,18 @@ main .temporada .nav-pills .nav-link.active {
     width: 100%;
     margin-top: 0.75rem;
     min-height: 44px;
-    border: 2px solid #0a4d9e;
+    border: 2px solid var(--club-primario, #2b3a55);
     background: #fff;
-    color: #0a4d9e;
+    color: var(--club-primario, #2b3a55);
     font-weight: 700;
   }
   .tabla-mas:hover {
-    background: #e3ecf7;
+    background: var(--club-claro, #e8eaee);
   }
 }
 .estadio-portada {
   margin: 0 0 3rem;
-  border-bottom: 8px solid #0a4d9e;
+  border-bottom: 8px solid var(--club-primario, #2b3a55);
 }
 .estadio-portada img {
   display: block;
@@ -1203,7 +1411,7 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 700;
   font-size: clamp(4.5rem, 12vw, 7.5rem) !important;
   line-height: 0.9;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   flex-shrink: 0;
 }
 
@@ -1232,7 +1440,7 @@ main .temporada .nav-pills .nav-link.active {
 .estadio-subtitulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.6rem;
   margin: 0 0 1.25rem;
 }
@@ -1241,7 +1449,7 @@ main .temporada .nav-pills .nav-link.active {
   list-style: none;
   margin: 0;
   padding: 0 0 0 1.5rem;
-  border-left: 3px solid #0a4d9e;
+  border-left: 3px solid var(--club-primario, #2b3a55);
 }
 .cronologia li {
   position: relative;
@@ -1255,14 +1463,14 @@ main .temporada .nav-pills .nav-link.active {
   width: 15px;
   height: 15px;
   background: #fff;
-  border: 3px solid #0a4d9e;
+  border: 3px solid var(--club-primario, #2b3a55);
   border-radius: 50%;
 }
 .cronologia li:last-child {
   padding-bottom: 0;
 }
 .cronologia li:last-child::before {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
 }
 .cronologia p {
   margin: 0;
@@ -1275,12 +1483,12 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.2;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 
 .ficha {
   margin: 0;
-  border-top: 2px solid #0a4d9e;
+  border-top: 2px solid var(--club-primario, #2b3a55);
 }
 .ficha > div {
   display: grid;
@@ -1317,7 +1525,7 @@ main .temporada .nav-pills .nav-link.active {
   margin: 0;
 }
 .estadio-videos-grilla .ratio {
-  border-bottom: 4px solid #0a4d9e;
+  border-bottom: 4px solid var(--club-primario, #2b3a55);
 }
 
 .enlaces {
@@ -1325,7 +1533,7 @@ main .temporada .nav-pills .nav-link.active {
   padding: 0;
   margin: 0;
   max-width: 40rem;
-  border-top: 2px solid #0a4d9e;
+  border-top: 2px solid var(--club-primario, #2b3a55);
 }
 
 .enlace {
@@ -1342,11 +1550,11 @@ main .temporada .nav-pills .nav-link.active {
 .enlace i {
   grid-row: 1/span 2;
   font-size: 1.75rem;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   text-align: center;
 }
 .enlace:hover {
-  background: #e3ecf7;
+  background: var(--club-claro, #e8eaee);
 }
 
 .enlace-nombre {
@@ -1368,7 +1576,7 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 700;
   font-size: clamp(5rem, 18vw, 9rem);
   line-height: 1;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   margin: 0 0 0.5rem;
 }
 
@@ -1383,17 +1591,17 @@ main .temporada .nav-pills .nav-link.active {
 .no-encontrada-enlaces a {
   display: inline-block;
   padding: 0.5rem 1.1rem;
-  border: 2px solid #0a4d9e;
-  color: #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
   text-decoration: none;
 }
 .no-encontrada-enlaces a:hover {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 .no-encontrada-enlaces li:first-child a {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 
@@ -1405,7 +1613,7 @@ main .temporada .nav-pills .nav-link.active {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 2px solid #0a4d9e;
+  border-top: 2px solid var(--club-primario, #2b3a55);
 }
 
 .direccion {
@@ -1418,7 +1626,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 .direccion > i {
   font-size: 1.5rem;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   text-align: center;
 }
 .direccion address {
@@ -1449,23 +1657,23 @@ main .temporada .nav-pills .nav-link.active {
 .direccion-boton {
   display: inline-block;
   padding: 0.4rem 0.9rem;
-  border: 2px solid #0a4d9e;
-  color: #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   white-space: nowrap;
 }
 .direccion-boton:hover {
-  background: #e3ecf7;
-  color: #0a4d9e;
+  background: var(--club-claro, #e8eaee);
+  color: var(--club-primario, #2b3a55);
 }
 .direccion-boton--lleno {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 .direccion-boton--lleno:hover {
-  background: #062a57;
+  background: var(--club-oscuro, #18202f);
   color: #fff;
 }
 
@@ -1499,7 +1707,7 @@ main .temporada .nav-pills .nav-link.active {
 .lineas li {
   min-width: 3.5rem;
   padding: 0.25rem 0.6rem;
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
@@ -1512,8 +1720,8 @@ main .temporada .nav-pills .nav-link.active {
   max-width: 68ch;
   margin: 0 0 1rem;
   padding: 0.5rem 0.9rem;
-  background: #e3ecf7;
-  border-left: 4px solid #0a4d9e;
+  background: var(--club-claro, #e8eaee);
+  border-left: 4px solid var(--club-primario, #2b3a55);
   font-size: 0.9rem;
 }
 
@@ -1531,13 +1739,13 @@ main .temporada .nav-pills .nav-link.active {
 .apoyar-subtitulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.6rem;
   margin: 0 0 1rem;
 }
 
 .apoyar-donar {
-  border-top: 6px solid #0a4d9e;
+  border-top: 6px solid var(--club-primario, #2b3a55);
   padding-top: 1.25rem;
 }
 
@@ -1548,14 +1756,14 @@ main .temporada .nav-pills .nav-link.active {
 .apoyar-boton {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
   font-weight: 800;
   font-size: 1.1rem;
   text-decoration: none;
 }
 .apoyar-boton:hover {
-  background: #062a57;
+  background: var(--club-oscuro, #18202f);
   color: #fff;
 }
 
@@ -1568,7 +1776,7 @@ main .temporada .nav-pills .nav-link.active {
 
 .apoyar-club {
   border: 1px solid #d5dce7;
-  border-top: 6px solid #0a4d9e;
+  border-top: 6px solid var(--club-primario, #2b3a55);
   padding: 1.25rem;
 }
 .apoyar-club p {
@@ -1587,8 +1795,8 @@ main .temporada .nav-pills .nav-link.active {
 }
 .partidos-pagina .datos-aviso {
   display: inline-block;
-  background: #e3ecf7;
-  border-left: 4px solid #0a4d9e;
+  background: var(--club-claro, #e8eaee);
+  border-left: 4px solid var(--club-primario, #2b3a55);
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
   margin: 0 0 2rem;
@@ -1597,13 +1805,13 @@ main .temporada .nav-pills .nav-link.active {
 .partidos-subtitulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-size: 1.6rem;
   margin: 0 0 1rem;
 }
 
 .partidos-vacio {
-  border-left: 6px solid #0a4d9e;
+  border-left: 6px solid var(--club-primario, #2b3a55);
   padding: 0.5rem 0 0.5rem 1.25rem;
   max-width: 46rem;
 }
@@ -1611,8 +1819,18 @@ main .temporada .nav-pills .nav-link.active {
   margin: 0 0 0.5rem;
 }
 .partidos-vacio a {
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
+}
+.partidos-vacio .boton--lleno {
+  margin-top: 0.5rem;
+  border-color: var(--club-primario, #2b3a55);
+  background: var(--club-primario, #2b3a55);
+  color: #fff;
+}
+.partidos-vacio .boton--lleno:hover {
+  background: var(--club-oscuro, #18202f);
+  color: #fff;
 }
 
 .partidos-vacio-titulo {
@@ -1629,7 +1847,7 @@ main .temporada .nav-pills .nav-link.active {
   flex-wrap: wrap;
   gap: 0;
   margin: 0;
-  border-top: 2px solid #0a4d9e;
+  border-top: 2px solid var(--club-primario, #2b3a55);
   border-bottom: 1px solid #d5dce7;
 }
 
@@ -1653,7 +1871,7 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 700;
   font-size: 2.25rem;
   line-height: 1.1;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 .campania-dato {
   display: flex;
@@ -1666,7 +1884,7 @@ main .temporada .nav-pills .nav-link.active {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
   padding: 1.25rem 1.5rem;
   margin-bottom: 3rem;
@@ -1677,7 +1895,19 @@ main .temporada .nav-pills .nav-link.active {
   position: absolute;
   inset: 0 auto 0 0;
   width: 10px;
-  background: repeating-linear-gradient(90deg, #0a4d9e 0 5px, #fff 5px calc(5px * 2));
+  background: repeating-linear-gradient(90deg, var(--club-c1, #2b3a55) 0 5px, var(--club-c2, #fff) 5px calc(5px * 2));
+}
+:root[data-patron=franja] .suscripcion::before {
+  background: linear-gradient(180deg, var(--club-c1, #2b3a55) 0 34%, var(--club-c2, #fff) 34% 66%, var(--club-c1, #2b3a55) 66%);
+}
+:root[data-patron=banda] .suscripcion::before {
+  background: linear-gradient(120deg, var(--club-c1, #2b3a55) 0 42%, var(--club-c2, #fff) 42% 58%, var(--club-c1, #2b3a55) 58%);
+}
+:root[data-patron=mitad] .suscripcion::before {
+  background: linear-gradient(90deg, var(--club-c1, #2b3a55) 0 50%, var(--club-c2, #fff) 50%);
+}
+:root[data-patron=liso] .suscripcion::before {
+  background: var(--club-c1, #2b3a55);
 }
 .suscripcion p {
   margin: 0;
@@ -1715,11 +1945,11 @@ main .temporada .nav-pills .nav-link.active {
 }
 .boton--lleno {
   background: #fff;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 .boton--lleno:hover {
-  background: #e3ecf7;
-  color: #0a4d9e;
+  background: var(--club-claro, #e8eaee);
+  color: var(--club-primario, #2b3a55);
 }
 
 .fixture-seccion + .fixture-seccion {
@@ -1730,7 +1960,7 @@ main .temporada .nav-pills .nav-link.active {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 2px solid #0a4d9e;
+  border-top: 2px solid var(--club-primario, #2b3a55);
 }
 
 .fixture {
@@ -1763,7 +1993,7 @@ main .temporada .nav-pills .nav-link.active {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
   font-size: 2rem;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 
 .fixture-mes {
@@ -1807,9 +2037,9 @@ main .temporada .nav-pills .nav-link.active {
 .fixture-equipo:first-child {
   text-align: right;
 }
-.fixture-equipo.es-tomba {
+.fixture-equipo.es-club {
   font-weight: 800;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 .fixture-equipo abbr {
   text-decoration: none;
@@ -1826,8 +2056,8 @@ main .temporada .nav-pills .nav-link.active {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
   font-size: 1.25rem;
-  color: #0a4d9e;
-  border: 1px solid #0a4d9e;
+  color: var(--club-primario, #2b3a55);
+  border: 1px solid var(--club-primario, #2b3a55);
   padding: 0.05rem 0.6rem;
   min-width: 4rem;
   text-align: center;
@@ -1848,14 +2078,14 @@ main .temporada .nav-pills .nav-link.active {
 
 .fixture-agendar {
   background: #fff;
-  border: 2px solid #0a4d9e;
-  color: #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
+  color: var(--club-primario, #2b3a55);
   font-weight: 700;
   font-size: 0.875rem;
   padding: 0.35rem 0.8rem;
 }
 .fixture-agendar:hover {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 
@@ -1874,35 +2104,35 @@ main .temporada .nav-pills .nav-link.active {
 }
 .fixture-detalle {
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
 }
 
 .partidos-tabs {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1.75rem;
-  border-bottom: 2px solid #0a4d9e;
+  border-bottom: 2px solid var(--club-primario, #2b3a55);
 }
 
 .partidos-tab {
   flex: 1 1 0;
   min-height: 48px;
   padding: 0.5rem 1rem;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   border-bottom: 0;
   background: #fff;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
   font-size: 1.15rem;
   transition: background-color 0.15s, color 0.15s;
 }
 .partidos-tab[aria-selected=true] {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 .partidos-tab:not([aria-selected=true]):hover {
-  background: #e3ecf7;
+  background: var(--club-claro, #e8eaee);
 }
 @media (min-width: 768px) {
   .partidos-tab {
@@ -1926,7 +2156,7 @@ main .temporada .nav-pills .nav-link.active {
   gap: 0.5rem;
   margin-bottom: 1.25rem;
   padding: 0.35rem;
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   border-radius: 6px;
 }
 
@@ -1986,7 +2216,7 @@ main .temporada .nav-pills .nav-link.active {
 .liga-menu {
   margin: -0.75rem 0 1.25rem;
   padding: 1rem;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   border-top: 0;
   border-radius: 0 0 6px 6px;
   background: #fff;
@@ -2027,23 +2257,23 @@ main .temporada .nav-pills .nav-link.active {
 .liga-opcion {
   min-height: 44px;
   padding: 0 0.5rem;
-  border: 2px solid #0a4d9e;
+  border: 2px solid var(--club-primario, #2b3a55);
   border-radius: 4px;
   background: #fff;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
   font-size: 1.1rem;
   transition: background-color 0.1s, transform 0.1s;
 }
 .liga-opcion:hover {
-  background: #e3ecf7;
+  background: var(--club-claro, #e8eaee);
 }
 .liga-opcion:active {
   transform: scale(0.96);
 }
 .liga-opcion[aria-current=true] {
-  background: #0a4d9e;
+  background: var(--club-primario, #2b3a55);
   color: #fff;
 }
 
@@ -2058,7 +2288,7 @@ main .temporada .nav-pills .nav-link.active {
 .liga-dia-titulo {
   margin: 0;
   padding: 0.3rem 0;
-  border-bottom: 2px solid #0a4d9e;
+  border-bottom: 2px solid var(--club-primario, #2b3a55);
   font-family: "Merriweather Sans", system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
@@ -2081,8 +2311,8 @@ main .temporada .nav-pills .nav-link.active {
   padding: 0.45rem 0;
   border-bottom: 1px solid #d5dce7;
 }
-.liga-partido--tomba {
-  background: #e3ecf7;
+.liga-partido--club {
+  background: var(--club-claro, #e8eaee);
 }
 .liga-partido--vivo .liga-estado {
   color: #c8102e;
@@ -2105,8 +2335,8 @@ main .temporada .nav-pills .nav-link.active {
   overflow-wrap: break-word;
   hyphens: auto;
 }
-.liga-equipo.es-tomba {
-  color: #0a4d9e;
+.liga-equipo.es-club {
+  color: var(--club-primario, #2b3a55);
 }
 .liga-equipo .escudo {
   flex: 0 0 auto;
@@ -2153,7 +2383,7 @@ main .temporada .nav-pills .nav-link.active {
   grid-column: 2/-1;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0a4d9e;
+  color: var(--club-primario, #2b3a55);
   text-align: center;
 }
 

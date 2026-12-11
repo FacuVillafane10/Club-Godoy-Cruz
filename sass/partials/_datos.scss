@@ -155,7 +155,7 @@ main .temporada {
 
     &:last-child { margin-bottom: 0; }
 
-    &--tomba { background: $azul-claro; }
+    &--club { background: $azul-claro; }
   }
 
   .datos-card-titulo,
@@ -255,7 +255,7 @@ main .temporada {
     &--local { text-align: right; }
     &--visitante { text-align: left; }
 
-    &.es-tomba {
+    &.es-club {
       font-weight: 800;
       color: $azul;
     }
@@ -314,7 +314,7 @@ main .temporada {
 
   // Fila de Godoy Cruz: azul lleno con texto blanco y en negrita (se distingue
   // también sin color por el peso de la letra).
-  .table tr.es-tomba > * {
+  .table tr.es-club > * {
     --bs-table-bg-type: #{$azul};
     --bs-table-bg-state: #{$azul};
     --bs-table-color-type: #fff;
@@ -323,8 +323,8 @@ main .temporada {
     font-weight: 700;
   }
 
-  .table tr.es-tomba .tabla-pos,
-  .table tr.es-tomba .text-body-secondary { color: rgba(255, 255, 255, 0.85) !important; }
+  .table tr.es-club .tabla-pos,
+  .table tr.es-club .text-body-secondary { color: rgba(255, 255, 255, 0.85) !important; }
 
   tr.zona--clasifica .tabla-pos { border-left: 4px solid $clasifica; }
   tr.zona--descenso .tabla-pos { border-left: 4px solid $descenso; }

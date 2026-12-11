@@ -211,7 +211,7 @@
   font-size: clamp(1rem, 2.6vw, 1.4rem);
   line-height: 1.2;
 
-  &.es-tomba { color: $azul; }
+  &.es-club { color: $azul; }
 
   .escudo {
     width: clamp(48px, 9vw, 72px);
@@ -336,6 +336,8 @@
 
   &:hover { background: $azul; color: #fff; }
 }
+
+button.acceso { font-family: inherit; }
 
 // Un día como hoy / Para recordar
 .efemeride {

@@ -1,26 +1,30 @@
-# Godoy Cruz Antonio Tomba · Sitio de práctica
+# Primera · Sitio de práctica
 
-Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo Godoy Cruz Antonio Tomba de Mendoza, el club del que soy hincha.
+Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de la Primera argentina, **con los colores del club de quien lo visita**. Empezó como el sitio de Godoy Cruz Antonio Tomba, el club del que soy hincha (lo de esa época está en `archivo/tomba/` y en el tag `tomba-v1`).
 
-**Ver sitio:** https://facuvillafane10.github.io/Club-Godoy-Cruz/
+**Ver sitio:** https://clubgodoycruz.netlify.app/
 
-> Proyecto personal de aprendizaje, **sin relación oficial con el club**. Los nombres, escudos e imágenes pertenecen a sus respectivos dueños.
+> Proyecto personal de aprendizaje, **sin relación oficial con los clubes ni con la Liga**. Los nombres, escudos y colores pertenecen a sus respectivos dueños.
 
 ## Páginas
 
-- **Inicio**: accesos rápidos (fila de botones que se desliza en el celular), próximo partido destacado (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado). En el celular la tabla muestra los que clasifican y los goleadores el top 5, con un botón para ver el resto.
-- **Partidos**: fixture completo, campaña y suscripción al calendario.
-- **Estadio**: historia del Feliciano Gambarte y cómo llegar.
-- **Plantel**: jugadores con filtro por posición.
-- **Historia**: momentos del club (por ahora, el primer ascenso a Primera).
-- **Contacto**: enlaces a las redes del club.
+- **Inicio**: portada con el escudo y los colores del club elegido, accesos rápidos, próximo partido del club (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados del club, tabla de posiciones, goleadores del torneo y del club, con el club destacado). Sin club, se ve la liga sola.
+- **Partidos**: pestaña del club (fixture de la temporada, campaña y suscripción al calendario) y pestaña *Primera* (todos los partidos del torneo actual, por fecha, con goleadores).
 - **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).
+
+## Club elegido
+
+- La primera visita abre un selector con los escudos de la temporada (botón *Tu club* / *Cambiar club* en el menú para cambiarlo). También se puede elegir *Sin club*.
+- Se guarda en el navegador (`localStorage`): no hay usuarios ni servidor. Un link con `?equipo=<id>` (por ejemplo `?equipo=boca-juniors`) elige el club y queda guardado; sirve para compartir.
+- Quien tenía instalado el sitio del Tomba sigue con Godoy Cruz sin que se le pregunte (lo detecta por la caché vieja del service worker).
+- Colores: `JavaScript/lib/clubes.js` (color principal, dos colores de camiseta y el dibujo de las franjas: bastones, franja, banda, mitad o liso). Son aproximados: si un club se ve raro, se corrige ahí. `npm test` controla que todos se lean bien (contraste AA). Un club que no está en la lista (un ascendido) usa el tema neutro y el escudo de ESPN.
+- Los estilos usan variables CSS (`--club-primario`, `--club-oscuro`, `--club-claro`, `--club-c1`, `--club-c2`) a través de `$azul`, `$azul-noche` y `$azul-claro` en `sass/partials/_variables.scss`. Un script corto en el `<head>` de cada página las aplica antes de pintar.
 
 ## Tecnologías
 
 - HTML5 y CSS3, con estilos escritos en **Sass** y organizados en parciales (`sass/partials/`).
 - **Bootstrap 5** para la grilla y los componentes.
-- **JavaScript** sin frameworks para el filtro de jugadores.
+- **JavaScript** sin frameworks (módulos ES).
 - Diseño adaptable con media queries.
 - Publicado con GitHub Pages.
 
@@ -43,19 +47,19 @@ npm run sass:watch   # compila sass/estilos.scss en css/estilos.css
 
 ## Datos de la temporada
 
-La página lee `data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json` (y `partidos.ics` cuando juega el Tomba). Esos archivos no se editan a mano: los genera la **fuente activa**, que se elige en `scripts/config.mjs` (`source`).
+La página lee `data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json`, y ofrece `data/calendarios/{club}.ics`. Esos archivos no se editan a mano: los genera la **fuente activa**, que se elige en `scripts/config.mjs` (`source`).
 
 ### Fuente automática: ESPN (activa)
 
-El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos y los partidos de Godoy Cruz del año, valida y publica solo si algo cambió. Gratis y sin clave.
+El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos y todos los partidos de la liga en el año, valida y publica solo si algo cambió. Gratis y sin clave. No hay equipo propio: el sitio filtra en el navegador los partidos del club elegido.
 
-**Partidos de la liga.** Además de los del Tomba, se bajan todos los partidos del torneo actual (`fixtures.league`): la página de Partidos los muestra cuando el Tomba no juega. ESPN no acepta rangos de fechas, así que se piden día por día; los días terminados quedan en `data/cache/espn-liga.json` y no se vuelven a pedir (cada hora solo se consultan los días recientes y los que vienen).
+**Partidos de la liga.** Se bajan todos los partidos de la temporada (`fixtures.league.matches`, cada uno con su `tournament`: `apertura`, `clausura`…; `fixtures.league.tournament` es el actual). De ahí salen el fixture, la campaña y los goleadores de cada club (contados con los goles de cada partido, sin los en contra) y la pestaña *Primera* (solo el torneo actual). ESPN no acepta rangos de fechas, así que se piden día por día; los días terminados quedan en `data/cache/espn-liga.json` y no se vuelven a pedir (cada hora solo se consultan los días recientes y los que vienen). La primera corrida de cada año baja todo (unos 150 pedidos).
 
-**Goleadores: a mano.** Los de ESPN no coinciden con los reales, así que salen de la carga manual del año (`data/manual/temporada-AAAA.json`, secciones `goleadores` y `goleadoresTomba`), que se edita desde el panel `/admin/` copiando de Promiedos. Al guardar, el workflow corre enseguida y los publica en 1 o 2 minutos. Si el archivo del año no existe o tiene `"ejemplo": true`, la sección queda vacía. Para volver a los de ESPN: `goleadores: 'espn'` en `scripts/config.mjs`.
+**Goleadores: a mano.** Los del torneo de ESPN no coinciden con los reales, así que salen de la carga manual del año (`data/manual/temporada-AAAA.json`, sección `goleadores`), que se edita desde el panel `/admin/` copiando de Promiedos. Al guardar, el workflow corre enseguida y los publica en 1 o 2 minutos. Si el archivo del año no existe o tiene `"ejemplo": true`, la sección queda vacía. Para volver a los de ESPN: `goleadores: 'espn'` en `scripts/config.mjs`.
 
 - Es una fuente **no oficial ni documentada**: ESPN la puede cambiar sin aviso. Si pasa, el workflow falla (GitHub avisa por mail) y el sitio sigue con los últimos datos. Mientras tanto se puede pasar a la carga manual con `source: 'manual'`.
 - No hay tabla anual ni promedios.
-- Configuración en `scripts/config.mjs` → `espn`: liga, id de Godoy Cruz en ESPN, franjas de la tabla (ESPN no las informa: revisarlas al empezar cada torneo) y el aviso de cada año. La temporada la toma de ESPN; para forzar una, `season`.
+- Configuración en `scripts/config.mjs` → `espn`: liga, franjas de la tabla (ESPN no las informa: revisarlas al empezar cada torneo) y el aviso de cada año. La temporada la toma de ESPN; para forzar una, `season`.
 - Equipos: `EQUIPOS_ESPN` en `scripts/providers/espn.mjs` relaciona el id de ESPN con el código y nombre del sitio (y su escudo en `fotos/escudos/`). Un equipo que no está ahí (por ejemplo un ascendido) se muestra igual, con el nombre y el escudo de ESPN.
 - Probar sin publicar: Actions → *Datos desde ESPN* → *Run workflow* → `dry-run`. Cada PR que toca el adaptador hace esa prueba sola.
 
@@ -90,6 +94,8 @@ npm run data:build     # valida y genera data/
 
 ### Qué cargar
 
+> La carga manual es de cuando el sitio era solo del Tomba: tiene un equipo propio (`equipoPropio`) y sus partidos. Con `source: 'manual'` el sitio muestra tabla y goleadores del torneo, y el fixture solo para el club de `equipoPropio`; los demás clubes ven un aviso. Con ESPN (lo normal) solo se usan los `goleadores`.
+
 | Sección | Qué es | Ejemplo |
 |---|---|---|
 | `equipos` | Código de 3 letras → nombre. Los códigos se usan en el resto del archivo | `"GOD": "Godoy Cruz"` |
@@ -122,7 +128,7 @@ npm run validate:data  # valida data/
 
 ### Partidos y calendario
 
-`html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
+`html/partidos.html` muestra el fixture completo del club elegido (próximos y jugados), la campaña y cada partido con su cancha. Cada corrida de datos genera `data/calendarios/{club}.ics` para cada equipo de la temporada: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. `data/partidos.ics` se sigue generando con los partidos de Godoy Cruz para quien se suscribió cuando el sitio era solo del Tomba. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
 
 ### Instalable y sin señal
 
@@ -132,11 +138,7 @@ Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene
 
 ### Celular y animaciones
 
-En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partidos, Estadio, Plantel e Historia (`.nav-inferior`, en cada página antes del pie). Las animaciones son pocas: entrada de la portada una vez por visita, fundido al cambiar de página (View Transitions, donde el navegador lo soporta), esqueletos mientras cargan los datos y respuesta al tocar botones. Con "reducir movimiento" activado en el teléfono no se anima nada.
-
-### Efemérides
-
-"Un día como hoy" de la portada sale de `JavaScript/lib/efemerides.js` (las fechas de Historia). Si hoy no hay ninguna, muestra la próxima. Para sumar una, agregar `{ fecha, texto }` a la lista.
+En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partidos y el selector de club (`.nav-inferior`, en cada página antes del pie). Las animaciones son pocas: entrada de la portada una vez por visita, fundido al cambiar de página (View Transitions, donde el navegador lo soporta), esqueletos mientras cargan los datos y respuesta al tocar botones. Con "reducir movimiento" activado en el teléfono no se anima nada.
 
 ### Escudos
 
@@ -150,11 +152,15 @@ La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (no
 
 ```
 JavaScript/home/
-  config.js          id del equipo, ruta de los datos, zona horaria
+  config.js          ruta de los datos, zona horaria
   dataService.js     lectura de los JSON (si uno falla, el resto se muestra igual)
   dom.js             helpers de DOM y formato de fechas
   render*.js         un módulo por bloque de la sección
   index.js           punto de entrada
+JavaScript/lib/
+  clubes.js          colores de cada club
+  club.js            club elegido (localStorage, ?equipo=), tema y datos del club
+  sitio.js           encabezado, pie y selector de club (en todas las páginas)
 scripts/
   config.mjs                archivo de carga manual y configuración de la API
   build-data.mjs            carga manual → valida → escribe data/

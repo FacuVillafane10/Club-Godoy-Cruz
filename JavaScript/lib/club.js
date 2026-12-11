@@ -1,0 +1,198 @@
+// El club de quien visita: se elige una vez (selector o link con ?equipo=<id>) y queda
+// guardado en el navegador (localStorage). No hay usuarios ni servidor.
+//
+// localStorage:
+//   club       id del club ('' = eligió no tener club; sin la clave = todavía no eligió)
+//   club-info  { id, nombre, logo } del club elegido, para el encabezado
+//   club-tema  { v: variables CSS, p: patrón }, que el script del <head> aplica antes de pintar
+//
+// Las funciones de colores y de datos son puras (sin DOM) y las prueban scripts/test.
+import { CLUBES, NEUTRO } from './clubes.js';
+
+const CLAVE = 'club';
+const CLAVE_INFO = 'club-info';
+const CLAVE_TEMA = 'club-tema';
+export const PARAMETRO = 'equipo';
+
+// ---------------------------------------------------------------------------
+// Colores
+// ---------------------------------------------------------------------------
+
+const hexARgb = (hex) => {
+  const h = hex.replace('#', '');
+  const n = Number.parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const rgbAHex = (rgb) => `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+// Mezcla a con b: p = 0 es a, p = 1 es b.
+export const mezclar = (a, b, p) => rgbAHex(hexARgb(a).map((c, i) => c + (hexARgb(b)[i] - c) * p));
+
+// Contraste WCAG entre dos colores (1 a 21).
+export function contraste(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = hexARgb(hex).map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+
+// Datos de un club conocido, o el tema neutro.
+export const datosClub = (id) => (id && CLUBES[id]) || NEUTRO;
+
+// Variables CSS del tema. Las mismas que usa sass/partials/_variables.scss.
+export function tema(id) {
+  const c = datosClub(id);
+  return {
+    v: {
+      '--club-primario': c.primario,
+      '--club-oscuro': mezclar(c.primario, '#000000', 0.45),
+      '--club-claro': mezclar(c.primario, '#ffffff', 0.89),
+      '--club-c1': c.camiseta[0],
+      '--club-c2': c.camiseta[1],
+    },
+    p: c.patron,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Datos del club elegido (a partir de data/fixtures.json)
+// ---------------------------------------------------------------------------
+
+const porFecha = (a, b) => new Date(a.date) - new Date(b.date);
+
+// Partidos del club en la temporada: los de la liga y, con la carga manual, los del equipo propio.
+export function partidosDelClub(fixtures, id) {
+  if (!id || !fixtures) return [];
+  const todos = new Map();
+  for (const m of [...(fixtures.league?.matches ?? []), ...(fixtures.matches ?? [])]) {
+    if (m.home?.id === id || m.away?.id === id) todos.set(m.id, m);
+  }
+  return [...todos.values()].sort(porFecha);
+}
+
+// Equipo del club tal como aparece en los datos (nombre, escudo).
+export function equipoEnDatos(id, { fixtures, standings } = {}) {
+  for (const t of standings?.tables ?? []) {
+    const r = t.rows.find((x) => x.team.id === id);
+    if (r) return r.team;
+  }
+  const m = partidosDelClub(fixtures, id)[0];
+  if (m) return m.home.id === id ? m.home : m.away;
+  return null;
+}
+
+// Goleadores del club, contados con los goles de cada partido (sin los en contra).
+// Mismo formato que scorers.json; los empatados comparten puesto.
+export function goleadoresDelClub(partidos, id) {
+  const goles = new Map();
+  for (const m of partidos) {
+    const lado = m.home.id === id ? 'home' : m.away.id === id ? 'away' : null;
+    if (!lado) continue;
+    for (const g of m.goals ?? []) {
+      if (g.team !== lado || g.ownGoal) continue;
+      const clave = g.player;
+      if (!goles.has(clave)) goles.set(clave, { player: { id: clave, name: g.player, photo: null }, team: m[lado], goals: 0, penalties: 0, played: null });
+      const s = goles.get(clave);
+      s.goals += 1;
+      if (g.penalty) s.penalties += 1;
+    }
+  }
+  const lista = [...goles.values()]
+    .map((s) => ({ ...s, penalties: s.penalties || null }))
+    .sort((a, b) => b.goals - a.goals || a.player.name.localeCompare(b.player.name, 'es'));
+  let rank = 0;
+  return lista.map((s, i) => {
+    if (i === 0 || lista[i - 1].goals !== s.goals) rank = i + 1;
+    return { rank, ...s };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Club elegido (navegador)
+// ---------------------------------------------------------------------------
+
+const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado: no se recuerda */ } };
+
+// Link con ?equipo=boca-juniors (o ?equipo= vacío para "sin club"): se guarda y se saca de la dirección.
+function desdeLaDireccion() {
+  if (typeof location === 'undefined') return;
+  const url = new URL(location.href);
+  if (!url.searchParams.has(PARAMETRO)) return;
+  const id = url.searchParams.get(PARAMETRO).trim().toLowerCase();
+  elegirClub(id ? { id, nombre: CLUBES[id]?.nombre ?? id, logo: null } : null);
+  url.searchParams.delete(PARAMETRO);
+  history.replaceState(null, '', url.href);
+}
+
+// true si la persona ya eligió (un club o ninguno).
+export const yaEligio = () => leer(CLAVE) !== null;
+
+// { id, nombre, logo } o null si no hay club.
+export function clubActual() {
+  const id = leer(CLAVE);
+  if (!id) return null;
+  let info = null;
+  try { info = JSON.parse(leer(CLAVE_INFO)); } catch { /* se arma de nuevo */ }
+  return info?.id === id ? info : { id, nombre: CLUBES[id]?.nombre ?? id, logo: null };
+}
+
+export const esClub = (team) => Boolean(team?.id) && team.id === leer(CLAVE);
+
+// club: { id, nombre, logo } o null para "sin club".
+export function elegirClub(club) {
+  guardar(CLAVE, club?.id ?? '');
+  guardar(CLAVE_INFO, JSON.stringify(club ? { id: club.id, nombre: club.nombre, logo: club.logo ?? null } : null));
+  const t = tema(club?.id);
+  guardar(CLAVE_TEMA, JSON.stringify(t));
+  aplicarTema(t);
+}
+
+// Completa el nombre y el escudo con los de los datos (por ejemplo, después de un link ?equipo=).
+// Devuelve el club actualizado.
+export function completarClub(datos) {
+  const club = clubActual();
+  if (!club) return null;
+  const t = equipoEnDatos(club.id, datos);
+  if (!t || (t.name === club.nombre && t.logo === club.logo)) return club;
+  const nuevo = { id: club.id, nombre: t.name, logo: t.logo ?? null };
+  guardar(CLAVE_INFO, JSON.stringify(nuevo));
+  return nuevo;
+}
+
+export function aplicarTema(t = tema(leer(CLAVE))) {
+  if (typeof document === 'undefined') return;
+  const raiz = document.documentElement;
+  for (const [k, v] of Object.entries(t.v)) raiz.style.setProperty(k, v);
+  raiz.dataset.patron = t.p;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.v['--club-primario']);
+}
+
+// Al cargar el módulo: un ?equipo= de la dirección manda sobre lo guardado.
+desdeLaDireccion();
+
+// Los datos de data/ vistos desde el club elegido, con la forma que esperan las páginas:
+// meta.team es el club (o null si no hay club o no juega la temporada), fixtures.matches sus
+// partidos y scorers.team sus goleadores.
+export function vistaDelClub(data, club) {
+  const partidos = partidosDelClub(data.fixtures, club?.id);
+  const juega = Boolean(club) && partidos.length > 0;
+  const meta = data.meta && {
+    ...data.meta,
+    team: juega ? { id: club.id, name: club.nombre } : null,
+    notice: data.meta.notice ?? (club && !juega && data.meta.competition
+      ? `${club.nombre} no juega la ${data.meta.competition.name} ${data.meta.season ?? ''}.`.replace(' .', '.')
+      : undefined),
+  };
+  if (meta && meta.notice === undefined) delete meta.notice;
+  return {
+    ...data,
+    meta,
+    fixtures: data.fixtures && { ...data.fixtures, teamId: juega ? club.id : null, matches: partidos },
+    scorers: data.scorers && { ...data.scorers, team: juega ? goleadoresDelClub(partidos, club.id) : [] },
+  };
+}

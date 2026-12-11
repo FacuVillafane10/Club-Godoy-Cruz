@@ -1,8 +1,12 @@
-// Identidad del sitio: los colores del escudo y los bastones de la camiseta.
+// Identidad del sitio: los colores del club elegido. Son variables CSS que define
+// JavaScript/lib/club.js (y el script del <head> de cada página, antes de pintar);
+// el segundo valor es el tema neutro, para cuando no hay club o JavaScript.
+// Sass no puede operar con estos colores (nada de darken/mix/rgba sobre ellos):
+// los tonos claros y oscuros ya vienen calculados.
 
-$azul: #0a4d9e;          // azul del escudo
-$azul-noche: #062a57;    // fondo del pie
-$azul-claro: #e3ecf7;    // fondos suaves y hover
+$azul: var(--club-primario, #2b3a55);       // color del club
+$azul-noche: var(--club-oscuro, #18202f);   // fondo del pie
+$azul-claro: var(--club-claro, #e8eaee);    // fondos suaves y hover
 $cal: #eef2f7;           // filas y bloques alternos
 $tinta: #12223b;         // texto
 $gris: #56627a;          // texto secundario (AA sobre blanco)
@@ -14,7 +18,15 @@ $Tomba: $azul;
 $titulos: 'Barlow', 'Merriweather Sans', sans-serif;
 $texto: 'Merriweather Sans', system-ui, sans-serif;
 
-// Bastones verticales azul y blanco, como la camiseta.
-@mixin bastones($ancho: 14px, $fondo: #fff) {
-  background: repeating-linear-gradient(90deg, $azul 0 $ancho, $fondo $ancho calc(#{$ancho} * 2));
+// Franjas de la camiseta del club (decorativas, sin texto encima). El dibujo depende del
+// patrón del club: data-patron en <html> (ver JavaScript/lib/clubes.js).
+@mixin bastones($ancho: 14px) {
+  $c1: var(--club-c1, #2b3a55);
+  $c2: var(--club-c2, #fff);
+  background: repeating-linear-gradient(90deg, $c1 0 $ancho, $c2 $ancho calc(#{$ancho} * 2));
+
+  :root[data-patron='franja'] & { background: linear-gradient(180deg, $c1 0 34%, $c2 34% 66%, $c1 66%); }
+  :root[data-patron='banda'] & { background: linear-gradient(120deg, $c1 0 42%, $c2 42% 58%, $c1 58%); }
+  :root[data-patron='mitad'] & { background: linear-gradient(90deg, $c1 0 50%, $c2 50%); }
+  :root[data-patron='liso'] & { background: $c1; }
 }

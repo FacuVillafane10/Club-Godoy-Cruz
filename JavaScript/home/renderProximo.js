@@ -1,7 +1,7 @@
 // Próximo partido destacado en la portada: rival, día, hora, cancha, cuenta regresiva y Agendar.
-// Si Godoy Cruz no juega el torneo, muestra el aviso de la temporada.
+// Si no hay club o el club no juega la temporada, muestra el aviso (si hay).
 import { CONFIG } from './config.js';
-import { el, escudo, isTomba } from './dom.js';
+import { el, escudo, esClub } from './dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 
@@ -33,7 +33,7 @@ export function cuentaRegresiva(iso, ahora = new Date()) {
 }
 
 function equipo(team) {
-  return el('span', { class: `proximo-equipo${isTomba(team) ? ' es-tomba' : ''}` },
+  return el('span', { class: `proximo-equipo${esClub(team) ? ' es-club' : ''}` },
     escudo(team), el('span', { class: 'proximo-nombre' }, team.name));
 }
 
@@ -45,7 +45,7 @@ export function renderProximo(container, meta, fixtures) {
   container.hidden = true;
   if (!meta || !fixtures) return;
 
-  // El Tomba no juega este torneo: el aviso de la temporada ocupa el lugar del partido.
+  // Sin club en la temporada: el aviso ocupa el lugar del partido.
   if (meta.team === null) {
     if (!meta.notice) return;
     container.hidden = false;
@@ -55,7 +55,7 @@ export function renderProximo(container, meta, fixtures) {
         el('h2', { class: 'proximo-etiqueta' }, 'Próximo partido'),
         el('p', { class: 'proximo-aviso' }, meta.notice),
         el('p', { class: 'proximo-acciones' },
-          el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Ver la página de partidos'))));
+          el('a', { class: 'proximo-boton', href: './html/partidos.html#primera' }, 'Ver los partidos de la Primera'))));
     return;
   }
 
