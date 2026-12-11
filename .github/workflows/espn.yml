@@ -60,17 +60,21 @@ jobs:
       - name: Publicar cambios
         if: github.event_name != 'pull_request' && inputs.mode != 'dry-run'
         run: |
-          git add data
-          if git diff --cached --quiet; then
-            echo "Sin cambios en data/."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Actualizar datos desde ESPN"
-          # Si mientras tanto entró otro commit (panel, otro workflow), se reintenta sobre él.
           for i in 1 2 3; do
-            git pull --rebase --quiet && git push && exit 0
-            sleep 5
+            git add data
+            if git diff --cached --quiet; then
+              echo "Sin cambios en data/."
+              exit 0
+            fi
+            git commit -q -m "Actualizar datos desde ESPN"
+            git push && exit 0
+            # Entró otro commit mientras tanto (panel u otra corrida): los datos son generados,
+            # así que no se mezclan; se vuelven a generar sobre lo último de main.
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node scripts/fetch-data.mjs
+            sleep 3
           done
           exit 1
