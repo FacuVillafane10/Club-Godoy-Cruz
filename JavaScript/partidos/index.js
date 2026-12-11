@@ -148,6 +148,18 @@ function estadoCorto(m) {
   }[m.status] ?? (horaAConfirmar(m.date) ? 'A conf.' : horaFmt.format(d));
 }
 
+// Goleadores de un lado, agrupados por jugador: "Ávila 29', 90'+5'" · "Rodríguez 60' (p)".
+function golesDeLado(goals, lado) {
+  const porJugador = new Map();
+  for (const g of goals.filter((x) => x.team === lado)) {
+    const nombre = g.player.replace(/^\p{Lu}\.\s*/u, '');
+    const marca = g.ownGoal ? ' (e.c.)' : g.penalty ? ' (p)' : '';
+    if (!porJugador.has(nombre)) porJugador.set(nombre, []);
+    porJugador.get(nombre).push(`${g.minute}${marca}`);
+  }
+  return [...porJugador].map(([nombre, mins]) => el('span', { class: 'liga-gol' }, `${nombre} ${mins.join(', ')}`));
+}
+
 function filaLiga(m) {
   const jugado = JUGADOS.includes(m.status) && m.score;
   const tomba = isTomba(m.home) || isTomba(m.away);
@@ -159,6 +171,8 @@ function filaLiga(m) {
     el('span', { class: 'liga-marcador', 'aria-label': jugado ? `${m.score.home} a ${m.score.away}` : 'contra' },
       jugado ? `${m.score.home} - ${m.score.away}` : '-'),
     lado(m.away, 'liga-visitante'),
+    m.goals?.length ? el('span', { class: 'liga-goles liga-goles--local' }, golesDeLado(m.goals, 'home')) : null,
+    m.goals?.length ? el('span', { class: 'liga-goles liga-goles--visitante' }, golesDeLado(m.goals, 'away')) : null,
     m.detail ? el('span', { class: 'liga-detalle' }, m.detail) : null);
 }
 

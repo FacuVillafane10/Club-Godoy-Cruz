@@ -109,6 +109,10 @@ export function validateData({ meta, standings, fixtures, scorers }) {
       check(MATCH_STATUSES.includes(m.status), `${w}: status inválido (${m.status})`);
       checkTeam(m.home, `${w}.home`);
       checkTeam(m.away, `${w}.away`);
+      if (m.goals !== undefined) {
+        check(Array.isArray(m.goals) && m.goals.every((g) => ['home', 'away'].includes(g.team) && typeof g.player === 'string'),
+          `${w}: goals inválidos`);
+      }
       if (m.status === 'finalizado' || m.status === 'en-juego') {
         check(m.score && isInt(m.score.home) && isInt(m.score.away), `${w}: falta el resultado`);
       }

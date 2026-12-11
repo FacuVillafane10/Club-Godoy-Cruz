@@ -201,6 +201,7 @@ const sbEvent = (id, date, slugTxt, home, away, [sh, sa], statusType, extra = {}
     status: { type: statusType },
     venue: { fullName: 'Cancha' },
     notes: extra.notes ?? [],
+    details: extra.details ?? [],
     competitors: [
       { homeAway: 'home', team: home, score: String(sh ?? 0), winner: extra.homeWins ?? false },
       { homeAway: 'away', team: away, score: String(sa ?? 0), winner: false },
@@ -217,7 +218,18 @@ const porDia = {
   20261212: [sbEvent('f', '2026-12-12T22:00Z', 'clausura---final', BOCA, RIVER, [null, null], PRE)],
   20261129: [sbEvent('q', '2026-11-29T20:00Z', 'clausura---quarterfinals', INSTITUTO, IRV, [2, 2],
     { name: 'STATUS_FINAL_PEN', state: 'post', completed: true },
-    { homeWins: true, notes: [{ headline: 'Instituto win 3-2 on penalties' }] })],
+    {
+      homeWins: true,
+      notes: [{ headline: 'Instituto win 3-2 on penalties' }],
+      details: [
+        { scoringPlay: true, team: { id: '2975' }, clock: { displayValue: "15'" }, type: { text: 'Goal' }, athletesInvolved: [{ shortName: 'A. Luna' }] },
+        { scoringPlay: true, team: { id: '9744' }, clock: { displayValue: "40'" }, type: { text: 'Penalty - Scored' }, penaltyKick: true, athletesInvolved: [{ shortName: 'F. Sartori' }] },
+        { scoringPlay: true, team: { id: '2975' }, clock: { displayValue: "70'" }, type: { text: 'Own Goal' }, ownGoal: true, athletesInvolved: [{ shortName: 'X. Rival' }] },
+        { scoringPlay: true, team: { id: '9744' }, clock: { displayValue: "90'+2'" }, type: { text: 'Goal' }, athletesInvolved: [{ shortName: 'J. Pérez' }] },
+        { scoringPlay: true, shootout: true, team: { id: '2975' }, clock: { displayValue: "120'" }, type: { text: 'Penalty - Scored' }, athletesInvolved: [{ shortName: 'Pateador' }] },
+        { yellowCard: true, team: { id: '2975' }, type: { text: 'Yellow Card' } },
+      ],
+    })],
   20261107: [sbEvent('r', '2026-11-07T18:00Z', 'torneo-clausura', TOMBA, BOCA, [1, 1], FT)],
   20260503: [sbEvent('a', '2026-05-03T18:00Z', 'torneo-apertura', BOCA, RIVER, [1, 0], FT)],
 };
@@ -244,6 +256,14 @@ test('liga: partidos del torneo actual, día por día, hasta el torneo anterior'
   assert.equal(r.matches[0].matchday, 1);
   assert.equal(r.matches[1].matchday, undefined);
   assert.equal(r.matches[1].detail, 'Instituto ganó 3-2 en los penales');
+  // Goles: sin los de la definición por penales ni las tarjetas; el en contra suma para quien lo recibe a favor.
+  assert.deepEqual(r.matches[1].goals, [
+    { team: 'home', player: 'A. Luna', minute: "15'" },
+    { team: 'away', player: 'F. Sartori', minute: "40'", penalty: true },
+    { team: 'home', player: 'X. Rival', minute: "70'", ownGoal: true },
+    { team: 'away', player: 'J. Pérez', minute: "90'+2'" },
+  ]);
+  assert.equal(r.matches[0].goals, undefined);
   assert.equal(r.matches[2].score, null);
   // Se detiene al llegar a un día del Apertura (lo pide, ve que es de otro torneo y corta).
   assert.deepEqual(pedidos, ['20261212', '20261129', '20261107', '20260503']);
@@ -264,6 +284,12 @@ test('liga: con caché, solo se piden los días recientes o sin terminar', async
   const otro = await fetchLeagueMatches(clienteDias([]), 'arg.1', ligaScoreboard, mapTeam,
     { cache: { year: 2026, torneo: 'apertura', dias: { 20261107: [] } }, now: new Date('2026-12-11T12:00:00Z') });
   assert.equal(otro.matches.length, 3);
+
+  // Caché de una versión anterior (sin goles): se descarta y se vuelve a bajar todo.
+  const pedidosViejo = [];
+  const viejo = { ...JSON.parse(JSON.stringify(primera.cache)), version: 1 };
+  await fetchLeagueMatches(clienteDias(pedidosViejo), 'arg.1', ligaScoreboard, mapTeam, { cache: viejo, now: new Date('2026-12-11T12:00:00Z') });
+  assert.equal(pedidosViejo.length, 4);
 });
 
 test('descarga completa: los partidos de la liga van en fixtures.league y validan', async () => {
