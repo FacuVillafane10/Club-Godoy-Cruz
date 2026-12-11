@@ -110,7 +110,7 @@ function goleador(r, team) {
   const name = r.entity?.object?.name;
   const n = goles(r);
   if (!name || n === null) throw new Error(`Promiedos: goleador sin nombre o sin goles (${JSON.stringify(r).slice(0, 120)})`);
-  // Promiedos no informa penales ni partidos jugados.
+  // Promiedos no informa partidos jugados; los penales se agregan después (agregarPenales).
   return { player: { id: slug(name), name, photo: null }, team, goals: n, penalties: null, played: null };
 }
 
@@ -138,13 +138,80 @@ export function normalizarGoleadores(liga, equipo, mapTeam, { limit = 25, nombre
   return { schemaVersion: 1, league: withRanks(league), team: withRanks(team) };
 }
 
+// ---------------------------------------------------------------------------
+// Penales. Promiedos los muestra en cada partido pero no en la tabla de goleadores; los
+// partidos de ESPN (los de data/fixtures.json) marcan cada gol de penal. Se cruzan por
+// jugador: "Ronaldo Martínez" de Promiedos es "R. Martínez" en ESPN.
+// ---------------------------------------------------------------------------
+
+const normal = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
+
+// "R. Martínez" (ESPN) corresponde a "Ronaldo Martínez" y a "Ramiro José Martínez".
+function mismoJugador(espn, nombre) {
+  const [inicial, ...resto] = normal(espn).split(' ');
+  const apellido = resto.join(' ');
+  const n = normal(nombre);
+  return Boolean(inicial && apellido) && n.startsWith(inicial) && (n === `${inicial} ${apellido}` || n.endsWith(` ${apellido}`));
+}
+
+// Goles de cada jugador en los partidos de ESPN: "nombre ESPN" → equipo → { goles, penales }.
+export function golesPorJugador(matches) {
+  const out = new Map();
+  const vistos = new Set();
+  for (const m of matches) {
+    if (vistos.has(m.id)) continue; // un partido del Tomba está en las dos listas
+    vistos.add(m.id);
+    for (const g of m.goals ?? []) {
+      if (g.ownGoal) continue;
+      const equipo = m[g.team]?.id;
+      if (!out.has(g.player)) out.set(g.player, new Map());
+      const porEquipo = out.get(g.player);
+      if (!porEquipo.has(equipo)) porEquipo.set(equipo, { goles: 0, penales: 0 });
+      const c = porEquipo.get(equipo);
+      c.goles += 1;
+      if (g.penalty) c.penales += 1;
+    }
+  }
+  return out;
+}
+
+// Penales de un goleador de Promiedos, o null si no se puede saber con seguridad.
+// Se toman sus goles con el equipo actual y, si cambió de club en el torneo, los del otro
+// equipo solo mientras la suma no pase los goles que da Promiedos (así no se mezclan dos
+// jugadores distintos con la misma inicial y apellido).
+export function penalesDe(s, porJugador) {
+  const candidatos = [...porJugador.keys()].filter((k) => mismoJugador(k, s.player.name));
+  const grupos = candidatos.flatMap((k) => [...porJugador.get(k)].map(([equipo, c]) => ({ equipo, ...c })));
+  const propios = grupos.filter((g) => g.equipo === s.team.id);
+  if (!propios.length) return null;
+  let goles = propios.reduce((n, g) => n + g.goles, 0);
+  let penales = propios.reduce((n, g) => n + g.penales, 0);
+  if (goles > s.goals) return null; // más goles que en Promiedos: hay dos jugadores mezclados
+  for (const g of grupos.filter((x) => x.equipo !== s.team.id)) {
+    if (goles + g.goles <= s.goals) {
+      goles += g.goles;
+      penales += g.penales;
+    }
+  }
+  return penales;
+}
+
+export function agregarPenales(scorers, matches) {
+  const porJugador = golesPorJugador(matches);
+  const con = (lista) => lista.map((s) => ({ ...s, penalties: penalesDe(s, porJugador) }));
+  return { ...scorers, league: con(scorers.league), team: con(scorers.team) };
+}
+
 // Descarga: 1 página (liga) o 2 (liga y equipo, si el Tomba juega el torneo).
-export async function fetchGoleadores(client, config, mapTeam, { participa }) {
+// matches: partidos de ESPN con goles, para los penales.
+export async function fetchGoleadores(client, config, mapTeam, { participa, matches = [] }) {
   const { liga, equipo } = config.promiedos;
   const ligaData = await client.page(liga);
   const equipoData = participa ? await client.page(equipo) : null;
-  return normalizarGoleadores(ligaData, equipoData, mapTeam, {
+  const scorers = normalizarGoleadores(ligaData, equipoData, mapTeam, {
     limit: config.espn.scorersLimit ?? 25,
     nombreLiga: ligaData.league?.name ?? null,
   });
+  return agregarPenales(scorers, matches);
 }

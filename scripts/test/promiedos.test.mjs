@@ -1,7 +1,7 @@
 // Tests de los goleadores de Promiedos, con páginas armadas según las reales (diciembre de 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createClient, datosDePagina, fetchGoleadores, normalizarGoleadores } from '../providers/promiedos.mjs';
+import { agregarPenales, createClient, datosDePagina, fetchGoleadores, normalizarGoleadores } from '../providers/promiedos.mjs';
 import { makeTeamMapper } from '../providers/espn.mjs';
 import { validateData } from '../lib/validate.mjs';
 
@@ -57,8 +57,7 @@ test('normalizarGoleadores: equipos del sitio, puestos compartidos y límite', (
   assert.equal(s.league[0].team.logo, 'fotos/escudos/VEL.png');
   // Equipo que no está en la lista: nombre de Promiedos y sin escudo.
   assert.deepEqual(s.league[2].team, { id: 'club-nuevo', name: 'Club Nuevo', shortName: 'CLU', logo: null });
-  assert.equal(s.league[0].penalties, null);
-  assert.deepEqual(s.team, []);
+    assert.deepEqual(s.team, []);
   assert.deepEqual(validateData({ scorers: s }), []);
 });
 
@@ -99,4 +98,46 @@ test('fetchGoleadores: pide la página del equipo solo si el Tomba juega el torn
 test('createClient: un error HTTP corta con la dirección', async () => {
   const client = createClient({ fetchImpl: async () => ({ ok: false, status: 503 }), log: () => {} });
   await assert.rejects(client.page('league/x/y'), /promiedos\.com\.ar\/league\/x\/y: HTTP 503/);
+});
+
+// Partidos de ESPN como los de data/fixtures.json (solo lo que usan los penales).
+const eq = (id) => ({ id });
+const pj = (id, home, away, goals) => ({ id, home: eq(home), away: eq(away), goals });
+const g = (team, player, extra = {}) => ({ team, player, minute: "10'", ...extra });
+
+test('agregarPenales: cruza por jugador, con cambio de club en el torneo', () => {
+  const scorers = {
+    schemaVersion: 1,
+    league: [
+      { rank: 1, player: { name: 'Ronaldo Martínez' }, team: { id: 'velez-sarsfield' }, goals: 3, penalties: null },
+      { rank: 2, player: { name: 'Bruno Sepúlveda' }, team: { id: 'platense' }, goals: 3, penalties: null },
+      { rank: 3, player: { name: 'Ángel Di María' }, team: { id: 'rosario-central' }, goals: 1, penalties: null },
+      { rank: 4, player: { name: 'Sin Datos' }, team: { id: 'platense' }, goals: 1, penalties: null },
+    ],
+    team: [],
+  };
+  const matches = [
+    pj('1', 'velez-sarsfield', 'banfield', [g('home', 'R. Martinez', { penalty: true }), g('away', 'B. Sepúlveda', { penalty: true }), g('home', 'R. Martínez')]),
+    pj('2', 'platense', 'rosario-central', [g('home', 'B. Sepúlveda'), g('away', 'A. Di Maria', { penalty: true }), g('home', 'S. Datos', { ownGoal: true })]),
+    pj('3', 'banfield', 'velez-sarsfield', [g('away', 'R. Martínez'), g('home', 'B. Sepúlveda')]),
+    // El mismo partido repetido (el Tomba está en las dos listas) no cuenta dos veces.
+    pj('3', 'banfield', 'velez-sarsfield', [g('away', 'R. Martínez'), g('home', 'B. Sepúlveda')]),
+  ];
+  const s = agregarPenales(scorers, matches);
+  assert.deepEqual(s.league.map((x) => x.penalties), [1, 1, 1, null]);
+});
+
+test('agregarPenales: no mezcla a dos jugadores con la misma inicial y apellido', () => {
+  const scorers = { schemaVersion: 1, team: [], league: [
+    { player: { name: 'Mauro Fernández' }, team: { id: 'irv' }, goals: 2, penalties: null },
+  ] };
+  const matches = [
+    pj('1', 'irv', 'x', [g('home', 'M. Fernández'), g('home', 'M. Fernández')]),
+    // Otro "M. Fernández", de otro club: sumarlo pasaría los 2 goles de Promiedos.
+    pj('2', 'dyj', 'x', [g('home', 'M. Fernández', { penalty: true })]),
+  ];
+  assert.equal(agregarPenales(scorers, matches).league[0].penalties, 0);
+  // Si con su equipo ya tiene más goles que en Promiedos, no se puede saber.
+  const mas = [pj('1', 'irv', 'x', [g('home', 'M. Fernández'), g('home', 'M. Fernández'), g('home', 'M. Fernández')])];
+  assert.equal(agregarPenales(scorers, mas).league[0].penalties, null);
 });

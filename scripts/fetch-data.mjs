@@ -97,14 +97,17 @@ async function downloadEspn(config) {
   const { data } = result;
   const participa = Boolean(data.meta.team);
   if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, participa);
-  if (config.espn.goleadores === 'promiedos') data.scorers = await goleadoresDePromiedos(config, participa, equiposDe(data));
+  if (config.espn.goleadores === 'promiedos') {
+    const partidos = [...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])];
+    data.scorers = await goleadoresDePromiedos(config, participa, equiposDe(data), partidos);
+  }
   return { client, data, cache: result.cache };
 }
 
 // Goleadores desde Promiedos. Si Promiedos falla o cambió la página, no se frena la
 // actualización de tabla y partidos: quedan los goleadores ya publicados y el workflow
 // muestra un aviso. Con --dry-run (prueba de los PR) el error sí hace fallar la corrida.
-async function goleadoresDePromiedos(config, participa, equipos) {
+async function goleadoresDePromiedos(config, participa, equipos, partidos) {
   const client = promiedos.createClient();
   const mapTeam = espn.makeTeamMapper(localLogos());
   // El mismo equipo que en la tabla y los partidos (con el escudo de ESPN si no hay uno propio).
@@ -113,8 +116,10 @@ async function goleadoresDePromiedos(config, participa, equipos) {
     return equipos.get(m.id) ?? m;
   };
   try {
-    const scorers = await promiedos.fetchGoleadores(client, config, mapear, { participa });
+    const scorers = await promiedos.fetchGoleadores(client, config, mapear, { participa, matches: partidos });
+    const sinPenales = [...scorers.league, ...scorers.team].filter((s) => s.penalties === null).map((s) => s.player.name);
     console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde Promiedos.`);
+    if (sinPenales.length) console.log(`  Sin penales (no se encontraron en los partidos de ESPN): ${sinPenales.join(', ')}`);
     return scorers;
   } catch (e) {
     if (args.has('--dry-run')) throw e;
