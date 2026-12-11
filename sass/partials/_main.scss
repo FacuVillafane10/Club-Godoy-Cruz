@@ -270,6 +270,17 @@
   margin: 0;
 
   .proximo-fila ~ & { justify-content: center; }
+
+// Bajo Agendar: la diferencia con suscribirse al calendario.
+.proximo-nota {
+  max-width: 52ch;
+  margin: 0.75rem auto 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: $gris;
+
+  a { color: $azul; font-weight: 700; }
+}
 }
 
 .proximo-boton {

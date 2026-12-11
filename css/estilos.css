@@ -775,6 +775,17 @@ body > main {
 .proximo-fila ~ .proximo-acciones {
   justify-content: center;
 }
+.proximo-acciones .proximo-nota {
+  max-width: 52ch;
+  margin: 0.75rem auto 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #56627a;
+}
+.proximo-acciones .proximo-nota a {
+  color: #0a4d9e;
+  font-weight: 700;
+}
 
 .proximo-boton {
   display: inline-block;
@@ -1805,6 +1816,7 @@ main .temporada .nav-pills .nav-link.active {
   padding: 1.25rem 1.5rem;
   margin-bottom: 3rem;
   position: relative;
+  scroll-margin-top: 5.5rem;
 }
 .suscripcion::before {
   content: "";
@@ -1826,6 +1838,26 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 700;
   font-size: 1.4rem;
   margin: 0 0 0.25rem;
+}
+
+.suscripcion-ayuda {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+.suscripcion-ayuda summary {
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+.suscripcion-ayuda ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.suscripcion-ayuda li + li {
+  margin-top: 0.25rem;
 }
 
 .suscripcion-acciones {
