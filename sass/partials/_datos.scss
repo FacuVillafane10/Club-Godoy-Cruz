@@ -46,6 +46,14 @@ main .temporada {
     p { margin-bottom: 0.4rem; }
   }
 
+  // Bajo el selector Primera / Nacional: qué liga se ve y cómo cambiar.
+  .ligas-ayuda {
+    color: $gris;
+    font-size: 0.85rem;
+    max-width: 52ch;
+    margin: 0 0 1rem;
+  }
+
   .datos-torneo {
     font-weight: 700;
     font-size: 1.1rem;

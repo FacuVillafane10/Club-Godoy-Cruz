@@ -957,6 +957,12 @@ main .temporada .datos-meta {
 main .temporada .datos-meta p {
   margin-bottom: 0.4rem;
 }
+main .temporada .ligas-ayuda {
+  color: #56627a;
+  font-size: 0.85rem;
+  max-width: 52ch;
+  margin: 0 0 1rem;
+}
 main .temporada .datos-torneo {
   font-weight: 700;
   font-size: 1.1rem;

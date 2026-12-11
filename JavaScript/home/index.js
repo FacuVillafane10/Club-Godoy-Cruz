@@ -46,24 +46,38 @@ function renderTemporada(liga) {
   renderLeader($('datos-lider'), data.scorers);
 }
 
-// Botones Primera / Nacional arriba de la temporada.
-function selectorDeLigas(container, ligas, inicial, onElegir) {
+// Botones Primera / Nacional arriba de la temporada, con una línea que explica qué se está
+// viendo: abre en la liga del Tomba y la otra queda a un toque.
+function selectorDeLigas(container, ligas, inicial, tomba, onElegir) {
   container.replaceChildren();
   if (ligas.length < 2) return;
   const botones = ligas.map((l) => {
-    const b = el('button', { type: 'button', class: 'nav-link', 'aria-pressed': 'false' }, l.nombre);
+    const b = el('button', { type: 'button', class: 'nav-link', 'aria-pressed': 'false', 'aria-describedby': 'ligas-ayuda' }, l.nombre);
     b.addEventListener('click', () => elegir(l));
     return b;
   });
+  const ayuda = el('p', { id: 'ligas-ayuda', class: 'ligas-ayuda' });
   function elegir(liga) {
     ligas.forEach((l, i) => {
       botones[i].classList.toggle('active', l === liga);
       botones[i].setAttribute('aria-pressed', String(l === liga));
     });
+    ayuda.textContent = textoAyuda(liga, ligas, tomba);
     onElegir(liga);
   }
-  container.append(el('div', { class: 'nav nav-pills mb-3', role: 'group', 'aria-label': 'Elegir liga' }, botones));
+  container.append(el('div', { class: 'nav nav-pills mb-2', role: 'group', 'aria-label': 'Elegir liga' }, botones), ayuda);
   elegir(inicial);
+}
+
+const torneo = (l) => l.data.meta?.competition?.name ?? l.nombre;
+
+function textoAyuda(liga, ligas, tomba) {
+  if (!tomba) return 'Godoy Cruz no juega ninguno de estos torneos ahora. Tocá una liga para ver su tabla y sus goleadores.';
+  if (liga === tomba) {
+    const otras = ligas.filter((l) => l !== tomba).map((l) => `«${l.nombre}» para ver la ${torneo(l)}`);
+    return `Estás viendo la ${torneo(tomba)}, la liga que juega el Tomba. Tocá ${otras.join(' o ')}.`;
+  }
+  return `Estás viendo la ${torneo(liga)}, donde el Tomba no juega. Tocá «${tomba.nombre}» para volver a su liga.`;
 }
 
 async function init() {
@@ -91,7 +105,7 @@ async function init() {
   dibujarProximo();
 
   let actual = principal;
-  selectorDeLigas($('temporada-ligas'), ligas, principal, (liga) => {
+  selectorDeLigas($('temporada-ligas'), ligas, principal, tomba, (liga) => {
     actual = liga;
     renderTemporada(liga);
   });
