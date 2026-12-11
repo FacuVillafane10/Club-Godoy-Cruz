@@ -15,6 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
 import * as espn from './providers/espn.mjs';
+import * as promiedos from './providers/promiedos.mjs';
 import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
 import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
@@ -94,8 +95,61 @@ async function downloadEspn(config) {
     return { client, data: null };
   }
   const { data } = result;
-  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, Boolean(data.meta.team));
+  const participa = Boolean(data.meta.team);
+  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year, participa);
+  if (config.espn.goleadores === 'promiedos') {
+    const partidos = [...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])];
+    const extra = await datosDePromiedos(config, participa, equiposDe(data), partidos);
+    data.scorers = extra.scorers;
+    data.standings.tables.push(...extra.tablas);
+  }
   return { client, data, cache: result.cache };
+}
+
+// Tablas que agrega Promiedos a las de ESPN (por id).
+const TABLAS_PROMIEDOS = ['tabla-anual', 'promedios'];
+
+// Goleadores, tabla anual y promedios desde Promiedos. Si Promiedos falla o cambió la página,
+// no se frena la actualización de la tabla y los partidos de ESPN: quedan los goleadores y
+// las tablas de Promiedos ya publicados, y el workflow muestra un aviso. Con --dry-run
+// (prueba de los PR) el error sí hace fallar la corrida.
+async function datosDePromiedos(config, participa, equipos, partidos) {
+  const client = promiedos.createClient();
+  const mapTeam = espn.makeTeamMapper(localLogos());
+  // El mismo equipo que en la tabla y los partidos (con el escudo de ESPN si no hay uno propio).
+  const mapear = (t) => {
+    const m = mapTeam(t);
+    return equipos.get(m.id) ?? m;
+  };
+  try {
+    const { scorers, tablas } = await promiedos.fetchPromiedos(client, config, mapear, { participa, matches: partidos });
+    // Se validan acá: un error de Promiedos no tiene que frenar los datos de ESPN.
+    const errors = validateData({ scorers, standings: { schemaVersion: 1, tables: tablas } });
+    if (errors.length) throw new Error(`los datos no pasan la validación: ${errors.slice(0, 5).join('; ')}`);
+    const sinPenales = [...scorers.league, ...scorers.team].filter((s) => s.penalties === null).map((s) => s.player.name);
+    console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde Promiedos.`);
+    if (sinPenales.length) console.log(`  Sin penales (no se encontraron en los partidos de ESPN): ${sinPenales.join(', ')}`);
+    console.log(`  Tablas de Promiedos: ${tablas.map((t) => `${t.name} (${t.rows.length})`).join(', ') || 'ninguna'}.`);
+    return { scorers, tablas };
+  } catch (e) {
+    if (args.has('--dry-run')) throw e;
+    const anterior = readData(OUT_DIR);
+    console.log(`::warning title=Promiedos::${e.message}. Quedan los goleadores, la tabla anual y los promedios ya publicados.`);
+    return {
+      scorers: anterior.scorers ?? { schemaVersion: 1, league: [], team: [] },
+      tablas: (anterior.standings?.tables ?? []).filter((t) => TABLAS_PROMIEDOS.includes(t.id)),
+    };
+  }
+}
+
+// Equipos de la tabla y los partidos, por id.
+function equiposDe(data) {
+  const out = new Map();
+  for (const t of data.standings?.tables ?? []) for (const r of t.rows) out.set(r.team.id, r.team);
+  for (const m of [...(data.fixtures?.matches ?? []), ...(data.fixtures?.league?.matches ?? [])]) {
+    for (const t of [m.home, m.away]) if (!out.has(t.id)) out.set(t.id, t);
+  }
+  return out;
 }
 
 // Caché de los partidos de la liga por día (data/cache/): evita volver a pedir días terminados.
