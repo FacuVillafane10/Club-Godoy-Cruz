@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createClient, fechaLocal, fetchData, fetchLeagueMatches, makeTeamMapper, matchStatus, normalizeFixtures,
+  asignarFechas, createClient, fechaLocal, fetchData, fetchLeagueMatches, makeTeamMapper, matchStatus, normalizeFixtures,
   normalizeScorers, normalizeStandings, roundName, torneo, typeNameFromSlug,
 } from '../providers/espn.mjs';
 import { validateData } from '../lib/validate.mjs';
@@ -240,7 +240,9 @@ test('liga: partidos del torneo actual, día por día, hasta el torneo anterior'
   const pedidos = [];
   const r = await fetchLeagueMatches(clienteDias(pedidos), 'arg.1', ligaScoreboard, mapTeam, { now: new Date('2026-12-11T12:00:00Z') });
   assert.equal(r.nombre, 'Clausura 2026');
-  assert.deepEqual(r.matches.map((m) => [m.id, m.round]), [['r', 'Clausura'], ['q', 'Clausura · Cuartos de final'], ['f', 'Clausura · Final']]);
+  assert.deepEqual(r.matches.map((m) => [m.id, m.round]), [['r', 'Clausura · Fecha 1'], ['q', 'Clausura · Cuartos de final'], ['f', 'Clausura · Final']]);
+  assert.equal(r.matches[0].matchday, 1);
+  assert.equal(r.matches[1].matchday, undefined);
   assert.equal(r.matches[1].detail, 'Instituto ganó 3-2 en los penales');
   assert.equal(r.matches[2].score, null);
   // Se detiene al llegar a un día del Apertura (lo pide, ve que es de otro torneo y corta).
@@ -283,4 +285,19 @@ test('descarga completa: los partidos de la liga van en fixtures.league y valida
   assert.equal(r.data.fixtures.league.name, 'Clausura 2026');
   assert.equal(r.data.fixtures.league.matches.length, 3);
   assert.equal(r.cache.torneo, 'clausura');
+});
+
+test('fechas de la fase regular: un partido por equipo y por fecha, con postergados', () => {
+  const p = (id, dia, a, b) => ({ id, date: `2026-08-${dia}T20:00:00-03:00`, round: 'Clausura', home: { id: a }, away: { id: b } });
+  // 4 equipos, 3 fechas. A-B de la fecha 1 se posterga y se juega después de la fecha 3.
+  const ms = [
+    p('1b', '02', 'C', 'D'),
+    p('2a', '09', 'A', 'C'), p('2b', '09', 'B', 'D'),
+    p('3a', '16', 'A', 'D'), p('3b', '16', 'B', 'C'),
+    p('1a', '20', 'A', 'B'),
+  ];
+  asignarFechas(ms);
+  const f = Object.fromEntries(ms.map((m) => [m.id, m.matchday]));
+  assert.deepEqual(f, { '1b': 1, '2a': 2, '2b': 2, '3a': 3, '3b': 3, '1a': 1 });
+  assert.equal(ms.find((m) => m.id === '3a').round, 'Clausura · Fecha 3');
 });

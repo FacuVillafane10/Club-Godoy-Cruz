@@ -108,21 +108,71 @@ function lista(titulo, id, matches, competencia) {
     el('ol', { class: 'fixture-lista' }, matches.map((m) => partido(m, competencia))));
 }
 
-// Pestaña Primera: toda la liga. Fase final arriba, después los próximos de la fase
-// regular y los resultados de lo más nuevo a lo más viejo, con los anteriores plegados.
-const VISIBLES = 15;
-const plegable = (ms, competencia, texto) => (ms.length
-  ? el('details', { class: 'fixture-mas' },
-    el('summary', {}, texto(ms.length)),
-    el('ol', { class: 'fixture-lista' }, ms.map((m) => partido(m, competencia))))
-  : '');
+// Pestaña Primera: toda la liga, una fecha (o instancia de la fase final) a la vez,
+// con los partidos agrupados por día, como las tablas de resultados de siempre.
+const diaCortoFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: CONFIG.timeZone });
+const diaClave = new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.timeZone });
 
-function seccionLiga(titulo, id, ms, competencia, textoResto) {
-  if (!ms.length) return '';
-  return el('section', { class: 'fixture-seccion', 'aria-labelledby': id },
-    el('h2', { id, class: 'partidos-subtitulo' }, titulo),
-    el('ol', { class: 'fixture-lista' }, ms.slice(0, VISIBLES).map((m) => partido(m, competencia))),
-    plegable(ms.slice(VISIBLES), competencia, textoResto));
+// "Vie 30/10"
+function diaCorto(d) {
+  const p = Object.fromEntries(diaCortoFmt.formatToParts(d).map((x) => [x.type, x.value]));
+  const sem = (p.weekday ?? '').replace('.', '');
+  return `${sem.charAt(0).toUpperCase()}${sem.slice(1)} ${p.day}/${p.month}`;
+}
+
+// Etapas: "Fecha 1" … "Fecha 16" y después las instancias de la fase final, en orden.
+function etapas(matches) {
+  const mapa = new Map();
+  for (const m of matches) {
+    const [clave, nombre, orden] = m.matchday
+      ? [`fecha-${m.matchday}`, `Fecha ${m.matchday}`, m.matchday]
+      : [`final-${m.round}`, m.round.split(' · ').pop() || m.round || 'Otros', 1000];
+    if (!mapa.has(clave)) mapa.set(clave, { clave, nombre, orden, partidos: [] });
+    mapa.get(clave).partidos.push(m);
+  }
+  const lista = [...mapa.values()];
+  for (const e of lista) {
+    e.partidos.sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (e.orden === 1000) e.orden += new Date(e.partidos[0].date).getTime() / 1e13;
+  }
+  return lista.sort((a, b) => a.orden - b.orden);
+}
+
+function estadoCorto(m) {
+  const d = new Date(m.date);
+  return {
+    finalizado: 'Final',
+    'en-juego': 'En juego',
+    postergado: 'Post.',
+    suspendido: 'Susp.',
+  }[m.status] ?? (horaAConfirmar(m.date) ? 'A conf.' : horaFmt.format(d));
+}
+
+function filaLiga(m) {
+  const jugado = JUGADOS.includes(m.status) && m.score;
+  const tomba = isTomba(m.home) || isTomba(m.away);
+  const lado = (t, cls) => el('span', { class: `liga-equipo ${cls}${isTomba(t) ? ' es-tomba' : ''}` },
+    cls === 'liga-local' ? [el('span', { class: 'liga-nombre' }, t.name), escudo(t)] : [escudo(t), el('span', { class: 'liga-nombre' }, t.name)]);
+  return el('li', { class: `liga-partido${tomba ? ' liga-partido--tomba' : ''}${m.status === 'en-juego' ? ' liga-partido--vivo' : ''}` },
+    el('span', { class: 'liga-estado' }, estadoCorto(m)),
+    lado(m.home, 'liga-local'),
+    el('span', { class: 'liga-marcador', 'aria-label': jugado ? `${m.score.home} a ${m.score.away}` : 'contra' },
+      jugado ? `${m.score.home} - ${m.score.away}` : '-'),
+    lado(m.away, 'liga-visitante'),
+    m.detail ? el('span', { class: 'liga-detalle' }, m.detail) : null);
+}
+
+function partidosDeEtapa(etapa) {
+  const porDia = new Map();
+  for (const m of etapa.partidos) {
+    const k = diaClave.format(new Date(m.date));
+    if (!porDia.has(k)) porDia.set(k, []);
+    porDia.get(k).push(m);
+  }
+  return el('div', { class: 'liga-etapa' },
+    [...porDia.values()].map((ms) => el('section', { class: 'liga-dia' },
+      el('h3', { class: 'liga-dia-titulo' }, diaCorto(new Date(ms[0].date))),
+      el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
 }
 
 function panelPrimera(league) {
@@ -131,17 +181,30 @@ function panelPrimera(league) {
       el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
       el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
   }
-  const competencia = `Liga Profesional ${league.name}`.trim();
-  const fecha = (m) => new Date(m.date);
-  const final = league.matches.filter((m) => m.round.includes('·')).sort((a, b) => fecha(b) - fecha(a));
-  const regular = league.matches.filter((m) => !m.round.includes('·'));
-  const proximos = regular.filter((m) => !JUGADOS.includes(m.status) || m.status === 'en-juego').sort((a, b) => fecha(a) - fecha(b));
-  const jugados = regular.filter((m) => m.status === 'finalizado').sort((a, b) => fecha(b) - fecha(a));
-  return [
-    final.length ? lista('Fase final', 'liga-final-titulo', final, competencia) : '',
-    seccionLiga('Próximos partidos', 'liga-proximos-titulo', proximos, competencia, (n) => `Ver ${n} partidos más`),
-    seccionLiga(final.length ? 'Fase regular' : 'Resultados', 'liga-resultados-titulo', jugados, competencia, (n) => `Ver los ${n} partidos anteriores`),
-  ];
+  const lista = etapas(league.matches);
+  // Se abre en la etapa del próximo partido (o del que se está jugando); si terminó todo, la última.
+  const proxima = lista.findIndex((e) => e.partidos.some((m) => !['finalizado', 'suspendido'].includes(m.status)));
+  let actual = proxima >= 0 ? proxima : lista.length - 1;
+
+  const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha anterior' }, '‹');
+  const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha siguiente' }, '›');
+  const selector = el('select', { class: 'liga-selector', 'aria-label': 'Elegir fecha' },
+    lista.map((e, i) => el('option', { value: String(i) }, e.nombre)));
+  const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
+
+  const mostrar = (i) => {
+    actual = Math.min(Math.max(i, 0), lista.length - 1);
+    selector.value = String(actual);
+    anterior.disabled = actual === 0;
+    siguiente.disabled = actual === lista.length - 1;
+    cuerpo.replaceChildren(partidosDeEtapa(lista[actual]));
+  };
+  anterior.addEventListener('click', () => mostrar(actual - 1));
+  siguiente.addEventListener('click', () => mostrar(actual + 1));
+  selector.addEventListener('change', () => mostrar(Number(selector.value)));
+  mostrar(actual);
+
+  return [el('div', { class: 'liga-navegacion' }, anterior, selector, siguiente), cuerpo];
 }
 
 // Pestaña Godoy Cruz: fixture, campaña y calendario del Tomba.
