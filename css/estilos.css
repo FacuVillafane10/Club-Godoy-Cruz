@@ -455,6 +455,32 @@ body > main {
     height: 250px;
   }
 }
+.player-sin-foto {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(90deg, #0a4d9e 0 2.5rem, #09468f 2.5rem 5rem);
+  color: #fff;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 4.5rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 576px) {
+  .player-sin-foto {
+    height: 250px;
+  }
+}
+.plantel-info p {
+  margin: 0.25rem 0 0;
+}
+.plantel-info .plantel-fuente {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
 .portada {
   text-align: center;
   padding-bottom: 2.5rem;

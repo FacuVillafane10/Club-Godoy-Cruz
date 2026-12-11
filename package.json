@@ -13,7 +13,8 @@
     "data:fetch": "node scripts/fetch-data.mjs",
     "data:probe": "node scripts/fetch-data.mjs --probe",
     "data:build": "node scripts/build-data.mjs",
-    "data:logos": "node scripts/fetch-logos.mjs"
+    "data:logos": "node scripts/fetch-logos.mjs",
+    "data:plantel": "node scripts/fetch-plantel.mjs"
   },
   "type": "module"
 }

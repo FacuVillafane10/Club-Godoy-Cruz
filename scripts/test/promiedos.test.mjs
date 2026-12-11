@@ -223,3 +223,73 @@ test('tablas extra: sin tabla en la página no hay tabla; datos rotos fallan con
   roto.tables_groups[2].tables[0].table.rows[0].values.find((v) => v.key === 'Goals').value = '';
   assert.throws(() => tablaAnual(roto, mapTeam), /goles inválidos/);
 });
+
+// Plantel: página del equipo como la real (menú con países y plantel por grupos).
+import { normalizarPlantel, paisesDelMenu } from '../providers/promiedos.mjs';
+import { validatePlantel } from '../lib/validate.mjs';
+import { edad } from '../../JavaScript/lib/edad.js';
+
+const persona = (name, extra = {}) => ({ entity: { type: 2, object: { name, formation_position: '', country_id: 'ba', birthdate: '', height: '', is_staff: false, ...extra } } });
+const PROPS_EQUIPO = {
+  menuData: { categories: [
+    { name: 'Destacado', items: [] },
+    { icon_url: 'https://api.promiedos.com.ar/images/country/ba/1', name: 'Argentina' },
+    { icon_url: 'https://api.promiedos.com.ar/images/country/bbb/1', name: 'Uruguay' },
+    { icon_url: 'https://api.promiedos.com.ar/images/country/fe/1', name: 'Internacional' },
+  ] },
+  data: {
+    competitor: { name: 'Godoy Cruz' },
+    squad: { groups: [
+      { name: 'Dirección', rows: [persona('Pablo de Muner', { formation_position: 'Entrenador', is_staff: true })] },
+      { name: 'Arqueros', rows: [persona('Nicolas Claa', { formation_position: 'Arquero', birthdate: '20/05/2004', height: '1.85' })] },
+      { name: 'Defensores', rows: [persona('Lucas Arce', { formation_position: 'Defensa Lateral Derecho', birthdate: '31/12/1996', height: '1.72' })] },
+      { name: 'Mediocampistas', rows: [persona('Vicente Poggi', { country_id: 'bbb', height: '0.073 kg' })] },
+      { name: 'Delanteros', rows: [persona('Martín Pino', { country_id: 'zzz' })] },
+    ] },
+  },
+};
+
+test('paisesDelMenu: código de país → nombre, sin las categorías que no son países', () => {
+  assert.deepEqual(paisesDelMenu(PROPS_EQUIPO.menuData), { ba: 'Argentina', bbb: 'Uruguay' });
+});
+
+test('normalizarPlantel: posiciones, cuerpo técnico, datos limpios y fotos por nombre o apellido', () => {
+  const p = normalizarPlantel(PROPS_EQUIPO, { fotos: ['claa.jpg', 'lucas-arce.jpeg', 'campeones.webp'] });
+  assert.deepEqual(p.cuerpoTecnico, [{ nombre: 'Pablo de Muner', nacionalidad: 'Argentina', rol: 'Entrenador' }]);
+  assert.deepEqual(p.jugadores.map((j) => [j.id, j.posicion, j.foto]), [
+    ['nicolas-claa', 'arquero', 'fotos/jugadores/claa.jpg'],
+    ['lucas-arce', 'defensor', 'fotos/jugadores/lucas-arce.jpeg'],
+    ['vicente-poggi', 'mediocampista', null],
+    ['martin-pino', 'delantero', null],
+  ]);
+  assert.deepEqual(p.jugadores[1], {
+    id: 'lucas-arce', nombre: 'Lucas Arce', nacionalidad: 'Argentina', posicion: 'defensor',
+    puesto: 'Defensa Lateral Derecho', nacimiento: '1996-12-31', altura: 1.72, foto: 'fotos/jugadores/lucas-arce.jpeg',
+  });
+  // Altura con basura y país desconocido: null.
+  assert.equal(p.jugadores[2].altura, null);
+  assert.equal(p.jugadores[2].nacionalidad, 'Uruguay');
+  assert.equal(p.jugadores[3].nacionalidad, null);
+  assert.deepEqual(validatePlantel(p), []);
+});
+
+test('normalizarPlantel: falla con mensaje claro si cambió la página', () => {
+  assert.throws(() => normalizarPlantel({ ...PROPS_EQUIPO, data: { squad: {} } }), /no tiene plantel/);
+  const raro = JSON.parse(JSON.stringify(PROPS_EQUIPO));
+  raro.data.squad.groups[1].name = 'Porteros';
+  assert.throws(() => normalizarPlantel(raro), /posición desconocida/);
+});
+
+test('validatePlantel: detecta datos inválidos', () => {
+  const p = normalizarPlantel(PROPS_EQUIPO);
+  assert.deepEqual(validatePlantel({ ...p, jugadores: [] }), ['plantel.json: jugadores debe ser una lista con jugadores']);
+  const malo = { ...p, jugadores: [{ ...p.jugadores[0], posicion: 'líbero', nacimiento: '20/05/2004' }, p.jugadores[0]] };
+  const errores = validatePlantel(malo);
+  assert.ok(errores.some((e) => /posicion/.test(e)) && errores.some((e) => /nacimiento/.test(e)) && errores.some((e) => /repetido/.test(e)));
+});
+
+test('edad: cumplida al día', () => {
+  assert.equal(edad('1996-12-31', '2026-12-11'), 29);
+  assert.equal(edad('1996-12-31', '2026-12-31'), 30);
+  assert.equal(edad(null, '2026-12-11'), null);
+});

@@ -1,0 +1,59 @@
+name: Plantel desde Promiedos
+
+# Baja el plantel del Tomba de Promiedos (página del equipo) a data/plantel.json, una vez por
+# día, y lo publica solo si cambió. Si Promiedos falla o cambió la página, queda el plantel ya
+# publicado y la corrida muestra un aviso (no falla).
+on:
+  schedule:
+    - cron: '41 9 * * *' # todos los días, 6:41 en Argentina
+  # En un PR que toque el plantel: prueba contra Promiedos real, sin publicar.
+  pull_request:
+    paths:
+      - 'scripts/fetch-plantel.mjs'
+      - 'scripts/providers/promiedos.mjs'
+      - '.github/workflows/plantel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# El mismo grupo que "Datos desde ESPN": nunca publican a la vez.
+concurrency:
+  group: datos-espn
+  cancel-in-progress: false
+
+jobs:
+  plantel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Descargar y validar
+        env:
+          DRY_RUN: ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}
+        run: node scripts/fetch-plantel.mjs $DRY_RUN
+
+      - name: Publicar cambios
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add data/plantel.json
+            if git diff --cached --quiet; then
+              echo "Sin cambios en el plantel."
+              exit 0
+            fi
+            git commit -q -m "Actualizar plantel desde Promiedos"
+            git push && exit 0
+            # Entró otro commit mientras tanto: se vuelve a generar sobre lo último de main.
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node scripts/fetch-plantel.mjs
+            sleep 3
+          done
+          exit 1
