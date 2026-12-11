@@ -8,7 +8,7 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 
 ## Páginas
 
-- **Inicio**: accesos rápidos (fila de botones que se desliza en el celular), próximo partido destacado (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado). En el celular la tabla muestra los que clasifican y los goleadores el top 5, con un botón para ver el resto.
+- **Inicio**: accesos rápidos (fila de botones que se desliza en el celular), próximo partido destacado (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado). En el celular la tabla muestra los que clasifican y los goleadores el top 5, con un botón para ver el resto. Desde la segunda visita, en el celular, una tarjeta invita a instalar el sitio como app (en Android abre la instalación del navegador; en iPhone muestra los pasos); "Ahora no" la oculta para siempre y queda el link *Instalar la app* en el pie. Código en `JavaScript/lib/instalar.js`.
 - **Partidos**: fixture completo, campaña y suscripción al calendario.
 - **Estadio**: historia del Feliciano Gambarte y cómo llegar.
 - **Plantel**: el plantel actual (desde Promiedos), con filtro por posición.

@@ -6,7 +6,7 @@
 // - Imágenes y fuentes: primero la copia guardada (no cambian), y se completa desde la red.
 // Al cambiar VERSION se descarta la caché anterior.
 
-const VERSION = 'tomba-v4';
+const VERSION = 'tomba-v5';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
 const BASE = [
@@ -38,6 +38,7 @@ const BASE = [
   'JavaScript/lib/envivo.js',
   'JavaScript/lib/espn-partido.js',
   'JavaScript/lib/ics.js',
+  'JavaScript/lib/instalar.js',
   'JavaScript/lib/registrar-sw.js',
   'JavaScript/partidos/index.js',
   'JavaScript/jugadores.js',

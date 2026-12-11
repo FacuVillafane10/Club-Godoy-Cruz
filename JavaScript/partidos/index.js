@@ -92,18 +92,33 @@ function campania(matches) {
       dato(`${t.gf}-${t.gc}`, 'Goles')));
 }
 
+// webcal:// lo abren el calendario de iPhone/Mac y Outlook; en Android no hace nada, así que
+// ahí el botón destacado es Google Calendar.
+const esAndroid = () => /android/i.test(navigator.userAgentData?.platform ?? navigator.userAgent);
+
 function suscripcion() {
   const ics = new URL('partidos.ics', CONFIG.dataPath);
   const webcal = `webcal://${ics.host}${ics.pathname}`;
   const google = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`;
-  return el('section', { class: 'suscripcion', 'aria-labelledby': 'suscripcion-titulo' },
+  const android = esAndroid();
+  const boton = (texto, attrs, lleno) => el('a', { class: `boton${lleno ? ' boton--lleno' : ''}`, ...attrs }, texto);
+  const suscribirme = boton('Suscribirme', { href: webcal }, !android);
+  const conGoogle = boton('Google Calendar', { href: google, target: '_blank', rel: 'noopener' }, android);
+  const item = (titulo, texto) => el('li', {}, el('strong', {}, titulo), ` ${texto}`);
+  return el('section', { id: 'calendario', class: 'suscripcion', 'aria-labelledby': 'suscripcion-titulo' },
     el('div', {},
       el('h2', { id: 'suscripcion-titulo', class: 'suscripcion-titulo' }, 'Los partidos en tu calendario'),
       el('p', {}, 'Suscribite una vez y los cambios de día y horario se actualizan solos.')),
     el('div', { class: 'suscripcion-acciones' },
-      el('a', { class: 'boton boton--lleno', href: webcal }, 'Suscribirme'),
-      el('a', { class: 'boton', href: google, target: '_blank', rel: 'noopener' }, 'Google Calendar'),
-      el('a', { class: 'boton', href: ics.href, download: 'godoy-cruz-partidos.ics' }, 'Descargar .ics')));
+      ...(android ? [conGoogle, suscribirme] : [suscribirme, conGoogle]),
+      boton('Descargar .ics', { href: ics.href, download: 'godoy-cruz-partidos.ics' })),
+    el('details', { class: 'suscripcion-ayuda' },
+      el('summary', {}, '¿Cuál elijo?'),
+      el('ul', {},
+        item('Suscribirme:', 'para el calendario de iPhone, iPad o Mac, y Outlook. Se actualiza solo.'),
+        item('Google Calendar:', 'para Android o si usás Google. Se actualiza solo, aunque Google puede tardar hasta un día en mostrar un cambio de horario.'),
+        item('Descargar .ics:', 'guarda los partidos como están hoy. No se actualiza si cambia un horario.'),
+        item('Agendar', '(en cada partido): suma solo ese partido.'))));
 }
 
 function lista(titulo, id, matches, competencia) {
@@ -364,7 +379,9 @@ async function init() {
       ...ligas.map((l) => ({ id: l.clave, titulo: l.nombre, contenido: panelLiga(l.data.fixtures.league, l.clave) })),
     ], inicial));
   };
+  const irAlCalendario = location.hash === '#calendario';
   dibujar();
+  if (irAlCalendario) $('calendario')?.scrollIntoView();
 
   // Mientras se juega un partido, el marcador se actualiza sin esperar a data/. Si se está
   // eligiendo una fecha (menú abierto), el redibujo espera a la próxima consulta.

@@ -105,5 +105,7 @@ export function renderProximo(container, meta, fixtures) {
       cuenta,
       el('p', { class: 'proximo-acciones' },
         agendar,
-        el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos'))));
+        el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos')),
+      agendar ? el('p', { class: 'proximo-nota' }, 'Agendar suma solo este partido. Para tenerlos todos y que los cambios de horario se actualicen solos, ',
+        el('a', { href: './html/partidos.html#calendario' }, 'suscribite al calendario'), '.') : null));
 }
