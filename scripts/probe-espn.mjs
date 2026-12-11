@@ -1,4 +1,4 @@
-// Prueba (solo lectura): partidos de toda la liga por rango de fechas.
+// Prueba (solo lectura): partidos de la liga por día.
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const get = async (url) => {
   const r = await fetch(url, { headers: { accept: 'application/json' } });
@@ -6,21 +6,26 @@ const get = async (url) => {
   console.log(`\n### ${r.status} ${t.length}b ${url}`);
   try { return JSON.parse(t); } catch { console.log(t.slice(0, 200)); return null; }
 };
-const resumen = (b) => {
+const err = await get(`${SITE}/arg.1/scoreboard?dates=20261101-20261130`);
+console.log('error:', JSON.stringify(err));
+for (const d of ['20261129', '20261107', '20260726', '20261212']) {
+  const b = await get(`${SITE}/arg.1/scoreboard?dates=${d}`);
   const ev = b?.events ?? [];
-  const tipos = {};
-  for (const e of ev) {
-    const k = `${e.season?.slug ?? '?'} | ${e.competitions?.[0]?.type?.abbreviation ?? ''} | ${e.status?.type?.name}`;
-    tipos[k] = (tipos[k] ?? 0) + 1;
+  console.log(`  ${d}: ${ev.length} eventos`);
+  for (const e of ev.slice(0, 3)) {
+    const c = e.competitions[0];
+    console.log(`   ${e.date} | season ${JSON.stringify(e.season)} | ${c.competitors.map((x) => x.homeAway + ':' + x.team.abbreviation + ' ' + x.score).join(' ')} | ${e.status.type.name} | notes ${JSON.stringify(c.notes)} | venue ${c.venue?.fullName}`);
   }
-  console.log(`  eventos: ${ev.length}`, JSON.stringify(tipos));
-  if (ev[0]) console.log('  claves evento:', Object.keys(ev[0]).join(','), '| season:', JSON.stringify(ev[0].season), '| comp keys:', Object.keys(ev[0].competitions[0]).join(','));
-  if (ev[0]) console.log('  notas/tipo comp:', JSON.stringify(ev[0].competitions[0].notes), JSON.stringify(ev[0].competitions[0].type));
-};
-for (const q of ['dates=20261101-20261130&limit=100', 'dates=20261101-20261130', 'dates=20260701-20261231&limit=300', 'dates=20260701-20261231&limit=1000', 'dates=20261201-20261231&limit=100']) {
-  resumen(await get(`${SITE}/arg.1/scoreboard?${q}`));
 }
+const t0 = Date.now();
 const sb = await get(`${SITE}/arg.1/scoreboard`);
-const cal = sb?.leagues?.[0]?.calendar ?? [];
-console.log('calendar tipo:', typeof cal[0], 'largo:', cal.length, JSON.stringify(cal.slice(-3)));
-console.log('calendarType:', sb?.leagues?.[0]?.calendarType, 'calendarStartDate:', sb?.leagues?.[0]?.calendarStartDate, sb?.leagues?.[0]?.calendarEndDate);
+const cal = (sb?.leagues?.[0]?.calendar ?? []).map((x) => x.slice(0, 10).replace(/-/g, ''));
+const desdeJulio = cal.filter((d) => d >= '20260720');
+console.log('días desde julio:', desdeJulio.length);
+let total = 0;
+for (const d of desdeJulio) {
+  const r = await fetch(`${SITE}/arg.1/scoreboard?dates=${d}`);
+  const b = await r.json();
+  total += (b.events ?? []).length;
+}
+console.log(`total partidos desde julio: ${total} en ${desdeJulio.length} consultas, ${Date.now() - t0} ms`);
