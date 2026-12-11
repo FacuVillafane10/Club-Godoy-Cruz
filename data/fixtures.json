@@ -27,6 +27,23 @@
           "away": 1
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Fernández",
+            "minute": "36'"
+          },
+          {
+            "team": "away",
+            "player": "J. Fernández",
+            "minute": "77'"
+          },
+          {
+            "team": "home",
+            "player": "F. Gonzalez Metilli",
+            "minute": "88'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -51,6 +68,33 @@
           "away": 3
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Marabel",
+            "minute": "30'"
+          },
+          {
+            "team": "away",
+            "player": "A. Lescano",
+            "minute": "48'"
+          },
+          {
+            "team": "away",
+            "player": "S. Prieto",
+            "minute": "58'"
+          },
+          {
+            "team": "home",
+            "player": "R. Orihuela",
+            "minute": "69'"
+          },
+          {
+            "team": "away",
+            "player": "D. Porcel",
+            "minute": "90'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -75,6 +119,18 @@
           "away": 1
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "away",
+            "player": "N. Cordero",
+            "minute": "16'"
+          },
+          {
+            "team": "home",
+            "player": "D. Barbona",
+            "minute": "29'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -99,6 +155,13 @@
           "away": 0
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "66'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -123,6 +186,23 @@
           "away": 1
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Miljevic",
+            "minute": "6'"
+          },
+          {
+            "team": "away",
+            "player": "B. Barros Schelotto",
+            "minute": "32'"
+          },
+          {
+            "team": "home",
+            "player": "N. Colombo",
+            "minute": "69'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -147,6 +227,13 @@
           "away": 0
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Lanzini",
+            "minute": "45'+1'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -171,6 +258,13 @@
           "away": 0
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Caicedo",
+            "minute": "65'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -195,6 +289,30 @@
           "away": 2
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Fagioli",
+            "minute": "24'",
+            "ownGoal": true
+          },
+          {
+            "team": "away",
+            "player": "J. Ludueña",
+            "minute": "72'"
+          },
+          {
+            "team": "away",
+            "player": "C. Tarragona",
+            "minute": "79'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "B. Merlini",
+            "minute": "87'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -219,6 +337,13 @@
           "away": 0
         },
         "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. Ojeda",
+            "minute": "70'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -243,6 +368,14 @@
           "away": 0
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Cóccaro",
+            "minute": "55'",
+            "penalty": true
+          }
+        ],
         "matchday": 1
       },
       {
@@ -267,6 +400,13 @@
           "away": 1
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Morales",
+            "minute": "22'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -291,6 +431,13 @@
           "away": 0
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "home",
+            "player": "Y. Valois",
+            "minute": "65'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -339,6 +486,18 @@
           "away": 2
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Ávalos",
+            "minute": "76'"
+          },
+          {
+            "team": "away",
+            "player": "S. Montiel",
+            "minute": "82'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -363,6 +522,23 @@
           "away": 0
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "home",
+            "player": "B. Sánchez",
+            "minute": "7'"
+          },
+          {
+            "team": "home",
+            "player": "A. Alonso",
+            "minute": "23'"
+          },
+          {
+            "team": "home",
+            "player": "A. Díaz",
+            "minute": "38'"
+          }
+        ],
         "matchday": 1
       },
       {
@@ -387,6 +563,34 @@
           "away": 2
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Perrota",
+            "minute": "53'"
+          },
+          {
+            "team": "home",
+            "player": "T. Perrota",
+            "minute": "59'"
+          },
+          {
+            "team": "home",
+            "player": "B. Sepúlveda",
+            "minute": "82'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "J. Herrera",
+            "minute": "84'"
+          },
+          {
+            "team": "away",
+            "player": "J. Marabel",
+            "minute": "86'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -411,6 +615,13 @@
           "away": 0
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Auzmendi",
+            "minute": "86'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -435,6 +646,23 @@
           "away": 0
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Verón",
+            "minute": "30'"
+          },
+          {
+            "team": "home",
+            "player": "M. Giménez",
+            "minute": "70'"
+          },
+          {
+            "team": "home",
+            "player": "H. Lopez",
+            "minute": "88'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -483,6 +711,13 @@
           "away": 0
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Porra",
+            "minute": "40'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -507,6 +742,23 @@
           "away": 1
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Gutiérrez",
+            "minute": "23'"
+          },
+          {
+            "team": "home",
+            "player": "D. Barbona",
+            "minute": "37'"
+          },
+          {
+            "team": "away",
+            "player": "T. González",
+            "minute": "72'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -531,6 +783,13 @@
           "away": 0
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Steimbach",
+            "minute": "80'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -555,6 +814,23 @@
           "away": 1
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Cerato",
+            "minute": "13'"
+          },
+          {
+            "team": "home",
+            "player": "M. Tissera",
+            "minute": "55'"
+          },
+          {
+            "team": "away",
+            "player": "H. Bobadilla",
+            "minute": "90'+4'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -579,6 +855,23 @@
           "away": 1
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Arce",
+            "minute": "22'"
+          },
+          {
+            "team": "home",
+            "player": "J. Florentín",
+            "minute": "45'+1'"
+          },
+          {
+            "team": "away",
+            "player": "O. Cortés",
+            "minute": "47'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -603,6 +896,28 @@
           "away": 3
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "27'"
+          },
+          {
+            "team": "away",
+            "player": "R. Aliendro",
+            "minute": "45'"
+          },
+          {
+            "team": "away",
+            "player": "T. Silvero",
+            "minute": "79'"
+          },
+          {
+            "team": "away",
+            "player": "D. Valdés",
+            "minute": "90'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -627,6 +942,18 @@
           "away": 2
         },
         "venue": "'Estadio Único Madre de Ciudades",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Díaz",
+            "minute": "63'"
+          },
+          {
+            "team": "away",
+            "player": "L. Díaz",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -651,6 +978,13 @@
           "away": 0
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. Montiel",
+            "minute": "41'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -699,6 +1033,19 @@
           "away": 0
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "45'+5'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "50'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -723,6 +1070,13 @@
           "away": 1
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "away",
+            "player": "F. Álvarez",
+            "minute": "45'+2'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -747,6 +1101,23 @@
           "away": 0
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Carrillo",
+            "minute": "9'"
+          },
+          {
+            "team": "home",
+            "player": "E. Piovi",
+            "minute": "16'"
+          },
+          {
+            "team": "home",
+            "player": "T. Palacios",
+            "minute": "36'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -771,6 +1142,28 @@
           "away": 3
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Martínez",
+            "minute": "19'"
+          },
+          {
+            "team": "away",
+            "player": "H. Garay",
+            "minute": "26'"
+          },
+          {
+            "team": "away",
+            "player": "I. Russo",
+            "minute": "51'"
+          },
+          {
+            "team": "home",
+            "player": "D. Vergara",
+            "minute": "65'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -795,6 +1188,23 @@
           "away": 2
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Auzmendi",
+            "minute": "40'"
+          },
+          {
+            "team": "away",
+            "player": "A. Colazo",
+            "minute": "66'"
+          },
+          {
+            "team": "home",
+            "player": "N. Gaitán",
+            "minute": "78'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -819,6 +1229,13 @@
           "away": 1
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Maroni",
+            "minute": "72'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -843,6 +1260,28 @@
           "away": 2
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Ascacibar",
+            "minute": "30'"
+          },
+          {
+            "team": "home",
+            "player": "M. Cóccaro",
+            "minute": "50'"
+          },
+          {
+            "team": "home",
+            "player": "L. Regiardo",
+            "minute": "59'"
+          },
+          {
+            "team": "away",
+            "player": "A. Velasco",
+            "minute": "81'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -867,6 +1306,14 @@
           "away": 1
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "away",
+            "player": "N. Otamendi",
+            "minute": "27'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 3
       },
       {
@@ -891,6 +1338,13 @@
           "away": 1
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "away",
+            "player": "F. Alarcón",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -915,6 +1369,23 @@
           "away": 1
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Martínez",
+            "minute": "12'"
+          },
+          {
+            "team": "away",
+            "player": "M. Fernández",
+            "minute": "31'"
+          },
+          {
+            "team": "home",
+            "player": "J. Mavilla",
+            "minute": "37'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -939,6 +1410,28 @@
           "away": 4
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "away",
+            "player": "Rick",
+            "minute": "43'"
+          },
+          {
+            "team": "away",
+            "player": "V. Depietri",
+            "minute": "69'"
+          },
+          {
+            "team": "away",
+            "player": "Rick",
+            "minute": "74'"
+          },
+          {
+            "team": "away",
+            "player": "F. Cristaldo",
+            "minute": "77'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -963,6 +1456,13 @@
           "away": 0
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Aguirre",
+            "minute": "70'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -987,6 +1487,13 @@
           "away": 0
         },
         "venue": "Alfredo Terrera",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Santos",
+            "minute": "31'"
+          }
+        ],
         "matchday": 3
       },
       {
@@ -1035,6 +1542,13 @@
           "away": 0
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. Ascacibar",
+            "minute": "45'+1'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -1083,6 +1597,23 @@
           "away": 1
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Menossi",
+            "minute": "53'"
+          },
+          {
+            "team": "away",
+            "player": "F. Peña",
+            "minute": "73'"
+          },
+          {
+            "team": "home",
+            "player": "J. Mosqueira",
+            "minute": "76'"
+          }
+        ],
         "matchday": 2
       },
       {
@@ -1107,6 +1638,24 @@
           "away": 1
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Sosa",
+            "minute": "52'"
+          },
+          {
+            "team": "home",
+            "player": "N. Zalazar",
+            "minute": "61'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "J. Campaz",
+            "minute": "80'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1131,6 +1680,24 @@
           "away": 1
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Arce",
+            "minute": "71'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "A. Arce",
+            "minute": "80'"
+          },
+          {
+            "team": "away",
+            "player": "G. Alanís",
+            "minute": "88'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1155,6 +1722,24 @@
           "away": 2
         },
         "venue": "Monumental Presidente José Fierro",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Marabel",
+            "minute": "69'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "J. Mavilla",
+            "minute": "71'"
+          },
+          {
+            "team": "home",
+            "player": "L. Vallejo",
+            "minute": "81'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1179,6 +1764,19 @@
           "away": 0
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Céliz",
+            "minute": "12'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "A. Alonso",
+            "minute": "73'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1203,6 +1801,13 @@
           "away": 0
         },
         "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "I. Russo",
+            "minute": "78'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1227,6 +1832,18 @@
           "away": 1
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Valdés",
+            "minute": "12'"
+          },
+          {
+            "team": "home",
+            "player": "S. Ascacibar",
+            "minute": "39'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1251,6 +1868,13 @@
           "away": 1
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Mainero",
+            "minute": "65'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1275,6 +1899,13 @@
           "away": 0
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Luna",
+            "minute": "80'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1299,6 +1930,18 @@
           "away": 2
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Caicedo",
+            "minute": "45'+2'"
+          },
+          {
+            "team": "away",
+            "player": "J. Caicedo",
+            "minute": "57'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1323,6 +1966,23 @@
           "away": 1
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Román",
+            "minute": "32'"
+          },
+          {
+            "team": "home",
+            "player": "T. Perez",
+            "minute": "68'"
+          },
+          {
+            "team": "away",
+            "player": "B. Cabrera",
+            "minute": "83'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1347,6 +2007,18 @@
           "away": 0
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Colazo",
+            "minute": "46'"
+          },
+          {
+            "team": "home",
+            "player": "F. Torres",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1371,6 +2043,23 @@
           "away": 1
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Molina",
+            "minute": "9'"
+          },
+          {
+            "team": "away",
+            "player": "E. Cannavo",
+            "minute": "28'"
+          },
+          {
+            "team": "home",
+            "player": "H. Lopez",
+            "minute": "77'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1395,6 +2084,18 @@
           "away": 2
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Passerini",
+            "minute": "48'"
+          },
+          {
+            "team": "away",
+            "player": "L. López",
+            "minute": "61'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1419,6 +2120,23 @@
           "away": 2
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Menossi",
+            "minute": "17'"
+          },
+          {
+            "team": "away",
+            "player": "M. Santos",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "F. Mansilla",
+            "minute": "54'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1443,6 +2161,23 @@
           "away": 3
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Aquino",
+            "minute": "74'"
+          },
+          {
+            "team": "away",
+            "player": "Y. Valois",
+            "minute": "79'"
+          },
+          {
+            "team": "away",
+            "player": "Y. Valois",
+            "minute": "87'"
+          }
+        ],
         "matchday": 4
       },
       {
@@ -1467,6 +2202,13 @@
           "away": 1
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Machado",
+            "minute": "24'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1515,6 +2257,13 @@
           "away": 0
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Auzmendi",
+            "minute": "64'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1539,6 +2288,28 @@
           "away": 0
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Mancuso",
+            "minute": "43'"
+          },
+          {
+            "team": "home",
+            "player": "T. Palacios",
+            "minute": "60'"
+          },
+          {
+            "team": "home",
+            "player": "J. Tobio Burgos",
+            "minute": "70'"
+          },
+          {
+            "team": "home",
+            "player": "A. Castro",
+            "minute": "84'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1563,6 +2334,19 @@
           "away": 0
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Bottari",
+            "minute": "42'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "E. Rigoni",
+            "minute": "46'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1587,6 +2371,18 @@
           "away": 0
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Gauch",
+            "minute": "67'"
+          },
+          {
+            "team": "home",
+            "player": "W. Mazzantti",
+            "minute": "85'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1611,6 +2407,18 @@
           "away": 1
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Retamar",
+            "minute": "53'"
+          },
+          {
+            "team": "away",
+            "player": "M. Merentiel",
+            "minute": "80'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1635,6 +2443,18 @@
           "away": 0
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Marabel",
+            "minute": "30'"
+          },
+          {
+            "team": "home",
+            "player": "L. Suarez",
+            "minute": "86'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1659,6 +2479,19 @@
           "away": 0
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Montiel",
+            "minute": "37'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Correa",
+            "minute": "89'",
+            "penalty": true
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1683,6 +2516,13 @@
           "away": 1
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Rodríguez",
+            "minute": "39'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1707,6 +2547,13 @@
           "away": 1
         },
         "venue": "Alfredo Terrera",
+        "goals": [
+          {
+            "team": "away",
+            "player": "F. Suárez",
+            "minute": "89'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1731,6 +2578,13 @@
           "away": 1
         },
         "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "C. Ferreira",
+            "minute": "82'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1755,6 +2609,28 @@
           "away": 3
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Millán",
+            "minute": "37'"
+          },
+          {
+            "team": "away",
+            "player": "L. Millán",
+            "minute": "47'"
+          },
+          {
+            "team": "home",
+            "player": "A. Wlk",
+            "minute": "50'"
+          },
+          {
+            "team": "away",
+            "player": "M. Gutiérrez",
+            "minute": "90'+4'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1779,6 +2655,18 @@
           "away": 1
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Lanzini",
+            "minute": "4'"
+          },
+          {
+            "team": "away",
+            "player": "L. Fernandez",
+            "minute": "79'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1803,6 +2691,29 @@
           "away": 1
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "9'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "20'"
+          },
+          {
+            "team": "home",
+            "player": "L. Cingolani",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "S. Fernández",
+            "minute": "85'"
+          }
+        ],
         "matchday": 5
       },
       {
@@ -1827,6 +2738,28 @@
           "away": 3
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Vombergar",
+            "minute": "18'"
+          },
+          {
+            "team": "away",
+            "player": "L. Menossi",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "C. Tarragona",
+            "minute": "62'"
+          },
+          {
+            "team": "away",
+            "player": "C. Tarragona",
+            "minute": "64'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -1899,6 +2832,33 @@
           "away": 3
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Módica",
+            "minute": "17'"
+          },
+          {
+            "team": "away",
+            "player": "A. Módica",
+            "minute": "39'"
+          },
+          {
+            "team": "home",
+            "player": "A. Auzmendi",
+            "minute": "46'"
+          },
+          {
+            "team": "home",
+            "player": "M. Zalazar",
+            "minute": "62'"
+          },
+          {
+            "team": "away",
+            "player": "A. Módica",
+            "minute": "76'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -1971,6 +2931,24 @@
           "away": 1
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Cóccaro",
+            "minute": "51'"
+          },
+          {
+            "team": "home",
+            "player": "M. Cóccaro",
+            "minute": "77'"
+          },
+          {
+            "team": "away",
+            "player": "B. Sepúlveda",
+            "minute": "90'+8'",
+            "penalty": true
+          }
+        ],
         "matchday": 6
       },
       {
@@ -1995,6 +2973,24 @@
           "away": 2
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "home",
+            "player": "I. Tapia",
+            "minute": "23'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "N. Retamar",
+            "minute": "59'"
+          },
+          {
+            "team": "away",
+            "player": "L. Giménez",
+            "minute": "90'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2019,6 +3015,18 @@
           "away": 0
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Martínez",
+            "minute": "18'"
+          },
+          {
+            "team": "home",
+            "player": "G. González",
+            "minute": "80'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2043,6 +3051,23 @@
           "away": 2
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "away",
+            "player": "C. Pérez",
+            "minute": "12'"
+          },
+          {
+            "team": "away",
+            "player": "D. Fernández",
+            "minute": "47'"
+          },
+          {
+            "team": "home",
+            "player": "R. Hernandes",
+            "minute": "59'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2067,6 +3092,29 @@
           "away": 2
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "Á. Correa",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "T. Silvero",
+            "minute": "43'",
+            "ownGoal": true
+          },
+          {
+            "team": "away",
+            "player": "D. Valdés",
+            "minute": "61'"
+          },
+          {
+            "team": "away",
+            "player": "M. Lanzini",
+            "minute": "79'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2091,6 +3139,19 @@
           "away": 1
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Rojo",
+            "minute": "9'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "M. Merentiel",
+            "minute": "28'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2115,6 +3176,24 @@
           "away": 1
         },
         "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Méndez",
+            "minute": "5'"
+          },
+          {
+            "team": "home",
+            "player": "S. López",
+            "minute": "26'"
+          },
+          {
+            "team": "away",
+            "player": "M. Santos",
+            "minute": "58'",
+            "penalty": true
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2139,6 +3218,18 @@
           "away": 1
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Peña",
+            "minute": "70'"
+          },
+          {
+            "team": "away",
+            "player": "G. Verón",
+            "minute": "74'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2163,6 +3254,30 @@
           "away": 2
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Álvarez",
+            "minute": "21'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "V. Depietri",
+            "minute": "47'"
+          },
+          {
+            "team": "away",
+            "player": "Á. Di María",
+            "minute": "55'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "Á. Di María",
+            "minute": "63'"
+          }
+        ],
         "matchday": 6
       },
       {
@@ -2187,6 +3302,33 @@
           "away": 1
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Tarragona",
+            "minute": "18'"
+          },
+          {
+            "team": "home",
+            "player": "C. Tarragona",
+            "minute": "61'"
+          },
+          {
+            "team": "home",
+            "player": "V. Malcorra",
+            "minute": "74'"
+          },
+          {
+            "team": "away",
+            "player": "J. Mavilla",
+            "minute": "79'"
+          },
+          {
+            "team": "home",
+            "player": "E. Ramírez",
+            "minute": "84'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2211,6 +3353,13 @@
           "away": 0
         },
         "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Belmonte",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2235,6 +3384,19 @@
           "away": 1
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. González",
+            "minute": "54'"
+          },
+          {
+            "team": "away",
+            "player": "F. Miño",
+            "minute": "76'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2259,6 +3421,24 @@
           "away": 2
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Ledesma",
+            "minute": "59'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "J. Campaz",
+            "minute": "86'"
+          },
+          {
+            "team": "away",
+            "player": "I. Miramon",
+            "minute": "88'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2283,6 +3463,20 @@
           "away": 1
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "home",
+            "player": "I. Pussetto",
+            "minute": "3'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "I. Hesar",
+            "minute": "18'",
+            "penalty": true
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2355,6 +3549,34 @@
           "away": 3
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Driussi",
+            "minute": "32'"
+          },
+          {
+            "team": "away",
+            "player": "T. Almada",
+            "minute": "41'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "B. Sepúlveda",
+            "minute": "64'"
+          },
+          {
+            "team": "away",
+            "player": "Á. Correa",
+            "minute": "69'"
+          },
+          {
+            "team": "home",
+            "player": "B. Sepúlveda",
+            "minute": "84'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2379,6 +3601,23 @@
           "away": 1
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Vombergar",
+            "minute": "9'"
+          },
+          {
+            "team": "home",
+            "player": "A. Lescano",
+            "minute": "54'"
+          },
+          {
+            "team": "home",
+            "player": "G. Verón",
+            "minute": "66'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2403,6 +3642,23 @@
           "away": 3
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "away",
+            "player": "E. Fernández",
+            "minute": "42'"
+          },
+          {
+            "team": "away",
+            "player": "F. Lencioni",
+            "minute": "53'"
+          },
+          {
+            "team": "away",
+            "player": "F. Lencioni",
+            "minute": "60'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2427,6 +3683,28 @@
           "away": 1
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Miljevic",
+            "minute": "20'"
+          },
+          {
+            "team": "home",
+            "player": "G. Rios",
+            "minute": "39'"
+          },
+          {
+            "team": "home",
+            "player": "F. Sartori Prieto",
+            "minute": "70'"
+          },
+          {
+            "team": "home",
+            "player": "A. Arce",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2451,6 +3729,13 @@
           "away": 0
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "home",
+            "player": "H. Martínez",
+            "minute": "75'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2499,6 +3784,13 @@
           "away": 0
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Cerato",
+            "minute": "53'"
+          }
+        ],
         "matchday": 7
       },
       {
@@ -2547,6 +3839,20 @@
           "away": 2
         },
         "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Maffini",
+            "minute": "6'",
+            "ownGoal": true
+          },
+          {
+            "team": "away",
+            "player": "J. Marabel",
+            "minute": "71'",
+            "penalty": true
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2571,6 +3877,18 @@
           "away": 1
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Fernández",
+            "minute": "61'"
+          },
+          {
+            "team": "away",
+            "player": "J. Caicedo",
+            "minute": "84'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2595,6 +3913,18 @@
           "away": 1
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Lencina",
+            "minute": "16'"
+          },
+          {
+            "team": "away",
+            "player": "A. Díaz",
+            "minute": "71'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2619,6 +3949,30 @@
           "away": 1
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Malanca",
+            "minute": "34'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "A. Vombergar",
+            "minute": "42'"
+          },
+          {
+            "team": "away",
+            "player": "M. Hernández",
+            "minute": "51'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "A. Vombergar",
+            "minute": "52'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2643,6 +3997,24 @@
           "away": 1
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Conti",
+            "minute": "45'+2'"
+          },
+          {
+            "team": "away",
+            "player": "I. Russo",
+            "minute": "50'"
+          },
+          {
+            "team": "home",
+            "player": "A. Auzmendi",
+            "minute": "67'",
+            "penalty": true
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2667,6 +4039,28 @@
           "away": 2
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Velasco",
+            "minute": "17'"
+          },
+          {
+            "team": "home",
+            "player": "I. Charparin",
+            "minute": "19'"
+          },
+          {
+            "team": "away",
+            "player": "K. Zenón",
+            "minute": "38'"
+          },
+          {
+            "team": "home",
+            "player": "E. Fernández",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2691,6 +4085,13 @@
           "away": 0
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Cuello",
+            "minute": "63'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2715,6 +4116,13 @@
           "away": 0
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "40'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2739,6 +4147,18 @@
           "away": 1
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Ávila",
+            "minute": "45'+1'"
+          },
+          {
+            "team": "away",
+            "player": "M. Cóccaro",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2763,6 +4183,13 @@
           "away": 1
         },
         "venue": "Alfredo Terrera",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Godoy",
+            "minute": "57'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2787,6 +4214,13 @@
           "away": 0
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Izquierdoz",
+            "minute": "90'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2811,6 +4245,29 @@
           "away": 1
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Montiel",
+            "minute": "30'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "T. Galván",
+            "minute": "54'"
+          },
+          {
+            "team": "away",
+            "player": "A. Arce",
+            "minute": "68'"
+          },
+          {
+            "team": "home",
+            "player": "T. Galván",
+            "minute": "80'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2835,6 +4292,23 @@
           "away": 2
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Godoy",
+            "minute": "24'"
+          },
+          {
+            "team": "home",
+            "player": "L. Pérez",
+            "minute": "71'"
+          },
+          {
+            "team": "away",
+            "player": "R. Ruiz Rodriguez",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2883,6 +4357,33 @@
           "away": 2
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Mosevich",
+            "minute": "13'"
+          },
+          {
+            "team": "home",
+            "player": "B. Cuello",
+            "minute": "25'"
+          },
+          {
+            "team": "home",
+            "player": "C. Tarragona",
+            "minute": "48'"
+          },
+          {
+            "team": "home",
+            "player": "M. Aguirre",
+            "minute": "74'"
+          },
+          {
+            "team": "away",
+            "player": "H. De La Fuente",
+            "minute": "87'"
+          }
+        ],
         "matchday": 8
       },
       {
@@ -2907,6 +4408,18 @@
           "away": 1
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Martínez",
+            "minute": "27'"
+          },
+          {
+            "team": "home",
+            "player": "A. Soñora",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -2931,6 +4444,18 @@
           "away": 0
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Fernandez",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "D. Barbona",
+            "minute": "57'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -2955,6 +4480,28 @@
           "away": 1
         },
         "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "Á. Romero",
+            "minute": "5'"
+          },
+          {
+            "team": "home",
+            "player": "E. Valencia",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Romero",
+            "minute": "56'"
+          },
+          {
+            "team": "away",
+            "player": "M. Cuitiño",
+            "minute": "90'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -2979,6 +4526,23 @@
           "away": 1
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Gaich",
+            "minute": "19'"
+          },
+          {
+            "team": "away",
+            "player": "G. Mainero",
+            "minute": "24'"
+          },
+          {
+            "team": "home",
+            "player": "G. Carrillo",
+            "minute": "90'+1'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3003,6 +4567,44 @@
           "away": 3
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Rios",
+            "minute": "10'"
+          },
+          {
+            "team": "away",
+            "player": "T. Fernandez",
+            "minute": "13'"
+          },
+          {
+            "team": "home",
+            "player": "J. Florentín",
+            "minute": "19'"
+          },
+          {
+            "team": "home",
+            "player": "A. Arce",
+            "minute": "45'+3'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "L. Castro",
+            "minute": "59'"
+          },
+          {
+            "team": "home",
+            "player": "A. Arce",
+            "minute": "75'"
+          },
+          {
+            "team": "away",
+            "player": "J. Pombo",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3027,6 +4629,23 @@
           "away": 2
         },
         "venue": "Monumental Presidente José Fierro",
+        "goals": [
+          {
+            "team": "away",
+            "player": "T. Andrada",
+            "minute": "22'"
+          },
+          {
+            "team": "home",
+            "player": "C. Ferreira",
+            "minute": "83'"
+          },
+          {
+            "team": "away",
+            "player": "T. Almada",
+            "minute": "90'+1'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3051,6 +4670,23 @@
           "away": 1
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Álvarez",
+            "minute": "39'"
+          },
+          {
+            "team": "home",
+            "player": "V. Depietri",
+            "minute": "75'"
+          },
+          {
+            "team": "away",
+            "player": "E. Ramírez",
+            "minute": "90'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3075,6 +4711,19 @@
           "away": 1
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Marabel",
+            "minute": "33'"
+          },
+          {
+            "team": "away",
+            "player": "L. Passerini",
+            "minute": "90'+10'",
+            "penalty": true
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3099,6 +4748,14 @@
           "away": 1
         },
         "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "Á. Di María",
+            "minute": "60'",
+            "penalty": true
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3123,6 +4780,18 @@
           "away": 1
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Auzmendi",
+            "minute": "26'"
+          },
+          {
+            "team": "home",
+            "player": "G. Verón",
+            "minute": "74'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3147,6 +4816,18 @@
           "away": 1
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Arrayago",
+            "minute": "7'"
+          },
+          {
+            "team": "away",
+            "player": "F. Farías",
+            "minute": "51'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3171,6 +4852,23 @@
           "away": 1
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Waller",
+            "minute": "53'"
+          },
+          {
+            "team": "away",
+            "player": "D. Ortegoza",
+            "minute": "59'"
+          },
+          {
+            "team": "home",
+            "player": "J. Caicedo",
+            "minute": "78'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3195,6 +4893,19 @@
           "away": 1
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Gómez",
+            "minute": "45'+3'"
+          },
+          {
+            "team": "away",
+            "player": "I. Tapia",
+            "minute": "62'",
+            "penalty": true
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3219,6 +4930,23 @@
           "away": 3
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Wlk",
+            "minute": "11'"
+          },
+          {
+            "team": "away",
+            "player": "A. Wlk",
+            "minute": "69'"
+          },
+          {
+            "team": "away",
+            "player": "F. Peña",
+            "minute": "74'"
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3243,6 +4971,24 @@
           "away": 1
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Cerato",
+            "minute": "49'"
+          },
+          {
+            "team": "home",
+            "player": "L. Mosevich",
+            "minute": "73'"
+          },
+          {
+            "team": "away",
+            "player": "M. Ledesma",
+            "minute": "75'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 9
       },
       {
@@ -3267,6 +5013,29 @@
           "away": 2
         },
         "venue": "Alfredo Terrera",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Lucco",
+            "minute": "36'"
+          },
+          {
+            "team": "away",
+            "player": "L. Fernandez",
+            "minute": "53'"
+          },
+          {
+            "team": "home",
+            "player": "M. Iacobellis",
+            "minute": "71'"
+          },
+          {
+            "team": "home",
+            "player": "L. Sequeira",
+            "minute": "90'+6'",
+            "penalty": true
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3291,6 +5060,28 @@
           "away": 1
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Escudero",
+            "minute": "23'"
+          },
+          {
+            "team": "away",
+            "player": "J. Marabel",
+            "minute": "26'"
+          },
+          {
+            "team": "home",
+            "player": "A. Martínez",
+            "minute": "52'"
+          },
+          {
+            "team": "home",
+            "player": "I. Rodríguez",
+            "minute": "80'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3339,6 +5130,28 @@
           "away": 2
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Auzmendi",
+            "minute": "20'"
+          },
+          {
+            "team": "away",
+            "player": "L. Gómez",
+            "minute": "38'"
+          },
+          {
+            "team": "home",
+            "player": "P. Silva Torrejón",
+            "minute": "62'"
+          },
+          {
+            "team": "away",
+            "player": "D. Salazar",
+            "minute": "90'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3363,6 +5176,23 @@
           "away": 2
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Estigarribia",
+            "minute": "49'"
+          },
+          {
+            "team": "away",
+            "player": "S. Montiel",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "M. Meza",
+            "minute": "57'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3387,6 +5217,23 @@
           "away": 2
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "away",
+            "player": "O. Cortés",
+            "minute": "9'"
+          },
+          {
+            "team": "home",
+            "player": "T. Galván",
+            "minute": "65'"
+          },
+          {
+            "team": "away",
+            "player": "L. Blondel",
+            "minute": "80'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3411,6 +5258,29 @@
           "away": 1
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Cerato",
+            "minute": "50'"
+          },
+          {
+            "team": "home",
+            "player": "F. Alarcón",
+            "minute": "58'"
+          },
+          {
+            "team": "away",
+            "player": "A. Maidana",
+            "minute": "66'"
+          },
+          {
+            "team": "home",
+            "player": "E. Unsain",
+            "minute": "80'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3435,6 +5305,18 @@
           "away": 2
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Lozano",
+            "minute": "57'"
+          },
+          {
+            "team": "away",
+            "player": "M. Merentiel",
+            "minute": "72'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3459,6 +5341,13 @@
           "away": 1
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Solari",
+            "minute": "18'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3483,6 +5372,13 @@
           "away": 0
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "I. Ovando",
+            "minute": "41'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3507,6 +5403,23 @@
           "away": 1
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Garnerone",
+            "minute": "74'"
+          },
+          {
+            "team": "home",
+            "player": "L. Gutierrez",
+            "minute": "82'"
+          },
+          {
+            "team": "home",
+            "player": "L. Passerini",
+            "minute": "90'+5'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3531,6 +5444,33 @@
           "away": 2
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "14'"
+          },
+          {
+            "team": "away",
+            "player": "I. Russo",
+            "minute": "57'"
+          },
+          {
+            "team": "home",
+            "player": "J. Policella",
+            "minute": "67'"
+          },
+          {
+            "team": "away",
+            "player": "J. Domina",
+            "minute": "87'"
+          },
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "89'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3555,6 +5495,13 @@
           "away": 0
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Fernandez",
+            "minute": "56'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3579,6 +5526,13 @@
           "away": 1
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Florentín",
+            "minute": "12'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3603,6 +5557,24 @@
           "away": 1
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Lobos",
+            "minute": "13'"
+          },
+          {
+            "team": "home",
+            "player": "E. Salvio",
+            "minute": "60'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "L. González Pírez",
+            "minute": "84'"
+          }
+        ],
         "matchday": 10
       },
       {
@@ -3627,6 +5599,33 @@
           "away": 4
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Lázaro",
+            "minute": "16'"
+          },
+          {
+            "team": "home",
+            "player": "M. Meza",
+            "minute": "22'"
+          },
+          {
+            "team": "away",
+            "player": "H. De La Fuente",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "M. Gallardo",
+            "minute": "65'"
+          },
+          {
+            "team": "away",
+            "player": "A. Luna",
+            "minute": "80'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3651,6 +5650,23 @@
           "away": 0
         },
         "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Di Lollo",
+            "minute": "22'"
+          },
+          {
+            "team": "home",
+            "player": "L. Flores",
+            "minute": "83'"
+          },
+          {
+            "team": "home",
+            "player": "L. Flores",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3675,6 +5691,18 @@
           "away": 1
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Elordi",
+            "minute": "5'"
+          },
+          {
+            "team": "away",
+            "player": "A. Colazo",
+            "minute": "86'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3699,6 +5727,23 @@
           "away": 0
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Lucco",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "H. Martínez",
+            "minute": "45'"
+          },
+          {
+            "team": "home",
+            "player": "D. Barbona",
+            "minute": "45'+3'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3723,6 +5768,33 @@
           "away": 3
         },
         "venue": "Monumental Presidente José Fierro",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Laméndola",
+            "minute": "34'"
+          },
+          {
+            "team": "away",
+            "player": "E. Taborda",
+            "minute": "58'"
+          },
+          {
+            "team": "away",
+            "player": "N. Orsini",
+            "minute": "75'"
+          },
+          {
+            "team": "home",
+            "player": "M. Villa",
+            "minute": "90'"
+          },
+          {
+            "team": "away",
+            "player": "N. Orsini",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3771,6 +5843,13 @@
           "away": 0
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Lescano",
+            "minute": "36'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3795,6 +5874,13 @@
           "away": 1
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Hernandes",
+            "minute": "86'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3819,6 +5905,23 @@
           "away": 1
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Gutiérrez",
+            "minute": "6'"
+          },
+          {
+            "team": "home",
+            "player": "G. Verón",
+            "minute": "42'"
+          },
+          {
+            "team": "away",
+            "player": "J. Domina",
+            "minute": "57'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3843,6 +5946,23 @@
           "away": 2
         },
         "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "T. Conechny",
+            "minute": "10'"
+          },
+          {
+            "team": "away",
+            "player": "A. Martínez",
+            "minute": "38'"
+          },
+          {
+            "team": "home",
+            "player": "M. Valiente",
+            "minute": "88'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3867,6 +5987,18 @@
           "away": 1
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Céliz",
+            "minute": "3'"
+          },
+          {
+            "team": "away",
+            "player": "M. Santos",
+            "minute": "38'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3891,6 +6023,24 @@
           "away": 0
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Cetre",
+            "minute": "83'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "F. Pérez",
+            "minute": "90'"
+          },
+          {
+            "team": "home",
+            "player": "F. Pérez",
+            "minute": "90'+4'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3915,6 +6065,28 @@
           "away": 2
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "5'"
+          },
+          {
+            "team": "away",
+            "player": "B. Merlini",
+            "minute": "7'"
+          },
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "54'"
+          },
+          {
+            "team": "away",
+            "player": "F. Zapiola",
+            "minute": "88'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3939,6 +6111,18 @@
           "away": 1
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Adoryan",
+            "minute": "41'"
+          },
+          {
+            "team": "away",
+            "player": "G. Cantizano",
+            "minute": "80'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -3963,6 +6147,28 @@
           "away": 3
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Marabel",
+            "minute": "18'"
+          },
+          {
+            "team": "home",
+            "player": "L. Castro",
+            "minute": "20'"
+          },
+          {
+            "team": "away",
+            "player": "J. Mavilla",
+            "minute": "86'"
+          },
+          {
+            "team": "away",
+            "player": "J. Herrera",
+            "minute": "89'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -3987,6 +6193,19 @@
           "away": 1
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Godoy",
+            "minute": "83'"
+          },
+          {
+            "team": "home",
+            "player": "M. Torres",
+            "minute": "90'+5'",
+            "penalty": true
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4011,6 +6230,28 @@
           "away": 2
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Alarcón",
+            "minute": "14'"
+          },
+          {
+            "team": "away",
+            "player": "E. Valencia",
+            "minute": "23'"
+          },
+          {
+            "team": "home",
+            "player": "J. Galván",
+            "minute": "48'"
+          },
+          {
+            "team": "away",
+            "player": "M. Merentiel",
+            "minute": "56'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4035,6 +6276,18 @@
           "away": 2
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Gutiérrez",
+            "minute": "43'"
+          },
+          {
+            "team": "away",
+            "player": "C. Pérez",
+            "minute": "45'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4059,6 +6312,18 @@
           "away": 0
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Briasco",
+            "minute": "9'"
+          },
+          {
+            "team": "home",
+            "player": "N. Briasco",
+            "minute": "62'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4083,6 +6348,29 @@
           "away": 2
         },
         "venue": "Alfredo Terrera",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Monsalve",
+            "minute": "22'"
+          },
+          {
+            "team": "home",
+            "player": "L. Sequeira",
+            "minute": "37'"
+          },
+          {
+            "team": "home",
+            "player": "M. Santos",
+            "minute": "38'"
+          },
+          {
+            "team": "away",
+            "player": "E. Cetre",
+            "minute": "45'+5'",
+            "penalty": true
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4107,6 +6395,23 @@
           "away": 2
         },
         "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Balboa",
+            "minute": "6'"
+          },
+          {
+            "team": "home",
+            "player": "J. Domina",
+            "minute": "10'"
+          },
+          {
+            "team": "away",
+            "player": "T. Adoryan",
+            "minute": "36'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4131,6 +6436,13 @@
           "away": 0
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Acuña",
+            "minute": "6'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4155,6 +6467,13 @@
           "away": 0
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Rodríguez",
+            "minute": "67'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4179,6 +6498,19 @@
           "away": 1
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Porcel",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "F. Zapiola",
+            "minute": "70'",
+            "penalty": true
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4203,6 +6535,34 @@
           "away": 0
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "Á. Di María",
+            "minute": "11'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "J. Campaz",
+            "minute": "51'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Di María",
+            "minute": "57'"
+          },
+          {
+            "team": "home",
+            "player": "E. Copetti",
+            "minute": "69'"
+          },
+          {
+            "team": "home",
+            "player": "M. Ruben",
+            "minute": "74'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4227,6 +6587,18 @@
           "away": 2
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Zelarayán",
+            "minute": "41'"
+          },
+          {
+            "team": "away",
+            "player": "F. Vázquez",
+            "minute": "90'+5'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4275,6 +6647,19 @@
           "away": 0
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. Marcich",
+            "minute": "59'"
+          },
+          {
+            "team": "home",
+            "player": "T. Marchiori",
+            "minute": "90'+5'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4299,6 +6684,13 @@
           "away": 0
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "58'"
+          }
+        ],
         "matchday": 12
       },
       {
@@ -4323,6 +6715,18 @@
           "away": 1
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Contrera",
+            "minute": "15'"
+          },
+          {
+            "team": "away",
+            "player": "G. Montiel",
+            "minute": "71'"
+          }
+        ],
         "matchday": 11
       },
       {
@@ -4347,6 +6751,24 @@
           "away": 2
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "away",
+            "player": "I. Fernández",
+            "minute": "18'"
+          },
+          {
+            "team": "home",
+            "player": "J. Caicedo",
+            "minute": "83'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "G. Conti",
+            "minute": "90'+7'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4371,6 +6793,13 @@
           "away": 1
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Lázaro",
+            "minute": "23'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4395,6 +6824,23 @@
           "away": 1
         },
         "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Galarza",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "M. Merentiel",
+            "minute": "18'"
+          },
+          {
+            "team": "home",
+            "player": "L. Flores",
+            "minute": "49'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4419,6 +6865,13 @@
           "away": 1
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Giménez",
+            "minute": "66'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4443,6 +6896,28 @@
           "away": 2
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Fernández",
+            "minute": "20'"
+          },
+          {
+            "team": "away",
+            "player": "A. Barrionuevo",
+            "minute": "26'"
+          },
+          {
+            "team": "home",
+            "player": "J. Florentín",
+            "minute": "52'"
+          },
+          {
+            "team": "away",
+            "player": "M. Fernández",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4467,6 +6942,13 @@
           "away": 1
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Wlk",
+            "minute": "29'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4491,6 +6973,33 @@
           "away": 3
         },
         "venue": "Monumental Presidente José Fierro",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Ávila",
+            "minute": "3'"
+          },
+          {
+            "team": "away",
+            "player": "G. Ávila",
+            "minute": "6'"
+          },
+          {
+            "team": "home",
+            "player": "P. Canelo",
+            "minute": "37'"
+          },
+          {
+            "team": "home",
+            "player": "R. Ruiz Rodriguez",
+            "minute": "42'"
+          },
+          {
+            "team": "away",
+            "player": "J. Fernández",
+            "minute": "80'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4515,6 +7024,13 @@
           "away": 0
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Silvero",
+            "minute": "85'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4539,6 +7055,19 @@
           "away": 1
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Zaracho",
+            "minute": "29'"
+          },
+          {
+            "team": "away",
+            "player": "M. Meza",
+            "minute": "65'",
+            "penalty": true
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4563,6 +7092,24 @@
           "away": 2
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Cetre",
+            "minute": "14'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "G. Corujo",
+            "minute": "44'"
+          },
+          {
+            "team": "away",
+            "player": "F. Gulli",
+            "minute": "90'+5'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4587,6 +7134,23 @@
           "away": 1
         },
         "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Vombergar",
+            "minute": "68'"
+          },
+          {
+            "team": "home",
+            "player": "I. Hesar",
+            "minute": "85'"
+          },
+          {
+            "team": "home",
+            "player": "G. Alanís",
+            "minute": "87'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4611,6 +7175,23 @@
           "away": 3
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "away",
+            "player": "T. Galván",
+            "minute": "45'+3'"
+          },
+          {
+            "team": "away",
+            "player": "Á. Correa",
+            "minute": "49'"
+          },
+          {
+            "team": "away",
+            "player": "T. Almada",
+            "minute": "72'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4635,6 +7216,23 @@
           "away": 1
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Mattar",
+            "minute": "31'"
+          },
+          {
+            "team": "home",
+            "player": "S. Solari",
+            "minute": "69'"
+          },
+          {
+            "team": "away",
+            "player": "L. Sequeira",
+            "minute": "80'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4659,6 +7257,19 @@
           "away": 1
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Rentería",
+            "minute": "14'"
+          },
+          {
+            "team": "away",
+            "player": "R. Insúa",
+            "minute": "78'",
+            "penalty": true
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4683,6 +7294,18 @@
           "away": 1
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Randazzo",
+            "minute": "50'"
+          },
+          {
+            "team": "away",
+            "player": "T. Rubio",
+            "minute": "57'"
+          }
+        ],
         "matchday": 13
       },
       {
@@ -4707,6 +7330,18 @@
           "away": 0
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "I. Fernández",
+            "minute": "13'"
+          },
+          {
+            "team": "home",
+            "player": "F. Torres",
+            "minute": "74'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4731,6 +7366,23 @@
           "away": 2
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Módica",
+            "minute": "10'"
+          },
+          {
+            "team": "away",
+            "player": "J. Gauto",
+            "minute": "79'"
+          },
+          {
+            "team": "away",
+            "player": "B. Sepúlveda",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4755,6 +7407,13 @@
           "away": 1
         },
         "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Ruiz Rodriguez",
+            "minute": "72'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4779,6 +7438,18 @@
           "away": 1
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Balboa",
+            "minute": "20'"
+          },
+          {
+            "team": "away",
+            "player": "C. Izquierdoz",
+            "minute": "62'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4803,6 +7474,23 @@
           "away": 2
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Álvarez",
+            "minute": "32'"
+          },
+          {
+            "team": "away",
+            "player": "L. Fernandez",
+            "minute": "47'"
+          },
+          {
+            "team": "away",
+            "player": "J. Gutiérrez",
+            "minute": "88'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4851,6 +7539,18 @@
           "away": 0
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Coronel",
+            "minute": "20'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Di María",
+            "minute": "84'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4875,6 +7575,13 @@
           "away": 0
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Vombergar",
+            "minute": "20'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4899,6 +7606,13 @@
           "away": 1
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "away",
+            "player": "F. Herrera",
+            "minute": "88'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4923,6 +7637,13 @@
           "away": 0
         },
         "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Rivero",
+            "minute": "33'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4947,6 +7668,23 @@
           "away": 1
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "away",
+            "player": "I. Hesar",
+            "minute": "44'"
+          },
+          {
+            "team": "home",
+            "player": "E. Taborda",
+            "minute": "66'"
+          },
+          {
+            "team": "home",
+            "player": "R. Barrios",
+            "minute": "74'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4971,6 +7709,34 @@
           "away": 5
         },
         "venue": "'Estadio Único Madre de Ciudades",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Pellegrini",
+            "minute": "7'"
+          },
+          {
+            "team": "away",
+            "player": "R. Martínez",
+            "minute": "21'"
+          },
+          {
+            "team": "away",
+            "player": "R. Martínez",
+            "minute": "58'"
+          },
+          {
+            "team": "away",
+            "player": "L. Robertone",
+            "minute": "61'"
+          },
+          {
+            "team": "away",
+            "player": "R. Martínez",
+            "minute": "83'",
+            "penalty": true
+          }
+        ],
         "matchday": 14
       },
       {
@@ -4995,6 +7761,29 @@
           "away": 1
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "away",
+            "player": "Lucas Santiago",
+            "minute": "40'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "C. Tarragona",
+            "minute": "51'"
+          },
+          {
+            "team": "home",
+            "player": "M. Estigarribia",
+            "minute": "64'"
+          },
+          {
+            "team": "home",
+            "player": "E. Ramírez",
+            "minute": "90'+6'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -5019,6 +7808,14 @@
           "away": 0
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Lázaro",
+            "minute": "84'",
+            "penalty": true
+          }
+        ],
         "matchday": 14
       },
       {
@@ -5043,6 +7840,13 @@
           "away": 0
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. Prieto",
+            "minute": "67'"
+          }
+        ],
         "matchday": 14
       },
       {
@@ -5067,6 +7871,23 @@
           "away": 2
         },
         "venue": "Ciudad de Río Cuarto Antonio Candini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Torres",
+            "minute": "24'"
+          },
+          {
+            "team": "away",
+            "player": "I. Fernández",
+            "minute": "40'"
+          },
+          {
+            "team": "home",
+            "player": "G. Alanís",
+            "minute": "54'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5091,6 +7912,18 @@
           "away": 2
         },
         "venue": "Estadio Tomás Adolfo Ducó",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Domina",
+            "minute": "48'"
+          },
+          {
+            "team": "away",
+            "player": "T. Serrago",
+            "minute": "90'+7'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5115,6 +7948,24 @@
           "away": 1
         },
         "venue": "Presidente Perón (Cilindro de Avellaneda)",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Vombergar",
+            "minute": "20'"
+          },
+          {
+            "team": "home",
+            "player": "A. Martínez",
+            "minute": "24'"
+          },
+          {
+            "team": "home",
+            "player": "I. Rodríguez",
+            "minute": "60'",
+            "penalty": true
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5139,6 +7990,23 @@
           "away": 2
         },
         "venue": "Eva Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Garcia",
+            "minute": "5'"
+          },
+          {
+            "team": "away",
+            "player": "G. Ávila",
+            "minute": "29'"
+          },
+          {
+            "team": "away",
+            "player": "G. Ávila",
+            "minute": "90'+5'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5163,6 +8031,23 @@
           "away": 3
         },
         "venue": "Guillermo Laza",
+        "goals": [
+          {
+            "team": "away",
+            "player": "V. Fascendini",
+            "minute": "25'"
+          },
+          {
+            "team": "away",
+            "player": "M. Caceres",
+            "minute": "68'"
+          },
+          {
+            "team": "away",
+            "player": "A. Álvarez",
+            "minute": "73'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5187,6 +8072,28 @@
           "away": 2
         },
         "venue": "José Amalfitani",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Policella",
+            "minute": "22'"
+          },
+          {
+            "team": "home",
+            "player": "M. Pellegrini",
+            "minute": "25'"
+          },
+          {
+            "team": "away",
+            "player": "A. Cuello",
+            "minute": "45'+1'"
+          },
+          {
+            "team": "away",
+            "player": "R. Auzmendi",
+            "minute": "81'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5211,6 +8118,38 @@
           "away": 3
         },
         "venue": "Estadio Jorge Luis Hirschi",
+        "goals": [
+          {
+            "team": "away",
+            "player": "F. Suárez",
+            "minute": "3'"
+          },
+          {
+            "team": "away",
+            "player": "L. Mosevich",
+            "minute": "48'"
+          },
+          {
+            "team": "away",
+            "player": "J. Córdoba",
+            "minute": "52'"
+          },
+          {
+            "team": "home",
+            "player": "G. Carrillo",
+            "minute": "58'"
+          },
+          {
+            "team": "home",
+            "player": "T. Palacios",
+            "minute": "65'"
+          },
+          {
+            "team": "home",
+            "player": "F. Pérez",
+            "minute": "86'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5235,6 +8174,13 @@
           "away": 0
         },
         "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Di Lollo",
+            "minute": "27'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5259,6 +8205,28 @@
           "away": 2
         },
         "venue": "El Gigante de Alberdi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Passerini",
+            "minute": "27'"
+          },
+          {
+            "team": "home",
+            "player": "L. Passerini",
+            "minute": "48'"
+          },
+          {
+            "team": "away",
+            "player": "E. Rolón",
+            "minute": "80'"
+          },
+          {
+            "team": "away",
+            "player": "N. De Martini",
+            "minute": "90'+6'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5283,6 +8251,19 @@
           "away": 1
         },
         "venue": "Marcelo Bielsa",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Ludueña",
+            "minute": "59'"
+          },
+          {
+            "team": "home",
+            "player": "I. Isla",
+            "minute": "76'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5307,6 +8288,19 @@
           "away": 1
         },
         "venue": "Ciudad de Lanús",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Lobos",
+            "minute": "45'+4'"
+          },
+          {
+            "team": "away",
+            "player": "R. Loaiza",
+            "minute": "72'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5331,6 +8325,19 @@
           "away": 1
         },
         "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Fernandez",
+            "minute": "38'"
+          },
+          {
+            "team": "away",
+            "player": "M. Meza",
+            "minute": "44'",
+            "penalty": true
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5355,6 +8362,18 @@
           "away": 0
         },
         "venue": "Ciudad de Vicente López",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Mainero",
+            "minute": "58'"
+          },
+          {
+            "team": "home",
+            "player": "V. Cuesta",
+            "minute": "74'"
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5379,6 +8398,25 @@
           "away": 2
         },
         "venue": "Monumental Presidente José Fierro",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Giménez",
+            "minute": "30'"
+          },
+          {
+            "team": "away",
+            "player": "C. Ferreira",
+            "minute": "43'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "P. Canelo",
+            "minute": "86'",
+            "penalty": true
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5403,6 +8441,29 @@
           "away": 1
         },
         "venue": "Bautista Gargantini",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Daniele",
+            "minute": "9'"
+          },
+          {
+            "team": "home",
+            "player": "J. Florentín",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "J. Florentín",
+            "minute": "15'"
+          },
+          {
+            "team": "home",
+            "player": "S. Daniele",
+            "minute": "45'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 15
       },
       {
@@ -5427,6 +8488,19 @@
           "away": 2
         },
         "venue": "José María Minella",
+        "goals": [
+          {
+            "team": "away",
+            "player": "L. Beltrán",
+            "minute": "76'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "Á. Correa",
+            "minute": "90'+1'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5451,6 +8525,23 @@
           "away": 1
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Janson",
+            "minute": "6'"
+          },
+          {
+            "team": "home",
+            "player": "A. Auzmendi",
+            "minute": "27'"
+          },
+          {
+            "team": "away",
+            "player": "A. Benítez",
+            "minute": "45'+1'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5475,6 +8566,18 @@
           "away": 0
         },
         "venue": "Estadio Claudio Chiqui Tapia",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Orsini",
+            "minute": "43'"
+          },
+          {
+            "team": "home",
+            "player": "N. Briasco",
+            "minute": "77'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5499,6 +8602,23 @@
           "away": 1
         },
         "venue": "Estadio Libertadores de América",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Pérez",
+            "minute": "11'"
+          },
+          {
+            "team": "away",
+            "player": "A. Díaz",
+            "minute": "86'"
+          },
+          {
+            "team": "home",
+            "player": "F. Tempone",
+            "minute": "87'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5523,6 +8643,18 @@
           "away": 2
         },
         "venue": "Estadio Pedro Bidegain",
+        "goals": [
+          {
+            "team": "away",
+            "player": "V. Cuesta",
+            "minute": "22'"
+          },
+          {
+            "team": "away",
+            "player": "N. Retamar",
+            "minute": "52'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5547,6 +8679,19 @@
           "away": 0
         },
         "venue": "15 de Abril",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Tarragona",
+            "minute": "12'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "C. Tarragona",
+            "minute": "28'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5571,6 +8716,28 @@
           "away": 2
         },
         "venue": "Florencio Solá",
+        "goals": [
+          {
+            "team": "away",
+            "player": "J. Rodríguez",
+            "minute": "15'"
+          },
+          {
+            "team": "away",
+            "player": "J. Rodríguez",
+            "minute": "18'"
+          },
+          {
+            "team": "home",
+            "player": "A. Machado",
+            "minute": "58'"
+          },
+          {
+            "team": "home",
+            "player": "L. Gómez",
+            "minute": "78'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5595,6 +8762,13 @@
           "away": 0
         },
         "venue": "Monumental de Victoria (José Dellagiovanna)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. López",
+            "minute": "70'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5619,6 +8793,18 @@
           "away": 1
         },
         "venue": "Estadio Víctor Antonio Legrotaglie",
+        "goals": [
+          {
+            "team": "home",
+            "player": "G. Guiffrey",
+            "minute": "45'"
+          },
+          {
+            "team": "away",
+            "player": "L. Díaz",
+            "minute": "90'+5'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5643,6 +8829,19 @@
           "away": 1
         },
         "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Riquelme",
+            "minute": "38'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "A. Maidana",
+            "minute": "52'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5667,6 +8866,18 @@
           "away": 2
         },
         "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "away",
+            "player": "O. Cortés",
+            "minute": "8'"
+          },
+          {
+            "team": "away",
+            "player": "B. Barticciotto",
+            "minute": "31'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5691,6 +8902,13 @@
           "away": 0
         },
         "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Valencia",
+            "minute": "90'+6'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5715,6 +8933,18 @@
           "away": 0
         },
         "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Fernández",
+            "minute": "44'"
+          },
+          {
+            "team": "home",
+            "player": "E. Coronel",
+            "minute": "86'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5739,6 +8969,28 @@
           "away": 2
         },
         "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "home",
+            "player": "F. Suárez",
+            "minute": "7'"
+          },
+          {
+            "team": "away",
+            "player": "W. Núñez",
+            "minute": "66'"
+          },
+          {
+            "team": "away",
+            "player": "W. Mazzantti",
+            "minute": "79'"
+          },
+          {
+            "team": "home",
+            "player": "M. Tissera",
+            "minute": "90'+3'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5763,6 +9015,19 @@
           "away": 1
         },
         "venue": "Alfredo Terrera",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Guidara",
+            "minute": "31'",
+            "ownGoal": true
+          },
+          {
+            "team": "away",
+            "player": "E. Salvio",
+            "minute": "41'"
+          }
+        ],
         "matchday": 16
       },
       {
@@ -5787,7 +9052,29 @@
           "away": 2
         },
         "venue": "José Amalfitani",
-        "detail": "Vélez Sarsfield ganó 3-1 en los penales"
+        "detail": "Vélez Sarsfield ganó 3-1 en los penales",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Hernandes",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "59'"
+          },
+          {
+            "team": "away",
+            "player": "N. Fernández",
+            "minute": "100'"
+          },
+          {
+            "team": "home",
+            "player": "D. Godoy",
+            "minute": "110'"
+          }
+        ]
       },
       {
         "id": "401933758",
@@ -5810,7 +9097,14 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Norberto Tomaghello"
+        "venue": "Norberto Tomaghello",
+        "goals": [
+          {
+            "team": "away",
+            "player": "N. Briasco",
+            "minute": "29'"
+          }
+        ]
       },
       {
         "id": "401933755",
@@ -5833,7 +9127,25 @@
           "home": 1,
           "away": 2
         },
-        "venue": "Diego Armando Maradona"
+        "venue": "Diego Armando Maradona",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Meza",
+            "minute": "40'"
+          },
+          {
+            "team": "home",
+            "player": "D. Porcel",
+            "minute": "47'"
+          },
+          {
+            "team": "away",
+            "player": "M. Meza",
+            "minute": "75'",
+            "penalty": true
+          }
+        ]
       },
       {
         "id": "401933759",
@@ -5856,7 +9168,30 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "J. Campaz",
+            "minute": "6'"
+          },
+          {
+            "team": "home",
+            "player": "E. Copetti",
+            "minute": "8'"
+          },
+          {
+            "team": "home",
+            "player": "L. Carrera",
+            "minute": "40'",
+            "ownGoal": true
+          },
+          {
+            "team": "away",
+            "player": "F. Lencioni",
+            "minute": "90'+1'"
+          }
+        ]
       },
       {
         "id": "401933761",
@@ -5879,7 +9214,30 @@
           "home": 3,
           "away": 1
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "T. Almada",
+            "minute": "15'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "R. Carrera",
+            "minute": "32'"
+          },
+          {
+            "team": "home",
+            "player": "T. Andrada",
+            "minute": "69'"
+          },
+          {
+            "team": "home",
+            "player": "T. Almada",
+            "minute": "89'"
+          }
+        ]
       },
       {
         "id": "401933762",
@@ -5902,7 +9260,24 @@
           "home": 2,
           "away": 1
         },
-        "venue": "Mario Alberto Kempes"
+        "venue": "Mario Alberto Kempes",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Luna",
+            "minute": "1'"
+          },
+          {
+            "team": "home",
+            "player": "F. Suárez",
+            "minute": "20'"
+          },
+          {
+            "team": "away",
+            "player": "J. Caicedo",
+            "minute": "65'"
+          }
+        ]
       },
       {
         "id": "401933756",
@@ -5926,7 +9301,42 @@
           "away": 2
         },
         "venue": "Juan Carmelo Zerillo (El Bosque)",
-        "detail": "Alargue"
+        "detail": "Alargue",
+        "goals": [
+          {
+            "team": "home",
+            "player": "I. Fernández",
+            "minute": "18'"
+          },
+          {
+            "team": "away",
+            "player": "W. Mazzantti",
+            "minute": "55'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "I. Miramon",
+            "minute": "73'"
+          },
+          {
+            "team": "away",
+            "player": "W. Mazzantti",
+            "minute": "80'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "F. Escobar",
+            "minute": "99'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "M. Melluso",
+            "minute": "113'"
+          }
+        ]
       },
       {
         "id": "401933757",
@@ -5949,7 +9359,20 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Alberto José Armando (La Bombonera)"
+        "venue": "Alberto José Armando (La Bombonera)",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Paredes",
+            "minute": "18'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "M. Merentiel",
+            "minute": "53'"
+          }
+        ]
       },
       {
         "id": "401936353",
@@ -5973,7 +9396,19 @@
           "away": 1
         },
         "venue": "José Amalfitani",
-        "detail": "Independiente ganó 3-1 en los penales"
+        "detail": "Independiente ganó 3-1 en los penales",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Valdez",
+            "minute": "92'"
+          },
+          {
+            "team": "home",
+            "player": "R. Martínez",
+            "minute": "104'"
+          }
+        ]
       },
       {
         "id": "401936413",
@@ -5996,7 +9431,14 @@
           "home": 0,
           "away": 1
         },
-        "venue": "Monumental Presidente Perón"
+        "venue": "Monumental Presidente Perón",
+        "goals": [
+          {
+            "team": "away",
+            "player": "G. Montiel",
+            "minute": "13'"
+          }
+        ]
       },
       {
         "id": "401936373",
@@ -6020,7 +9462,29 @@
           "away": 2
         },
         "venue": "Gigante de Arroyito",
-        "detail": "Rosario Central ganó 3-2 en los penales"
+        "detail": "Rosario Central ganó 3-2 en los penales",
+        "goals": [
+          {
+            "team": "away",
+            "player": "N. Orsini",
+            "minute": "15'"
+          },
+          {
+            "team": "home",
+            "player": "A. Sández",
+            "minute": "35'"
+          },
+          {
+            "team": "home",
+            "player": "G. Ávila",
+            "minute": "67'"
+          },
+          {
+            "team": "away",
+            "player": "I. Tapia",
+            "minute": "89'"
+          }
+        ]
       },
       {
         "id": "401936657",
@@ -6044,7 +9508,14 @@
           "away": 0
         },
         "venue": "Alberto José Armando (La Bombonera)",
-        "detail": "Alargue"
+        "detail": "Alargue",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Valencia",
+            "minute": "97'"
+          }
+        ]
       },
       {
         "id": "401937453",
@@ -6067,7 +9538,44 @@
           "home": 6,
           "away": 1
         },
-        "venue": "Estadio Más Monumental"
+        "venue": "Estadio Más Monumental",
+        "goals": [
+          {
+            "team": "home",
+            "player": "S. Driussi",
+            "minute": "14'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Correa",
+            "minute": "30'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Correa",
+            "minute": "49'"
+          },
+          {
+            "team": "away",
+            "player": "S. Montiel",
+            "minute": "51'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Correa",
+            "minute": "61'"
+          },
+          {
+            "team": "home",
+            "player": "Á. Correa",
+            "minute": "64'"
+          },
+          {
+            "team": "home",
+            "player": "L. Silva",
+            "minute": "88'"
+          }
+        ]
       },
       {
         "id": "401937487",
@@ -6090,7 +9598,20 @@
           "home": 2,
           "away": 0
         },
-        "venue": "Gigante de Arroyito"
+        "venue": "Gigante de Arroyito",
+        "goals": [
+          {
+            "team": "home",
+            "player": "Á. Di María",
+            "minute": "11'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "V. Pizarro",
+            "minute": "50'"
+          }
+        ]
       },
       {
         "id": "401938808",
