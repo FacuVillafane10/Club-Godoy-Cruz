@@ -237,6 +237,18 @@ body > main { flex: 1 0 auto; }
   }
 }
 
+.sitio-footer-boton {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover { color: $azul-claro; }
+}
+
 .sitio-footer-nota {
   margin-top: 0.35rem !important;
   font-size: 0.875rem;

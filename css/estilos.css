@@ -253,6 +253,19 @@ body > main {
   color: #e3ecf7;
 }
 
+.sitio-footer-boton {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sitio-footer-boton:hover {
+  color: #e3ecf7;
+}
+
 .sitio-footer-nota {
   margin-top: 0.35rem !important;
   font-size: 0.875rem;
@@ -871,6 +884,73 @@ body > main {
 }
 .efemeride[hidden] {
   display: none;
+}
+
+.instalar {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 2px solid #0a4d9e;
+  background: #fff;
+}
+.instalar[hidden] {
+  display: none;
+}
+
+.instalar-icono {
+  flex: 0 0 auto;
+  font-size: 2rem;
+  line-height: 1;
+  color: #0a4d9e;
+}
+
+.instalar-cuerpo {
+  min-width: 0;
+}
+
+.instalar-titulo {
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  color: #0a4d9e;
+  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+}
+
+.instalar-texto {
+  max-width: 52ch;
+  margin: 0 0 0.9rem;
+}
+
+.instalar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.instalar-dialogo {
+  max-width: min(26rem, 100vw - 2rem);
+  border: 2px solid #0a4d9e;
+  border-radius: 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+  color: #12223b;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
+}
+.instalar-dialogo::backdrop {
+  background: rgba(6, 42, 87, 0.6);
+}
+
+.instalar-pasos {
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 1.25rem;
+}
+.instalar-pasos li + li {
+  margin-top: 0.6rem;
+}
+.instalar-pasos .fa-solid {
+  color: #0a4d9e;
 }
 
 .efemeride-titulo {
