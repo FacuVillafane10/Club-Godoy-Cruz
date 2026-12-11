@@ -122,20 +122,30 @@ function diaCorto(d) {
 }
 
 // Etapas: "Fecha 1" … "Fecha 16" y después las instancias de la fase final, en orden.
+// Si las instancias son de un solo torneo ("Clausura · Semifinal") se nombran sin él; si son
+// de varios (Primera Nacional: la final por el ascenso y el reducido) cada torneo va aparte.
 function etapas(matches) {
   const mapa = new Map();
   for (const m of matches) {
-    const [clave, nombre, orden] = m.matchday
-      ? [`fecha-${m.matchday}`, `Fecha ${m.matchday}`, m.matchday]
-      : [`final-${m.round}`, m.round.split(' · ').pop() || m.round || 'Otros', 1000];
-    if (!mapa.has(clave)) mapa.set(clave, { clave, nombre, orden, partidos: [] });
+    const partes = (m.round || 'Otros').split(' · ');
+    const [clave, nombre, orden, torneo] = m.matchday
+      ? [`fecha-${m.matchday}`, `Fecha ${m.matchday}`, m.matchday, '']
+      : [`final-${m.round}`, partes[partes.length - 1], 1000, partes.length > 1 ? partes[0] : ''];
+    if (!mapa.has(clave)) mapa.set(clave, { clave, nombre, orden, torneo, partidos: [] });
     mapa.get(clave).partidos.push(m);
   }
   const lista = [...mapa.values()];
+  const finales = lista.filter((e) => e.orden >= 1000);
+  const torneos = [...new Set(finales.map((e) => e.torneo))].sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));
   for (const e of lista) {
     e.partidos.sort((a, b) => new Date(a.date) - new Date(b.date));
-    if (e.orden === 1000) e.orden += new Date(e.partidos[0].date).getTime() / 1e13;
+    if (e.orden < 1000) continue;
+    // Primero las instancias sin torneo (la final por el ascenso), después cada torneo, por fecha.
+    e.orden += (e.torneo ? 500 : 0) + new Date(e.partidos[0].date).getTime() / 1e13;
+    e.boton = e.nombre;
+    if (torneos.length > 1 && e.torneo) e.nombre = `${e.torneo} · ${e.nombre}`;
   }
+  lista.grupos = torneos.length > 1 ? torneos : [null];
   return lista.sort((a, b) => a.orden - b.orden);
 }
 
@@ -219,7 +229,7 @@ function panelLiga(league, clave) {
   const corto = (n) => n.replace(/ de final$/, '');
   const opcion = (e, i) => {
     const b = el('button', { type: 'button', class: `liga-opcion${e.orden < 1000 ? '' : ' liga-opcion--fase'}`, 'aria-label': e.nombre },
-      e.orden < 1000 ? String(e.orden) : corto(e.nombre));
+      e.orden < 1000 ? String(e.orden) : corto(e.boton));
     b.addEventListener('click', () => { mostrar(i); cerrar(true); });
     return b;
   };
@@ -233,7 +243,7 @@ function panelLiga(league, clave) {
   };
   const menu = el('div', { id: `liga-menu-${clave}`, class: 'liga-menu', hidden: true },
     grupo('Fase regular', regulares, 'liga-menu-fechas'),
-    grupo('Fase final', finales, 'liga-menu-fases'));
+    ...lista.grupos.map((t) => grupo(t || 'Fase final', t === null ? finales : finales.filter(([e]) => e.torneo === t), 'liga-menu-fases')));
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
 
   const abierto = () => !menu.hidden;
