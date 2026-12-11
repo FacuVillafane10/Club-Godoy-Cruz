@@ -5,15 +5,12 @@ import { renderStandings } from './renderStandings.js';
 import { renderFixtures } from './renderFixtures.js';
 import { renderLeader, renderScorers } from './renderScorers.js';
 import { renderProximo } from './renderProximo.js';
-import { renderEfemeride } from './renderEfemeride.js';
 
 const $ = (id) => document.getElementById(id);
 
 async function init() {
   const root = $('temporada');
   if (!root) return;
-  // No depende de data/: se muestra aunque falle la carga.
-  renderEfemeride($('efemeride'));
 
   const data = await loadAll();
   root.setAttribute('aria-busy', 'false');
