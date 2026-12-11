@@ -1974,6 +1974,42 @@ main .temporada .nav-pills .nav-link.active {
     padding-left: 1.5rem;
   }
 }
+.fixture-detalle {
+  font-weight: 700;
+  color: #0a4d9e;
+}
+
+.fixture-mas {
+  margin-top: 1rem;
+}
+.fixture-mas summary {
+  display: block;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 2px solid #0a4d9e;
+  color: #0a4d9e;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+.fixture-mas summary::-webkit-details-marker {
+  display: none;
+}
+.fixture-mas summary:hover {
+  background: #e3ecf7;
+}
+.fixture-mas[open] summary {
+  margin-bottom: 1rem;
+}
+.fixture-mas[open] .fixture-lista {
+  animation: aparecer 0.25s ease-out;
+}
+
+.partidos-vacio + .fixture-seccion {
+  margin-top: 2.5rem;
+}
+
 .historia-intro {
   font-size: clamp(1.05rem, 2.2vw, 1.2rem);
   max-width: 66ch;

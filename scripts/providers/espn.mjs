@@ -176,26 +176,52 @@ export function fechaLocal(iso, timeValid = true) {
 
 const scoreOf = (c) => toInt(c?.score?.value ?? c?.score?.displayValue ?? c?.score);
 
+// "clausura---quarterfinals" → "Clausura - Quarterfinals"; "torneo-clausura" → "Torneo Clausura"
+// (el partido del marcador de la liga trae el slug; el fixture de un equipo, el nombre).
+export function typeNameFromSlug(slugTxt) {
+  const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+  return String(slugTxt ?? '').split('---').map((p) => p.split('-').filter(Boolean).map(cap).join(' ')).join(' - ');
+}
+
+// Detalle de un partido definido en el alargue o por penales.
+function detalle(comp, status, mapTeam) {
+  const name = comp.status?.type?.name ?? '';
+  const pen = /(\d+)\s*-\s*(\d+) on penalties/i.exec((comp.notes ?? []).map((n) => n.headline ?? n.text ?? '').join(' '));
+  if (pen) {
+    const ganador = comp.competitors?.find((c) => c.winner);
+    return ganador ? `${mapTeam(ganador.team).name} ganó ${pen[1]}-${pen[2]} en los penales` : `Penales ${pen[1]}-${pen[2]}`;
+  }
+  if (/PEN/.test(name) && status === 'finalizado') return 'Definido por penales';
+  if (/AET|EXTRA/.test(name) && status === 'finalizado') return 'Alargue';
+  return null;
+}
+
+export function eventToMatch(e, mapTeam) {
+  const comp = e.competitions?.[0] ?? {};
+  const status = matchStatus(comp.status?.type ?? e.status?.type);
+  const home = comp.competitors?.find((c) => c.homeAway === 'home');
+  const away = comp.competitors?.find((c) => c.homeAway === 'away');
+  const sh = scoreOf(home);
+  const sa = scoreOf(away);
+  const m = {
+    id: String(e.id),
+    round: roundName(e.seasonType?.name ?? typeNameFromSlug(e.season?.slug)),
+    date: fechaLocal(e.date, e.timeValid ?? comp.timeValid),
+    status,
+    home: mapTeam(home?.team),
+    away: mapTeam(away?.team),
+    score: (status === 'finalizado' || status === 'en-juego') && sh !== null && sa !== null ? { home: sh, away: sa } : null,
+    venue: comp.venue?.fullName ?? null,
+  };
+  const d = detalle(comp, status, mapTeam);
+  if (d) m.detail = d;
+  return m;
+}
+
+const byDate = (a, b) => new Date(a.date) - new Date(b.date);
+
 export function normalizeFixtures(body, mapTeam) {
-  const matches = (body?.events ?? []).map((e) => {
-    const comp = e.competitions?.[0] ?? {};
-    const status = matchStatus(comp.status?.type ?? e.status?.type);
-    const home = comp.competitors?.find((c) => c.homeAway === 'home');
-    const away = comp.competitors?.find((c) => c.homeAway === 'away');
-    const sh = scoreOf(home);
-    const sa = scoreOf(away);
-    return {
-      id: String(e.id),
-      round: roundName(e.seasonType?.name),
-      date: fechaLocal(e.date, e.timeValid ?? comp.timeValid),
-      status,
-      home: mapTeam(home?.team),
-      away: mapTeam(away?.team),
-      score: (status === 'finalizado' || status === 'en-juego') && sh !== null && sa !== null ? { home: sh, away: sa } : null,
-      venue: comp.venue?.fullName ?? null,
-    };
-  }).sort((a, b) => new Date(a.date) - new Date(b.date));
-  return matches;
+  return (body?.events ?? []).map((e) => eventToMatch(e, mapTeam)).sort(byDate);
 }
 
 // "Matches: 16, Goals: 9" → 16.
@@ -220,10 +246,56 @@ export function normalizeScorers(body, mapTeam, espnTeamId, limit) {
 }
 
 // ---------------------------------------------------------------------------
-// Descarga completa: 4 consultas.
+// Partidos de toda la liga en el torneo actual. ESPN no acepta rangos de fechas: se
+// pide día por día (los días con partidos vienen en el calendario del marcador). Los
+// días ya terminados quedan en un caché y no se vuelven a pedir.
 // ---------------------------------------------------------------------------
 
-export async function fetchData(client, config, { now = new Date(), logos = new Set() } = {}) {
+const ymd = (iso) => String(iso).slice(0, 10).replace(/-/g, '');
+const hoyAr = (now) => ymd(new Date(now.getTime() - 3 * 3600 * 1000).toISOString());
+const sumarDias = (yyyymmdd, n) => {
+  const d = new Date(Date.UTC(+yyyymmdd.slice(0, 4), +yyyymmdd.slice(4, 6) - 1, +yyyymmdd.slice(6, 8) + n));
+  return ymd(d.toISOString());
+};
+
+export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache = null, now = new Date(), maxDias = 150 } = {}) {
+  const year = scoreboard?.leagues?.[0]?.season?.year ?? scoreboard?.season?.year ?? null;
+  const torneoActual = torneo(scoreboard?.leagues?.[0]?.season?.type?.name);
+  const clave = slug(torneoActual);
+  const base = cache && cache.year === year && cache.torneo === clave ? cache : { year, torneo: clave, dias: {} };
+  const out = { year, torneo: clave, dias: {} };
+  if (!clave) return { nombre: '', matches: [], cache: out };
+
+  const hoy = hoyAr(now);
+  const desdeRefrescar = sumarDias(hoy, -2);
+  const dias = [...new Set((scoreboard?.leagues?.[0]?.calendar ?? []).map((x) => ymd(typeof x === 'string' ? x : x?.startDate ?? '')))]
+    .filter((d) => /^\d{8}$/.test(d)).sort().reverse();
+
+  let pedidos = 0;
+  for (const d of dias) {
+    const guardado = base.dias[d];
+    const refrescar = !guardado || d >= desdeRefrescar || guardado.some((x) => x.status !== 'finalizado' && x.status !== 'suspendido');
+    let partidos = guardado;
+    if (refrescar) {
+      if (pedidos >= maxDias) break;
+      pedidos += 1;
+      const body = await client.get(`${SITE}/${league}/scoreboard?dates=${d}`);
+      partidos = (body?.events ?? []).map((e) => ({ ...eventToMatch(e, mapTeam), torneo: slug(torneo(typeNameFromSlug(e.season?.slug))) }));
+    }
+    const propios = partidos.filter((x) => x.torneo === clave);
+    // Un día con partidos solo del torneo anterior: se llegó al principio del actual.
+    if (partidos.length && !propios.length) break;
+    out.dias[d] = propios;
+  }
+  const matches = Object.values(out.dias).flat().map(({ torneo: _t, ...m }) => m).sort(byDate);
+  return { nombre: year ? `${torneoActual} ${year}` : torneoActual, matches, cache: out, pedidos };
+}
+
+// ---------------------------------------------------------------------------
+// Descarga completa: 4 consultas más los días de la liga que falten en el caché.
+// ---------------------------------------------------------------------------
+
+export async function fetchData(client, config, { now = new Date(), logos = new Set(), cache = null } = {}) {
   const { league, teamId, zonas = [], avisos = {}, scorersLimit = 25 } = config.espn;
   const mapTeam = makeTeamMapper(logos);
 
@@ -250,6 +322,9 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const ligaTerminada = /\bfinal\b/i.test(tipo) && eventos.length > 0
     && eventos.every((e) => (e.status?.type?.state ?? e.competitions?.[0]?.status?.type?.state) === 'post');
 
+  // Todos los partidos del torneo actual de la liga (para la página de Partidos).
+  const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache, now });
+
   const meta = {
     schemaVersion: 1,
     season: year,
@@ -264,10 +339,16 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
 
   return {
     year,
+    cache: liga.cache,
     data: {
       meta,
       standings,
-      fixtures: { schemaVersion: 1, teamId: participa ? tomba.id : null, matches },
+      fixtures: {
+        schemaVersion: 1,
+        teamId: participa ? tomba.id : null,
+        matches,
+        league: { name: liga.nombre, matches: liga.matches },
+      },
       scorers,
     },
   };

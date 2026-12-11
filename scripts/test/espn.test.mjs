@@ -2,8 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createClient, fechaLocal, fetchData, makeTeamMapper, matchStatus, normalizeFixtures,
-  normalizeScorers, normalizeStandings, roundName, torneo,
+  createClient, fechaLocal, fetchData, fetchLeagueMatches, makeTeamMapper, matchStatus, normalizeFixtures,
+  normalizeScorers, normalizeStandings, roundName, torneo, typeNameFromSlug,
 } from '../providers/espn.mjs';
 import { validateData } from '../lib/validate.mjs';
 
@@ -191,4 +191,96 @@ test('pretemporada sin datos: no se pisa lo publicado', async () => {
 test('error HTTP: se informa y no hay datos', async () => {
   const client = createClient({ log: () => {}, fetchImpl: async () => ({ ok: false, status: 503 }) });
   await assert.rejects(fetchData(client, config), /HTTP 503/);
+});
+
+// --- Partidos de toda la liga (marcador por día, con caché) ---
+
+const sbEvent = (id, date, slugTxt, home, away, [sh, sa], statusType, extra = {}) => ({
+  id, date, season: { year: 2026, slug: slugTxt },
+  competitions: [{
+    status: { type: statusType },
+    venue: { fullName: 'Cancha' },
+    notes: extra.notes ?? [],
+    competitors: [
+      { homeAway: 'home', team: home, score: String(sh ?? 0), winner: extra.homeWins ?? false },
+      { homeAway: 'away', team: away, score: String(sa ?? 0), winner: false },
+    ],
+  }],
+});
+const ligaScoreboard = {
+  leagues: [{
+    season: { year: 2026, type: { name: 'Clausura - Final' } },
+    calendar: ['2026-05-03T08:00Z', '2026-11-07T08:00Z', '2026-11-29T08:00Z', '2026-12-12T08:00Z'],
+  }],
+};
+const porDia = {
+  20261212: [sbEvent('f', '2026-12-12T22:00Z', 'clausura---final', BOCA, RIVER, [null, null], PRE)],
+  20261129: [sbEvent('q', '2026-11-29T20:00Z', 'clausura---quarterfinals', INSTITUTO, IRV, [2, 2],
+    { name: 'STATUS_FINAL_PEN', state: 'post', completed: true },
+    { homeWins: true, notes: [{ headline: 'Instituto win 3-2 on penalties' }] })],
+  20261107: [sbEvent('r', '2026-11-07T18:00Z', 'torneo-clausura', TOMBA, BOCA, [1, 1], FT)],
+  20260503: [sbEvent('a', '2026-05-03T18:00Z', 'torneo-apertura', BOCA, RIVER, [1, 0], FT)],
+};
+const clienteDias = (pedidos) => createClient({
+  log: () => {},
+  fetchImpl: async (url) => {
+    const d = /dates=(\d{8})/.exec(url)?.[1];
+    pedidos.push(d);
+    return { ok: true, json: async () => ({ events: porDia[d] ?? [] }) };
+  },
+});
+
+test('slug de fase de ESPN a nombre', () => {
+  assert.equal(typeNameFromSlug('clausura---quarterfinals'), 'Clausura - Quarterfinals');
+  assert.equal(typeNameFromSlug('torneo-clausura'), 'Torneo Clausura');
+  assert.equal(roundName(typeNameFromSlug('clausura---round-of-16')), 'Clausura · Octavos de final');
+});
+
+test('liga: partidos del torneo actual, día por día, hasta el torneo anterior', async () => {
+  const pedidos = [];
+  const r = await fetchLeagueMatches(clienteDias(pedidos), 'arg.1', ligaScoreboard, mapTeam, { now: new Date('2026-12-11T12:00:00Z') });
+  assert.equal(r.nombre, 'Clausura 2026');
+  assert.deepEqual(r.matches.map((m) => [m.id, m.round]), [['r', 'Clausura'], ['q', 'Clausura · Cuartos de final'], ['f', 'Clausura · Final']]);
+  assert.equal(r.matches[1].detail, 'Instituto ganó 3-2 en los penales');
+  assert.equal(r.matches[2].score, null);
+  // Se detiene al llegar a un día del Apertura (lo pide, ve que es de otro torneo y corta).
+  assert.deepEqual(pedidos, ['20261212', '20261129', '20261107', '20260503']);
+  assert.deepEqual(Object.keys(r.cache.dias).sort(), ['20261107', '20261129', '20261212']);
+  assert.ok(!('torneo' in r.matches[0]));
+});
+
+test('liga: con caché, solo se piden los días recientes o sin terminar', async () => {
+  const primera = await fetchLeagueMatches(clienteDias([]), 'arg.1', ligaScoreboard, mapTeam, { now: new Date('2026-12-11T12:00:00Z') });
+  const pedidos = [];
+  const r = await fetchLeagueMatches(clienteDias(pedidos), 'arg.1', ligaScoreboard, mapTeam,
+    { cache: JSON.parse(JSON.stringify(primera.cache)), now: new Date('2026-12-11T12:00:00Z') });
+  // 12/12: futuro y sin jugar; 03/05: del Apertura (no está en el caché, se pide y corta).
+  assert.deepEqual(pedidos, ['20261212', '20260503']);
+  assert.equal(r.matches.length, 3);
+
+  // Caché de otro torneo: se descarta.
+  const otro = await fetchLeagueMatches(clienteDias([]), 'arg.1', ligaScoreboard, mapTeam,
+    { cache: { year: 2026, torneo: 'apertura', dias: { 20261107: [] } }, now: new Date('2026-12-11T12:00:00Z') });
+  assert.equal(otro.matches.length, 3);
+});
+
+test('descarga completa: los partidos de la liga van en fixtures.league y validan', async () => {
+  const client = createClient({
+    log: () => {},
+    fetchImpl: async (url) => {
+      const d = /dates=(\d{8})/.exec(url)?.[1];
+      let body = {};
+      if (d) body = { events: porDia[d] ?? [] };
+      else if (url.includes('/standings')) body = { ...standingsBody, season: { year: 2026 } };
+      else if (url.includes('/scoreboard')) body = ligaScoreboard;
+      else if (url.includes('/schedule')) body = { events: [] };
+      else if (url.includes('/statistics')) body = statsBody;
+      return { ok: true, json: async () => body };
+    },
+  });
+  const r = await fetchData(client, config, { now: new Date('2026-12-11T12:00:00Z') });
+  assert.deepEqual(validateData(r.data), []);
+  assert.equal(r.data.fixtures.league.name, 'Clausura 2026');
+  assert.equal(r.data.fixtures.league.matches.length, 3);
+  assert.equal(r.cache.torneo, 'clausura');
 });

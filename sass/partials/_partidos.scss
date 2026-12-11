@@ -276,3 +276,34 @@
 
   .suscripcion { padding-left: 1.5rem; }
 }
+
+// Alargue o penales
+.fixture-detalle {
+  font-weight: 700;
+  color: $azul;
+}
+
+// Partidos anteriores de la liga, plegados
+.fixture-mas {
+  margin-top: 1rem;
+
+  summary {
+    display: block;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 2px solid $azul;
+    color: $azul;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { background: $azul-claro; }
+  }
+
+  &[open] summary { margin-bottom: 1rem; }
+  &[open] .fixture-lista { animation: aparecer 0.25s ease-out; }
+}
+
+.partidos-vacio + .fixture-seccion { margin-top: 2.5rem; }

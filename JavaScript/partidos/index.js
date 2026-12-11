@@ -15,6 +15,8 @@ const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute
 
 function resultado(m) {
   if (m.status !== 'finalizado' || !m.score) return null;
+  // Ganado/empatado/perdido solo tiene sentido en partidos del Tomba.
+  if (!isTomba(m.home) && !isTomba(m.away)) return null;
   const local = isTomba(m.home);
   const propio = local ? m.score.home : m.score.away;
   const rival = local ? m.score.away : m.score.home;
@@ -60,7 +62,8 @@ function partido(m, competencia) {
         el('span', {}, m.round),
         el('span', {}, semanaFmt.format(d)),
         sinHora ? el('span', {}, 'Hora a confirmar') : null,
-        estado),
+        estado,
+        m.detail ? el('span', { class: 'fixture-detalle' }, m.detail) : null),
       el('div', { class: 'fixture-fila' }, equipo(m.home), centro, equipo(m.away)),
       m.venue ? el('p', { class: 'fixture-cancha' }, m.venue) : null,
       res ? el('span', { class: 'visually-hidden' }, res.label) : null),
@@ -105,6 +108,26 @@ function lista(titulo, id, matches, competencia) {
     el('ol', { class: 'fixture-lista' }, matches.map((m) => partido(m, competencia))));
 }
 
+// Partidos de toda la liga (cuando el Tomba no juega el torneo): fase final arriba y la
+// fase regular de lo más nuevo a lo más viejo, con los anteriores plegados.
+const VISIBLES = 15;
+function resultadosLiga(league, competencia) {
+  const orden = [...league.matches].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const final = orden.filter((m) => m.round.includes('·'));
+  const regular = orden.filter((m) => !m.round.includes('·'));
+  const items = (ms) => ms.map((m) => partido(m, competencia));
+  const resto = regular.slice(VISIBLES);
+  return [
+    final.length ? lista('Fase final', 'fase-final-titulo', final, competencia) : '',
+    regular.length ? el('section', { class: 'fixture-seccion', 'aria-labelledby': 'fase-regular-titulo' },
+      el('h2', { id: 'fase-regular-titulo', class: 'partidos-subtitulo' }, 'Fase regular'),
+      el('ol', { class: 'fixture-lista' }, items(regular.slice(0, VISIBLES))),
+      resto.length ? el('details', { class: 'fixture-mas' },
+        el('summary', {}, `Ver los ${resto.length} partidos anteriores`),
+        el('ol', { class: 'fixture-lista' }, items(resto))) : '') : '',
+  ];
+}
+
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
@@ -121,10 +144,14 @@ async function init() {
   $('partidos-torneo').textContent = competencia;
 
   if (meta.team === null) {
+    const liga = fixtures.league?.matches?.length ? fixtures.league : null;
     cont.append(el('div', { class: 'partidos-vacio' },
       el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? 'Godoy Cruz no juega este torneo.'),
-      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Mientras tanto, la tabla y los goleadores están en el ',
-        el('a', { href: '../index.html#temporada' }, 'inicio'), '.')));
+      liga
+        ? el('p', {}, `El fixture del Tomba aparece acá apenas se publique. Mientras tanto, estos son los resultados del ${liga.name}.`)
+        : el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Mientras tanto, la tabla y los goleadores están en el ',
+          el('a', { href: '../index.html#temporada' }, 'inicio'), '.')));
+    if (liga) cont.append(...resultadosLiga(liga, competencia));
     return;
   }
   if (!fixtures.matches.length) {
