@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "equipo": "Godoy Cruz",
+  "cuerpoTecnico": [
+    {
+      "nombre": "Pablo de Muner",
+      "nacionalidad": "Argentina",
+      "rol": "Entrenador"
+    },
+    {
+      "nombre": "Daniel Oldrá",
+      "nacionalidad": "Argentina",
+      "rol": "Director deportivo"
+    }
+  ],
+  "jugadores": [
+    {
+      "id": "roberto-ramirez",
+      "nombre": "Roberto Ramírez",
+      "nacionalidad": "Argentina",
+      "posicion": "arquero",
+      "puesto": "Arquero",
+      "nacimiento": "1996-07-07",
+      "altura": 1.88,
+      "foto": null
+    },
+    {
+      "id": "juan-strumia",
+      "nombre": "Juan Strumia",
+      "nacionalidad": "Argentina",
+      "posicion": "arquero",
+      "puesto": "Arquero",
+      "nacimiento": "1999-10-14",
+      "altura": 1.87,
+      "foto": null
+    },
+    {
+      "id": "nicolas-claa",
+      "nombre": "Nicolas Claa",
+      "nacionalidad": "Argentina",
+      "posicion": "arquero",
+      "puesto": "Arquero",
+      "nacimiento": "2004-08-05",
+      "altura": 1.85,
+      "foto": "fotos/jugadores/claa.jpg"
+    },
+    {
+      "id": "federico-milo",
+      "nombre": "Federico Milo",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Lateral Izquierdo",
+      "nacimiento": "1992-01-10",
+      "altura": 1.83,
+      "foto": null
+    },
+    {
+      "id": "diego-viera",
+      "nombre": "Diego Viera",
+      "nacionalidad": "Paraguay",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "1991-04-30",
+      "altura": 1.85,
+      "foto": null
+    },
+    {
+      "id": "esteban-burgos",
+      "nombre": "Esteban Burgos",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "1992-01-09",
+      "altura": 1.91,
+      "foto": null
+    },
+    {
+      "id": "nahuel-brunet",
+      "nombre": "Nahuel Brunet",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "2000-07-11",
+      "altura": 1.84,
+      "foto": null
+    },
+    {
+      "id": "camilo-alessandria",
+      "nombre": "Camilo Alessandría",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "2000-04-19",
+      "altura": 1.85,
+      "foto": null
+    },
+    {
+      "id": "francisco-gerometta",
+      "nombre": "Francisco Gerometta",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Lateral Derecho",
+      "nacimiento": "1999-09-01",
+      "altura": 1.75,
+      "foto": null
+    },
+    {
+      "id": "tomas-rossi",
+      "nombre": "Tomas Rossi",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "1999-04-18",
+      "altura": 1.87,
+      "foto": null
+    },
+    {
+      "id": "juan-moran",
+      "nombre": "Juan Morán",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Lateral Izquierdo",
+      "nacimiento": "2006-07-10",
+      "altura": 1.83,
+      "foto": null
+    },
+    {
+      "id": "lucas-arce",
+      "nombre": "Lucas Arce",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Lateral Derecho",
+      "nacimiento": "1997-08-14",
+      "altura": 1.72,
+      "foto": "fotos/jugadores/lucas-arce.jpeg"
+    },
+    {
+      "id": "leandro-quiroz",
+      "nombre": "Leandro Quiroz",
+      "nacionalidad": "Argentina",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "2004-01-16",
+      "altura": 1.83,
+      "foto": null
+    },
+    {
+      "id": "gaston-gil-romero",
+      "nombre": "Gaston Gil Romero",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Centrocampista defensivo",
+      "nacimiento": "1993-05-06",
+      "altura": 1.77,
+      "foto": null
+    },
+    {
+      "id": "juan-andrada",
+      "nombre": "Juan Andrada",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Centrocampista defensivo",
+      "nacimiento": "1995-01-04",
+      "altura": 1.89,
+      "foto": null
+    },
+    {
+      "id": "benjamin-schamine",
+      "nombre": "Benjamin Schamine",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Centrocampista defensivo",
+      "nacimiento": "2003-10-24",
+      "altura": 1.78,
+      "foto": null
+    },
+    {
+      "id": "felipe-cairus",
+      "nombre": "Felipe Cairus",
+      "nacionalidad": "Uruguay",
+      "posicion": "mediocampista",
+      "puesto": "Mediocampista Central",
+      "nacimiento": "2000-04-28",
+      "altura": 1.8,
+      "foto": null
+    },
+    {
+      "id": "exequiel-tejada",
+      "nombre": "Exequiel Tejada",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Mediocampista Central",
+      "nacimiento": "2005-01-10",
+      "altura": 1.74,
+      "foto": null
+    },
+    {
+      "id": "santiago-martinez",
+      "nombre": "Santiago Martinez",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Mediocampista Ofensivo",
+      "nacimiento": "2004-01-01",
+      "altura": 1.75,
+      "foto": null
+    },
+    {
+      "id": "bautista-cejas",
+      "nombre": "Bautista Cejas",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Mediocampista Ofensivo",
+      "nacimiento": "1998-03-06",
+      "altura": 1.76,
+      "foto": null
+    },
+    {
+      "id": "agustin-valverde",
+      "nombre": "Agustín Valverde",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Volante Derecho",
+      "nacimiento": "2002-03-26",
+      "altura": 1.75,
+      "foto": null
+    },
+    {
+      "id": "gonzalo-quinteros",
+      "nombre": "Gonzalo Quinteros",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Centrocampista defensivo",
+      "nacimiento": "2004-01-23",
+      "altura": 1.77,
+      "foto": null
+    },
+    {
+      "id": "vicente-poggi",
+      "nombre": "Vicente Poggi",
+      "nacionalidad": "Uruguay",
+      "posicion": "mediocampista",
+      "puesto": "Mediocampista Central",
+      "nacimiento": "2002-07-11",
+      "altura": 1.73,
+      "foto": null
+    },
+    {
+      "id": "rodrigo-fernandez",
+      "nombre": "Rodrigo Fernández",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Delantero Izquierdo",
+      "nacimiento": "2007-01-24",
+      "altura": 1.72,
+      "foto": null
+    },
+    {
+      "id": "axel-rodriguez",
+      "nombre": "Axel Rodríguez",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "1997-03-25",
+      "altura": 1.79,
+      "foto": null
+    },
+    {
+      "id": "martin-pino",
+      "nombre": "Martín Pino",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "1998-03-16",
+      "altura": 1.85,
+      "foto": null
+    },
+    {
+      "id": "fabricio-oviedo",
+      "nombre": "Fabricio Oviedo",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "2004-02-19",
+      "altura": 1.75,
+      "foto": null
+    },
+    {
+      "id": "bruno-barrionuevo",
+      "nombre": "Bruno Barrionuevo",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "2005-12-29",
+      "altura": 1.74,
+      "foto": null
+    },
+    {
+      "id": "nahuel-ulariaga",
+      "nombre": "Nahuel Ulariaga",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "2002-03-02",
+      "altura": 1.74,
+      "foto": null
+    },
+    {
+      "id": "misael-sosa",
+      "nombre": "Misael Sosa",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Segundo Delantero",
+      "nacimiento": "2002-01-28",
+      "altura": 1.72,
+      "foto": null
+    },
+    {
+      "id": "willian-riquelme",
+      "nombre": "Willian Riquelme",
+      "nacionalidad": "Paraguay",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "2002-02-15",
+      "altura": 1.79,
+      "foto": null
+    }
+  ],
+  "fuente": "promiedos",
+  "actualizado": "2026-12-11T15:06:33.330Z"
+}

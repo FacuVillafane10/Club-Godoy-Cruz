@@ -1,9 +1,13 @@
-// Goleadores desde Promiedos (www.promiedos.com.ar). No hay API pública: las páginas de
-// Promiedos (Next.js) traen sus datos en un JSON dentro del HTML (<script id="__NEXT_DATA__">),
-// y se lee ese JSON, no el HTML visible. Si Promiedos cambia la forma, falla con un mensaje
-// claro y fetch-data deja los goleadores publicados como estaban.
+// Goleadores, tabla anual, promedios y plantel desde Promiedos (www.promiedos.com.ar). No se
+// usa su API (api.promiedos.com.ar, sin documentar): las páginas (Next.js) traen los mismos
+// datos en un JSON dentro del HTML (<script id="__NEXT_DATA__">), y se lee ese JSON, no el HTML
+// visible. Si Promiedos cambia la forma, falla con un mensaje claro y queda lo ya publicado.
 //
 // Solo este archivo conoce la forma de las páginas de Promiedos.
+//
+// Ojo si algún día se toman horarios de acá: los partidos traen start_time ("12-12-2026 16:00")
+// en la hora del servidor, 3 horas menos que la de Argentina; la página la convierte en el
+// navegador. Hoy los horarios salen de ESPN.
 
 import { withRanks } from '../lib/output.mjs';
 import { EQUIPOS_ESPN, slug } from './espn.mjs';
@@ -53,25 +57,31 @@ const ESPN_POR_CODIGO = Object.fromEntries(Object.entries(EQUIPOS_ESPN).map(([id
 
 export function createClient({ fetchImpl = fetch, log = console.log } = {}) {
   let calls = 0;
-  async function page(path) {
+  // pageProps completo (datos de la página y menú).
+  async function props(path) {
     const url = `${BASE}/${path}`;
     const res = await fetchImpl(url, { headers: { accept: 'text/html' } });
     calls += 1;
     if (!res.ok) throw new Error(`Promiedos ${url}: HTTP ${res.status}`);
     log(`  GET promiedos /${path}`);
-    return datosDePagina(await res.text(), url);
+    return propsDePagina(await res.text(), url);
   }
-  return { page, stats: () => ({ calls }) };
+  // Solo los datos de la página.
+  const page = async (path) => (await props(path)).data;
+  return { page, props, stats: () => ({ calls }) };
+}
+
+// pageProps del JSON de una página de Promiedos, con sus datos en .data.
+export function propsDePagina(html, url = 'Promiedos') {
+  const m = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+  if (!m) throw new Error(`${url}: no tiene __NEXT_DATA__ (¿cambió la página?)`);
+  const props = JSON.parse(m[1])?.props?.pageProps;
+  if (!props?.data || typeof props.data !== 'object') throw new Error(`${url}: __NEXT_DATA__ sin pageProps.data`);
+  return props;
 }
 
 // El JSON de datos de una página de Promiedos.
-export function datosDePagina(html, url = 'Promiedos') {
-  const m = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
-  if (!m) throw new Error(`${url}: no tiene __NEXT_DATA__ (¿cambió la página?)`);
-  const data = JSON.parse(m[1])?.props?.pageProps?.data;
-  if (!data || typeof data !== 'object') throw new Error(`${url}: __NEXT_DATA__ sin pageProps.data`);
-  return data;
-}
+export const datosDePagina = (html, url) => propsDePagina(html, url).data;
 
 // Equipos de la página de la liga (tablas): id de Promiedos → { name, url_name }.
 export function equiposDeLiga(liga) {
@@ -319,4 +329,75 @@ export async function fetchPromiedos(client, config, mapTeam, { participa, match
   });
   const tablas = [tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean);
   return { scorers: agregarPenales(scorers, matches), tablas };
+}
+
+// ---------------------------------------------------------------------------
+// Plantel (página del equipo). Promiedos no tiene números de camiseta ni fotos.
+// ---------------------------------------------------------------------------
+
+const POSICIONES = { Arqueros: 'arquero', Defensores: 'defensor', Mediocampistas: 'mediocampista', Delanteros: 'delantero' };
+
+// Países por código de Promiedos ("ba" → "Argentina"), sacados del menú de la misma página
+// (cada país del menú tiene su bandera en .../images/country/{código}/1).
+export function paisesDelMenu(menuData) {
+  const out = {};
+  for (const c of menuData?.categories ?? []) {
+    const code = /\/country\/([a-z]+)\//.exec(c.icon_url ?? '')?.[1];
+    if (code && !['Internacional', 'Selecciones'].includes(c.name)) out[code] = c.name;
+  }
+  return out;
+}
+
+// "07/07/1996" → "1996-07-07"; vacío o inválido → null.
+function fecha(txt) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(txt ?? '').trim());
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+}
+
+// "1.88" → 1.88; vacío o fuera de rango → null (Promiedos a veces trae basura en estos campos).
+function altura(txt) {
+  const n = Number.parseFloat(String(txt ?? '').replace(',', '.'));
+  return Number.isFinite(n) && n > 1.4 && n < 2.3 ? n : null;
+}
+
+// fotos: nombres de archivo de fotos/jugadores/; una foto corresponde a un jugador si se
+// llama como él ("lucas-arce.jpeg") o como su apellido ("claa.jpg").
+export function normalizarPlantel(props, { fotos = [] } = {}) {
+  const equipo = props.data;
+  const grupos = equipo.squad?.groups;
+  if (!Array.isArray(grupos) || !grupos.length) throw new Error('Promiedos: la página del equipo no tiene plantel (¿cambió la página?)');
+  const paises = paisesDelMenu(props.menuData);
+  const fotoDe = (nombre) => {
+    const completo = slug(nombre);
+    const apellido = slug(String(nombre).trim().split(/\s+/).pop());
+    const f = fotos.find((x) => x.replace(/\.[a-z]+$/i, '') === completo) ?? fotos.find((x) => x.replace(/\.[a-z]+$/i, '') === apellido);
+    return f ? `fotos/jugadores/${f}` : null;
+  };
+
+  const jugadores = [];
+  const cuerpoTecnico = [];
+  for (const g of grupos) {
+    for (const r of g.rows ?? []) {
+      const o = r.entity?.object;
+      if (!o?.name) continue;
+      const base = { nombre: o.name, nacionalidad: paises[o.country_id] ?? null };
+      if (o.is_staff) {
+        cuerpoTecnico.push({ ...base, rol: o.formation_position || g.name });
+        continue;
+      }
+      const posicion = POSICIONES[g.name];
+      if (!posicion) throw new Error(`Promiedos: posición desconocida en el plantel: "${g.name}"`);
+      jugadores.push({
+        id: slug(o.name),
+        ...base,
+        posicion,
+        puesto: o.formation_position || null,
+        nacimiento: fecha(o.birthdate),
+        altura: altura(o.height),
+        foto: fotoDe(o.name),
+      });
+    }
+  }
+  if (!jugadores.length) throw new Error('Promiedos: el plantel no tiene jugadores (¿cambió la página?)');
+  return { schemaVersion: 1, equipo: equipo.competitor?.name ?? null, cuerpoTecnico, jugadores };
 }

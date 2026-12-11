@@ -11,7 +11,7 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 - **Inicio**: accesos rápidos (fila de botones que se desliza en el celular), próximo partido destacado (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados, tabla de posiciones y goleadores, con Godoy Cruz destacado). En el celular la tabla muestra los que clasifican y los goleadores el top 5, con un botón para ver el resto.
 - **Partidos**: fixture completo, campaña y suscripción al calendario.
 - **Estadio**: historia del Feliciano Gambarte y cómo llegar.
-- **Plantel**: jugadores con filtro por posición.
+- **Plantel**: el plantel actual (desde Promiedos), con filtro por posición.
 - **Historia**: momentos del club (por ahora, el primer ascenso a Primera).
 - **Contacto**: enlaces a las redes del club.
 - **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).
@@ -62,6 +62,10 @@ El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de 
 - Configuración en `scripts/config.mjs` → `espn`: liga, id de Godoy Cruz en ESPN, franjas de la tabla (ESPN no las informa: revisarlas al empezar cada torneo) y el aviso de cada año. La temporada la toma de ESPN; para forzar una, `season`.
 - Equipos: `EQUIPOS_ESPN` en `scripts/providers/espn.mjs` relaciona el id de ESPN con el código y nombre del sitio (y su escudo en `fotos/escudos/`). Un equipo que no está ahí (por ejemplo un ascendido) se muestra igual, con el nombre y el escudo de ESPN.
 - Probar sin publicar: Actions → *Datos desde ESPN* → *Run workflow* → `dry-run`. Cada PR que toca el adaptador hace esa prueba sola.
+
+### Plantel: desde Promiedos
+
+El workflow **Plantel desde Promiedos** corre una vez por día y baja el plantel del Tomba de su página en Promiedos (`scripts/fetch-plantel.mjs`) a `data/plantel.json`: jugadores con posición, puesto, fecha de nacimiento (la edad se calcula en la página), altura y nacionalidad, y el cuerpo técnico. Publica solo si algo cambió. Promiedos no tiene números de camiseta ni fotos: una foto de `fotos/jugadores/` se usa si se llama como el jugador (`lucas-arce.jpeg`) o como su apellido (`claa.jpg`); sin foto, la tarjeta muestra sus iniciales. Si Promiedos falla o cambia la página, queda el plantel ya publicado y la corrida muestra un aviso. Para probar sin escribir: `npm run data:plantel -- --dry-run`.
 
 ### Carga manual (respaldo)
 
