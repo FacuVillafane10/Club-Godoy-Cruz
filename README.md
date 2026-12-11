@@ -43,9 +43,24 @@ npm run sass:watch   # compila sass/estilos.scss en css/estilos.css
 
 ## Datos de la temporada
 
-Los datos se cargan **a mano** en un solo archivo por temporada, por ejemplo `data/manual/temporada-2027.json`. El archivo activo se elige en `scripts/config.mjs` (`manualFile`). A partir de él se generan los JSON que lee la página (`data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json`). Esos cuatro no se editan a mano.
+La página lee `data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json` (y `partidos.ics` cuando juega el Tomba). Esos archivos no se editan a mano: los genera la **fuente activa**, que se elige en `scripts/config.mjs` (`source`).
 
-### Cómo actualizar después de cada fecha
+### Fuente automática: ESPN (activa)
+
+El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos, los partidos de Godoy Cruz del año y los goleadores, valida y publica solo si algo cambió. Gratis y sin clave.
+
+- Es una fuente **no oficial ni documentada**: ESPN la puede cambiar sin aviso. Si pasa, el workflow falla (GitHub avisa por mail) y el sitio sigue con los últimos datos. Mientras tanto se puede pasar a la carga manual con `source: 'manual'`.
+- Los goleadores son los de ESPN y pueden no coincidir con otras fuentes (por ejemplo Promiedos). "Goleadores del Tomba" son los que aparecen entre los 50 primeros de ESPN.
+- No hay tabla anual ni promedios.
+- Configuración en `scripts/config.mjs` → `espn`: liga, id de Godoy Cruz en ESPN, franjas de la tabla (ESPN no las informa: revisarlas al empezar cada torneo) y el aviso de cada año. La temporada la toma de ESPN; para forzar una, `season`.
+- Equipos: `EQUIPOS_ESPN` en `scripts/providers/espn.mjs` relaciona el id de ESPN con el código y nombre del sitio (y su escudo en `fotos/escudos/`). Un equipo que no está ahí (por ejemplo un ascendido) se muestra igual, con el nombre y el escudo de ESPN.
+- Probar sin publicar: Actions → *Datos desde ESPN* → *Run workflow* → `dry-run`. Cada PR que toca el adaptador hace esa prueba sola.
+
+### Carga manual (respaldo)
+
+Con `source: 'manual'`, los datos salen de un archivo por temporada, por ejemplo `data/manual/temporada-2027.json` (el activo se elige con `manualFile`). Con ESPN activo, la carga manual se sigue validando pero **no se publica**.
+
+### Cómo actualizar la carga manual después de cada fecha
 
 **Desde el panel de carga (pensado para el celular):** <https://clubgodoycruz.netlify.app/admin/>
 

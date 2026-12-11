@@ -1,8 +1,9 @@
 // Funciones compartidas por los generadores de data/ (carga manual y API).
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FILES } from './validate.mjs';
+import { calendario } from '../../JavaScript/lib/ics.js';
 
 export function seasonStatus(matches) {
   if (matches.some((m) => m.status === 'en-juego')) return 'en-curso';
@@ -38,4 +39,21 @@ export function sameData(a, b) {
 export function writeData(dir, data) {
   mkdirSync(dir, { recursive: true });
   for (const name of FILES) writeFileSync(join(dir, `${name}.json`), JSON.stringify(data[name], null, 2) + '\n');
+}
+
+// Calendario de partidos de Godoy Cruz (para suscribirse desde el celular).
+// Solo existe si el Tomba juega el torneo y hay partidos.
+export function writeIcs(dir, data, log = console.log) {
+  const icsFile = join(dir, 'partidos.ics');
+  if (data.meta.team && data.fixtures.matches.length) {
+    const comp = [data.meta.competition.name, data.meta.competition.phase].filter(Boolean).join(' ');
+    const ics = calendario(data.fixtures.matches, { nombre: 'Godoy Cruz - Partidos', competencia: comp });
+    if (!existsSync(icsFile) || readFileSync(icsFile, 'utf8') !== ics) {
+      writeFileSync(icsFile, ics);
+      log(`✓ ${icsFile} actualizado (${data.fixtures.matches.length} partidos).`);
+    }
+  } else if (existsSync(icsFile)) {
+    rmSync(icsFile);
+    log(`✓ ${icsFile} eliminado (sin partidos de Godoy Cruz).`);
+  }
 }

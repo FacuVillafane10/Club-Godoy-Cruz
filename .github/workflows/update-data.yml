@@ -1,7 +1,7 @@
 name: Datos desde API-Football (manual)
 
 # Inactivo: el plan gratuito de API-Football no cubre la temporada en curso
-# (solo 2022-2024). Los datos se cargan a mano en data/manual/ (ver README).
+# (solo 2022-2024). Los datos salen de ESPN (workflow "Datos desde ESPN").
 # Para volver a la API con un plan pago: restaurar el `schedule` y fijar
 # la temporada en scripts/config.mjs.
 on:
@@ -30,6 +30,7 @@ concurrency:
 
 env:
   API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+  DATA_PROVIDER: api-football
 
 jobs:
   update:

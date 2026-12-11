@@ -1,0 +1,71 @@
+name: Datos desde ESPN
+
+# Baja tabla, partidos de Godoy Cruz y goleadores de la fuente pública de ESPN
+# (gratis, no oficial) y publica data/ solo si algo cambió. Si ESPN cambia el
+# formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
+on:
+  schedule:
+    - cron: '23 * * * *' # cada hora, al minuto 23
+  # En un PR que toque el adaptador: prueba contra ESPN real, sin publicar.
+  pull_request:
+    paths:
+      - 'scripts/providers/espn.mjs'
+      - 'scripts/fetch-data.mjs'
+      - 'scripts/config.mjs'
+      - '.github/workflows/espn.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'update: descarga y publica · dry-run: descarga sin publicar'
+        type: choice
+        options: [update, dry-run]
+        default: update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-espn
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Descargar y validar
+        env:
+          DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.mode == 'dry-run') && '--dry-run' || '' }}
+        run: node scripts/fetch-data.mjs $DRY_RUN
+
+      # Solo en PRs: el camino con el Tomba (fixture, goleadores, calendario) contra datos reales,
+      # con la Primera Nacional 2026, donde jugó.
+      - name: Prueba con el Tomba (Primera Nacional 2026)
+        if: github.event_name == 'pull_request'
+        env:
+          DATA_ESPN_LEAGUE: arg.2
+          DATA_SEASON: '2026'
+        run: node scripts/fetch-data.mjs --dry-run
+
+      - name: Publicar cambios
+        if: github.event_name != 'pull_request' && inputs.mode != 'dry-run'
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Sin cambios en data/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar datos desde ESPN"
+          # Si mientras tanto entró otro commit (panel, otro workflow), se reintenta sobre él.
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 5
+          done
+          exit 1

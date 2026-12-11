@@ -3,16 +3,19 @@
 // Uso:
 //   node scripts/fetch-data.mjs            descarga y escribe data/ (solo si algo cambió)
 //   node scripts/fetch-data.mjs --dry-run  descarga y valida, pero no escribe
-//   node scripts/fetch-data.mjs --probe    muestra plan, cuota, ligas y el id de Godoy Cruz
+//   node scripts/fetch-data.mjs --probe    (API-Football) muestra plan, cuota, ligas y el id de Godoy Cruz
 //
-// Requiere la variable API_FOOTBALL_KEY. Nunca escribe datos que no pasen la validación:
-// si algo falla, data/ queda como estaba.
+// Fuente: ESPN (sin clave) si scripts/config.mjs tiene source 'espn'; API-Football con
+// DATA_PROVIDER=api-football (requiere API_FOOTBALL_KEY). Nunca escribe datos que no pasen
+// la validación: si algo falla, data/ queda como estaba.
 
+import { existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
+import * as espn from './providers/espn.mjs';
 import { validateData } from './lib/validate.mjs';
-import { readData, sameData, seasonStatus, writeData } from './lib/output.mjs';
+import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
 
 const args = new Set(process.argv.slice(2));
 const OUT_DIR = 'data';
@@ -39,7 +42,7 @@ function buildMeta(result, config) {
 }
 
 function summary(data) {
-  const tomba = data.meta.team.id;
+  const tomba = data.meta.team?.id;
   console.log(`\nResumen: ${data.meta.competition.name} · ${data.meta.competition.phase} · estado ${data.meta.status}`);
   for (const t of data.standings.tables) {
     const row = t.rows.find((r) => r.team.id === tomba);
@@ -50,35 +53,54 @@ function summary(data) {
   console.log(`  Goleadores: ${data.scorers.league.length} en el torneo, ${data.scorers.team.length} de Godoy Cruz`);
 }
 
-async function main() {
+// Escudos propios disponibles: fotos/escudos/{CODIGO}.png.
+function localLogos() {
+  const dir = 'fotos/escudos';
+  return new Set(existsSync(dir) ? readdirSync(dir).filter((f) => /^[A-Z0-9]+\.png$/.test(f)).map((f) => f.slice(0, -4)) : []);
+}
+
+async function downloadApiFootball(config) {
   if (!process.env.API_FOOTBALL_KEY) {
-    console.error('✗ Falta API_FOOTBALL_KEY. En GitHub: Settings → Secrets and variables → Actions.');
-    process.exitCode = 1;
-    return;
+    throw new Error('Falta API_FOOTBALL_KEY. En GitHub: Settings → Secrets and variables → Actions.');
   }
   const client = createClient(process.env.API_FOOTBALL_KEY);
-  const config = DATA_CONFIG;
   console.log(`API-Football · liga ${config.leagueId} · temporada ${config.season}`);
+  if (args.has('--probe')) {
+    await probe(client, config);
+    return { client, data: null };
+  }
+  const result = await fetchAll(client, config);
+  if (result.empty || !result.fixtures.matches.length) {
+    // Todavía no hay fixture publicado: no se pisan los datos actuales con una página vacía.
+    console.log('\nNo hay partidos publicados para esta temporada todavía. Se conservan los datos actuales.');
+    return { client, data: null };
+  }
+  return {
+    client,
+    data: { meta: buildMeta(result, config), standings: result.standings, fixtures: result.fixtures, scorers: result.scorers },
+  };
+}
 
+async function downloadEspn(config) {
+  const client = espn.createClient();
+  console.log(`ESPN · ${config.espn.league} · temporada ${config.espn.season ?? 'actual'}`);
+  const result = await espn.fetchData(client, config, { logos: localLogos() });
+  if (result.empty) {
+    console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
+    return { client, data: null };
+  }
+  return { client, data: result.data };
+}
+
+async function main() {
+  const config = DATA_CONFIG;
+  const provider = process.env.DATA_PROVIDER ?? (config.source === 'espn' ? 'espn' : 'api-football');
+  let client = null;
   try {
-    if (args.has('--probe')) {
-      await probe(client, config);
-      return;
-    }
-
-    const result = await fetchAll(client, config);
-    if (result.empty || !result.fixtures.matches.length) {
-      // Todavía no hay fixture publicado: no se pisan los datos actuales con una página vacía.
-      console.log('\nNo hay partidos publicados para esta temporada todavía. Se conservan los datos actuales.');
-      return;
-    }
-
-    const data = {
-      meta: buildMeta(result, config),
-      standings: result.standings,
-      fixtures: result.fixtures,
-      scorers: result.scorers,
-    };
+    const out = provider === 'espn' ? await downloadEspn(config) : await downloadApiFootball(config);
+    client = out.client;
+    const { data } = out;
+    if (!data) return;
 
     const errors = validateData(data);
     if (errors.length) {
@@ -95,16 +117,19 @@ async function main() {
     }
     if (sameData(data, readData(OUT_DIR))) {
       console.log('\nSin cambios respecto de data/.');
-      return;
+    } else {
+      writeData(OUT_DIR, data);
+      console.log('\n✓ data/ actualizado.');
     }
-    writeData(OUT_DIR, data);
-    console.log('\n✓ data/ actualizado.');
+    writeIcs(OUT_DIR, data);
   } catch (e) {
     console.error(`\n✗ ${e.message}`);
     process.exitCode = 1;
   } finally {
-    const { calls, remaining } = client.stats();
-    console.log(`Llamadas a la API en esta corrida: ${calls}${remaining !== null ? ` · quedan ${remaining} hoy` : ''}`);
+    if (client) {
+      const { calls, remaining } = client.stats();
+      console.log(`Consultas en esta corrida: ${calls}${remaining !== null ? ` · quedan ${remaining} hoy` : ''}`);
+    }
   }
 }
 
