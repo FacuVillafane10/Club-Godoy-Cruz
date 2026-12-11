@@ -283,29 +283,6 @@
   color: $azul;
 }
 
-// Partidos anteriores de la liga, plegados
-.fixture-mas {
-  margin-top: 1rem;
-
-  summary {
-    display: block;
-    min-height: 44px;
-    padding: 0.6rem 1rem;
-    border: 2px solid $azul;
-    color: $azul;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker { display: none; }
-    &:hover { background: $azul-claro; }
-  }
-
-  &[open] summary { margin-bottom: 1rem; }
-  &[open] .fixture-lista { animation: aparecer 0.25s ease-out; }
-}
-
 // Pestañas Godoy Cruz / Primera
 .partidos-tabs {
   display: flex;
@@ -335,3 +312,144 @@
 
 .partidos-panel[hidden] { display: none; }
 .partidos-panel { animation: aparecer 0.2s ease-out; }
+
+// Pestaña Primera: navegación por fecha y filas compactas agrupadas por día
+.liga-navegacion {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem;
+  background: $azul;
+  border-radius: 6px;
+}
+
+.liga-flecha {
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+
+  &:hover:not(:disabled) { background: rgba(#fff, 0.15); }
+  &:disabled { opacity: 0.3; }
+  &:focus-visible { outline-color: #fff; }
+}
+
+.liga-selector {
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  field-sizing: content;
+  min-height: 44px;
+  padding: 0 2rem 0 0.75rem;
+  border: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.7rem;
+  color: #fff;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+  appearance: none;
+  cursor: pointer;
+
+  option { color: $tinta; background: #fff; }
+  &:focus-visible { outline: 3px solid #fff; }
+}
+
+.liga-cuerpo { animation: aparecer 0.2s ease-out; }
+
+.liga-dia + .liga-dia { margin-top: 1rem; }
+
+.liga-dia-titulo {
+  margin: 0;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid $azul;
+  font-family: $texto;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $gris;
+  text-align: center;
+}
+
+.liga-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liga-partido {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+  min-height: 52px;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid $borde;
+
+  &--tomba { background: $azul-claro; }
+  &--vivo .liga-estado { color: #c8102e; }
+}
+
+.liga-estado {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: $gris;
+  text-align: center;
+}
+
+.liga-equipo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  hyphens: auto;
+
+  &.es-tomba { color: $azul; }
+
+  .escudo {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    margin: 0;
+  }
+}
+
+.liga-local { justify-content: flex-end; text-align: right; }
+
+.liga-marcador {
+  min-width: 3.4rem;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: $tinta;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.liga-detalle {
+  grid-column: 2 / -1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $azul;
+  text-align: center;
+}
+
+@media (max-width: 575.98px) {
+  .liga-partido { grid-template-columns: 3.2rem 1fr auto 1fr; column-gap: 0.35rem; }
+  .liga-equipo { font-size: 0.9rem; }
+}
+
+// En pantallas grandes, ancho de lectura cómodo
+.liga-navegacion,
+.liga-cuerpo {
+  max-width: 46rem;
+  margin-inline: auto;
+}

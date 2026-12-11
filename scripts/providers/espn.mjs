@@ -258,6 +258,42 @@ const sumarDias = (yyyymmdd, n) => {
   return ymd(d.toISOString());
 };
 
+// Número de fecha de la fase regular. ESPN no lo informa: cada equipo juega un partido
+// por fecha, así que en orden cronológico la fecha de un partido es la siguiente a la
+// última que jugaron sus equipos. Un partido postergado va a la fecha que les quedó
+// pendiente a los dos (por ejemplo, la 2 jugada después de la 4).
+// Modifica los partidos: agrega matchday y "· Fecha N" al nombre de la instancia.
+export function asignarFechas(regulares) {
+  const jugadas = new Map();
+  const pendientes = new Map();
+  for (const m of [...regulares].sort(byDate)) {
+    const a = m.home.id;
+    const b = m.away.id;
+    const ja = jugadas.get(a) ?? 0;
+    const jb = jugadas.get(b) ?? 0;
+    const pa = pendientes.get(a) ?? new Set();
+    const pb = pendientes.get(b) ?? new Set();
+    const comun = [...pa].filter((x) => pb.has(x)).sort((x, y) => x - y)[0];
+    let fecha;
+    if (comun) {
+      fecha = comun;
+      pa.delete(fecha);
+      pb.delete(fecha);
+    } else {
+      fecha = Math.max(ja, jb) + 1;
+      for (let k = ja + 1; k < fecha; k += 1) pa.add(k);
+      for (let k = jb + 1; k < fecha; k += 1) pb.add(k);
+      jugadas.set(a, fecha);
+      jugadas.set(b, fecha);
+    }
+    pendientes.set(a, pa);
+    pendientes.set(b, pb);
+    m.matchday = fecha;
+    m.round = [m.round, `Fecha ${fecha}`].filter(Boolean).join(' · ');
+  }
+  return regulares;
+}
+
 export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache = null, now = new Date(), maxDias = 150 } = {}) {
   const year = scoreboard?.leagues?.[0]?.season?.year ?? scoreboard?.season?.year ?? null;
   const torneoActual = torneo(scoreboard?.leagues?.[0]?.season?.type?.name);
@@ -288,6 +324,8 @@ export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, { 
     out.dias[d] = propios;
   }
   const matches = Object.values(out.dias).flat().map(({ torneo: _t, ...m }) => m).sort(byDate);
+  // Fase regular: la instancia es solo el nombre del torneo (las eliminatorias llevan "· Semifinal", etc.).
+  asignarFechas(matches.filter((m) => m.round === torneoActual));
   return { nombre: year ? `${torneoActual} ${year}` : torneoActual, matches, cache: out, pedidos };
 }
 
@@ -324,6 +362,12 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
 
   // Todos los partidos del torneo actual de la liga (para la página de Partidos).
   const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, { cache, now });
+  // Los partidos del Tomba del torneo actual toman el número de fecha de la liga.
+  const fechaDe = new Map(liga.matches.filter((m) => m.matchday).map((m) => [m.id, m]));
+  for (const m of matches) {
+    const l = fechaDe.get(m.id);
+    if (l) { m.matchday = l.matchday; m.round = l.round; }
+  }
 
   const meta = {
     schemaVersion: 1,
