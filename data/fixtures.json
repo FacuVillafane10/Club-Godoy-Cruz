@@ -1,5 +1,5877 @@
 {
   "schemaVersion": 1,
   "teamId": null,
-  "matches": []
+  "matches": [],
+  "league": {
+    "name": "Clausura 2026",
+    "matches": [
+      {
+        "id": "401841435",
+        "round": "Clausura",
+        "date": "2026-07-23T19:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841437",
+        "round": "Clausura",
+        "date": "2026-07-23T19:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841448",
+        "round": "Clausura",
+        "date": "2026-07-23T21:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841444",
+        "round": "Clausura",
+        "date": "2026-07-24T16:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841439",
+        "round": "Clausura",
+        "date": "2026-07-24T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841436",
+        "round": "Clausura",
+        "date": "2026-07-24T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841443",
+        "round": "Clausura",
+        "date": "2026-07-24T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841440",
+        "round": "Clausura",
+        "date": "2026-07-24T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841446",
+        "round": "Clausura",
+        "date": "2026-07-25T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841441",
+        "round": "Clausura",
+        "date": "2026-07-25T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841438",
+        "round": "Clausura",
+        "date": "2026-07-25T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841442",
+        "round": "Clausura",
+        "date": "2026-07-25T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841434",
+        "round": "Clausura",
+        "date": "2026-07-26T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841445",
+        "round": "Clausura",
+        "date": "2026-07-26T17:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841447",
+        "round": "Clausura",
+        "date": "2026-07-26T19:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841462",
+        "round": "Clausura",
+        "date": "2026-07-28T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841452",
+        "round": "Clausura",
+        "date": "2026-07-28T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841449",
+        "round": "Clausura",
+        "date": "2026-07-28T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841453",
+        "round": "Clausura",
+        "date": "2026-07-28T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841461",
+        "round": "Clausura",
+        "date": "2026-07-29T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841458",
+        "round": "Clausura",
+        "date": "2026-07-29T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841457",
+        "round": "Clausura",
+        "date": "2026-07-29T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841454",
+        "round": "Clausura",
+        "date": "2026-07-29T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841455",
+        "round": "Clausura",
+        "date": "2026-07-30T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841451",
+        "round": "Clausura",
+        "date": "2026-07-30T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841459",
+        "round": "Clausura",
+        "date": "2026-07-30T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "'Estadio Único Madre de Ciudades"
+      },
+      {
+        "id": "401841456",
+        "round": "Clausura",
+        "date": "2026-07-30T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841466",
+        "round": "Clausura",
+        "date": "2026-08-01T15:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841464",
+        "round": "Clausura",
+        "date": "2026-08-01T15:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841469",
+        "round": "Clausura",
+        "date": "2026-08-01T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841478",
+        "round": "Clausura",
+        "date": "2026-08-01T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841475",
+        "round": "Clausura",
+        "date": "2026-08-01T20:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841470",
+        "round": "Clausura",
+        "date": "2026-08-02T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841467",
+        "round": "Clausura",
+        "date": "2026-08-02T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841473",
+        "round": "Clausura",
+        "date": "2026-08-02T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841476",
+        "round": "Clausura",
+        "date": "2026-08-02T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841472",
+        "round": "Clausura",
+        "date": "2026-08-02T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841477",
+        "round": "Clausura",
+        "date": "2026-08-03T16:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841474",
+        "round": "Clausura",
+        "date": "2026-08-03T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841465",
+        "round": "Clausura",
+        "date": "2026-08-03T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841468",
+        "round": "Clausura",
+        "date": "2026-08-03T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Alfredo Terrera"
+      },
+      {
+        "id": "401841471",
+        "round": "Clausura",
+        "date": "2026-08-03T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841460",
+        "round": "Clausura",
+        "date": "2026-08-05T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841463",
+        "round": "Clausura",
+        "date": "2026-08-05T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841450",
+        "round": "Clausura",
+        "date": "2026-08-06T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841491",
+        "round": "Clausura",
+        "date": "2026-08-07T19:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841493",
+        "round": "Clausura",
+        "date": "2026-08-07T21:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841484",
+        "round": "Clausura",
+        "date": "2026-08-08T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841480",
+        "round": "Clausura",
+        "date": "2026-08-08T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841488",
+        "round": "Clausura",
+        "date": "2026-08-08T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841482",
+        "round": "Clausura",
+        "date": "2026-08-08T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841486",
+        "round": "Clausura",
+        "date": "2026-08-08T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841492",
+        "round": "Clausura",
+        "date": "2026-08-08T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841490",
+        "round": "Clausura",
+        "date": "2026-08-09T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841481",
+        "round": "Clausura",
+        "date": "2026-08-09T17:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841479",
+        "round": "Clausura",
+        "date": "2026-08-09T17:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841485",
+        "round": "Clausura",
+        "date": "2026-08-09T20:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841483",
+        "round": "Clausura",
+        "date": "2026-08-10T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841487",
+        "round": "Clausura",
+        "date": "2026-08-10T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841489",
+        "round": "Clausura",
+        "date": "2026-08-11T21:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841504",
+        "round": "Clausura",
+        "date": "2026-08-14T20:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841494",
+        "round": "Clausura",
+        "date": "2026-08-15T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841502",
+        "round": "Clausura",
+        "date": "2026-08-15T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841499",
+        "round": "Clausura",
+        "date": "2026-08-15T16:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841496",
+        "round": "Clausura",
+        "date": "2026-08-15T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841506",
+        "round": "Clausura",
+        "date": "2026-08-15T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841505",
+        "round": "Clausura",
+        "date": "2026-08-15T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841501",
+        "round": "Clausura",
+        "date": "2026-08-16T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841503",
+        "round": "Clausura",
+        "date": "2026-08-16T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841508",
+        "round": "Clausura",
+        "date": "2026-08-16T20:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841497",
+        "round": "Clausura",
+        "date": "2026-08-16T20:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Alfredo Terrera"
+      },
+      {
+        "id": "401841498",
+        "round": "Clausura",
+        "date": "2026-08-17T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841507",
+        "round": "Clausura",
+        "date": "2026-08-17T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841495",
+        "round": "Clausura",
+        "date": "2026-08-17T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841500",
+        "round": "Clausura",
+        "date": "2026-08-17T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841522",
+        "round": "Clausura",
+        "date": "2026-08-21T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841511",
+        "round": "Clausura",
+        "date": "2026-08-21T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841523",
+        "round": "Clausura",
+        "date": "2026-08-22T16:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841512",
+        "round": "Clausura",
+        "date": "2026-08-22T16:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841514",
+        "round": "Clausura",
+        "date": "2026-08-22T18:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841513",
+        "round": "Clausura",
+        "date": "2026-08-22T21:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841516",
+        "round": "Clausura",
+        "date": "2026-08-22T21:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841509",
+        "round": "Clausura",
+        "date": "2026-08-23T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841519",
+        "round": "Clausura",
+        "date": "2026-08-23T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841510",
+        "round": "Clausura",
+        "date": "2026-08-23T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841518",
+        "round": "Clausura",
+        "date": "2026-08-23T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841517",
+        "round": "Clausura",
+        "date": "2026-08-23T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841521",
+        "round": "Clausura",
+        "date": "2026-08-24T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841515",
+        "round": "Clausura",
+        "date": "2026-08-24T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841520",
+        "round": "Clausura",
+        "date": "2026-08-24T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841525",
+        "round": "Clausura",
+        "date": "2026-08-28T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841527",
+        "round": "Clausura",
+        "date": "2026-08-28T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401841529",
+        "round": "Clausura",
+        "date": "2026-08-29T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841535",
+        "round": "Clausura",
+        "date": "2026-08-29T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841531",
+        "round": "Clausura",
+        "date": "2026-08-29T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841538",
+        "round": "Clausura",
+        "date": "2026-08-29T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841536",
+        "round": "Clausura",
+        "date": "2026-08-29T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841526",
+        "round": "Clausura",
+        "date": "2026-08-30T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841524",
+        "round": "Clausura",
+        "date": "2026-08-30T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841532",
+        "round": "Clausura",
+        "date": "2026-08-30T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841533",
+        "round": "Clausura",
+        "date": "2026-08-30T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841528",
+        "round": "Clausura",
+        "date": "2026-08-31T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841530",
+        "round": "Clausura",
+        "date": "2026-08-31T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841534",
+        "round": "Clausura",
+        "date": "2026-08-31T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841537",
+        "round": "Clausura",
+        "date": "2026-08-31T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841541",
+        "round": "Clausura",
+        "date": "2026-09-04T16:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841543",
+        "round": "Clausura",
+        "date": "2026-09-04T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841547",
+        "round": "Clausura",
+        "date": "2026-09-04T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841545",
+        "round": "Clausura",
+        "date": "2026-09-05T13:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841553",
+        "round": "Clausura",
+        "date": "2026-09-05T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841539",
+        "round": "Clausura",
+        "date": "2026-09-05T16:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841551",
+        "round": "Clausura",
+        "date": "2026-09-05T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841540",
+        "round": "Clausura",
+        "date": "2026-09-05T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841550",
+        "round": "Clausura",
+        "date": "2026-09-06T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841542",
+        "round": "Clausura",
+        "date": "2026-09-06T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Alfredo Terrera"
+      },
+      {
+        "id": "401841546",
+        "round": "Clausura",
+        "date": "2026-09-06T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841549",
+        "round": "Clausura",
+        "date": "2026-09-06T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841548",
+        "round": "Clausura",
+        "date": "2026-09-06T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841544",
+        "round": "Clausura",
+        "date": "2026-09-07T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841552",
+        "round": "Clausura",
+        "date": "2026-09-07T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841565",
+        "round": "Clausura",
+        "date": "2026-09-11T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841556",
+        "round": "Clausura",
+        "date": "2026-09-11T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841557",
+        "round": "Clausura",
+        "date": "2026-09-11T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401841554",
+        "round": "Clausura",
+        "date": "2026-09-12T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841567",
+        "round": "Clausura",
+        "date": "2026-09-12T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 4,
+          "away": 3
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841559",
+        "round": "Clausura",
+        "date": "2026-09-12T17:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841563",
+        "round": "Clausura",
+        "date": "2026-09-12T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841564",
+        "round": "Clausura",
+        "date": "2026-09-13T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841562",
+        "round": "Clausura",
+        "date": "2026-09-13T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841560",
+        "round": "Clausura",
+        "date": "2026-09-13T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841568",
+        "round": "Clausura",
+        "date": "2026-09-13T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841561",
+        "round": "Clausura",
+        "date": "2026-09-13T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841558",
+        "round": "Clausura",
+        "date": "2026-09-14T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841555",
+        "round": "Clausura",
+        "date": "2026-09-14T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841566",
+        "round": "Clausura",
+        "date": "2026-09-14T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841572",
+        "round": "Clausura",
+        "date": "2026-09-18T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Alfredo Terrera"
+      },
+      {
+        "id": "401841580",
+        "round": "Clausura",
+        "date": "2026-09-18T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841574",
+        "round": "Clausura",
+        "date": "2026-09-19T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841573",
+        "round": "Clausura",
+        "date": "2026-09-19T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841576",
+        "round": "Clausura",
+        "date": "2026-09-19T16:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841579",
+        "round": "Clausura",
+        "date": "2026-09-19T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841575",
+        "round": "Clausura",
+        "date": "2026-09-19T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841577",
+        "round": "Clausura",
+        "date": "2026-09-20T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841581",
+        "round": "Clausura",
+        "date": "2026-09-20T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841578",
+        "round": "Clausura",
+        "date": "2026-09-20T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841571",
+        "round": "Clausura",
+        "date": "2026-09-20T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841570",
+        "round": "Clausura",
+        "date": "2026-09-20T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841569",
+        "round": "Clausura",
+        "date": "2026-09-21T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841583",
+        "round": "Clausura",
+        "date": "2026-09-21T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841582",
+        "round": "Clausura",
+        "date": "2026-09-21T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841588",
+        "round": "Clausura",
+        "date": "2026-10-02T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841594",
+        "round": "Clausura",
+        "date": "2026-10-02T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401841587",
+        "round": "Clausura",
+        "date": "2026-10-02T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841593",
+        "round": "Clausura",
+        "date": "2026-10-03T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841596",
+        "round": "Clausura",
+        "date": "2026-10-03T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841586",
+        "round": "Clausura",
+        "date": "2026-10-03T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841589",
+        "round": "Clausura",
+        "date": "2026-10-04T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841584",
+        "round": "Clausura",
+        "date": "2026-10-04T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841597",
+        "round": "Clausura",
+        "date": "2026-10-04T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841591",
+        "round": "Clausura",
+        "date": "2026-10-04T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841592",
+        "round": "Clausura",
+        "date": "2026-10-05T16:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841590",
+        "round": "Clausura",
+        "date": "2026-10-05T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841585",
+        "round": "Clausura",
+        "date": "2026-10-05T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841595",
+        "round": "Clausura",
+        "date": "2026-10-05T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841612",
+        "round": "Clausura",
+        "date": "2026-10-09T14:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841609",
+        "round": "Clausura",
+        "date": "2026-10-09T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841607",
+        "round": "Clausura",
+        "date": "2026-10-09T19:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841613",
+        "round": "Clausura",
+        "date": "2026-10-09T21:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841611",
+        "round": "Clausura",
+        "date": "2026-10-10T15:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841610",
+        "round": "Clausura",
+        "date": "2026-10-10T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Alfredo Terrera"
+      },
+      {
+        "id": "401841599",
+        "round": "Clausura",
+        "date": "2026-10-10T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841603",
+        "round": "Clausura",
+        "date": "2026-10-10T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841601",
+        "round": "Clausura",
+        "date": "2026-10-11T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841605",
+        "round": "Clausura",
+        "date": "2026-10-11T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841602",
+        "round": "Clausura",
+        "date": "2026-10-11T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841604",
+        "round": "Clausura",
+        "date": "2026-10-11T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841600",
+        "round": "Clausura",
+        "date": "2026-10-11T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841606",
+        "round": "Clausura",
+        "date": "2026-10-12T16:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841608",
+        "round": "Clausura",
+        "date": "2026-10-12T18:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841598",
+        "round": "Clausura",
+        "date": "2026-10-14T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841622",
+        "round": "Clausura",
+        "date": "2026-10-15T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841626",
+        "round": "Clausura",
+        "date": "2026-10-16T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841627",
+        "round": "Clausura",
+        "date": "2026-10-16T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401841615",
+        "round": "Clausura",
+        "date": "2026-10-17T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841621",
+        "round": "Clausura",
+        "date": "2026-10-17T17:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841619",
+        "round": "Clausura",
+        "date": "2026-10-17T17:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841614",
+        "round": "Clausura",
+        "date": "2026-10-17T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841616",
+        "round": "Clausura",
+        "date": "2026-10-17T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841618",
+        "round": "Clausura",
+        "date": "2026-10-18T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841623",
+        "round": "Clausura",
+        "date": "2026-10-18T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841624",
+        "round": "Clausura",
+        "date": "2026-10-18T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841628",
+        "round": "Clausura",
+        "date": "2026-10-18T20:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841620",
+        "round": "Clausura",
+        "date": "2026-10-19T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841617",
+        "round": "Clausura",
+        "date": "2026-10-19T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841625",
+        "round": "Clausura",
+        "date": "2026-10-19T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841638",
+        "round": "Clausura",
+        "date": "2026-10-23T18:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841637",
+        "round": "Clausura",
+        "date": "2026-10-23T18:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841643",
+        "round": "Clausura",
+        "date": "2026-10-23T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841641",
+        "round": "Clausura",
+        "date": "2026-10-24T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841631",
+        "round": "Clausura",
+        "date": "2026-10-24T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841632",
+        "round": "Clausura",
+        "date": "2026-10-24T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841633",
+        "round": "Clausura",
+        "date": "2026-10-24T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841629",
+        "round": "Clausura",
+        "date": "2026-10-25T14:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841636",
+        "round": "Clausura",
+        "date": "2026-10-25T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841634",
+        "round": "Clausura",
+        "date": "2026-10-25T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401841640",
+        "round": "Clausura",
+        "date": "2026-10-25T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841639",
+        "round": "Clausura",
+        "date": "2026-10-25T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 5
+        },
+        "venue": "'Estadio Único Madre de Ciudades"
+      },
+      {
+        "id": "401841630",
+        "round": "Clausura",
+        "date": "2026-10-26T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841635",
+        "round": "Clausura",
+        "date": "2026-10-26T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841642",
+        "round": "Clausura",
+        "date": "2026-10-27T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841655",
+        "round": "Clausura",
+        "date": "2026-10-30T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Ciudad de Río Cuarto Antonio Candini"
+      },
+      {
+        "id": "401841653",
+        "round": "Clausura",
+        "date": "2026-10-30T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Estadio Tomás Adolfo Ducó"
+      },
+      {
+        "id": "401841648",
+        "round": "Clausura",
+        "date": "2026-10-30T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Presidente Perón (Cilindro de Avellaneda)"
+      },
+      {
+        "id": "401841647",
+        "round": "Clausura",
+        "date": "2026-10-30T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Eva Perón"
+      },
+      {
+        "id": "401841656",
+        "round": "Clausura",
+        "date": "2026-10-31T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "venue": "Guillermo Laza"
+      },
+      {
+        "id": "401841646",
+        "round": "Clausura",
+        "date": "2026-10-31T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "José Amalfitani"
+      },
+      {
+        "id": "401841654",
+        "round": "Clausura",
+        "date": "2026-10-31T21:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "venue": "Estadio Jorge Luis Hirschi"
+      },
+      {
+        "id": "401841658",
+        "round": "Clausura",
+        "date": "2026-11-01T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401841645",
+        "round": "Clausura",
+        "date": "2026-11-01T18:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "El Gigante de Alberdi"
+      },
+      {
+        "id": "401841650",
+        "round": "Clausura",
+        "date": "2026-11-01T18:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Marcelo Bielsa"
+      },
+      {
+        "id": "401841651",
+        "round": "Clausura",
+        "date": "2026-11-01T20:45:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Ciudad de Lanús"
+      },
+      {
+        "id": "401841657",
+        "round": "Clausura",
+        "date": "2026-11-02T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401841649",
+        "round": "Clausura",
+        "date": "2026-11-02T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Ciudad de Vicente López"
+      },
+      {
+        "id": "401841644",
+        "round": "Clausura",
+        "date": "2026-11-02T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Monumental Presidente José Fierro"
+      },
+      {
+        "id": "401841652",
+        "round": "Clausura",
+        "date": "2026-11-02T21:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Bautista Gargantini"
+      },
+      {
+        "id": "401841659",
+        "round": "Clausura",
+        "date": "2026-11-05T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "José María Minella"
+      },
+      {
+        "id": "401841667",
+        "round": "Clausura",
+        "date": "2026-11-05T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)"
+      },
+      {
+        "id": "401841670",
+        "round": "Clausura",
+        "date": "2026-11-06T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Estadio Claudio Chiqui Tapia"
+      },
+      {
+        "id": "401841665",
+        "round": "Clausura",
+        "date": "2026-11-06T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Estadio Libertadores de América"
+      },
+      {
+        "id": "401841662",
+        "round": "Clausura",
+        "date": "2026-11-06T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Estadio Pedro Bidegain"
+      },
+      {
+        "id": "401841660",
+        "round": "Clausura",
+        "date": "2026-11-06T19:15:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "15 de Abril"
+      },
+      {
+        "id": "401841671",
+        "round": "Clausura",
+        "date": "2026-11-06T22:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Florencio Solá"
+      },
+      {
+        "id": "401841673",
+        "round": "Clausura",
+        "date": "2026-11-06T22:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Monumental de Victoria (José Dellagiovanna)"
+      },
+      {
+        "id": "401841666",
+        "round": "Clausura",
+        "date": "2026-11-07T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Estadio Víctor Antonio Legrotaglie"
+      },
+      {
+        "id": "401841661",
+        "round": "Clausura",
+        "date": "2026-11-07T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401841672",
+        "round": "Clausura",
+        "date": "2026-11-07T17:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401841669",
+        "round": "Clausura",
+        "date": "2026-11-07T17:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401841663",
+        "round": "Clausura",
+        "date": "2026-11-07T17:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401841664",
+        "round": "Clausura",
+        "date": "2026-11-07T22:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401841668",
+        "round": "Clausura",
+        "date": "2026-11-08T19:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "Alfredo Terrera"
+      },
+      {
+        "id": "401933760",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-20T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "José Amalfitani",
+        "detail": "Vélez Sarsfield ganó 3-1 en los penales"
+      },
+      {
+        "id": "401933758",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-21T15:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Norberto Tomaghello"
+      },
+      {
+        "id": "401933755",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-21T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "venue": "Diego Armando Maradona"
+      },
+      {
+        "id": "401933759",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-22T16:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401933761",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-22T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401933762",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-22T22:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "venue": "Mario Alberto Kempes"
+      },
+      {
+        "id": "401933756",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-23T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "venue": "Juan Carmelo Zerillo (El Bosque)",
+        "detail": "Alargue"
+      },
+      {
+        "id": "401933757",
+        "round": "Clausura · Octavos de final",
+        "date": "2026-11-25T21:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Alberto José Armando (La Bombonera)"
+      },
+      {
+        "id": "401936353",
+        "round": "Clausura · Cuartos de final",
+        "date": "2026-11-28T20:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "venue": "José Amalfitani",
+        "detail": "Independiente ganó 3-1 en los penales"
+      },
+      {
+        "id": "401936413",
+        "round": "Clausura · Cuartos de final",
+        "date": "2026-11-28T22:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "venue": "Monumental Presidente Perón"
+      },
+      {
+        "id": "401936373",
+        "round": "Clausura · Cuartos de final",
+        "date": "2026-11-29T17:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "venue": "Gigante de Arroyito",
+        "detail": "Rosario Central ganó 3-2 en los penales"
+      },
+      {
+        "id": "401936657",
+        "round": "Clausura · Cuartos de final",
+        "date": "2026-11-29T20:30:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "venue": "Alberto José Armando (La Bombonera)",
+        "detail": "Alargue"
+      },
+      {
+        "id": "401937453",
+        "round": "Clausura · Semifinal",
+        "date": "2026-12-06T19:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "score": {
+          "home": 6,
+          "away": 1
+        },
+        "venue": "Estadio Más Monumental"
+      },
+      {
+        "id": "401937487",
+        "round": "Clausura · Semifinal",
+        "date": "2026-12-06T22:00:00-03:00",
+        "status": "finalizado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "venue": "Gigante de Arroyito"
+      },
+      {
+        "id": "401938808",
+        "round": "Clausura · Final",
+        "date": "2026-12-12T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "score": null,
+        "venue": "Estadio Único Diego Armando Maradona"
+      }
+    ]
+  }
 }
