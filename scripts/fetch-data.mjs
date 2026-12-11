@@ -18,6 +18,7 @@ import * as espn from './providers/espn.mjs';
 import * as promiedos from './providers/promiedos.mjs';
 import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
+import { corregirGoleadores, corregirPartidos } from './lib/correcciones.mjs';
 import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -106,13 +107,21 @@ async function downloadEspn(config, liga) {
   }
   const { data } = result;
   const participa = Boolean(data.meta.team);
+  // Goles mal asignados (config.mjs → correcciones): antes de los goleadores, que cuentan los
+  // penales con estos partidos.
+  // Sobre una copia: los partidos comparten objetos con la caché, que guarda lo que dice ESPN.
+  const correcciones = liga.correcciones ?? [];
+  if (correcciones.length) data.fixtures = structuredClone(data.fixtures);
+  for (const aviso of corregirPartidos([...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])], correcciones)) {
+    console.log(`::warning title=Corrección::${aviso}`);
+  }
   if (conf.espn.goleadores === 'manual') {
     // La carga manual es de la Liga Profesional.
     data.scorers = liga.clave === 'primera' ? goleadoresDelPanel(result.year, participa) : { schemaVersion: 1, league: [], team: [] };
   }
   if (conf.espn.goleadores === 'promiedos') {
     const partidos = [...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])];
-    const extra = await datosDePromiedos(conf, participa, equiposDe(data), partidos, liga.dir);
+    const extra = await datosDePromiedos(conf, participa, equiposDe(data), partidos, liga.dir, correcciones);
     data.scorers = extra.scorers;
     data.standings.tables.push(...extra.tablas);
   }
@@ -143,7 +152,7 @@ const TABLAS_PROMIEDOS = ['tabla-anual', 'promedios'];
 // no se frena la actualización de la tabla y los partidos de ESPN: quedan los goleadores y
 // las tablas de Promiedos ya publicados, y el workflow muestra un aviso. Con --dry-run
 // (prueba de los PR) el error sí hace fallar la corrida.
-async function datosDePromiedos(config, participa, equipos, partidos, dir) {
+async function datosDePromiedos(config, participa, equipos, partidos, dir, correcciones = []) {
   const client = promiedos.createClient();
   const mapTeam = espn.makeTeamMapper(localLogos());
   // El mismo equipo que en la tabla y los partidos (con el escudo de ESPN si no hay uno propio).
@@ -152,7 +161,13 @@ async function datosDePromiedos(config, participa, equipos, partidos, dir) {
     return equipos.get(m.id) ?? m;
   };
   try {
-    const { scorers, tablas } = await promiedos.fetchPromiedos(client, config, mapear, { participa, matches: partidos });
+    const bajados = await promiedos.fetchPromiedos(client, config, mapear, { participa, matches: partidos });
+    const { tablas } = bajados;
+    // Solo sobre lo recién bajado: lo ya publicado (si Promiedos falla) ya viene corregido.
+    const corregidos = corregirGoleadores(bajados.scorers, correcciones, { limit: config.espn.scorersLimit ?? 25 });
+    for (const aviso of corregidos.avisos) console.log(`::warning title=Corrección::${aviso}`);
+    // Los penales se vuelven a contar con los goles ya corregidos.
+    const scorers = correcciones.length ? promiedos.agregarPenales(corregidos.scorers, partidos) : bajados.scorers;
     // Se validan acá: un error de Promiedos no tiene que frenar los datos de ESPN.
     const errors = validateData({ scorers, standings: { schemaVersion: 1, tables: tablas } });
     if (errors.length) throw new Error(`los datos no pasan la validación: ${errors.slice(0, 5).join('; ')}`);

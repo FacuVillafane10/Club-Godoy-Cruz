@@ -71,6 +71,17 @@ export const DATA_CONFIG = {
         avisos: {},
       },
       promiedos: 'league/primera-nacional/ebj',
+      // Goles mal asignados por ESPN y Promiedos (ver scripts/lib/correcciones.mjs). Los goles
+      // de "de" y "a" son los que da Promiedos con el error: si cambian, no se aplica y avisa.
+      correcciones: [
+        {
+          partido: '401843625', // Fecha 1: Godoy Cruz - Ciudad de Bolívar
+          minuto: "86'",
+          de: { espn: 'M. Pino', promiedos: 'Martín Pino', goles: 21 },
+          a: { espn: 'V. Poggi', promiedos: 'Vicente Poggi', goles: 7 },
+          motivo: 'El gol fue de Poggi; Promiedos y ESPN se lo dan a Pino.',
+        },
+      ],
     },
   ].filter((l) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(l.clave)),
 
