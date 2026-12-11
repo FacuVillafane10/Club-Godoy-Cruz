@@ -13,7 +13,7 @@ Sitio web hecho como práctica de maquetación, inspirado en el Club Deportivo G
 - **Estadio**: historia del Feliciano Gambarte y cómo llegar.
 - **Plantel**: jugadores con filtro por posición.
 - **Historia**: momentos del club (por ahora, el primer ascenso a Primera).
-- **Contacto**: enlaces a las redes del club y a los viajes de la peña.
+- **Contacto**: enlaces a las redes del club.
 - **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).
 
 ## Tecnologías
