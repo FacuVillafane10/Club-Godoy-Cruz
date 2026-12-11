@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "league": [
+    {
+      "rank": 1,
+      "player": {
+        "id": "martin-pino",
+        "name": "Martín Pino",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 21,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 2,
+      "player": {
+        "id": "luis-silba",
+        "name": "Luis Silba",
+        "photo": null
+      },
+      "team": {
+        "id": "deportivo-madryn",
+        "name": "Deportivo Madryn",
+        "shortName": "DMA",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18260.png"
+      },
+      "goals": 18,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 3,
+      "player": {
+        "id": "ignacio-lago",
+        "name": "Ignacio Lago",
+        "photo": null
+      },
+      "team": {
+        "id": "colon",
+        "name": "Colón",
+        "shortName": "COL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
+      },
+      "goals": 17,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 4,
+      "player": {
+        "id": "franco-fagundez",
+        "name": "Franco Fagundez",
+        "photo": null
+      },
+      "team": {
+        "id": "deportivo-moron",
+        "name": "Deportivo Morón",
+        "shortName": "MOR",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png"
+      },
+      "goals": 14,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 5,
+      "player": {
+        "id": "nazareno-funez",
+        "name": "Nazareno Funez",
+        "photo": null
+      },
+      "team": {
+        "id": "san-martin-san-juan",
+        "name": "San Martín (San Juan)",
+        "shortName": "SMSJ",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7845.png"
+      },
+      "goals": 13,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 5,
+      "player": {
+        "id": "lautaro-gordillo",
+        "name": "Lautaro Gordillo",
+        "photo": null
+      },
+      "team": {
+        "id": "gimnasia-y-tiro",
+        "name": "Gimnasia y Tiro",
+        "shortName": "GIM",
+        "logo": null
+      },
+      "goals": 13,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 7,
+      "player": {
+        "id": "marcos-machado",
+        "name": "Marcos Machado",
+        "photo": null
+      },
+      "team": {
+        "id": "mitre-sde",
+        "name": "Mitre SdE",
+        "shortName": "MIT",
+        "logo": null
+      },
+      "goals": 12,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 8,
+      "player": {
+        "id": "pablo-chavarria",
+        "name": "Pablo Chavarria",
+        "photo": null
+      },
+      "team": {
+        "id": "racing-de-cordoba",
+        "name": "Racing de Córdoba",
+        "shortName": "RAC",
+        "logo": null
+      },
+      "goals": 11,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 9,
+      "player": {
+        "id": "juan-sanchez-sotelo",
+        "name": "Juan Sánchez Sotelo",
+        "photo": null
+      },
+      "team": {
+        "id": "guemes",
+        "name": "Güemes",
+        "shortName": "CAG",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18284.png"
+      },
+      "goals": 10,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "gabriel-hauche",
+        "name": "Gabriel Hauche",
+        "photo": null
+      },
+      "team": {
+        "id": "temperley",
+        "name": "Temperley",
+        "shortName": "TEMP",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10162.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "juan-cruz-vega",
+        "name": "Juan Cruz Vega",
+        "photo": null
+      },
+      "team": {
+        "id": "agropecuario",
+        "name": "Agropecuario",
+        "shortName": "AGR",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13913.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "mauricio-asenjo",
+        "name": "Mauricio Asenjo",
+        "photo": null
+      },
+      "team": {
+        "id": "los-andes",
+        "name": "Los Andes",
+        "shortName": "AND",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "aaron-spetale",
+        "name": "Aarón Spetale",
+        "photo": null
+      },
+      "team": {
+        "id": "quilmes",
+        "name": "Quilmes",
+        "shortName": "QUI",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2741.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "lautaro-parisi",
+        "name": "Lautaro Parisi",
+        "photo": null
+      },
+      "team": {
+        "id": "ferro-carril-oeste",
+        "name": "Ferro Carril Oeste",
+        "shortName": "FCO",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9743.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "matias-romero",
+        "name": "Matías Romero",
+        "photo": null
+      },
+      "team": {
+        "id": "chaco-for-ever",
+        "name": "Chaco For Ever",
+        "shortName": "CFE",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11963.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "agustin-lavezzi",
+        "name": "Agustín Lavezzi",
+        "photo": null
+      },
+      "team": {
+        "id": "quilmes",
+        "name": "Quilmes",
+        "shortName": "QUI",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2741.png"
+      },
+      "goals": 9,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "axel-rodriguez",
+        "name": "Axel Rodríguez",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "ezequiel-bulacio",
+        "name": "Ezequiel Bulacio",
+        "photo": null
+      },
+      "team": {
+        "id": "midland",
+        "name": "Midland",
+        "shortName": "MID",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10109.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "facundo-ardiles",
+        "name": "Facundo Ardiles",
+        "photo": null
+      },
+      "team": {
+        "id": "estudiantes",
+        "name": "Estudiantes",
+        "shortName": "EST",
+        "logo": null
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "octavio-bianchi",
+        "name": "Octavio Bianchi",
+        "photo": null
+      },
+      "team": {
+        "id": "gimnasia-y-esgrima",
+        "name": "Gimnasia y Esgrima",
+        "shortName": "GIM",
+        "logo": null
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "rodrigo-monserrat",
+        "name": "Rodrigo Monserrat",
+        "photo": null
+      },
+      "team": {
+        "id": "colegiales",
+        "name": "Colegiales",
+        "shortName": "COL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10149.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "alan-bonansea",
+        "name": "Alan Bonansea",
+        "photo": null
+      },
+      "team": {
+        "id": "colon",
+        "name": "Colón",
+        "shortName": "COL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "guillermo-sanchez",
+        "name": "Guillermo Sánchez",
+        "photo": null
+      },
+      "team": {
+        "id": "ciudad-de-bolivar",
+        "name": "Ciudad de Bolívar",
+        "shortName": "CDB",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21799.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "enzo-gonzalez",
+        "name": "Enzo Gonzalez",
+        "photo": null
+      },
+      "team": {
+        "id": "defensores-de-belgrano",
+        "name": "Defensores de Belgrano",
+        "shortName": "DEF",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10151.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 17,
+      "player": {
+        "id": "franco-toloza",
+        "name": "Franco Toloza",
+        "photo": null
+      },
+      "team": {
+        "id": "deportivo-moron",
+        "name": "Deportivo Morón",
+        "shortName": "MOR",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    }
+  ],
+  "team": [
+    {
+      "rank": 1,
+      "player": {
+        "id": "martin-pino",
+        "name": "Martín Pino",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 21,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 2,
+      "player": {
+        "id": "axel-rodriguez",
+        "name": "Axel Rodríguez",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 8,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 3,
+      "player": {
+        "id": "vicente-poggi",
+        "name": "Vicente Poggi",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 7,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 4,
+      "player": {
+        "id": "nahuel-ulariaga",
+        "name": "Nahuel Ulariaga",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 4,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 5,
+      "player": {
+        "id": "santiago-martinez",
+        "name": "Santiago Martinez",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 3,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 5,
+      "player": {
+        "id": "esteban-burgos",
+        "name": "Esteban Burgos",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 3,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 7,
+      "player": {
+        "id": "benjamin-schamine",
+        "name": "Benjamin Schamine",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 2,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 7,
+      "player": {
+        "id": "diego-viera",
+        "name": "Diego Viera",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 2,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 7,
+      "player": {
+        "id": "nahuel-brunet",
+        "name": "Nahuel Brunet",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 2,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "gaston-gil-romero",
+        "name": "Gaston Gil Romero",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 1,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "rodrigo-fernandez",
+        "name": "Rodrigo Fernández",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 1,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "tomas-pozzo",
+        "name": "Tomás Pozzo",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 1,
+      "penalties": null,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
+        "id": "tomas-rossi",
+        "name": "Tomas Rossi",
+        "photo": null
+      },
+      "team": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "goals": 1,
+      "penalties": null,
+      "played": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "season": 2026,
+  "competition": {
+    "id": "espn-arg.2",
+    "name": "Primera Nacional",
+    "phase": "Reducido 2026"
+  },
+  "team": {
+    "id": "godoy-cruz",
+    "name": "Godoy Cruz"
+  },
+  "status": "finalizado",
+  "startsAt": "2026-02-13",
+  "source": "espn",
+  "updatedAt": "2026-12-11T15:27:56.271Z"
+}
