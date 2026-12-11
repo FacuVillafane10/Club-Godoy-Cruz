@@ -1,7 +1,8 @@
-// Goleadores, tabla anual, promedios y plantel desde Promiedos (www.promiedos.com.ar). No se
-// usa su API (api.promiedos.com.ar, sin documentar): las páginas (Next.js) traen los mismos
-// datos en un JSON dentro del HTML (<script id="__NEXT_DATA__">), y se lee ese JSON, no el HTML
-// visible. Si Promiedos cambia la forma, falla con un mensaje claro y queda lo ya publicado.
+// Goleadores, tabla anual, promedios, plantel y números de fecha desde Promiedos
+// (www.promiedos.com.ar). Las páginas (Next.js) traen los datos en un JSON dentro del HTML
+// (<script id="__NEXT_DATA__">), y se lee ese JSON, no el HTML visible. Los partidos de cada
+// fecha no están en la página: salen de su API (api.promiedos.com.ar, la misma que usa la
+// página). Si Promiedos cambia la forma, falla con un mensaje claro y queda lo ya publicado.
 //
 // Solo este archivo conoce la forma de las páginas de Promiedos.
 //
@@ -13,6 +14,7 @@ import { withRanks } from '../lib/output.mjs';
 import { EQUIPOS_ESPN, slug } from './espn.mjs';
 
 const BASE = 'https://www.promiedos.com.ar';
+const API = 'https://api.promiedos.com.ar';
 
 // Equipo de Promiedos (url_name) → código del sitio (el de EQUIPOS_ESPN y fotos/escudos/).
 // Un equipo que no está acá se muestra con el nombre de Promiedos y sin escudo.
@@ -68,7 +70,16 @@ export function createClient({ fetchImpl = fetch, log = console.log } = {}) {
   }
   // Solo los datos de la página.
   const page = async (path) => (await props(path)).data;
-  return { page, props, stats: () => ({ calls }) };
+  // JSON de la API.
+  async function api(path) {
+    const url = `${API}/${path}`;
+    const res = await fetchImpl(url, { headers: { accept: 'application/json' } });
+    calls += 1;
+    if (!res.ok) throw new Error(`Promiedos ${url}: HTTP ${res.status}`);
+    log(`  GET promiedos-api /${path}`);
+    return res.json();
+  }
+  return { page, props, api, stats: () => ({ calls }) };
 }
 
 // pageProps del JSON de una página de Promiedos, con sus datos en .data.
@@ -329,6 +340,114 @@ export async function fetchPromiedos(client, config, mapTeam, { participa, match
   });
   const tablas = [tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean);
   return { scorers: agregarPenales(scorers, matches), tablas };
+}
+
+// ---------------------------------------------------------------------------
+// Número de fecha de los partidos de ESPN (que no lo informa). Promiedos lo tiene: la página
+// de la liga lista las fechas ("Fecha 1" … "Fecha 36") y la API da los partidos de cada una.
+// Los equipos se llaman distinto en cada fuente ("mitre-santiago-del-estero" / "mitre-sde"):
+// los que no coinciden se cruzan por los partidos (mismo rival, mismo día).
+// ---------------------------------------------------------------------------
+
+// "Fecha 12" → { fecha: 12, key }. Solo la fase regular.
+export function rondasRegulares(liga) {
+  const filtros = liga?.games?.filters;
+  if (!Array.isArray(filtros)) throw new Error('la liga no trae games.filters (¿cambió la página?)');
+  return filtros.map((f) => ({ fecha: Number(/^Fecha (\d+)$/.exec(f.name ?? '')?.[1]), key: f.key }))
+    .filter((r) => r.fecha > 0 && r.key);
+}
+
+// "25-07-2026 13:00", hora del servidor (3 horas menos que la de Argentina) → milisegundos.
+export function horaDeServidor(txt) {
+  const m = /^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2})$/.exec(String(txt ?? ''));
+  return m ? Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-06:00`) : NaN;
+}
+
+// Partidos de una fecha (respuesta de la API): local, visitante y hora.
+export function juegosDeRonda(body, fecha) {
+  if (!Array.isArray(body?.games)) throw new Error(`Fecha ${fecha}: la API no trae games`);
+  return body.games.map((g) => {
+    const [local, visitante] = g.teams ?? [];
+    if (!local?.url_name || !visitante?.url_name) throw new Error(`Fecha ${fecha}: partido ${g.id} sin equipos`);
+    return { fecha, local: local.url_name, visitante: visitante.url_name, hora: horaDeServidor(g.start_time) };
+  });
+}
+
+const DIA_Y_MEDIO = 36 * 3600 * 1000;
+
+// Equipo de ESPN (id) → equipo de Promiedos (url_name). Primero los que se llaman igual; el
+// resto, por votos: en cada partido de ESPN con un equipo ya cruzado se busca el de Promiedos
+// del mismo equipo, de local o de visitante igual, a menos de un día y medio, y el rival vota.
+export function cruzarEquipos(partidos, juegos) {
+  const deEspn = new Set(partidos.flatMap((m) => [m.home.id, m.away.id]));
+  const dePromiedos = new Set(juegos.flatMap((j) => [j.local, j.visitante]));
+  const cruce = new Map([...deEspn].filter((id) => dePromiedos.has(id)).map((id) => [id, id]));
+  const usados = () => new Set(cruce.values());
+  for (let vuelta = 0; vuelta < 10 && cruce.size < deEspn.size; vuelta += 1) {
+    const votos = new Map();
+    const usado = usados();
+    const votar = (espnId, url) => {
+      if (cruce.has(espnId) || usado.has(url)) return;
+      const v = votos.get(espnId) ?? new Map();
+      v.set(url, (v.get(url) ?? 0) + 1);
+      votos.set(espnId, v);
+    };
+    for (const m of partidos) {
+      const t = Date.parse(m.date);
+      for (const [conocido, otro, lado] of [[m.home.id, m.away.id, 'local'], [m.away.id, m.home.id, 'visitante']]) {
+        const p = cruce.get(conocido);
+        if (!p || cruce.has(otro)) continue;
+        const j = juegos.find((x) => x[lado] === p && Math.abs(x.hora - t) < DIA_Y_MEDIO);
+        if (j) votar(otro, lado === 'local' ? j.visitante : j.local);
+      }
+    }
+    let nuevos = 0;
+    for (const [espnId, v] of votos) {
+      const [[url, n], segundo] = [...v].sort((a, b) => b[1] - a[1]);
+      if (segundo && segundo[1] * 2 > n) continue; // empate o duda: se espera otra vuelta
+      if (usados().has(url)) continue;
+      cruce.set(espnId, url);
+      nuevos += 1;
+    }
+    if (!nuevos) break;
+  }
+  return cruce;
+}
+
+// { idDePartidoEspn: fecha } para los partidos de la fase regular. Error si alguno no se cruza.
+export function fechasPorPartido(partidos, juegos) {
+  const cruce = cruzarEquipos(partidos, juegos);
+  const sinCruzar = [...new Set(partidos.flatMap((m) => [m.home, m.away]).filter((t) => !cruce.has(t.id)).map((t) => t.name))];
+  if (sinCruzar.length) throw new Error(`equipos de ESPN sin cruzar con Promiedos: ${sinCruzar.join(', ')}`);
+  const porCruce = new Map();
+  for (const j of juegos) {
+    const k = `${j.local}|${j.visitante}`;
+    if (!porCruce.has(k)) porCruce.set(k, []);
+    porCruce.get(k).push(j);
+  }
+  const out = {};
+  const faltan = [];
+  for (const m of partidos) {
+    const candidatos = porCruce.get(`${cruce.get(m.home.id)}|${cruce.get(m.away.id)}`) ?? [];
+    // Si se enfrentan dos veces con la misma localía, la de hora más cercana.
+    const t = Date.parse(m.date);
+    const j = [...candidatos].sort((a, b) => Math.abs(a.hora - t) - Math.abs(b.hora - t))[0];
+    if (j) out[m.id] = j.fecha;
+    else faltan.push(`${m.home.name}-${m.away.name}`);
+  }
+  if (faltan.length) throw new Error(`partidos de ESPN que no están en Promiedos: ${faltan.slice(0, 5).join(', ')}${faltan.length > 5 ? '…' : ''}`);
+  return out;
+}
+
+// Descarga: la página de la liga y una consulta a la API por fecha.
+export async function fechasDePromiedos(client, ligaPath, partidos) {
+  const id = String(ligaPath ?? '').split('/').pop();
+  if (!id) throw new Error('falta la página de la liga en Promiedos');
+  const rondas = rondasRegulares(await client.page(ligaPath));
+  if (!rondas.length) throw new Error('la liga no tiene fechas de fase regular');
+  const juegos = [];
+  for (const r of rondas) juegos.push(...juegosDeRonda(await client.api(`league/games/${id}/${r.key}`), r.fecha));
+  return fechasPorPartido(partidos, juegos);
 }
 
 // ---------------------------------------------------------------------------

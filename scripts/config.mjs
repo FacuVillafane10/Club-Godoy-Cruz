@@ -59,6 +59,8 @@ export const DATA_CONFIG = {
       espn: {
         league: 'arg.2',
         competitionName: 'Primera Nacional',
+        // Torneo anual: en Partidos va toda la temporada (fase regular, final y reducido).
+        anual: true,
         // Formato 2026 (dos zonas de 18): el 1° de cada zona juega la final por el ascenso,
         // del 2° al 8° el reducido y los dos últimos descienden.
         zonas: [

@@ -99,7 +99,7 @@ async function downloadEspn(config, liga) {
   const conf = configDeLiga(config, liga);
   console.log(`\n== ${conf.espn.competitionName} (ESPN ${conf.espn.league}) · temporada ${conf.espn.season ?? 'actual'} → ${liga.dir}/`);
   const cache = leerCache(liga.cache);
-  const result = await espn.fetchData(client, conf, { logos: localLogos(), cache });
+  const result = await espn.fetchData(client, conf, { logos: localLogos(), cache, fechasDe: fechasDeLiga(conf) });
   if (result.empty) {
     console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
     return { client, data: null };
@@ -117,6 +117,23 @@ async function downloadEspn(config, liga) {
     data.standings.tables.push(...extra.tablas);
   }
   return { client, data, cache: result.cache };
+}
+
+// Números de fecha desde Promiedos (solo torneos anuales: en la Primera Nacional los
+// postergados confunden el cálculo propio). Si Promiedos falla, se calculan como siempre.
+function fechasDeLiga(conf) {
+  if (!conf.espn.anual || !conf.promiedos.liga) return null;
+  return async (partidos) => {
+    try {
+      const fechas = await promiedos.fechasDePromiedos(promiedos.createClient(), conf.promiedos.liga, partidos);
+      console.log(`  Fechas: ${new Set(Object.values(fechas)).size} de Promiedos para ${partidos.length} partidos.`);
+      return fechas;
+    } catch (e) {
+      if (args.has('--dry-run')) throw e;
+      console.log(`::warning title=Promiedos::Fechas: ${e.message}. Se calculan por orden de partidos.`);
+      return null;
+    }
+  };
 }
 
 // Tablas que agrega Promiedos a las de ESPN (por id).
