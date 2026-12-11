@@ -341,23 +341,85 @@
 
 .liga-selector {
   justify-self: center;
-  width: auto;
-  max-width: 100%;
-  field-sizing: content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   min-height: 44px;
-  padding: 0 2rem 0 0.75rem;
+  padding: 0 0.9rem;
   border: 0;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.7rem;
+  border-radius: 4px;
+  background: transparent;
   color: #fff;
   font-family: $titulos;
   font-weight: 700;
   font-size: 1.3rem;
-  text-align: center;
-  appearance: none;
-  cursor: pointer;
 
-  option { color: $tinta; background: #fff; }
+  &:hover { background: rgba(#fff, 0.15); }
   &:focus-visible { outline: 3px solid #fff; }
+
+  &[aria-expanded='true'] .liga-selector-flecha { transform: rotate(180deg); }
+}
+
+.liga-selector-flecha {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #fff;
+  transition: transform 0.15s;
+}
+
+// Panel de fechas: grilla en los colores del sitio
+.liga-menu {
+  margin: -0.75rem 0 1.25rem;
+  padding: 1rem;
+  border: 2px solid $azul;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: #fff;
+  animation: aparecer 0.15s ease-out;
+
+  &[hidden] { display: none; }
+}
+
+.liga-menu-grupo + .liga-menu-grupo { margin-top: 1rem; }
+
+.liga-menu-titulo {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $gris;
+}
+
+.liga-menu-fechas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 0.4rem;
+}
+
+.liga-menu-fases {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+
+  @media (min-width: 576px) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.liga-opcion {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 2px solid $azul;
+  border-radius: 4px;
+  background: #fff;
+  color: $azul;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: background-color 0.1s, transform 0.1s;
+
+  &:hover { background: $azul-claro; }
+  &:active { transform: scale(0.96); }
+  &[aria-current='true'] { background: $azul; color: #fff; }
 }
 
 .liga-cuerpo { animation: aparecer 0.2s ease-out; }
@@ -463,6 +525,7 @@
 
 // En pantallas grandes, ancho de lectura cómodo
 .liga-navegacion,
+.liga-menu,
 .liga-cuerpo {
   max-width: 46rem;
   margin-inline: auto;

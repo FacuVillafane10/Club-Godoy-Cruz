@@ -202,23 +202,62 @@ function panelPrimera(league) {
 
   const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha anterior' }, '‹');
   const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Fecha siguiente' }, '›');
-  const selector = el('select', { class: 'liga-selector', 'aria-label': 'Elegir fecha' },
-    lista.map((e, i) => el('option', { value: String(i) }, e.nombre)));
+  // Selector propio (el de cada teléfono no sigue el estilo del sitio): grilla de fechas
+  // y fila con las instancias de la fase final.
+  const textoBoton = el('span', {});
+  const selector = el('button', {
+    type: 'button', class: 'liga-selector', 'aria-expanded': 'false', 'aria-controls': 'liga-menu', 'aria-haspopup': 'true',
+  }, textoBoton, el('span', { class: 'liga-selector-flecha', 'aria-hidden': 'true' }));
+  const corto = (n) => n.replace(/ de final$/, '');
+  const opcion = (e, i) => {
+    const b = el('button', { type: 'button', class: `liga-opcion${e.orden < 1000 ? '' : ' liga-opcion--fase'}`, 'aria-label': e.nombre },
+      e.orden < 1000 ? String(e.orden) : corto(e.nombre));
+    b.addEventListener('click', () => { mostrar(i); cerrar(true); });
+    return b;
+  };
+  const regulares = lista.map((e, i) => [e, i]).filter(([e]) => e.orden < 1000);
+  const finales = lista.map((e, i) => [e, i]).filter(([e]) => e.orden >= 1000);
+  const opciones = [];
+  const grupo = (titulo, items, cls) => {
+    if (!items.length) return '';
+    const bs = items.map(([e, i]) => { const b = opcion(e, i); opciones[i] = b; return b; });
+    return el('div', { class: 'liga-menu-grupo' }, el('p', { class: 'liga-menu-titulo' }, titulo), el('div', { class: cls }, bs));
+  };
+  const menu = el('div', { id: 'liga-menu', class: 'liga-menu', hidden: true },
+    grupo('Fase regular', regulares, 'liga-menu-fechas'),
+    grupo('Fase final', finales, 'liga-menu-fases'));
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
 
-  const mostrar = (i) => {
+  const abierto = () => !menu.hidden;
+  function cerrar(volverFoco = false) {
+    menu.hidden = true;
+    selector.setAttribute('aria-expanded', 'false');
+    if (volverFoco) selector.focus();
+  }
+  function abrir() {
+    menu.hidden = false;
+    selector.setAttribute('aria-expanded', 'true');
+    opciones[actual]?.focus();
+  }
+  selector.addEventListener('click', () => (abierto() ? cerrar() : abrir()));
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(true); });
+  document.addEventListener('click', (e) => {
+    if (abierto() && !menu.contains(e.target) && !selector.contains(e.target)) cerrar();
+  });
+
+  function mostrar(i) {
     actual = Math.min(Math.max(i, 0), lista.length - 1);
-    selector.value = String(actual);
+    textoBoton.textContent = lista[actual].nombre;
+    opciones.forEach((b, j) => b?.setAttribute('aria-current', j === actual ? 'true' : 'false'));
     anterior.disabled = actual === 0;
     siguiente.disabled = actual === lista.length - 1;
     cuerpo.replaceChildren(partidosDeEtapa(lista[actual]));
-  };
+  }
   anterior.addEventListener('click', () => mostrar(actual - 1));
   siguiente.addEventListener('click', () => mostrar(actual + 1));
-  selector.addEventListener('change', () => mostrar(Number(selector.value)));
   mostrar(actual);
 
-  return [el('div', { class: 'liga-navegacion' }, anterior, selector, siguiente), cuerpo];
+  return [el('div', { class: 'liga-navegacion' }, anterior, selector, siguiente), menu, cuerpo];
 }
 
 // Pestaña Godoy Cruz: fixture, campaña y calendario del Tomba.
