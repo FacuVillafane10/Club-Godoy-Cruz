@@ -13,7 +13,8 @@ export const EFEMERIDES = [
   { fecha: '2011-02-17', texto: 'Debut en la Copa Libertadores: Godoy Cruz 2-1 Liga de Quito en Mendoza.' },
   { fecha: '2012-03-08', texto: 'Godoy Cruz 4-4 Atlético Nacional por la Copa Libertadores, con triplete de Leandro Caruso.' },
   { fecha: '2018-02-18', texto: 'River Plate 1-2 Godoy Cruz en el Monumental, con goles del Morro García y Juan Garro.' },
-  { fecha: '2025-07-19', texto: 'Godoy Cruz vuelve a jugar en el Feliciano Gambarte después de 20 años.' },
+  { fecha: '2025-07-05', texto: 'Se reinaugura el Feliciano Gambarte, después de las obras de remodelación de 2022 a 2025.' },
+  { fecha: '2025-07-19', texto: 'Godoy Cruz vuelve a jugar oficialmente en el Feliciano Gambarte, ante Sarmiento, después de 20 años.' },
   { fecha: '2026-11-15', texto: 'Godoy Cruz 3-1 Tristán Suárez en Córdoba: campeón de la Primera Nacional y de vuelta en Primera.' },
 ];
 
