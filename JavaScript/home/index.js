@@ -1,6 +1,6 @@
-import { loadAll } from './dataService.js';
+import { ligaDelTomba, loadLigas } from './dataService.js';
 import { renderMeta } from './renderMeta.js';
-import { setTeamId } from './dom.js';
+import { el, setTeamId } from './dom.js';
 import { renderStandings } from './renderStandings.js';
 import { renderFixtures } from './renderFixtures.js';
 import { renderLeader, renderScorers } from './renderScorers.js';
@@ -10,17 +10,20 @@ import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
 
 const $ = (id) => document.getElementById(id);
 
-async function init() {
-  const root = $('temporada');
-  if (!root) return;
-  // No depende de data/: se muestra aunque falle la carga.
-  renderEfemeride($('efemeride'));
+// Clases de las columnas tal como están en el HTML (con el Tomba en el torneo).
+const COLUMNAS = ['col-partidos', 'col-tabla', 'col-goleadores', 'col-goleadores-tomba'];
+const clasesOriginales = Object.fromEntries(COLUMNAS.map((id) => [id, $(id)?.className]));
 
-  const data = await loadAll();
-  root.setAttribute('aria-busy', 'false');
-  setTeamId(data.meta?.team?.id);
+// Sección Temporada de una liga: tabla, goleadores y, si el Tomba la juega, sus resultados
+// y sus goleadores.
+function renderTemporada(liga) {
+  const { data } = liga;
+  for (const id of COLUMNAS) {
+    $(id).className = clasesOriginales[id];
+    $(id).hidden = false;
+  }
+  $('temporada-titulo').textContent = data.meta?.season ? `Temporada ${data.meta.season}` : 'Temporada';
 
-  if (data.meta?.season) $('temporada-titulo').textContent = `Temporada ${data.meta.season}`;
   // meta.team null: Godoy Cruz no juega este torneo. Se ocultan sus partidos y
   // goleadores, y la tabla y los goleadores del torneo quedan lado a lado.
   if (data.meta && data.meta.team === null) {
@@ -37,24 +40,70 @@ async function init() {
 
   // Sin el Tomba en el torneo, el aviso va en el bloque destacado de arriba y no se repite acá.
   renderMeta($('datos-meta'), data.meta, { aviso: data.meta?.team !== null });
-  renderProximo($('proximo'), data.meta, data.fixtures);
   renderFixtures(null, $('datos-resultados'), data.fixtures);
   renderStandings($('datos-tabla'), data.standings);
   renderScorers($('datos-goleadores'), $('datos-goleadores-tomba'), data.scorers);
   renderLeader($('datos-lider'), data.scorers);
+}
+
+// Botones Primera / Nacional arriba de la temporada.
+function selectorDeLigas(container, ligas, inicial, onElegir) {
+  container.replaceChildren();
+  if (ligas.length < 2) return;
+  const botones = ligas.map((l) => {
+    const b = el('button', { type: 'button', class: 'nav-link', 'aria-pressed': 'false' }, l.nombre);
+    b.addEventListener('click', () => elegir(l));
+    return b;
+  });
+  function elegir(liga) {
+    ligas.forEach((l, i) => {
+      botones[i].classList.toggle('active', l === liga);
+      botones[i].setAttribute('aria-pressed', String(l === liga));
+    });
+    onElegir(liga);
+  }
+  container.append(el('div', { class: 'nav nav-pills mb-3', role: 'group', 'aria-label': 'Elegir liga' }, botones));
+  elegir(inicial);
+}
+
+async function init() {
+  const root = $('temporada');
+  if (!root) return;
+  // No depende de data/: se muestra aunque falle la carga.
+  renderEfemeride($('efemeride'));
+
+  const ligas = await loadLigas();
+  root.setAttribute('aria-busy', 'false');
+  // El Tomba (próximo partido) sale de la liga en la que juega; si no juega ninguna, el aviso
+  // de la primera liga ocupa ese lugar.
+  const tomba = ligaDelTomba(ligas);
+  const principal = tomba ?? ligas[0];
+  setTeamId(principal.data.meta?.team?.id);
+
+  const dibujarProximo = () => renderProximo($('proximo'), principal.data.meta, principal.data.fixtures);
+  dibujarProximo();
+
+  let actual = principal;
+  selectorDeLigas($('temporada-ligas'), ligas, principal, (liga) => {
+    actual = liga;
+    renderTemporada(liga);
+  });
+  if (ligas.length < 2) renderTemporada(principal);
 
   // Mientras se juega un partido, el marcador se actualiza sin esperar a data/.
-  seguirEnVivo({
-    meta: data.meta,
-    fixtures: data.fixtures,
-    onCambio: ({ cambios }) => {
-      if (cambios) {
-        renderProximo($('proximo'), data.meta, data.fixtures);
-        renderFixtures(null, $('datos-resultados'), data.fixtures);
-      }
-      pintarRelojes(document, data.fixtures.matches);
-    },
-  });
+  for (const liga of ligas) {
+    seguirEnVivo({
+      meta: liga.data.meta,
+      fixtures: liga.data.fixtures,
+      onCambio: ({ cambios }) => {
+        if (cambios) {
+          if (liga === principal) dibujarProximo();
+          if (liga === actual) renderFixtures(null, $('datos-resultados'), liga.data.fixtures);
+        }
+        pintarRelojes(document, liga.data.fixtures.matches);
+      },
+    });
+  }
 }
 
 init();

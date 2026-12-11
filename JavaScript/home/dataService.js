@@ -9,11 +9,22 @@ export async function loadJson(name) {
   return res.json();
 }
 
-// Carga todos los archivos en paralelo; si uno falla, los demás se muestran igual.
-export async function loadAll() {
+// Carga todos los archivos de una liga (dir: '' o 'nacional/') en paralelo; si uno falla,
+// los demás se muestran igual.
+export async function loadAll(dir = '') {
   const names = ['meta', 'standings', 'fixtures', 'scorers'];
-  const results = await Promise.allSettled(names.map((n) => loadJson(`${n}.json`)));
+  const results = await Promise.allSettled(names.map((n) => loadJson(`${dir}${n}.json`)));
   return Object.fromEntries(
     names.map((n, i) => [n, results[i].status === 'fulfilled' ? results[i].value : null]),
   );
 }
+
+// Todas las ligas de CONFIG.ligas: [{ clave, nombre, dir, data }]. Una liga sin meta.json
+// (todavía no se publicó) queda afuera.
+export async function loadLigas() {
+  const ligas = await Promise.all(CONFIG.ligas.map(async (l) => ({ ...l, data: await loadAll(l.dir) })));
+  return ligas.filter((l, i) => i === 0 || l.data.meta);
+}
+
+// La liga en la que juega el Tomba (null si no juega ninguna de las publicadas).
+export const ligaDelTomba = (ligas) => ligas.find((l) => l.data.meta?.team) ?? null;

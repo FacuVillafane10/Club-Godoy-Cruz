@@ -10,4 +10,10 @@ export const CONFIG = {
   locale: 'es-AR',
   lastResults: 3,
   scorersLimit: 25,
+  // Ligas que se muestran, cada una con sus archivos en data/{dir}. La primera es la de
+  // siempre; el Tomba sale de la liga en la que juega (meta.team).
+  ligas: [
+    { clave: 'primera', nombre: 'Primera', dir: '' },
+    { clave: 'nacional', nombre: 'Nacional', dir: 'nacional/' },
+  ],
 };
