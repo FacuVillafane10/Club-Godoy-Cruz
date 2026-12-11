@@ -4,10 +4,31 @@
 const envInt = (name) => (process.env[name] ? Number.parseInt(process.env[name], 10) : null);
 
 export const DATA_CONFIG = {
-  // Fuente activa: carga manual (data/manual). El adaptador de API-Football
-  // queda disponible para cuando haya un plan que cubra la temporada en curso.
+  // Fuente activa de data/:
+  // - 'espn': automática, la baja el workflow "Datos desde ESPN" cada hora (gratis, no oficial).
+  // - 'manual': data/manual/ (panel /admin/ o GitHub). Es el respaldo si ESPN deja de andar.
+  // Con 'espn', build-data solo valida la carga manual y no escribe data/.
+  source: process.env.DATA_SOURCE ?? 'espn',
+
   manualFile: process.env.DATA_MANUAL_FILE ?? 'data/manual/temporada-2026.json',
 
+  espn: {
+    league: 'arg.1', // arg.1 = Liga Profesional, arg.2 = Primera Nacional
+    competitionName: 'Liga Profesional',
+    teamId: '6756', // Godoy Cruz en ESPN
+    // null = la temporada que ESPN tenga como actual. Fijar un año solo para forzar otra.
+    season: envInt('DATA_SEASON'),
+    scorersLimit: 25,
+    // Franjas de las tablas por grupo (formato 2026: los 8 primeros de cada grupo a octavos).
+    // ESPN no las informa: revisar al empezar cada torneo.
+    zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
+    // Aviso arriba de la temporada, por año.
+    avisos: {
+      2026: 'Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.',
+    },
+  },
+
+  // API-Football (sin uso: el plan gratuito no cubre la temporada en curso).
   provider: 'api-football',
 
   // API-Football: 128 = Liga Profesional Argentina, 129 = Primera Nacional.

@@ -27,8 +27,8 @@ collections:
     label: Temporadas
     label_singular: Temporada
     description: >-
-      Una por año. El sitio muestra la temporada elegida en scripts/config.mjs.
-      Después de guardar, el sitio se actualiza en 1 o 2 minutos.
+      Respaldo: hoy los datos del sitio salen solos de ESPN y lo que se guarde acá
+      no se publica. Solo se usa si en scripts/config.mjs la fuente pasa a 'manual'.
     folder: data/manual
     extension: json
     format: json
