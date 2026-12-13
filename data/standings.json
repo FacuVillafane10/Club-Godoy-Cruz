@@ -1078,6 +1078,18 @@
         },
         {
           "from": 5,
+          "to": 6,
+          "type": "otro",
+          "label": "Copa Sudamericana"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "type": "clasifica",
+          "label": "Copa Libertadores - Campeón Clausura 2026"
+        },
+        {
+          "from": 8,
           "to": 9,
           "type": "otro",
           "label": "Copa Sudamericana"

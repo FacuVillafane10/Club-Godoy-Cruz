@@ -9617,7 +9617,7 @@
         "id": "401938808",
         "round": "Clausura · Final",
         "date": "2026-12-12T19:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "rosario-central",
           "name": "Rosario Central",
@@ -9634,7 +9634,8 @@
           "home": 0,
           "away": 0
         },
-        "venue": "Estadio Único Diego Armando Maradona"
+        "venue": "Estadio Único Diego Armando Maradona",
+        "detail": "River Plate ganó 4-2 en los penales"
       }
     ]
   }
