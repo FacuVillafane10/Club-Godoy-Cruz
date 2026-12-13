@@ -195,16 +195,6 @@
       "foto": null
     },
     {
-      "id": "santiago-martinez",
-      "nombre": "Santiago Martinez",
-      "nacionalidad": "Argentina",
-      "posicion": "mediocampista",
-      "puesto": "Mediocampista Ofensivo",
-      "nacimiento": "2004-01-01",
-      "altura": 1.75,
-      "foto": null
-    },
-    {
       "id": "bautista-cejas",
       "nombre": "Bautista Cejas",
       "nacionalidad": "Argentina",
@@ -212,6 +202,16 @@
       "puesto": "Mediocampista Ofensivo",
       "nacimiento": "1998-03-06",
       "altura": 1.76,
+      "foto": null
+    },
+    {
+      "id": "santiago-martinez",
+      "nombre": "Santiago Martinez",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Mediocampista Ofensivo",
+      "nacimiento": "2004-01-01",
+      "altura": 1.75,
       "foto": null
     },
     {
@@ -326,5 +326,5 @@
     }
   ],
   "fuente": "promiedos",
-  "actualizado": "2026-12-11T15:06:33.330Z"
+  "actualizado": "2026-12-13T01:33:04.900Z"
 }
