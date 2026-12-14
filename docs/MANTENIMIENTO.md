@@ -1,0 +1,138 @@
+# Mantenimiento del sitio
+
+Guía de cómo se actualizan los datos, cómo se carga la temporada a mano y cómo está organizado el código. La presentación del proyecto está en el [README](../README.md).
+
+## Datos de la temporada
+
+La página lee `data/meta.json`, `standings.json`, `fixtures.json` y `scorers.json` (y `partidos.ics` cuando juega el Tomba). Esos archivos no se editan a mano: los genera la **fuente activa**, que se elige en `scripts/config.mjs` (`source`).
+
+### Fuente automática: ESPN (activa)
+
+El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de ESPN la tabla por grupos y los partidos de Godoy Cruz del año, valida y publica solo si algo cambió. Gratis y sin clave.
+
+**Dos ligas.** Se publican la Liga Profesional (`data/`) y la Primera Nacional (`data/nacional/`), con los mismos archivos; la lista está en `scripts/config.mjs` → `ligas` (liga de ESPN, página de Promiedos, franjas y avisos de cada una). Cada liga se baja por separado: si una falla, la otra se publica igual y la corrida queda en rojo. El sitio muestra las dos: en el inicio, un selector Primera / Nacional arriba de la temporada (abre en la liga del Tomba), y en Partidos una pestaña por liga. El próximo partido, los resultados del Tomba y el calendario `data/partidos.ics` salen de la liga en la que juega (la dirección del calendario no cambia aunque cambie de liga). Para bajar una sola: `DATA_LIGAS=nacional node scripts/fetch-data.mjs --dry-run`.
+
+**Marcador en vivo.** `data/` se actualiza una vez por hora, pero mientras hay un partido en juego (o desde 10 minutos antes del horario y hasta 4 horas después) la página le pide el marcador directo a ESPN cada 30 segundos, desde el navegador: resultado, goles, estado y minuto, en el inicio y en Partidos. No escribe nada ni hace commits; si ESPN no responde, queda lo de `data/`. Código en `JavaScript/lib/envivo.js`; la lectura de cada partido de ESPN está en `JavaScript/lib/espn-partido.js`, compartida con el workflow para que los dos la interpreten igual. Solo con datos de ESPN (no con la carga manual).
+
+**Partidos de la liga.** Además de los del Tomba, se bajan todos los partidos del torneo actual (`fixtures.league`): la página de Partidos los muestra cuando el Tomba no juega. ESPN no acepta rangos de fechas, así que se piden día por día; los días terminados quedan en `data/cache/espn-liga.json` y no se vuelven a pedir (cada hora solo se consultan los días recientes y los que vienen). La Primera Nacional es un torneo anual (`anual: true` en `scripts/config.mjs`): se baja toda la temporada (fase regular, final por el ascenso y reducido), no solo la etapa en curso. ESPN no informa el número de fecha: en la Liga Profesional se calcula por el orden de los partidos; en la Nacional, donde los postergados confunden ese cálculo, se toma de Promiedos (la página de la liga lista las fechas y su API, `api.promiedos.com.ar`, da los partidos de cada una; los equipos que se llaman distinto en cada fuente se cruzan por los partidos). Las fechas quedan en el caché y solo se vuelven a pedir si aparece un partido nuevo. Si Promiedos falla, se calculan por orden y la corrida muestra un aviso.
+
+**Goleadores, tabla anual y promedios: desde Promiedos.** La tabla anual y los promedios (con sus franjas: copas y descenso) salen de la página de la liga y se agregan a las tablas de ESPN; si la página de la liga no las tiene (por ejemplo en la Primera Nacional), no se agregan. Los goleadores: Los de ESPN no coinciden con los reales, así que en la misma corrida de cada hora se bajan de Promiedos (`scripts/providers/promiedos.mjs`): los del torneo, de la página de la liga, y los del Tomba, de la página del equipo (solo si juega el torneo). No hay API documentada: se lee el JSON que la página trae adentro (`__NEXT_DATA__`). Los penales no están en la tabla de goleadores de Promiedos: se cuentan de los goles de penal que marcan los partidos de ESPN (`fixtures.json` de la liga), cruzando por jugador ("Ronaldo Martínez" = "R. Martínez"), incluso si cambió de club en el torneo. Si no se puede cruzar con seguridad (por ejemplo, los partidos de ESPN cubren menos goles que los de Promiedos), ese goleador queda sin penales y la corrida lo lista. Si Promiedos falla o cambia la página, la tabla y los partidos se actualizan igual, quedan los goleadores, la tabla anual y los promedios ya publicados, y la corrida muestra un aviso (*warning*) en Actions; en los PR la prueba falla. Configuración en `scripts/config.mjs`: `espn.goleadores` (`'promiedos'`, `'manual'` o `'espn'`), la página de Promiedos de cada liga en `ligas` y la del Tomba en `promiedos.equipo`. La carga manual del panel `/admin/` queda como respaldo: para volver a ella, `goleadores: 'manual'`.
+
+**Goles mal asignados.** Si ESPN o Promiedos le dan un gol al jugador equivocado, se corrige en `scripts/config.mjs` → `ligas[].correcciones` (partido de ESPN, minuto, de quién a quién y cuántos goles tienen los dos en Promiedos con el error). Cada corrida lo aplica a los partidos y a los goleadores, sin tocar la caché. Si Promiedos cambia esos números (por ejemplo, lo corrigió), esa corrección no se aplica y la corrida muestra un aviso para borrarla. Código en `scripts/lib/correcciones.mjs`.
+
+- Es una fuente **no oficial ni documentada**: ESPN la puede cambiar sin aviso. Si pasa, el workflow falla (GitHub avisa por mail) y el sitio sigue con los últimos datos. Mientras tanto se puede pasar a la carga manual con `source: 'manual'`.
+- ESPN no tiene tabla anual ni promedios: salen de Promiedos (ver *Goleadores, tabla anual y promedios*).
+- Configuración en `scripts/config.mjs` → `espn`: liga, id de Godoy Cruz en ESPN, franjas de la tabla (ESPN no las informa: revisarlas al empezar cada torneo) y el aviso de cada año. La temporada la toma de ESPN; para forzar una, `season`.
+- Equipos: `EQUIPOS_ESPN` en `scripts/providers/espn.mjs` relaciona el id de ESPN con el código y nombre del sitio (y su escudo en `fotos/escudos/`). Un equipo que no está ahí (por ejemplo un ascendido) se muestra igual, con el nombre y el escudo de ESPN.
+- Probar sin publicar: Actions → *Datos desde ESPN* → *Run workflow* → `dry-run`. Cada PR que toca el adaptador hace esa prueba sola.
+
+### Plantel: desde Promiedos
+
+El workflow **Plantel desde Promiedos** corre una vez por día y baja el plantel del Tomba de su página en Promiedos (`scripts/fetch-plantel.mjs`) a `data/plantel.json`: jugadores con posición, puesto, fecha de nacimiento (la edad se calcula en la página), altura y nacionalidad, y el cuerpo técnico. Publica solo si algo cambió. Promiedos no tiene números de camiseta ni fotos: una foto de `fotos/jugadores/` se usa si se llama como el jugador (`lucas-arce.jpeg`) o como su apellido (`claa.jpg`); sin foto, la tarjeta muestra sus iniciales. Si Promiedos falla o cambia la página, queda el plantel ya publicado y la corrida muestra un aviso. Para probar sin escribir: `npm run data:plantel -- --dry-run`.
+
+### Carga manual (respaldo)
+
+Con `source: 'manual'`, todos los datos salen de un archivo por temporada, por ejemplo `data/manual/temporada-2027.json` (el activo se elige con `manualFile`). Con ESPN activo, de la carga manual solo se publican los goleadores.
+
+### Cómo actualizar la carga manual después de cada fecha
+
+**Desde el panel de carga (pensado para el celular):** <https://clubgodoycruz.netlify.app/admin/>
+
+Es [Sveltia CMS](https://sveltiacms.app/), gratis: un formulario que edita `data/manual/` y guarda con un commit en `main`. Configuración en `admin/config.yml`.
+
+1. *Primera vez:* crear un token en GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*. En *Repository access* elegir solo `Club-Godoy-Cruz`; en *Permissions* → *Contents*: *Read and write*. Ponerle vencimiento (por ejemplo un año). El token no se comparte con nadie ni se pega en ningún chat: va solo en el panel.
+2. Abrir el panel, tocar *Sign In Using Access Token* y pegar el token. Queda guardado en ese navegador. Para verlo en español: menú de la cuenta (arriba a la derecha) → *Settings* → *Language* → *Español*.
+3. *Temporadas* → la temporada → *Partidos del Tomba*: abrir el partido, poner el resultado (por ejemplo `2-1`) y tocar *Guardar*. Lo mismo con la tabla y los goleadores.
+4. En uno o dos minutos el workflow *Generar datos de la temporada* valida y publica. Si algo está mal, el workflow falla (GitHub avisa por mail), el detalle está en *Actions* y el sitio sigue con los datos anteriores.
+
+Si se pierde el celular o se filtra el token, se revoca en la misma página de GitHub donde se creó.
+
+**Desde la web de GitHub:**
+
+1. Abrir `data/manual/temporada-2027.json` en GitHub y tocar el lápiz (*Edit*).
+2. Hacer los cambios (ver abajo) y confirmar con *Commit changes* directo en `main`.
+3. El workflow *Generar datos de la temporada* valida la carga y publica los datos en uno o dos minutos. Si hay un error, el workflow falla (aparece una cruz roja en el commit), el detalle está en *Actions* y el sitio sigue mostrando los datos anteriores.
+
+**Desde la computadora:**
+
+```bash
+npm run data:build     # valida y genera data/
+```
+
+### Qué cargar
+
+| Sección | Qué es | Ejemplo |
+|---|---|---|
+| `equipos` | Código de 3 letras → nombre. Los códigos se usan en el resto del archivo | `"GOD": "Godoy Cruz"` |
+| `tablas` | Una o más tablas (zona, anual, promedios), **en el orden oficial**. Los puntos se calculan (3 por ganado, 1 por empate); para una quita de puntos agregar `"pts"` | `{ "equipo": "GOD", "pj": 8, "g": 4, "e": 3, "p": 1, "gf": 12, "gc": 6 }` |
+| `tablas` (promedios) | Tabla de promedios: `"tipo": "promedios"`, `"temporadas"` con los años y, en cada fila, los puntos de cada temporada en ese orden y los partidos jugados en total. Puntos totales y promedio se calculan (3 decimales, redondeo al par como las tablas publicadas). La última temporada se controla contra la tabla anual | `{ "equipo": "BOC", "pj": 105, "puntos": [67, 62, 63] }` |
+| `tablas[].zonas` | Franjas de colores: `clasifica`, `descenso` u `otro` | `{ "desde": 1, "hasta": 8, "tipo": "clasifica", "texto": "Clasifica a octavos" }` |
+| `partidos` | Solo los de Godoy Cruz. `dia` en hora argentina; `resultado` en `null` hasta que se juegue. Para casos especiales, `"estado"`: `postergado`, `suspendido` o `en-juego` | `{ "fecha": "Fecha 9", "dia": "2027-03-21 22:00", "local": "GOD", "visitante": "RAC", "resultado": "2-1", "estadio": "Malvinas Argentinas" }` |
+| `goleadores` | Goleadores del torneo; los de Godoy Cruz se destacan solos | `{ "jugador": "Agustín Auzmendi", "equipo": "GOD", "goles": 5, "penales": 1, "pj": 8 }` |
+| `goleadoresTomba` | Goleadores del plantel | `{ "jugador": "Santino Andino", "goles": 3, "pj": 8 }` |
+| `equipoPropio` | Código de Godoy Cruz en `equipos`. **`null` si Godoy Cruz no juega el torneo**: la página muestra solo tablas y goleadores, y `partidos` y `goleadoresTomba` quedan vacíos | `"equipoPropio": "GOD"` |
+| `estado` | Opcional: `pretemporada`, `en-curso` o `finalizado`. Si no se pone, se deduce de los partidos; con `equipoPropio: null` es obligatorio | `"estado": "finalizado"` |
+| `ejemplo` / `aviso` | `ejemplo: true` marca los datos como de ejemplo (**borrarlo al cargar datos reales**). `aviso` muestra un cartel con el texto que se escriba | `"aviso": "Godoy Cruz no participó de este torneo"` |
+
+El orden de los goleadores no importa: se ordenan por goles y los empatados comparten puesto.
+
+### Controles automáticos
+
+- **Errores** (no se publica nada): un código de equipo que no está en `equipos`, un resultado o un día mal escritos, una fecha repetida, un partido que no es de Godoy Cruz, números que no cierran (G+E+P distinto de PJ).
+- **Advertencias** (se publica igual): la fila de Godoy Cruz no coincide con sus partidos cargados, o un equipo tiene más puntos que el de arriba.
+- Errores comunes de JSON: una coma de más después del último elemento de una lista, o una coma de menos entre dos elementos.
+
+### API-Football (inactivo)
+
+`scripts/fetch-data.mjs` puede descargar los mismos datos desde [API-Football](https://www.api-football.com/), pero el plan gratuito solo permite las temporadas 2022 a 2024. Con un plan pago alcanza con cargar el secret `API_FOOTBALL_KEY` y volver a activar el `schedule` en `.github/workflows/update-data.yml`. El workflow se puede correr a mano en modo `probe` para ver qué cubre la cuenta.
+
+```bash
+npm test               # tests de la carga manual y del adaptador de la API (sin red)
+npm run validate:data  # valida data/
+```
+
+### Partidos y calendario
+
+`html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
+
+### Instalable y sin señal
+
+El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal, se usa la última copia guardada; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
+
+Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene el sitio instalado reciba lo nuevo.
+
+### Celular y animaciones
+
+En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partidos, Estadio, Plantel e Historia (`.nav-inferior`, en cada página antes del pie). Las animaciones son pocas: entrada de la portada una vez por visita, fundido al cambiar de página (View Transitions, donde el navegador lo soporta), esqueletos mientras cargan los datos y respuesta al tocar botones. Con "reducir movimiento" activado en el teléfono no se anima nada.
+
+### Efemérides
+
+"Un día como hoy" de la portada sale de `JavaScript/lib/efemerides.js` (las fechas de Historia). Si hoy no hay ninguna, muestra la próxima. Para sumar una, agregar `{ fecha, texto }` a la lista.
+
+### Escudos
+
+Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en la carga manual). Se bajan una sola vez desde API-Football con el workflow **Bajar escudos** (Actions → Run workflow): usa 1 consulta del plan gratuito, guarda los que faltan, regenera `data/` y publica el commit. Si entra un equipo nuevo, se vuelve a correr. Antes de publicar, el workflow los achica con `scripts/optimizar-escudos.py` (paleta de 256 colores: de ~90 KB a ~5 KB, mismo nombre); para hacerlo a mano: `pip install pillow && python3 scripts/optimizar-escudos.py`.
+
+**Temporada 2027:** descendieron Aldosivi y Estudiantes de Río Cuarto; ascienden Godoy Cruz (`GOD`) y el ganador entre Colón (`COL`) y Deportivo Madryn (`DMA`), que todavía no se definió. Tabla y partidos los trae ESPN (el ascendido aparece solo, con nombre y escudo de ESPN). `temporada-2027.json` tiene los 29 equipos confirmados y está vacío para cargar los goleadores: si un goleador es del ascendido, agregar antes su código en `equipos` (por ejemplo `"COL": "Colón"`).
+
+La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (nombres posibles o `id`). Si un nombre no coincide o coincide con más de uno, ese equipo queda sin escudo y el log del workflow muestra candidatos; se corrige ahí y se vuelve a correr. Un equipo sin escudo se muestra solo con el nombre.
+
+### Estructura del código
+
+```
+JavaScript/home/
+  config.js          id del equipo, ruta de los datos, zona horaria
+  dataService.js     lectura de los JSON (si uno falla, el resto se muestra igual)
+  dom.js             helpers de DOM y formato de fechas
+  render*.js         un módulo por bloque de la sección
+  index.js           punto de entrada
+scripts/
+  config.mjs                archivo de carga manual y configuración de la API
+  build-data.mjs            carga manual → valida → escribe data/
+  fetch-data.mjs            API-Football → valida → escribe data/ (inactivo)
+  fetch-logos.mjs           baja escudos a fotos/escudos/ (workflow manual)
+  providers/manual.mjs      convierte el formato de carga al de data/
+  providers/apiFootball.mjs único archivo que conoce el formato de la API
+  lib/                      validación y escritura compartidas
+  test/                     tests (sin red ni API key)
+```
