@@ -8,6 +8,9 @@ import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
 import {
   FILTROS, conteosFiltro, filtrarPartidos, normalizarFiltro, resultadoDe, resumenCampania,
 } from '../lib/campania.js';
+import {
+  TOMBA, agruparLigas, elegirVista, hashDeVista, moverIndice,
+} from '../lib/grupos-ligas.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -181,7 +184,7 @@ function jugadosConFiltros(matches, competencia) {
   return seccion;
 }
 
-// Pestañas de las ligas (Primera, Nacional): toda la liga, una fecha (o instancia de la fase final) a la vez,
+// Panel de cada liga (Primera, Nacional…): toda la liga, una fecha (o instancia de la fase final) a la vez,
 // con los partidos agrupados por día, como las tablas de resultados de siempre.
 const diaCortoFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: CONFIG.timeZone });
 const diaClave = new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.timeZone });
@@ -358,7 +361,7 @@ function panelTomba(meta, fixtures, competencia) {
   if (meta.team === null) {
     return [el('div', { class: 'partidos-vacio' },
       el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? 'Godoy Cruz no juega este torneo.'),
-      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Los partidos de las ligas están en las pestañas Primera y Nacional.'))];
+      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Los partidos de cada liga están en los botones de arriba.'))];
   }
   if (!fixtures.matches.length) {
     return [el('div', { class: 'partidos-vacio' },
@@ -377,31 +380,105 @@ function panelTomba(meta, fixtures, competencia) {
   ];
 }
 
-// Pestañas. Se recuerdan en la dirección (#tomba, #primera) para poder compartir el link.
-function pestanias(paneles, inicial) {
-  const botones = paneles.map(({ id, titulo }) => el('button', {
-    type: 'button', role: 'tab', id: `tab-${id}`, class: 'partidos-tab', 'aria-controls': `panel-${id}`,
-  }, titulo));
-  const cuerpos = paneles.map(({ id, contenido }) => el('div', {
-    role: 'tabpanel', id: `panel-${id}`, class: 'partidos-panel', 'aria-labelledby': `tab-${id}`,
-  }, ...contenido));
-  const mostrar = (i, foco = false) => {
-    botones.forEach((b, j) => {
-      b.setAttribute('aria-selected', String(i === j));
-      b.tabIndex = i === j ? 0 : -1;
-      cuerpos[j].hidden = i !== j;
-    });
-    if (foco) botones[i].focus();
-    history.replaceState(null, '', `#${paneles[i].id}`);
-  };
-  botones.forEach((b, i) => {
-    b.addEventListener('click', () => mostrar(i));
+// Escudo de la liga en su botón: la imagen de la configuración (solo del propio sitio) o, si no
+// hay o no carga, la sigla en un círculo.
+function escudoLiga(liga) {
+  const sigla = el('span', { class: 'liga-chip-sigla', 'aria-hidden': 'true' }, liga.sigla ?? liga.nombre.slice(0, 3).toUpperCase());
+  if (!liga.escudo) return sigla;
+  let src;
+  try {
+    src = new URL(liga.escudo, CONFIG.siteRoot);
+  } catch {
+    return sigla;
+  }
+  if (src.origin !== location.origin) return sigla;
+  const img = el('img', { class: 'liga-chip-escudo', src: src.href, alt: '', width: 24, height: 24, decoding: 'async' });
+  img.addEventListener('error', () => img.replaceWith(sigla), { once: true });
+  return img;
+}
+
+// Fila de pestañas (role="tab"): clic o flechas del teclado para moverse.
+function filaDePestanias(items, { etiqueta, clase, claseBoton, onElegir }) {
+  const botones = items.map((it, i) => {
+    const b = el('button', {
+      type: 'button', role: 'tab', id: `tab-${it.id}`, class: claseBoton, 'aria-controls': `panel-${it.id}`, title: it.title ?? null,
+    }, it.contenido);
+    b.addEventListener('click', () => onElegir(i, true));
     b.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') mostrar((i + (e.key === 'ArrowRight' ? 1 : -1) + botones.length) % botones.length, true);
+      const j = moverIndice(i, items.length, e.key);
+      if (j === i || j < 0) return;
+      e.preventDefault();
+      onElegir(j, true);
+      botones[j].focus();
     });
+    return b;
   });
-  mostrar(Math.max(0, paneles.findIndex((p) => p.id === inicial)));
-  return [el('div', { class: 'partidos-tabs', role: 'tablist', 'aria-label': 'Partidos' }, botones), ...cuerpos];
+  const marcar = (i) => botones.forEach((b, j) => {
+    b.setAttribute('aria-selected', String(i === j));
+    b.tabIndex = i === j ? 0 : -1;
+  });
+  return { fila: el('div', { class: clase, role: 'tablist', 'aria-label': etiqueta }, botones), botones, marcar };
+}
+
+// En el celular la fila de ligas se desliza de costado: lleva la elegida a la vista.
+function centrar(fila, boton, suave) {
+  requestAnimationFrame(() => {
+    if (fila.scrollWidth <= fila.clientWidth) return;
+    const destino = boton.offsetLeft - (fila.clientWidth - boton.offsetWidth) / 2;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    fila.scrollTo({ left: Math.max(0, destino), behavior: suave && !quieto ? 'smooth' : 'auto' });
+  });
+}
+
+const panel = (id, ...contenido) => el('div', { role: 'tabpanel', id: `panel-${id}`, class: 'partidos-panel', 'aria-labelledby': `tab-${id}` }, ...contenido);
+
+// La última liga mirada en cada grupo: al volver al grupo (o al redibujar) se abre esa.
+const ultimaLiga = {};
+
+// Dos niveles: arriba Godoy Cruz y los grupos (Argentina, Europa, Copas); abajo, las ligas del
+// grupo elegido en una fila que se desliza de costado. La vista queda en la dirección
+// (#tomba, #primera, #nacional…) para poder compartir el link.
+function navegacion({ grupos, contenidoTomba, contenidoLiga }, vista) {
+  const elegirLiga = {};
+
+  function panelGrupo(g) {
+    const cuerpos = g.ligas.map((l) => panel(l.clave, ...contenidoLiga(l)));
+    const items = g.ligas.map((l) => ({
+      id: l.clave,
+      title: l.data.meta?.competition?.name ?? null,
+      contenido: [escudoLiga(l), el('span', { class: 'liga-chip-nombre' }, l.nombre)],
+    }));
+    const fila = filaDePestanias(items, {
+      etiqueta: `Ligas de ${g.nombre}`, clase: 'ligas-chips', claseBoton: 'liga-chip', onElegir: (i, suave) => mostrar(i, suave),
+    });
+    function mostrar(i, suave = false) {
+      fila.marcar(i);
+      cuerpos.forEach((c, j) => { c.hidden = i !== j; });
+      ultimaLiga[g.clave] = g.ligas[i].clave;
+      centrar(fila.fila, fila.botones[i], suave);
+      history.replaceState(null, '', hashDeVista({ grupo: g.clave, liga: g.ligas[i].clave }));
+    }
+    elegirLiga[g.clave] = (clave) => mostrar(Math.max(0, g.ligas.findIndex((l) => l.clave === clave)));
+    return [fila.fila, ...cuerpos];
+  }
+
+  const ids = [TOMBA, ...grupos.map((g) => g.clave)];
+  const cuerpos = [
+    panel(TOMBA, ...contenidoTomba()),
+    ...grupos.map((g) => panel(`grupo-${g.clave}`, ...panelGrupo(g))),
+  ];
+  const fila = filaDePestanias(
+    [{ id: TOMBA, contenido: 'Godoy Cruz' }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
+    { etiqueta: 'Partidos', clase: 'partidos-tabs', claseBoton: 'partidos-tab', onElegir: (i) => mostrar(i) },
+  );
+  function mostrar(i, liga = null) {
+    fila.marcar(i);
+    cuerpos.forEach((c, j) => { c.hidden = i !== j; });
+    if (ids[i] === TOMBA) history.replaceState(null, '', hashDeVista({ grupo: TOMBA, liga: null }));
+    else elegirLiga[ids[i]](liga ?? ultimaLiga[ids[i]]);
+  }
+  mostrar(Math.max(0, ids.indexOf(vista.grupo)), vista.liga);
+  return [fila.fila, ...cuerpos];
 }
 
 async function init() {
@@ -423,15 +500,16 @@ async function init() {
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
   $('partidos-torneo').textContent = competencia;
 
-  // La pestaña abierta queda en la dirección (#tomba, #primera, #nacional): al redibujar se conserva.
-  const ids = ['tomba', ...ligas.map((l) => l.clave)];
+  // Las ligas agrupadas (Argentina, Europa, Copas). La vista abierta queda en la dirección
+  // (#tomba, #primera, #nacional…): al redibujar se conserva.
+  const grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
   const dibujar = () => {
-    const pedida = location.hash.slice(1);
-    const inicial = ids.includes(pedida) ? pedida : (tomba ? 'tomba' : ligas[0].clave);
-    cont.replaceChildren(...pestanias([
-      { id: 'tomba', titulo: 'Godoy Cruz', contenido: panelTomba(meta, fixtures, competencia) },
-      ...ligas.map((l) => ({ id: l.clave, titulo: l.nombre, contenido: panelLiga(l.data.fixtures.league, l.clave) })),
-    ], inicial));
+    const vista = elegirVista(location.hash, grupos, { porDefecto: tomba ? TOMBA : ligas[0].clave, ultimaLiga });
+    cont.replaceChildren(...navegacion({
+      grupos,
+      contenidoTomba: () => panelTomba(meta, fixtures, competencia),
+      contenidoLiga: (l) => panelLiga(l.data.fixtures.league, l.clave),
+    }, vista));
   };
   const irAlCalendario = location.hash === '#calendario';
   dibujar();
