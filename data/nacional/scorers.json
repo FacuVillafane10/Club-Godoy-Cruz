@@ -191,6 +191,23 @@
     {
       "rank": 10,
       "player": {
+        "id": "alan-bonansea",
+        "name": "Alan Bonansea",
+        "photo": null
+      },
+      "team": {
+        "id": "colon",
+        "name": "Colón",
+        "shortName": "COL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
+      },
+      "goals": 9,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 10,
+      "player": {
         "id": "mauricio-asenjo",
         "name": "Mauricio Asenjo",
         "photo": null
@@ -274,7 +291,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "axel-rodriguez",
         "name": "Axel Rodríguez",
@@ -291,7 +308,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "ezequiel-bulacio",
         "name": "Ezequiel Bulacio",
@@ -308,7 +325,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "facundo-ardiles",
         "name": "Facundo Ardiles",
@@ -325,7 +342,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "octavio-bianchi",
         "name": "Octavio Bianchi",
@@ -342,7 +359,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "rodrigo-monserrat",
         "name": "Rodrigo Monserrat",
@@ -359,24 +376,7 @@
       "played": null
     },
     {
-      "rank": 17,
-      "player": {
-        "id": "alan-bonansea",
-        "name": "Alan Bonansea",
-        "photo": null
-      },
-      "team": {
-        "id": "colon",
-        "name": "Colón",
-        "shortName": "COL",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
-      },
-      "goals": 8,
-      "penalties": 1,
-      "played": null
-    },
-    {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "guillermo-sanchez",
         "name": "Guillermo Sánchez",
@@ -393,7 +393,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "enzo-gonzalez",
         "name": "Enzo Gonzalez",
@@ -410,7 +410,7 @@
       "played": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "player": {
         "id": "franco-toloza",
         "name": "Franco Toloza",
