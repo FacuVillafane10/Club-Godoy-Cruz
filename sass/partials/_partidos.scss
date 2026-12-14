@@ -514,9 +514,9 @@
   .liga-chip[aria-selected='true'] & { background: #fff; }
 }
 
+// Con escudo: la imagen entera (los escudos de liga son alargados), sin recortar en círculo.
 .liga-chip-escudo {
-  padding: 2px;
-  background: #fff;
+  border-radius: 0;
   object-fit: contain;
 }
 

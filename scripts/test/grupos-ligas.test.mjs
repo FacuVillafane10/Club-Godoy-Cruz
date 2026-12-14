@@ -2,7 +2,7 @@
 // su configuración (JavaScript/home/config.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import {
   TOMBA, agruparLigas, elegirVista, hashDeVista, moverIndice,
 } from '../../JavaScript/lib/grupos-ligas.js';
@@ -126,4 +126,15 @@ test('config: las ligas publicadas hoy quedan en Argentina (Primera y Nacional)'
 test('el service worker guarda grupos-ligas.js para verse sin señal', () => {
   const sw = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
   assert.match(sw, /'JavaScript\/lib\/grupos-ligas\.js'/);
+});
+
+test('config: Primera y Nacional tienen escudo liviano, guardado para verse sin señal', () => {
+  const sw = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
+  for (const clave of ['primera', 'nacional']) {
+    const l = CONFIG.ligas.find((x) => x.clave === clave);
+    assert.match(l.escudo ?? '', /^fotos\/ligas\/[a-z0-9-]+\.(webp|png|svg)$/, `${clave}: escudo en fotos/ligas/`);
+    const bytes = statSync(new URL(`../../${l.escudo}`, import.meta.url)).size;
+    assert.ok(bytes < 20 * 1024, `${clave}: el escudo pesa ${bytes} bytes (máximo 20 KB, se muestra a 30 px)`);
+    assert.ok(sw.includes(`'${l.escudo}'`), `${clave}: falta ${l.escudo} en el service worker`);
+  }
 });

@@ -2642,8 +2642,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .liga-chip-escudo {
-  padding: 2px;
-  background: #fff;
+  border-radius: 0;
   object-fit: contain;
 }
 
