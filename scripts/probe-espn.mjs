@@ -1,18 +1,15 @@
-// Prueba (solo lectura): detalle de goles en el marcador por día.
+// Prueba (solo lectura): segundo ascenso (Colón vs Deportivo Madryn, 13/12/2026).
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
-for (const d of ['20261101', '20261030', '20261129', '20261207']) {
-  const r = await fetch(`${SITE}/arg.1/scoreboard?dates=${d}`);
+for (const d of ['20261213', '20261214']) {
+  const r = await fetch(`${SITE}/arg.2/scoreboard?dates=${d}`);
   const b = await r.json();
-  console.log(`\n### ${d}: ${b.events?.length} partidos`);
+  console.log(`\n### arg.2 ${d}: ${b.events?.length ?? 0} partidos`);
   for (const e of b.events ?? []) {
     const c = e.competitions[0];
-    const eq = Object.fromEntries(c.competitors.map((x) => [x.team.id, x.team.abbreviation]));
-    const goles = (c.details ?? []).filter((x) => x.scoringPlay || /goal/i.test(x.type?.text ?? ''))
-      .map((x) => `${x.clock?.displayValue ?? '?'} ${x.athletesInvolved?.map((a) => a.displayName).join('/') ?? '?'} (${eq[x.team?.id] ?? x.team?.id}${x.penaltyKick ? ', penal' : ''}${x.ownGoal ? ', en contra' : ''})`);
-    console.log(`  ${c.competitors.map((x) => x.team.abbreviation + ' ' + x.score).join(' - ')} | details: ${(c.details ?? []).length} | ${goles.join('; ')}`);
+    const goles = (c.details ?? []).filter((x) => x.scoringPlay && !x.shootout).map((x) => `${x.clock?.displayValue} ${x.athletesInvolved?.[0]?.displayName} (${x.team?.id})`);
+    console.log(`  ${e.date} | ${e.season?.slug} | ${c.competitors.map((x) => `${x.homeAway}:${x.team.displayName}(${x.team.id}) ${x.score}${x.winner ? ' GANADOR' : ''}`).join(' | ')} | ${c.status?.type?.name} | notas: ${JSON.stringify((c.notes ?? []).map((n) => n.headline))} | ${c.venue?.fullName} | goles: ${goles.join('; ')}`);
   }
-  const ej = b.events?.[0]?.competitions?.[0]?.details?.find((x) => x.scoringPlay);
-  if (ej) console.log('  ejemplo detalle:', JSON.stringify(ej).slice(0, 700));
-  const tipos = [...new Set((b.events ?? []).flatMap((e) => (e.competitions[0].details ?? []).map((x) => x.type?.text)))];
-  console.log('  tipos de detalle:', tipos.join(', '));
 }
+const t = await (await fetch(`${SITE}/arg.1/teams`)).json();
+const ids = (t.sports?.[0]?.leagues?.[0]?.teams ?? []).map((x) => `${x.team.id}:${x.team.displayName}`);
+console.log('\narg.1 equipos:', ids.length, ids.filter((x) => /Col|Madryn|Godoy|Aldo|Estudiantes de R/i.test(x)).join(', '));
