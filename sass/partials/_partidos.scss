@@ -414,12 +414,15 @@
   color: $azul;
 }
 
-// Pestañas Godoy Cruz / Primera
+// Pestañas de arriba: Godoy Cruz y los grupos de ligas (Argentina, Europa, Copas)
 .partidos-tabs {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1.75rem;
   border-bottom: 2px solid $azul;
+
+  // Cuatro botones en el ancho de un celular chico.
+  @media (max-width: 575.98px) { gap: 0.35rem; }
 }
 
 .partidos-tab {
@@ -438,11 +441,84 @@
   &[aria-selected='true'] { background: $azul; color: #fff; }
   &:not([aria-selected='true']):hover { background: $azul-claro; }
 
+  @media (max-width: 575.98px) { padding: 0.4rem 0.2rem; font-size: clamp(0.9rem, 3.8vw, 1.15rem); }
   @media (min-width: 768px) { flex: 0 0 auto; min-width: 12rem; }
 }
 
 .partidos-panel[hidden] { display: none; }
 .partidos-panel { animation: aparecer 0.2s ease-out; }
+
+// Ligas del grupo elegido: botones con escudo. En el celular la fila se desliza de costado
+// (el borde derecho se esfuma para que se note que hay más); en escritorio bajan de renglón.
+.ligas-chips {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  margin: -0.75rem 0 1.25rem;
+  padding: 0.25rem 2rem 0.5rem 0.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+
+  &::-webkit-scrollbar { display: none; }
+
+  @media (min-width: 768px) {
+    flex-wrap: wrap;
+    padding-right: 0.1rem;
+    overflow-x: visible;
+    mask-image: none;
+  }
+}
+
+.liga-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.3rem 1rem 0.3rem 0.35rem;
+  border: 2px solid $borde;
+  border-radius: 999px;
+  background: #fff;
+  color: $tinta;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+
+  &:hover { border-color: $azul; }
+  &[aria-selected='true'] { background: $azul; border-color: $azul; color: #fff; }
+}
+
+.liga-chip-sigla,
+.liga-chip-escudo {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+// Sin escudo: la sigla de la liga en un círculo.
+.liga-chip-sigla {
+  display: inline-grid;
+  place-items: center;
+  background: $azul-claro;
+  color: $azul;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+
+  .liga-chip[aria-selected='true'] & { background: #fff; }
+}
+
+.liga-chip-escudo {
+  padding: 2px;
+  background: #fff;
+  object-fit: contain;
+}
 
 // Pestaña Primera: navegación por fecha y filas compactas agrupadas por día
 .liga-navegacion {

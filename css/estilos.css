@@ -2523,6 +2523,11 @@ main .temporada .nav-pills .nav-link.active {
   margin-bottom: 1.75rem;
   border-bottom: 2px solid #0a4d9e;
 }
+@media (max-width: 575.98px) {
+  .partidos-tabs {
+    gap: 0.35rem;
+  }
+}
 
 .partidos-tab {
   flex: 1 1 0;
@@ -2544,6 +2549,12 @@ main .temporada .nav-pills .nav-link.active {
 .partidos-tab:not([aria-selected=true]):hover {
   background: #e3ecf7;
 }
+@media (max-width: 575.98px) {
+  .partidos-tab {
+    padding: 0.4rem 0.2rem;
+    font-size: clamp(0.9rem, 3.8vw, 1.15rem);
+  }
+}
 @media (min-width: 768px) {
   .partidos-tab {
     flex: 0 0 auto;
@@ -2557,6 +2568,83 @@ main .temporada .nav-pills .nav-link.active {
 
 .partidos-panel {
   animation: aparecer 0.2s ease-out;
+}
+
+.ligas-chips {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  margin: -0.75rem 0 1.25rem;
+  padding: 0.25rem 2rem 0.5rem 0.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+.ligas-chips::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .ligas-chips {
+    flex-wrap: wrap;
+    padding-right: 0.1rem;
+    overflow-x: visible;
+    mask-image: none;
+  }
+}
+
+.liga-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.3rem 1rem 0.3rem 0.35rem;
+  border: 2px solid #d5dce7;
+  border-radius: 999px;
+  background: #fff;
+  color: #12223b;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.liga-chip:hover {
+  border-color: #0a4d9e;
+}
+.liga-chip[aria-selected=true] {
+  background: #0a4d9e;
+  border-color: #0a4d9e;
+  color: #fff;
+}
+
+.liga-chip-sigla,
+.liga-chip-escudo {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.liga-chip-sigla {
+  display: inline-grid;
+  place-items: center;
+  background: #e3ecf7;
+  color: #0a4d9e;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.liga-chip[aria-selected=true] .liga-chip-sigla {
+  background: #fff;
+}
+
+.liga-chip-escudo {
+  padding: 2px;
+  background: #fff;
+  object-fit: contain;
 }
 
 .liga-navegacion {
