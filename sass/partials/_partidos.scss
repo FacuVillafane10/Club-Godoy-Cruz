@@ -78,6 +78,39 @@
   flex-direction: column-reverse;
 }
 
+// Campaña separada en local y visitante
+.campania-condicion {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th, td {
+    padding: 0.45rem 0.5rem;
+    text-align: center;
+    border-bottom: 1px solid $borde;
+  }
+
+  thead th {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: $gris;
+  }
+
+  abbr { text-decoration: none; cursor: help; }
+
+  tbody th {
+    text-align: left;
+    padding-left: 0;
+    font-family: $titulos;
+    font-weight: 700;
+    color: $azul;
+  }
+
+  tbody td { font-weight: 700; }
+}
+
 // Suscripción al calendario
 .suscripcion {
   display: flex;
@@ -161,6 +194,66 @@
 
 // Fixture
 .fixture-seccion + .fixture-seccion { margin-top: 3rem; }
+
+// Filtros de Jugados: cancha (local/visitante) y resultado, combinables
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.filtros-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filtros-titulo {
+  font-size: 0.8rem;
+  color: $gris;
+}
+
+.filtros-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filtro {
+  min-height: 40px;
+  padding: 0.3rem 0.8rem;
+  border: 2px solid $azul;
+  border-radius: 999px;
+  background: #fff;
+  color: $azul;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover { background: $azul-claro; }
+
+  &[aria-pressed='true'] { background: $azul; color: #fff; }
+}
+
+.filtro-cantidad {
+  font-weight: 400;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtros-cuenta {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: $gris;
+}
+
+.filtros-vacio {
+  padding: 1.25rem 0;
+  color: $gris;
+}
 
 .fixture-lista {
   list-style: none;

@@ -5,6 +5,9 @@ import { el, escudo, isTomba, message, setTeamId } from '../home/dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
+import {
+  FILTROS, conteosFiltro, filtrarPartidos, normalizarFiltro, resultadoDe, resumenCampania,
+} from '../lib/campania.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -14,16 +17,12 @@ const mesFmt = new Intl.DateTimeFormat(CONFIG.locale, { month: 'short', timeZone
 const semanaFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'long', timeZone: CONFIG.timeZone });
 const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone });
 
+const ETIQUETAS = { g: 'Ganado', e: 'Empatado', p: 'Perdido' };
+
+// Ganado/empatado/perdido solo tiene sentido en partidos del Tomba.
 function resultado(m) {
-  if (m.status !== 'finalizado' || !m.score) return null;
-  // Ganado/empatado/perdido solo tiene sentido en partidos del Tomba.
-  if (!isTomba(m.home) && !isTomba(m.away)) return null;
-  const local = isTomba(m.home);
-  const propio = local ? m.score.home : m.score.away;
-  const rival = local ? m.score.away : m.score.home;
-  if (propio > rival) return { key: 'g', label: 'Ganado' };
-  if (propio < rival) return { key: 'p', label: 'Perdido' };
-  return { key: 'e', label: 'Empatado' };
+  const key = resultadoDe(m, isTomba);
+  return key ? { key, label: ETIQUETAS[key] } : null;
 }
 
 function equipo(team) {
@@ -74,22 +73,28 @@ function partido(m, competencia) {
     boton);
 }
 
+const goles = (l) => `${l.gf}-${l.gc}`;
+
+// Campaña: los totales grandes y, abajo, la misma campaña separada en local y visitante.
 function campania(matches) {
-  const fin = matches.filter((m) => m.status === 'finalizado' && m.score);
-  if (!fin.length) return null;
-  const t = { g: 0, e: 0, p: 0, gf: 0, gc: 0 };
-  for (const m of fin) {
-    t[resultado(m).key] += 1;
-    const local = isTomba(m.home);
-    t.gf += local ? m.score.home : m.score.away;
-    t.gc += local ? m.score.away : m.score.home;
-  }
+  const { total, local, visitante } = resumenCampania(matches, isTomba);
+  if (!total.pj) return null;
   const dato = (n, txt) => el('div', { class: 'campania-dato' }, el('dt', {}, txt), el('dd', {}, n));
+  const celda = (n) => el('td', {}, n);
+  const fila = (titulo, l) => el('tr', {},
+    el('th', { scope: 'row' }, titulo), celda(l.pj), celda(l.g), celda(l.e), celda(l.p), celda(goles(l)));
+  const columna = (abrev, titulo) => el('th', { scope: 'col' }, el('abbr', { title: titulo }, abrev));
   return el('section', { class: 'campania', 'aria-labelledby': 'campania-titulo' },
     el('h2', { id: 'campania-titulo', class: 'partidos-subtitulo' }, 'Campaña'),
     el('dl', { class: 'campania-datos' },
-      dato(fin.length, 'Jugados'), dato(t.g, 'Ganados'), dato(t.e, 'Empatados'), dato(t.p, 'Perdidos'),
-      dato(`${t.gf}-${t.gc}`, 'Goles')));
+      dato(total.pj, 'Jugados'), dato(total.g, 'Ganados'), dato(total.e, 'Empatados'), dato(total.p, 'Perdidos'),
+      dato(goles(total), 'Goles')),
+    el('table', { class: 'campania-condicion' },
+      el('caption', { class: 'visually-hidden' }, 'Campaña de local y de visitante'),
+      el('thead', {}, el('tr', {},
+        el('td', {}), columna('PJ', 'Jugados'), columna('G', 'Ganados'), columna('E', 'Empatados'),
+        columna('P', 'Perdidos'), el('th', { scope: 'col' }, 'Goles'))),
+      el('tbody', {}, fila('Local', local), fila('Visitante', visitante))));
 }
 
 // webcal:// lo abren el calendario de iPhone/Mac y Outlook; en Android no hace nada, así que
@@ -125,6 +130,55 @@ function lista(titulo, id, matches, competencia) {
   return el('section', { class: 'fixture-seccion', 'aria-labelledby': id },
     el('h2', { id, class: 'partidos-subtitulo' }, titulo),
     el('ol', { class: 'fixture-lista' }, matches.map((m) => partido(m, competencia))));
+}
+
+// Filtros de Jugados: dónde jugó el Tomba y cómo le fue. Se combinan, y quedan elegidos
+// cuando la página se redibuja (marcador en vivo o datos nuevos).
+let filtroJugados = normalizarFiltro();
+
+function jugadosConFiltros(matches, competencia) {
+  const lista = el('ol', { class: 'fixture-lista' });
+  const cuenta = el('p', { class: 'filtros-cuenta', 'aria-live': 'polite' });
+  const botones = {};
+  const grupo = (clave, titulo) => el('div', { class: 'filtros-grupo', role: 'group', 'aria-label': titulo },
+    el('span', { class: 'filtros-titulo', 'aria-hidden': 'true' }, titulo),
+    el('div', { class: 'filtros-opciones' }, FILTROS[clave].map(([valor, texto]) => {
+      const cantidad = el('span', { class: 'filtro-cantidad' });
+      const b = el('button', { type: 'button', class: 'filtro', 'aria-pressed': 'false' }, texto, ' ', cantidad);
+      b.addEventListener('click', () => {
+        filtroJugados = { ...filtroJugados, [clave]: valor };
+        aplicar();
+      });
+      botones[`${clave}:${valor}`] = { b, cantidad };
+      return b;
+    })));
+
+  function aplicar() {
+    const conteos = conteosFiltro(matches, filtroJugados, isTomba);
+    for (const clave of Object.keys(FILTROS)) {
+      for (const [valor] of FILTROS[clave]) {
+        const { b, cantidad } = botones[`${clave}:${valor}`];
+        b.setAttribute('aria-pressed', String(filtroJugados[clave] === valor));
+        cantidad.textContent = conteos[clave][valor];
+      }
+    }
+    const visibles = filtrarPartidos(matches, filtroJugados, isTomba);
+    const todos = visibles.length === matches.length;
+    cuenta.textContent = todos
+      ? `${matches.length} partidos jugados.`
+      : `${visibles.length} de ${matches.length} partidos jugados.`;
+    lista.replaceChildren(...(visibles.length
+      ? visibles.map((m) => partido(m, competencia))
+      : [el('li', { class: 'filtros-vacio' }, 'No hay partidos con estos filtros.')]));
+  }
+
+  const seccion = el('section', { class: 'fixture-seccion', 'aria-labelledby': 'jugados-titulo' },
+    el('h2', { id: 'jugados-titulo', class: 'partidos-subtitulo' }, 'Jugados'),
+    el('div', { class: 'filtros' }, grupo('lugar', 'Cancha'), grupo('resultado', 'Resultado')),
+    cuenta,
+    lista);
+  aplicar();
+  return seccion;
 }
 
 // Pestañas de las ligas (Primera, Nacional): toda la liga, una fecha (o instancia de la fase final) a la vez,
@@ -319,7 +373,7 @@ function panelTomba(meta, fixtures, competencia) {
     campania(orden) ?? '',
     suscripcion(),
     proximos.length ? lista('Próximos', 'proximos-titulo', proximos, competencia) : '',
-    jugados.length ? lista('Jugados', 'jugados-titulo', jugados, competencia) : '',
+    jugados.length ? jugadosConFiltros(jugados, competencia) : '',
   ];
 }
 
