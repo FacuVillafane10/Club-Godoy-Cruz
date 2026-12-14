@@ -562,6 +562,26 @@ body > main {
     display: none;
   }
 }
+@media (min-width: 768px) {
+  .portada {
+    padding-bottom: 1.5rem;
+  }
+  .portada-bastones {
+    height: clamp(96px, 11vw, 150px);
+  }
+  .portada-escudo {
+    width: clamp(110px, 11vw, 140px);
+    margin: calc(clamp(110px, 11vw, 140px) / -2) auto 1rem;
+  }
+  .portada-titulo {
+    max-width: none;
+    font-size: clamp(2.4rem, 4.4vw, 3.2rem);
+    margin-bottom: 0.5rem;
+  }
+  .portada-titulo-sub {
+    display: inline;
+  }
+}
 .entrada .portada-bastones {
   animation: telon 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
