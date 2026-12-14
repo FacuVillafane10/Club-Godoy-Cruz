@@ -6,7 +6,7 @@
 // - Imágenes y fuentes: primero la copia guardada (no cambian), y se completa desde la red.
 // Al cambiar VERSION se descarta la caché anterior.
 
-const VERSION = 'tomba-v9';
+const VERSION = 'tomba-v10';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
 const BASE = [
@@ -22,6 +22,8 @@ const BASE = [
   'css/estilos.css',
   'manifest.webmanifest',
   'fotos/escudo-tomba.webp',
+  'fotos/ligas/primera.webp',
+  'fotos/ligas/nacional.webp',
   'fotos/icono-192.png',
   'JavaScript/home/index.js',
   'JavaScript/home/config.js',

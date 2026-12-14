@@ -392,7 +392,7 @@ function escudoLiga(liga) {
     return sigla;
   }
   if (src.origin !== location.origin) return sigla;
-  const img = el('img', { class: 'liga-chip-escudo', src: src.href, alt: '', width: 24, height: 24, decoding: 'async' });
+  const img = el('img', { class: 'liga-chip-escudo', src: src.href, alt: '', width: 30, height: 30, decoding: 'async' });
   img.addEventListener('error', () => img.replaceWith(sigla), { once: true });
   return img;
 }

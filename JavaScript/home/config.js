@@ -25,7 +25,7 @@ export const CONFIG = {
   // Una liga cuyo meta.json todavía no existe no aparece: se puede agregar acá antes de que el
   // workflow publique sus datos.
   ligas: [
-    { clave: 'primera', nombre: 'Primera', dir: '', grupo: 'argentina', sigla: 'LPF' },
-    { clave: 'nacional', nombre: 'Nacional', dir: 'nacional/', grupo: 'argentina', sigla: 'PN' },
+    { clave: 'primera', nombre: 'Primera', dir: '', grupo: 'argentina', sigla: 'LPF', escudo: 'fotos/ligas/primera.webp' },
+    { clave: 'nacional', nombre: 'Nacional', dir: 'nacional/', grupo: 'argentina', sigla: 'PN', escudo: 'fotos/ligas/nacional.webp' },
   ],
 };
