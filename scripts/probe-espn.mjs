@@ -1,15 +1,14 @@
-// Prueba (solo lectura): segundo ascenso (Colón vs Deportivo Madryn, 13/12/2026).
+// Prueba (solo lectura): fecha de la vuelta Colón - Deportivo Madryn.
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
-for (const d of ['20261213', '20261214']) {
-  const r = await fetch(`${SITE}/arg.2/scoreboard?dates=${d}`);
-  const b = await r.json();
-  console.log(`\n### arg.2 ${d}: ${b.events?.length ?? 0} partidos`);
+const sb = await (await fetch(`${SITE}/arg.2/scoreboard`)).json();
+const cal = (sb.leagues?.[0]?.calendar ?? []).map((x) => String(x).slice(0, 10)).filter((d) => d >= '2026-12-13');
+console.log('días con partidos desde el 13/12:', cal.join(', '));
+for (const d of cal) {
+  const b = await (await fetch(`${SITE}/arg.2/scoreboard?dates=${d.replace(/-/g, '')}`)).json();
   for (const e of b.events ?? []) {
     const c = e.competitions[0];
-    const goles = (c.details ?? []).filter((x) => x.scoringPlay && !x.shootout).map((x) => `${x.clock?.displayValue} ${x.athletesInvolved?.[0]?.displayName} (${x.team?.id})`);
-    console.log(`  ${e.date} | ${e.season?.slug} | ${c.competitors.map((x) => `${x.homeAway}:${x.team.displayName}(${x.team.id}) ${x.score}${x.winner ? ' GANADOR' : ''}`).join(' | ')} | ${c.status?.type?.name} | notas: ${JSON.stringify((c.notes ?? []).map((n) => n.headline))} | ${c.venue?.fullName} | goles: ${goles.join('; ')}`);
+    console.log(`  ${e.date} | ${e.season?.slug} | ${c.competitors.map((x) => `${x.homeAway}:${x.team.displayName}`).join(' vs ')} | ${c.status?.type?.name} | ${JSON.stringify((c.notes ?? []).map((n) => n.headline))} | ${c.venue?.fullName}`);
   }
 }
-const t = await (await fetch(`${SITE}/arg.1/teams`)).json();
-const ids = (t.sports?.[0]?.leagues?.[0]?.teams ?? []).map((x) => `${x.team.id}:${x.team.displayName}`);
-console.log('\narg.1 equipos:', ids.length, ids.filter((x) => /Col|Madryn|Godoy|Aldo|Estudiantes de R/i.test(x)).join(', '));
+const s = await (await fetch(`${SITE}/arg.2/teams/7/schedule?season=2026`)).json();
+for (const e of (s.events ?? []).slice(-3)) console.log('  Colón:', e.date, e.name, e.competitions?.[0]?.status?.type?.name);
