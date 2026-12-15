@@ -1,8 +1,9 @@
 name: Datos desde ESPN
 
-# Baja tabla, partidos de toda la temporada de la liga y goleadores de la fuente pública de ESPN
-# (gratis, no oficial) y publica data/ solo si algo cambió. Si ESPN cambia el
-# formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
+# Baja tabla y partidos de la fuente pública de ESPN y goleadores, tabla anual y promedios
+# de Promiedos (gratis, no oficiales), para la Liga Profesional (data/) y la Primera Nacional
+# (data/nacional/), y publica solo si algo cambió. Si una liga falla, la otra se publica igual.
+# Si ESPN cambia el formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
 on:
   schedule:
     - cron: '23 * * * *' # cada hora, al minuto 23
@@ -15,6 +16,8 @@ on:
   pull_request:
     paths:
       - 'scripts/providers/espn.mjs'
+      - 'scripts/providers/promiedos.mjs'
+      - 'JavaScript/lib/espn-partido.js'
       - 'scripts/fetch-data.mjs'
       - 'scripts/config.mjs'
       - '.github/workflows/espn.yml'
@@ -36,8 +39,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    # La primera corrida de una temporada baja todos los días de la liga (unos 150 pedidos).
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -49,17 +51,18 @@ jobs:
           DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.mode == 'dry-run') && '--dry-run' || '' }}
         run: node scripts/fetch-data.mjs $DRY_RUN
 
-      # Solo en PRs: la misma descarga con otra liga y temporada (Primera Nacional 2026), para
-      # probar la temporada completa con datos reales de otro formato de torneo.
-      - name: Prueba con otra liga (Primera Nacional 2026)
+      # Solo en PRs: el camino con el Tomba (fixture, goleadores, calendario) contra datos reales,
+      # con la Primera Nacional 2026, donde jugó.
+      - name: Prueba con el Tomba (Primera Nacional 2026)
         if: github.event_name == 'pull_request'
         env:
-          DATA_ESPN_LEAGUE: arg.2
+          DATA_LIGAS: nacional
           DATA_SEASON: '2026'
         run: node scripts/fetch-data.mjs --dry-run
 
+      # También si falló una liga: se publica la otra (el job queda en rojo y GitHub avisa).
       - name: Publicar cambios
-        if: github.event_name != 'pull_request' && inputs.mode != 'dry-run'
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -75,7 +78,7 @@ jobs:
             # así que no se mezclan; se vuelven a generar sobre lo último de main.
             git fetch -q origin main
             git reset -q --hard origin/main
-            node scripts/fetch-data.mjs
+            node scripts/fetch-data.mjs || true
             sleep 3
           done
           exit 1

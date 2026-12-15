@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plantel · Godoy Cruz</title>
-    <meta name="description" content="Plantel profesional 2025 de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
+    <meta name="description" content="Plantel profesional de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
     <meta name="author" content="Un hincha de Godoy Cruz" />
     <meta name="theme-color" content="#0a4d9e" />
     <link rel="canonical" href="https://clubgodoycruz.netlify.app/html/jugadores.html" />
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="Godoy Cruz · Sitio de un hincha" />
     <meta property="og:title" content="Plantel · Godoy Cruz" />
-    <meta property="og:description" content="Plantel profesional 2025 de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
+    <meta property="og:description" content="Plantel profesional de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
     <meta property="og:url" content="https://clubgodoycruz.netlify.app/html/jugadores.html" />
     <meta property="og:image" content="https://clubgodoycruz.netlify.app/fotos/compartir-2.png" />
     <meta property="og:image:width" content="1200" />
@@ -31,18 +31,18 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Merriweather+Sans:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Merriweather+Sans:wght@400..800&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
     <link rel="stylesheet" href="../css/estilos.css" />
-    <script src="https://kit.fontawesome.com/404b2a9cfb.js" crossorigin="anonymous"></script>
-    <script defer src="../JavaScript/jugadores.js"></script>
+    <script src="https://kit.fontawesome.com/404b2a9cfb.js" crossorigin="anonymous" defer></script>
+    <script type="module" src="../JavaScript/jugadores.js"></script>
   </head>
   <body>
     <header class="sitio-header">
       <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Principal">
         <div class="container">
           <a class="marca" href="../index.html">
-            <img src="../fotos/logoTomba.jpeg" alt="" class="marca-escudo" width="48" height="48" />
+            <img src="../fotos/escudo-tomba.webp" alt="" class="marca-escudo" width="48" height="48" />
             <span>
               <span class="marca-nombre">Godoy Cruz</span>
               <span class="marca-nota">Sitio de un hincha</span>
@@ -69,8 +69,8 @@
     <main class="jugadores">
       <div class="pagina-cabecera">
         <div class="container">
-          <h1 class="pagina-titulo">Plantel profesional 2025</h1>
-          <p class="aviso" role="note">Plantel 2025. Se actualiza cuando cierre el mercado de pases.</p>
+          <h1 class="pagina-titulo">Plantel profesional</h1>
+          <div id="plantel-info" class="plantel-info"></div>
         </div>
       </div>
       <div class="container">
@@ -86,7 +86,7 @@
 
   <div class="carousel-item active">
     <div class="card text-center mx-auto d-flex justify-content-center align-items-center">
-      <img src="../fotos/jugadores/santino-andino.webp" class="card-img-top " alt="Jugador 1">
+      <img src="../fotos/jugadores/santino-andino.webp" class="card-img-top" width="1000" height="653" loading="lazy" decoding="async" alt="Jugador 1">
       <div class="card-body">
         <h3 class="card-title">Santino Andino</h3>
         <p class="card-text">Posición: Delantero</p>
@@ -101,7 +101,7 @@
 
   <div class="carousel-item">
     <div class="card text-center mx-auto d-flex justify-content-center align-items-center">
-      <img src="../fotos/jugadores/pol-fernandez.webp" class="card-img-top " alt="Jugador 2">
+      <img src="../fotos/jugadores/pol-fernandez.webp" class="card-img-top" width="610" height="457" loading="lazy" decoding="async" alt="Jugador 2">
       <div class="card-body">
         <h3 class="card-title">Pol Fernandez</h3>
         <p class="card-text">Posición: Mediocampista</p>
@@ -116,7 +116,7 @@
 
   <div class="carousel-item">
     <div class="card text-center mx-auto d-flex justify-content-center align-items-center" >
-      <img src="../fotos/jugadores/lucas-arce.jpeg" class="card-img-top " alt="Jugador 3">
+      <img src="../fotos/jugadores/lucas-arce.jpeg" class="card-img-top" width="1000" height="563" loading="lazy" decoding="async" alt="Jugador 3">
       <div class="card-body">
         <h3 class="card-title">Lucas Arce</h3>
         <p class="card-text">Posición: Defensor</p>
@@ -131,7 +131,7 @@
 
   <div class="carousel-item">
     <div class="card text-center mx-auto d-flex justify-content-center align-items-center" >
-      <img src="../fotos/jugadores/franco-petroli.jpeg" class="card-img-top" loading="lazy" alt="Jugador 4">
+      <img src="../fotos/jugadores/franco-petroli.jpeg" class="card-img-top" width="1200" height="675" loading="lazy" decoding="async" alt="Jugador 4">
       <div class="card-body">
         <h3 class="card-title">Franco Petroli</h3>
         <p class="card-text">Posición: Arquero</p>
@@ -209,263 +209,10 @@
         </div>
 
         <!-- Grid de jugadores -->
-        <div class="row g-4" id="playersGrid">
-          <!-- Arqueros -->
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Arquero"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/franco-petroli.jpeg"
-                  class="card-img-top" loading="lazy"
-                  alt="Franco Petroli"
-                />
-                <div class="player-number">1</div>
-                <span class="position-badge position-arquero">Arquero</span>
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Franco Petroli</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>27 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.88 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Arquero"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/claa.jpg"
-                  class="card-img-top" loading="lazy"
-                  alt="Arquero 2"
-                />
-                <div class="player-number">17</div>
-                <span class="position-badge position-arquero">Arquero</span>
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Nicolás Claa</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>24 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.85 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Defensores -->
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Defensor"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/lucas-arce.jpeg"
-                  class="card-img-top" loading="lazy"
-                  alt="Lucas Arce"
-                />
-                <div class="player-number">4</div>
-                <span class="position-badge position-defensor">Defensor</span>
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Lucas Arce</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>22 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.79 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Defensor"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/rasmussen.jpeg"
-                  class="card-img-top" loading="lazy"
-                  alt="Defensor 2"
-                />
-                <div class="player-number">23</div>
-                <span class="position-badge position-defensor">Defensor</span>
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Federico Rassmusen</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>33 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.86 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mediocampistas -->
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Mediocampista"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/pol-fernandez.webp"
-                  class="card-img-top" loading="lazy"
-                  alt="Pol Fernandez"
-                />
-                <div class="player-number">22</div>
-                <span class="position-badge position-mediocampista"
-                  >Mediocampista</span
-                >
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Pol Fernández</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>31 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.78 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Mediocampista"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/indio.jpg"
-                  class="card-img-top" loading="lazy"
-                  alt="Mediocampista 2"
-                />
-                <div class="player-number">13</div>
-                <span class="position-badge position-mediocampista"
-                  >Mediocampista</span
-                >
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Nicolás Fernandez</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>27 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.80 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Uruguay
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Delanteros -->
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Delantero"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/santino-andino.webp"
-                  class="card-img-top" loading="lazy"
-                  alt="Santino Andino"
-                />
-                <div class="player-number">27</div>
-                <span class="position-badge position-delantero">Delantero</span>
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Santino Andino</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>20 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.74 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-3 col-md-4 col-sm-6 player-item"
-            data-position="Delantero"
-          >
-            <div class="card player-card">
-              <div class="position-relative">
-                <img
-                  src="../fotos/jugadores/agustin-auzmendi.webp"
-                  class="card-img-top" loading="lazy"
-                  alt="Delantero 2"
-                />
-                <div class="player-number">31</div>
-                <span class="position-badge position-delantero">Delantero</span>
-              </div>
-              <div class="card-body text-center">
-                <h5 class="card-title">Agustín Auzmendi</h5>
-                <div class="player-stats">
-                  <p class="mb-1">
-                    <i class="fa-solid fa-calendar me-1"></i>28 años
-                  </p>
-                  <p class="mb-1">
-                    <i class="fa-solid fa-ruler-vertical me-1"></i>1.81 m
-                  </p>
-                  <p class="mb-0">
-                    <i class="fa-solid fa-flag me-1"></i>Argentina
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="row g-4" id="playersGrid" aria-live="polite" aria-busy="true">
+          <p class="visually-hidden">Cargando el plantel…</p>
         </div>
+        <noscript><p class="datos-mensaje">Activá JavaScript para ver el plantel.</p></noscript>
       </div>
     </main>
     <nav class="nav-inferior" aria-label="Secciones">
@@ -480,13 +227,14 @@
 
     <footer class="sitio-footer">
       <div class="container sitio-footer-contenido">
-        <img src="../fotos/logoTomba.jpeg" alt="" class="sitio-footer-escudo" width="64" height="64" />
+        <img src="../fotos/escudo-tomba.webp" alt="" class="sitio-footer-escudo" width="64" height="64" />
         <div>
           <p class="sitio-footer-nombre">Godoy Cruz Antonio Tomba</p>
           <p>Balcarce 477, Godoy Cruz, Mendoza</p>
           <p class="sitio-footer-nota">Sitio no oficial hecho por un hincha. Sin relación con el club.</p>
           <p class="sitio-footer-autor">Hecho por <a href="https://github.com/FacuVillafane10" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> FacuVillafane10</a></p>
           <p class="sitio-footer-autor"><a href="./apoyar.html">¿Te sirve el sitio? Apoyalo</a></p>
+          <p class="sitio-footer-autor" data-instalar hidden><button type="button" class="sitio-footer-boton"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Instalar la app</button></p>
         </div>
       </div>
     </footer>

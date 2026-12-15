@@ -4,6 +4,7 @@ import { CONFIG } from './config.js';
 import { el, escudo, esClub } from './dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
+import { textoEnJuego } from '../lib/envivo.js';
 
 const fechaFmt = new Intl.DateTimeFormat(CONFIG.locale, {
   weekday: 'long', day: 'numeric', month: 'long', timeZone: CONFIG.timeZone,
@@ -39,7 +40,8 @@ function equipo(team) {
 
 let reloj = null;
 
-export function renderProximo(container, meta, fixtures) {
+// omitirEnJuego: el partido en juego ya está en el tablero de la portada; acá va el siguiente.
+export function renderProximo(container, meta, fixtures, { omitirEnJuego = false } = {}) {
   container.replaceChildren();
   clearInterval(reloj);
   container.hidden = true;
@@ -60,7 +62,7 @@ export function renderProximo(container, meta, fixtures) {
   }
 
   const orden = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
-  const m = orden.find((x) => x.status === 'en-juego')
+  const m = (omitirEnJuego ? null : orden.find((x) => x.status === 'en-juego'))
     ?? orden.find((x) => !['finalizado', 'en-juego', 'suspendido'].includes(x.status));
   if (!m) return;
 
@@ -72,9 +74,10 @@ export function renderProximo(container, meta, fixtures) {
     ? el('span', { class: 'proximo-marcador', 'aria-label': `${m.score.home} a ${m.score.away}` }, `${m.score.home} - ${m.score.away}`)
     : el('span', { class: 'proximo-vs', 'aria-label': 'contra' }, 'vs');
 
-  const cuenta = el('p', { class: 'proximo-cuenta' });
+  // En juego, el minuto lo actualiza el marcador en vivo (data-reloj).
+  const cuenta = el('p', { class: 'proximo-cuenta', 'data-reloj': enJuego ? m.id : null });
   const actualizar = () => {
-    const texto = enJuego ? 'En juego' : cuentaRegresiva(m.date);
+    const texto = enJuego ? textoEnJuego(m) : cuentaRegresiva(m.date);
     if (texto === cuenta.textContent) return;
     // Cuando cambia (cada minuto que pasa una hora o un día), el texto entra desde arriba.
     if (cuenta.textContent) {
@@ -103,5 +106,7 @@ export function renderProximo(container, meta, fixtures) {
       cuenta,
       el('p', { class: 'proximo-acciones' },
         agendar,
-        el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos'))));
+        el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos')),
+      agendar ? el('p', { class: 'proximo-nota' }, 'Agendar suma solo este partido. Para tenerlos todos y que los cambios de horario se actualicen solos, ',
+        el('a', { href: './html/partidos.html#calendario' }, 'suscribite al calendario'), '.') : null));
 }

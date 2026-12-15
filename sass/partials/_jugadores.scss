@@ -105,3 +105,31 @@
 @media (max-width: 576px) {
   .player-card .card-img-top { height: 250px; }
 }
+
+// Jugador sin foto: iniciales sobre bastones azules, del mismo alto que una foto.
+.player-sin-foto {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(90deg, $azul 0 2.5rem, #09468f 2.5rem 5rem);
+  color: #fff;
+  font-family: $titulos;
+  font-weight: 800;
+  font-size: 4.5rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 576px) {
+  .player-sin-foto { height: 250px; }
+}
+
+// Entrenador y fuente de los datos, debajo del título.
+.plantel-info {
+  p { margin: 0.25rem 0 0; }
+
+  .plantel-fuente {
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+}

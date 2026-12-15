@@ -3,7 +3,7 @@
 // Uso:
 //   node scripts/fetch-data.mjs            descarga y escribe data/ (solo si algo cambió)
 //   node scripts/fetch-data.mjs --dry-run  descarga y valida, pero no escribe
-//   node scripts/fetch-data.mjs --probe    (API-Football) muestra plan, cuota, ligas y el id del equipo
+//   node scripts/fetch-data.mjs --probe    (API-Football) muestra plan, cuota, ligas y el id de Godoy Cruz
 //
 // Fuente: ESPN (sin clave) si scripts/config.mjs tiene source 'espn'; API-Football con
 // DATA_PROVIDER=api-football (requiere API_FOOTBALL_KEY). Nunca escribe datos que no pasen
@@ -15,8 +15,10 @@ import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
 import * as espn from './providers/espn.mjs';
+import * as promiedos from './providers/promiedos.mjs';
 import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
+import { corregirGoleadores, corregirPartidos } from './lib/correcciones.mjs';
 import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -44,17 +46,16 @@ function buildMeta(result, config) {
 }
 
 function summary(data) {
+  const tomba = data.meta.team?.id;
   console.log(`\nResumen: ${data.meta.competition.name} · ${data.meta.competition.phase} · estado ${data.meta.status}`);
-  for (const t of data.standings.tables) console.log(`  Tabla "${t.name}": ${t.rows.length} equipos`);
-  if (data.fixtures.matches.length) console.log(`  Partidos del equipo propio: ${data.fixtures.matches.length}`);
-  const liga = data.fixtures.league;
-  if (liga) {
-    const torneos = [...new Set(liga.matches.map((m) => m.tournament).filter(Boolean))];
-    const next = liga.matches.find((m) => m.status === 'programado');
-    console.log(`  Liga (${liga.name}): ${liga.matches.length} partidos de la temporada${torneos.length ? ` (${torneos.join(', ')})` : ''}`
-      + `${next ? `, próximo: ${next.home.name} vs ${next.away.name} (${next.date})` : ''}`);
+  for (const t of data.standings.tables) {
+    const row = t.rows.find((r) => r.team.id === tomba);
+    console.log(`  Tabla "${t.name}": ${t.rows.length} equipos${row ? `, Godoy Cruz ${row.position}° con ${row.points} pts` : ''}`);
   }
-  console.log(`  Goleadores del torneo: ${data.scorers.league.length}`);
+  const next = data.fixtures.matches.find((m) => m.status !== 'finalizado');
+  console.log(`  Partidos: ${data.fixtures.matches.length}${next ? `, próximo: ${next.home.name} vs ${next.away.name} (${next.date})` : ''}`);
+  if (data.fixtures.league) console.log(`  Liga (${data.fixtures.league.name}): ${data.fixtures.league.matches.length} partidos`);
+  console.log(`  Goleadores: ${data.scorers.league.length} en el torneo, ${data.scorers.team.length} de Godoy Cruz`);
 }
 
 // Escudos propios disponibles: fotos/escudos/{CODIGO}.png.
@@ -85,36 +86,132 @@ async function downloadApiFootball(config) {
   };
 }
 
-async function downloadEspn(config) {
+// Configuración de una liga: lo común de config.espn y config.promiedos más lo de la liga.
+export function configDeLiga(config, liga) {
+  return {
+    ...config,
+    espn: { ...config.espn, ...liga.espn },
+    promiedos: { ...config.promiedos, liga: liga.promiedos },
+  };
+}
+
+async function downloadEspn(config, liga) {
   const client = espn.createClient();
-  console.log(`ESPN · ${config.espn.league} · temporada ${config.espn.season ?? 'actual'}`);
-  const cache = leerCache();
-  const result = await espn.fetchData(client, config, { logos: localLogos(), cache });
+  const conf = configDeLiga(config, liga);
+  console.log(`\n== ${conf.espn.competitionName} (ESPN ${conf.espn.league}) · temporada ${conf.espn.season ?? 'actual'} → ${liga.dir}/`);
+  const cache = leerCache(liga.cache);
+  const result = await espn.fetchData(client, conf, { logos: localLogos(), cache, fechasDe: fechasDeLiga(conf) });
   if (result.empty) {
     console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
-    return { client, data: null, cache: result.cache };
+    return { client, data: null };
   }
   const { data } = result;
-  if (config.espn.goleadores === 'manual') data.scorers = goleadoresDelPanel(result.year);
+  const participa = Boolean(data.meta.team);
+  // Goles mal asignados (config.mjs → correcciones): antes de los goleadores, que cuentan los
+  // penales con estos partidos.
+  // Sobre una copia: los partidos comparten objetos con la caché, que guarda lo que dice ESPN.
+  const correcciones = liga.correcciones ?? [];
+  if (correcciones.length) data.fixtures = structuredClone(data.fixtures);
+  for (const aviso of corregirPartidos([...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])], correcciones)) {
+    console.log(`::warning title=Corrección::${aviso}`);
+  }
+  if (conf.espn.goleadores === 'manual') {
+    // La carga manual es de la Liga Profesional.
+    data.scorers = liga.clave === 'primera' ? goleadoresDelPanel(result.year, participa) : { schemaVersion: 1, league: [], team: [] };
+  }
+  if (conf.espn.goleadores === 'promiedos') {
+    const partidos = [...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])];
+    const extra = await datosDePromiedos(conf, participa, equiposDe(data), partidos, liga.dir, correcciones);
+    data.scorers = extra.scorers;
+    data.standings.tables.push(...extra.tablas);
+  }
   return { client, data, cache: result.cache };
 }
 
-// Caché de los partidos de la liga por día (data/cache/): evita volver a pedir días terminados.
-const CACHE_FILE = 'data/cache/espn-liga.json';
-function leerCache() {
-  try { return JSON.parse(readFileSync(CACHE_FILE, 'utf8')); } catch { return null; }
-}
-function guardarCache(cache) {
-  if (!cache) return;
-  const txt = JSON.stringify(cache) + '\n';
-  if (existsSync(CACHE_FILE) && readFileSync(CACHE_FILE, 'utf8') === txt) return;
-  mkdirSync(dirname(CACHE_FILE), { recursive: true });
-  writeFileSync(CACHE_FILE, txt);
+// Números de fecha desde Promiedos (solo torneos anuales: en la Primera Nacional los
+// postergados confunden el cálculo propio). Si Promiedos falla, se calculan como siempre.
+function fechasDeLiga(conf) {
+  if (!conf.espn.anual || !conf.promiedos.liga) return null;
+  return async (partidos) => {
+    try {
+      const fechas = await promiedos.fechasDePromiedos(promiedos.createClient(), conf.promiedos.liga, partidos);
+      console.log(`  Fechas: ${new Set(Object.values(fechas)).size} de Promiedos para ${partidos.length} partidos.`);
+      return fechas;
+    } catch (e) {
+      if (args.has('--dry-run')) throw e;
+      console.log(`::warning title=Promiedos::Fechas: ${e.message}. Se calculan por orden de partidos.`);
+      return null;
+    }
+  };
 }
 
-// Goleadores del torneo cargados a mano (panel /admin/) en data/manual/temporada-AAAA.json
-// del año de ESPN. Los de cada club los arma el sitio con los goles de cada partido.
-function goleadoresDelPanel(year) {
+// Tablas que agrega Promiedos a las de ESPN (por id).
+const TABLAS_PROMIEDOS = ['tabla-anual', 'promedios'];
+
+// Goleadores, tabla anual y promedios desde Promiedos. Si Promiedos falla o cambió la página,
+// no se frena la actualización de la tabla y los partidos de ESPN: quedan los goleadores y
+// las tablas de Promiedos ya publicados, y el workflow muestra un aviso. Con --dry-run
+// (prueba de los PR) el error sí hace fallar la corrida.
+async function datosDePromiedos(config, participa, equipos, partidos, dir, correcciones = []) {
+  const client = promiedos.createClient();
+  const mapTeam = espn.makeTeamMapper(localLogos());
+  // El mismo equipo que en la tabla y los partidos (con el escudo de ESPN si no hay uno propio).
+  const mapear = (t) => {
+    const m = mapTeam(t);
+    return equipos.get(m.id) ?? m;
+  };
+  try {
+    const bajados = await promiedos.fetchPromiedos(client, config, mapear, { participa, matches: partidos });
+    const { tablas } = bajados;
+    // Solo sobre lo recién bajado: lo ya publicado (si Promiedos falla) ya viene corregido.
+    const corregidos = corregirGoleadores(bajados.scorers, correcciones, { limit: config.espn.scorersLimit ?? 25 });
+    for (const aviso of corregidos.avisos) console.log(`::warning title=Corrección::${aviso}`);
+    // Los penales se vuelven a contar con los goles ya corregidos.
+    const scorers = correcciones.length ? promiedos.agregarPenales(corregidos.scorers, partidos) : bajados.scorers;
+    // Se validan acá: un error de Promiedos no tiene que frenar los datos de ESPN.
+    const errors = validateData({ scorers, standings: { schemaVersion: 1, tables: tablas } });
+    if (errors.length) throw new Error(`los datos no pasan la validación: ${errors.slice(0, 5).join('; ')}`);
+    const sinPenales = [...scorers.league, ...scorers.team].filter((s) => s.penalties === null).map((s) => s.player.name);
+    console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde Promiedos.`);
+    if (sinPenales.length) console.log(`  Sin penales (no se encontraron en los partidos de ESPN): ${sinPenales.join(', ')}`);
+    console.log(`  Tablas de Promiedos: ${tablas.map((t) => `${t.name} (${t.rows.length})`).join(', ') || 'ninguna'}.`);
+    return { scorers, tablas };
+  } catch (e) {
+    if (args.has('--dry-run')) throw e;
+    const anterior = readData(dir);
+    console.log(`::warning title=Promiedos::${e.message}. Quedan los goleadores, la tabla anual y los promedios ya publicados.`);
+    return {
+      scorers: anterior.scorers ?? { schemaVersion: 1, league: [], team: [] },
+      tablas: (anterior.standings?.tables ?? []).filter((t) => TABLAS_PROMIEDOS.includes(t.id)),
+    };
+  }
+}
+
+// Equipos de la tabla y los partidos, por id.
+function equiposDe(data) {
+  const out = new Map();
+  for (const t of data.standings?.tables ?? []) for (const r of t.rows) out.set(r.team.id, r.team);
+  for (const m of [...(data.fixtures?.matches ?? []), ...(data.fixtures?.league?.matches ?? [])]) {
+    for (const t of [m.home, m.away]) if (!out.has(t.id)) out.set(t.id, t);
+  }
+  return out;
+}
+
+// Caché de los partidos de la liga por día (data/cache/, uno por liga): evita volver a pedir
+// días terminados.
+function leerCache(file) {
+  try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; }
+}
+function guardarCache(file, cache) {
+  if (!cache) return;
+  const txt = JSON.stringify(cache) + '\n';
+  if (existsSync(file) && readFileSync(file, 'utf8') === txt) return;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, txt);
+}
+
+// Goleadores cargados a mano (panel /admin/) en data/manual/temporada-AAAA.json del año de ESPN.
+function goleadoresDelPanel(year, participa) {
   const file = `data/manual/temporada-${year}.json`;
   if (!existsSync(file)) {
     console.log(`  Goleadores: no existe ${file}; la sección queda vacía.`);
@@ -122,52 +219,89 @@ function goleadoresDelPanel(year) {
   }
   const { scorers, errors } = goleadoresManuales(JSON.parse(readFileSync(file, 'utf8')), { logos: localLogos() });
   if (errors.length) throw new Error(`Goleadores de ${file} con errores:\n  - ${errors.join('\n  - ')}`);
-  console.log(`  Goleadores: ${scorers.league.length} del torneo, desde ${file}.`);
-  return { ...scorers, team: [] };
+  console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde ${file}.`);
+  return participa ? scorers : { ...scorers, team: [] };
+}
+
+// Valida y escribe los datos de una fuente en dir. Devuelve false si no pasan la validación.
+function publicar(data, dir, { cacheFile = null, cache = null } = {}) {
+  const errors = validateData(data);
+  if (errors.length) {
+    console.error(`\n✗ Los datos descargados no pasan la validación (${errors.length} error(es)). No se escribe nada en ${dir}/.`);
+    for (const e of errors.slice(0, 30)) console.error('  - ' + e);
+    return false;
+  }
+  summary(data);
+  if (args.has('--dry-run')) {
+    console.log(`\n--dry-run: no se escribe ${dir}/.`);
+    return true;
+  }
+  if (cacheFile) guardarCache(cacheFile, cache);
+  if (sameData(data, readData(dir))) {
+    console.log(`\nSin cambios respecto de ${dir}/.`);
+  } else {
+    writeData(dir, data);
+    console.log(`\n✓ ${dir}/ actualizado.`);
+  }
+  return true;
+}
+
+const statsLine = (client) => {
+  const { calls, remaining } = client.stats();
+  return `Consultas en esta corrida: ${calls}${remaining !== null ? ` · quedan ${remaining} hoy` : ''}`;
+};
+
+// ESPN: cada liga por separado. Si una falla, las otras se publican igual (y la corrida
+// termina con error, para que GitHub avise).
+async function mainEspn(config) {
+  const resultados = [];
+  for (const liga of config.ligas) {
+    let client = null;
+    try {
+      const out = await downloadEspn(config, liga);
+      client = out.client;
+      const ok = out.data ? publicar(out.data, liga.dir, { cacheFile: liga.cache, cache: out.cache }) : true;
+      if (!ok) process.exitCode = 1;
+      resultados.push({ liga, data: ok ? out.data : null, completa: ok && Boolean(out.data) });
+    } catch (e) {
+      console.error(`\n✗ ${liga.clave}: ${e.message}`);
+      process.exitCode = 1;
+      resultados.push({ liga, data: null, completa: false });
+    } finally {
+      if (client) console.log(statsLine(client));
+    }
+  }
+  if (args.has('--dry-run')) return;
+  // Calendarios por club (data/calendarios/{club}.ics) con los partidos de todas las ligas, y
+  // data/partidos.ics para Godoy Cruz (la dirección de la suscripción de siempre). Solo se
+  // escriben si todas las ligas se bajaron bien: con una caída se borrarían los clubes de esa liga.
+  if (!resultados.every((r) => r.completa)) return;
+  const partidos = resultados.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]);
+  writeIcs(OUT_DIR, { meta: { competition: null }, fixtures: { matches: [], league: { matches: partidos } } });
 }
 
 async function main() {
   const config = DATA_CONFIG;
   const provider = process.env.DATA_PROVIDER ?? (config.source === 'espn' ? 'espn' : 'api-football');
+  if (provider === 'espn') {
+    await mainEspn(config);
+    return;
+  }
   let client = null;
   try {
-    const out = provider === 'espn' ? await downloadEspn(config) : await downloadApiFootball(config);
+    const out = await downloadApiFootball(config);
     client = out.client;
-    const { data } = out;
-    if (!data) {
-      if (!args.has('--dry-run')) guardarCache(out.cache);
-      return;
-    }
-
-    const errors = validateData(data);
-    if (errors.length) {
-      console.error(`\n✗ Los datos descargados no pasan la validación (${errors.length} error(es)). No se escribe nada.`);
-      for (const e of errors.slice(0, 30)) console.error('  - ' + e);
+    if (!out.data) return;
+    if (!publicar(out.data, OUT_DIR)) {
       process.exitCode = 1;
       return;
     }
-    summary(data);
-
-    if (args.has('--dry-run')) {
-      console.log('\n--dry-run: no se escribe data/.');
-      return;
-    }
-    guardarCache(out.cache);
-    if (sameData(data, readData(OUT_DIR))) {
-      console.log('\nSin cambios respecto de data/.');
-    } else {
-      writeData(OUT_DIR, data);
-      console.log('\n✓ data/ actualizado.');
-    }
-    writeIcs(OUT_DIR, data);
+    if (!args.has('--dry-run')) writeIcs(OUT_DIR, out.data);
   } catch (e) {
     console.error(`\n✗ ${e.message}`);
     process.exitCode = 1;
   } finally {
-    if (client) {
-      const { calls, remaining } = client.stats();
-      console.log(`Consultas en esta corrida: ${calls}${remaining !== null ? ` · quedan ${remaining} hoy` : ''}`);
-    }
+    if (client) console.log(statsLine(client));
   }
 }
 

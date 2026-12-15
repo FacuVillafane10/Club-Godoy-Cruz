@@ -35,6 +35,27 @@ export function pintarClub(club = clubActual()) {
   for (const b of document.querySelectorAll('[data-elegir-club] .club-boton-texto')) {
     b.textContent = club ? 'Cambiar club' : 'Elegí tu club';
   }
+  plantelSoloDelTomba(club);
+}
+
+// El plantel sale de Promiedos y solo se cargó para Godoy Cruz: el link aparece solo con ese club.
+export const PLANTEL = 'godoy-cruz';
+
+function plantelSoloDelTomba(club) {
+  for (const a of document.querySelectorAll('[data-plantel]')) a.closest('li')?.remove();
+  if (club?.id !== PLANTEL) return;
+  const href = url('html/jugadores.html');
+  const actual = location.pathname.endsWith('/jugadores.html');
+  const sumar = (ul, html) => {
+    const antes = ul.querySelector('[data-elegir-club]')?.closest('li') ?? null;
+    ul.insertBefore(el('li', html.li, el('a', { href, 'data-plantel': '', ...html.a, ...(actual ? { 'aria-current': 'page' } : {}) }, ...html.hijos)), antes);
+  };
+  const menu = document.querySelector('#menuPrincipal .navbar-nav');
+  if (menu) sumar(menu, { li: { class: 'nav-item' }, a: { class: 'nav-link' }, hijos: ['Plantel'] });
+  const inferior = document.querySelector('.nav-inferior ul');
+  if (inferior) {
+    sumar(inferior, { li: {}, a: {}, hijos: [el('i', { class: 'fa-solid fa-shirt', 'aria-hidden': 'true' }), el('span', {}, 'Plantel')] });
+  }
 }
 
 // ---------------------------------------------------------------------------

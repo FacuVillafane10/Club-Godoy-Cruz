@@ -1,0 +1,66 @@
+// Ligas agrupadas para la página de Partidos (Argentina, Europa, Copas…). Sin DOM: se prueba
+// con node --test.
+//
+// Arriba van los grupos (más la pestaña Godoy Cruz) y abajo las ligas del grupo elegido.
+// Un grupo sin ligas publicadas no se muestra, así el visitante nunca ve una pestaña vacía.
+
+export const TOMBA = 'tomba';
+
+// Grupos con sus ligas, en el orden de la configuración. `grupos`: [{ clave, nombre }];
+// `ligas`: las ligas cargadas, cada una con `grupo` (la clave de su grupo). Una liga cuyo grupo
+// no está en la lista va a un grupo "Otras" al final, para que no desaparezca por un error de
+// tipeo en la configuración.
+export function agruparLigas(grupos, ligas) {
+  const lista = grupos.map((g) => ({ ...g, ligas: [] }));
+  const porClave = new Map(lista.map((g) => [g.clave, g]));
+  let otras = null;
+  for (const liga of ligas) {
+    let grupo = porClave.get(liga.grupo);
+    if (!grupo) {
+      otras ??= { clave: 'otras', nombre: 'Otras', ligas: [] };
+      grupo = otras;
+    }
+    grupo.ligas.push(liga);
+  }
+  if (otras) lista.push(otras);
+  return lista.filter((g) => g.ligas.length);
+}
+
+// Qué abrir según la dirección (#tomba, #argentina, #primera…) y lo que se eligió antes.
+// - '#tomba' (o vacío, o algo desconocido) abre Godoy Cruz si el Tomba juega alguna liga.
+// - '#<liga>' abre esa liga dentro de su grupo (así siguen andando los links #primera y #nacional).
+// - '#<grupo>' abre el grupo en la liga que se miró por última vez, o en la primera.
+// `porDefecto`: qué abrir si la dirección no dice nada ('tomba' o una clave de liga).
+// Devuelve { grupo, liga }: grupo es 'tomba' o la clave del grupo; liga, la clave de la liga
+// (null en Godoy Cruz).
+export function elegirVista(hash, grupos, { porDefecto = TOMBA, ultimaLiga = {} } = {}) {
+  const pedida = String(hash ?? '').replace(/^#/, '');
+  const enGrupo = (g, clave) => {
+    const liga = g.ligas.find((l) => l.clave === clave) ?? g.ligas[0];
+    return { grupo: g.clave, liga: liga.clave };
+  };
+  const buscar = (clave) => {
+    if (!clave) return null;
+    if (clave === TOMBA) return { grupo: TOMBA, liga: null };
+    const deLiga = grupos.find((g) => g.ligas.some((l) => l.clave === clave));
+    if (deLiga) return enGrupo(deLiga, clave);
+    const grupo = grupos.find((g) => g.clave === clave);
+    if (grupo) return enGrupo(grupo, ultimaLiga[grupo.clave]);
+    return null;
+  };
+  return buscar(pedida) ?? buscar(porDefecto) ?? (grupos[0] ? enGrupo(grupos[0]) : { grupo: TOMBA, liga: null });
+}
+
+// Lo que se escribe en la dirección para poder compartir el link: la liga si hay una, si no
+// el grupo.
+export const hashDeVista = ({ grupo, liga }) => `#${liga ?? grupo}`;
+
+// Índice siguiente al moverse con las flechas del teclado en una fila de pestañas (da la vuelta).
+export function moverIndice(actual, total, tecla) {
+  if (!total) return -1;
+  const paso = { ArrowRight: 1, ArrowLeft: -1 }[tecla];
+  if (tecla === 'Home') return 0;
+  if (tecla === 'End') return total - 1;
+  if (!paso) return actual;
+  return (actual + paso + total) % total;
+}

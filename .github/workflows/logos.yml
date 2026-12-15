@@ -31,6 +31,13 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: npm run data:logos -- ${{ inputs.todos && '--todos' || '' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Achicar escudos
+        run: |
+          pip install pillow
+          python3 scripts/optimizar-escudos.py
       - name: Generar data/
         run: npm run data:build
       - name: Publicar cambios

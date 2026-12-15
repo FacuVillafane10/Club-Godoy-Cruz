@@ -183,8 +183,9 @@ export function vistaDelClub(data, club) {
   const juega = Boolean(club) && partidos.length > 0;
   const meta = data.meta && {
     ...data.meta,
-    team: juega ? { id: club.id, name: club.nombre } : null,
-    notice: data.meta.notice ?? (club && !juega && data.meta.competition
+    team: !juega ? null : data.meta.team?.id === club.id ? data.meta.team : { id: club.id, name: club.nombre },
+    // El aviso cargado a mano habla del equipo propio de los datos (Godoy Cruz).
+    notice: (club?.id === 'godoy-cruz' ? data.meta.notice : undefined) ?? (club && !juega && data.meta.competition
       ? `${club.nombre} no juega la ${data.meta.competition.name} ${data.meta.season ?? ''}.`.replace(' .', '.')
       : undefined),
   };
@@ -193,6 +194,12 @@ export function vistaDelClub(data, club) {
     ...data,
     meta,
     fixtures: data.fixtures && { ...data.fixtures, teamId: juega ? club.id : null, matches: partidos },
-    scorers: data.scorers && { ...data.scorers, team: juega ? goleadoresDelClub(partidos, club.id) : [] },
+    // Si la liga trae los goleadores propios del club (carga manual / Promiedos), se respetan.
+    scorers: data.scorers && {
+      ...data.scorers,
+      team: !juega ? []
+        : data.meta?.team?.id === club.id && data.scorers.team?.length ? data.scorers.team
+          : goleadoresDelClub(partidos, club.id),
+    },
   };
 }
