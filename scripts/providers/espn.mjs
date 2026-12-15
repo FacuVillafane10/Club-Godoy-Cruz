@@ -278,7 +278,7 @@ export function asignarFechas(regulares) {
 // anual: toda la temporada (fase regular, final y reducido de la Primera Nacional) en vez
 // de solo el torneo en curso (Apertura o Clausura de la Liga Profesional).
 export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, {
-  cache = null, now = new Date(), maxDias = 200, anual = false, nombreAnual = '', fechasDe = null,
+  cache = null, now = new Date(), maxDias = 200, anual = false, nombreAnual = '', fechasDe = null, sinFases = false,
 } = {}) {
   const year = scoreboard?.leagues?.[0]?.season?.year ?? scoreboard?.season?.year ?? null;
   const torneoActual = anual ? '' : torneo(scoreboard?.leagues?.[0]?.season?.type?.name);
@@ -304,6 +304,9 @@ export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, {
       const body = await client.get(`${SITE}/${league}/scoreboard?dates=${d}`);
       partidos = (body?.events ?? []).map((e) => ({
         ...eventToMatch(e, mapTeam),
+        // Ligas de una sola fase (Europa): ESPN pone el nombre de la temporada como fase; se
+        // descarta para que todo sea fase regular ("Fecha N").
+        ...(sinFases ? { round: '' } : {}),
         torneo: anual ? (e.season?.year === year ? clave : '') : slug(torneo(typeNameFromSlug(e.season?.slug))),
       }));
     }
@@ -347,14 +350,17 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const year = standingsBody?.season?.year ?? config.espn.season;
   if (!year) throw new Error('ESPN no informa la temporada en la tabla: revisar la respuesta.');
   const scoreboard = await client.get(`${SITE}/${league}/scoreboard`);
-  const scheduleBody = await client.get(`${SITE}/${league}/teams/${teamId}/schedule?season=${year}`);
-  const statsBody = await client.get(`${SITE}/${league}/statistics?season=${year}`);
+  // Sin teamId (ligas de otros países: solo tabla y partidos) no se piden el fixture de un
+  // equipo ni los goleadores.
+  const scheduleBody = teamId ? await client.get(`${SITE}/${league}/teams/${teamId}/schedule?season=${year}`) : null;
+  const statsBody = teamId ? await client.get(`${SITE}/${league}/statistics?season=${year}`) : null;
 
   const standings = normalizeStandings(standingsBody, mapTeam, zonas);
   const matches = normalizeFixtures(scheduleBody, mapTeam);
   const participa = matches.length > 0;
   const scorers = normalizeScorers(statsBody, mapTeam, participa ? teamId : null, scorersLimit);
   const tomba = mapTeam({ id: teamId });
+  if (!teamId) scorers.league = [];
 
   // Sin tabla ni partidos (pretemporada sin datos todavía): no se pisan los datos actuales.
   if (!standings.tables.length && !participa) return { empty: true, year };
@@ -369,7 +375,7 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
 
   // Todos los partidos del torneo actual de la liga, o de la temporada si es anual (página de Partidos).
   const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, {
-    cache, now, anual: Boolean(config.espn.anual), nombreAnual: config.espn.competitionName ?? '', fechasDe,
+    cache, now, anual: Boolean(config.espn.anual), nombreAnual: config.espn.competitionName ?? '', fechasDe, sinFases: Boolean(config.espn.sinFases),
   });
   // Los partidos del Tomba toman de la liga los goles (el fixture de un equipo no los trae)
   // y, en la fase regular, el número de fecha.
@@ -390,7 +396,7 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
     competition: { id: `espn-${league}`, name: config.espn.competitionName ?? 'Liga Profesional', phase: fase ? `${fase} ${year}` : String(year) },
     team: participa ? { id: tomba.id, name: tomba.name } : null,
     status: participa ? seasonStatus(matches) : (ligaTerminada ? 'finalizado' : 'en-curso'),
-    startsAt: matches[0]?.date?.slice(0, 10) ?? null,
+    startsAt: (matches[0] ?? liga.matches[0])?.date?.slice(0, 10) ?? null,
     source: 'espn',
     updatedAt: now.toISOString(),
   };

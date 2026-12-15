@@ -1,12 +1,13 @@
 // Valida los JSON de data/ contra el formato que espera la página principal.
 // Uso: node scripts/validate-data.mjs [carpeta...]
-//   sin carpetas: data/ y, si existe, data/nacional/ (la Primera Nacional).
+//   sin carpetas: data/ y, si existen, data/nacional/ (la Primera Nacional) y data/europa/*/.
 // Sale con código 1 si encuentra errores.
 
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { loadDir, validateData } from './lib/validate.mjs';
 
-const dirs = process.argv.length > 2 ? process.argv.slice(2) : ['data', 'data/nacional'].filter((d, i) => i === 0 || existsSync(d));
+const europa = existsSync('data/europa') ? readdirSync('data/europa', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `data/europa/${d.name}`).sort() : [];
+const dirs = process.argv.length > 2 ? process.argv.slice(2) : ['data', 'data/nacional', ...europa].filter((d, i) => i === 0 || existsSync(d));
 
 let fallas = 0;
 for (const dir of dirs) {

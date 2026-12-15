@@ -25,5 +25,14 @@ export const CONFIG = {
   ligas: [
     { clave: 'primera', nombre: 'Primera', dir: '', grupo: 'argentina', sigla: 'LPF', escudo: 'fotos/ligas/primera.webp' },
     { clave: 'nacional', nombre: 'Nacional', dir: 'nacional/', grupo: 'argentina', sigla: 'PN', escudo: 'fotos/ligas/nacional.webp' },
+    // Europa: solo tabla y partidos. `porClub: false` = no se filtran por el club elegido.
+    // `sinGoleadores`: no tienen goleadores, así que no se pide scorers.json.
+    ...[
+      ['premier', 'Premier League', 'PL'],
+      ['laliga', 'LaLiga', 'LL'],
+      ['serie-a', 'Serie A', 'SA'],
+      ['bundesliga', 'Bundesliga', 'BL'],
+      ['ligue-1', 'Ligue 1', 'L1'],
+    ].map(([clave, nombre, sigla]) => ({ clave, nombre, dir: `europa/${clave}/`, grupo: 'europa', sigla, porClub: false, sinGoleadores: true })),
   ],
 };

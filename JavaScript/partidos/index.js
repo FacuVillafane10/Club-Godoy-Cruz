@@ -2,6 +2,7 @@
 import { CONFIG } from '../home/config.js';
 import { loadLigas } from '../home/dataService.js';
 import { el, escudo, esClub, message } from '../home/dom.js';
+import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
 import { horaAConfirmar } from '../lib/ics.js';
@@ -508,7 +509,7 @@ async function init() {
   pintarClub(club);
   // Cada liga se filtra por el club elegido; la pestaña del club sale de la liga en la que juega
   // (o, si no juega ninguna, de la primera, que muestra su aviso).
-  const ligas = crudas.map((l) => ({ ...l, data: vistaDelClub(l.data, club) }));
+  const ligas = crudas.map((l) => (l.porClub === false ? l : { ...l, data: vistaDelClub(l.data, club) }));
   const propia = ligas.find((l) => l.data.meta.team) ?? null;
   const { meta, fixtures } = (propia ?? ligas[0]).data;
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
@@ -524,7 +525,14 @@ async function init() {
       grupos,
       nombreClub: club?.nombre ?? 'Tu club',
       contenidoClub: () => panelClub(meta, fixtures, competencia, club),
-      contenidoLiga: (l) => panelLiga(l.data.fixtures.league, l.clave),
+      contenidoLiga: (l) => {
+        const partidos = panelLiga(l.data.fixtures.league, l.clave);
+        if (l.porClub !== false) return partidos;
+        // Ligas sin club propio (Europa): la tabla va arriba de los partidos.
+        const tabla = el('div', { class: 'liga-tabla' });
+        renderStandings(tabla, l.data.standings);
+        return [tabla, el('h3', { class: 'datos-subtitulo' }, 'Partidos'), ...partidos];
+      },
     }, vista));
   };
   const irAlCalendario = location.hash === '#calendario';

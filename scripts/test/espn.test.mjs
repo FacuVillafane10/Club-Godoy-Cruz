@@ -420,3 +420,35 @@ test('fechas de la fase regular: un partido por equipo y por fecha, con posterga
   assert.deepEqual(f, { '1b': 1, '2a': 2, '2b': 2, '3a': 3, '3b': 3, '1a': 1 });
   assert.equal(ms.find((m) => m.id === '3a').round, 'Clausura · Fecha 3');
 });
+
+// --- Ligas de otros países: solo tabla y partidos, sin equipo propio ---
+
+test('liga sin teamId: no pide fixture de equipo ni goleadores; todo es fase regular', async () => {
+  const pedidos = [];
+  const evEu = (id, date, home, away, score) => ({
+    ...sbEvent(id, date, '2026-27-english-premier-league', home, away, score, FT),
+    seasonType: { name: '2026-27 English Premier League' },
+  });
+  const dias = {
+    20260816: [evEu('e1', '2026-08-16T14:00Z', BOCA, RIVER, [2, 0])],
+    20260823: [evEu('e2', '2026-08-23T14:00Z', RIVER, BOCA, [1, 1])],
+  };
+  const client = createClient({
+    log: () => {},
+    fetchImpl: async (url) => {
+      pedidos.push(url);
+      if (url.includes('/standings')) return { ok: true, json: async () => standingsBody };
+      if (url.includes('/scoreboard?dates=')) return { ok: true, json: async () => ({ events: dias[/dates=(\d{8})/.exec(url)[1]] ?? [] }) };
+      return { ok: true, json: async () => ({ leagues: [{ season: { year: 2026, type: { name: 'Regular Season' } }, calendar: ['2026-08-16T08:00Z', '2026-08-23T08:00Z'] }], events: [] }) };
+    },
+  });
+  const cfg = { espn: { league: 'eng.1', teamId: null, season: null, anual: true, sinFases: true, competitionName: 'Premier League', zonas: [], avisos: {} } };
+  const { data } = await fetchData(client, cfg, { now: new Date('2026-08-25T12:00:00Z') });
+  assert.deepEqual(validateData(data), []);
+  assert.equal(data.meta.team, null);
+  assert.equal(data.meta.competition.name, 'Premier League');
+  assert.deepEqual(data.fixtures.matches, []);
+  assert.deepEqual(data.fixtures.league.matches.map((m) => [m.id, m.round, m.matchday]), [['e1', 'Fecha 1', 1], ['e2', 'Fecha 2', 2]]);
+  assert.deepEqual(data.scorers, { schemaVersion: 1, league: [], team: [] });
+  assert.ok(!pedidos.some((u) => /\/teams\/|\/statistics/.test(u)));
+});
