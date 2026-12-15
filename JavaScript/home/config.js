@@ -29,7 +29,7 @@ export const CONFIG = {
     // `sinGoleadores`: no tienen goleadores, así que no se pide scorers.json.
     ...[
       ['premier', 'Premier League', 'PL'],
-      ['laliga', 'LaLiga', 'LL'],
+      ['laliga', 'La Liga', 'LL'],
       ['serie-a', 'Serie A', 'SA'],
       ['bundesliga', 'Bundesliga', 'BL'],
       ['ligue-1', 'Ligue 1', 'L1'],
