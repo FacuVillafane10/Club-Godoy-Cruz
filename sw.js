@@ -19,6 +19,7 @@ const BASE = [
   'html/partidos.html',
   'html/jugadores.html',
   'html/apoyar.html',
+  'html/sugerencias.html',
   'css/estilos.css',
   'manifest.webmanifest',
   'fotos/ligas/primera.webp',
