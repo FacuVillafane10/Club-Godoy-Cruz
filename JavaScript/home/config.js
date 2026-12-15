@@ -33,6 +33,6 @@ export const CONFIG = {
       ['serie-a', 'Serie A', 'SA'],
       ['bundesliga', 'Bundesliga', 'BL'],
       ['ligue-1', 'Ligue 1', 'L1'],
-    ].map(([clave, nombre, sigla]) => ({ clave, nombre, dir: `europa/${clave}/`, grupo: 'europa', sigla, porClub: false, sinGoleadores: true })),
+    ].map(([clave, nombre, sigla]) => ({ clave, nombre, dir: `europa/${clave}/`, grupo: 'europa', sigla, escudo: `fotos/ligas/${clave}.webp`, porClub: false, sinGoleadores: true })),
   ],
 };
