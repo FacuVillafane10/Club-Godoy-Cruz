@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { CLUBES, NEUTRO, PATRONES } from '../../JavaScript/lib/clubes.js';
-import { contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
+import { agruparClubes, clubesDeLaLista, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
 import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
 
 const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
@@ -31,9 +31,31 @@ test('clubes: todos los equipos de ESPN tienen tema y escudo', () => {
   // Los de la temporada en curso, con el id que usa data/.
   const standings = JSON.parse(readFileSync('data/standings.json', 'utf8'));
   for (const t of standings.tables) for (const r of t.rows) assert.ok(CLUBES[r.team.id], `${r.team.id} sin tema`);
+  const nacional = JSON.parse(readFileSync('data/nacional/standings.json', 'utf8'));
+  for (const t of nacional.tables) for (const r of t.rows) assert.ok(CLUBES[r.team.id], `${r.team.id} (Nacional) sin tema`);
   for (const c of Object.values(CLUBES)) {
-    if (!['COL', 'DMA'].includes(c.codigo)) assert.ok(existsSync(`fotos/escudos/${c.codigo}.png`), `falta el escudo ${c.codigo}`);
+    if (c.codigo && !['COL', 'DMA'].includes(c.codigo)) assert.ok(existsSync(`fotos/escudos/${c.codigo}.png`), `falta el escudo ${c.codigo}`);
   }
+});
+
+test('selector: Primera arriba, Nacional abajo, sin repetidos ni grupos vacíos', () => {
+  const t = (id, name) => ({ id, name, logo: null });
+  const g = agruparClubes(
+    [t('river-plate', 'River Plate'), t('boca-juniors', 'Boca Juniors'), t('river-plate', 'River Plate')],
+    [t('quilmes', 'Quilmes'), t('boca-juniors', 'Boca Juniors'), t('almagro', 'Almagro')],
+  );
+  assert.deepEqual(g.map((x) => x.clave), ['primera', 'nacional']);
+  assert.deepEqual(g[0].equipos.map((x) => x.id), ['boca-juniors', 'river-plate']);
+  assert.deepEqual(g[1].equipos.map((x) => x.id), ['almagro', 'quilmes']);
+  assert.deepEqual(agruparClubes([], [t('quilmes', 'Quilmes')]).map((x) => x.clave), ['nacional']);
+  assert.deepEqual(agruparClubes([], []), []);
+});
+
+test('selector sin datos: la lista de temas se reparte por liga', () => {
+  const g = clubesDeLaLista();
+  assert.deepEqual(g.map((x) => x.clave), ['primera', 'nacional']);
+  assert.ok(g[1].equipos.some((x) => x.id === 'quilmes' && x.logo === null));
+  assert.ok(g[0].equipos.some((x) => x.id === 'boca-juniors' && x.logo === 'fotos/escudos/BOC.png'));
 });
 
 test('mezclar y contraste', () => {

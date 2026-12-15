@@ -464,6 +464,19 @@ body > main {
   color: #56627a;
 }
 
+.club-grupo {
+  margin-bottom: 1rem;
+}
+
+.club-grupo-titulo {
+  margin: 0.75rem 1.25rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #56627a;
+}
+
 .club-grilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
