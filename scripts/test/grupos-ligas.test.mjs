@@ -143,9 +143,9 @@ test('el service worker guarda grupos-ligas.js para verse sin señal', () => {
   assert.match(sw, /'JavaScript\/lib\/grupos-ligas\.js'/);
 });
 
-test('config: Primera y Nacional tienen escudo liviano, guardado para verse sin señal', () => {
+test('config: todas las ligas tienen escudo liviano, guardado para verse sin señal', () => {
   const sw = readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
-  for (const clave of ['primera', 'nacional']) {
+  for (const clave of ['primera', 'nacional', 'premier', 'laliga', 'serie-a', 'bundesliga', 'ligue-1']) {
     const l = CONFIG.ligas.find((x) => x.clave === clave);
     assert.match(l.escudo ?? '', /^fotos\/ligas\/[a-z0-9-]+\.(webp|png|svg)$/, `${clave}: escudo en fotos/ligas/`);
     const bytes = statSync(new URL(`../../${l.escudo}`, import.meta.url)).size;
