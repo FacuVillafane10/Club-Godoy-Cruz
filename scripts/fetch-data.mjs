@@ -275,8 +275,10 @@ async function mainEspn(config) {
   // Calendarios por club (data/calendarios/{club}.ics) con los partidos de todas las ligas, y
   // data/partidos.ics para Godoy Cruz (la dirección de la suscripción de siempre). Solo se
   // escriben si todas las ligas se bajaron bien: con una caída se borrarían los clubes de esa liga.
-  if (!resultados.every((r) => r.completa)) return;
-  const partidos = resultados.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]);
+  // Las ligas con `calendarios: false` (Europa) no entran: no hay club propio que suscribir.
+  const conCalendario = resultados.filter((r) => r.liga.calendarios !== false);
+  if (!conCalendario.length || !conCalendario.every((r) => r.completa)) return;
+  const partidos = conCalendario.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]);
   writeIcs(OUT_DIR, { meta: { competition: null }, fixtures: { matches: [], league: { matches: partidos } } });
 }
 

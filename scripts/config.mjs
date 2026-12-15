@@ -83,6 +83,21 @@ export const DATA_CONFIG = {
         },
       ],
     },
+    // Las 5 grandes ligas de Europa: solo tabla y partidos (sin teamId no se piden fixture de un
+    // equipo ni goleadores), sin calendario .ics ni club propio. Temporada completa (anual).
+    ...[
+      ['premier', 'eng.1', 'Premier League'],
+      ['laliga', 'esp.1', 'LaLiga'],
+      ['serie-a', 'ita.1', 'Serie A'],
+      ['bundesliga', 'ger.1', 'Bundesliga'],
+      ['ligue-1', 'fra.1', 'Ligue 1'],
+    ].map(([clave, league, competitionName]) => ({
+      clave,
+      dir: `data/europa/${clave}`,
+      cache: `data/cache/espn-liga-${clave}.json`,
+      calendarios: false,
+      espn: { league, teamId: null, competitionName, anual: true, sinFases: true, goleadores: 'ninguno', zonas: [], avisos: {} },
+    })),
   ].filter((l) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(l.clave)),
 
   // API-Football (sin uso: el plan gratuito no cubre la temporada en curso).

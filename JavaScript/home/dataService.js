@@ -11,18 +11,21 @@ export async function loadJson(name) {
 
 // Carga todos los archivos de una liga (dir: '' o 'nacional/') en paralelo; si uno falla,
 // los demás se muestran igual.
-export async function loadAll(dir = '') {
-  const names = ['meta', 'standings', 'fixtures', 'scorers'];
+export async function loadAll(dir = '', { sinGoleadores = false } = {}) {
+  const names = sinGoleadores ? ['meta', 'standings', 'fixtures'] : ['meta', 'standings', 'fixtures', 'scorers'];
   const results = await Promise.allSettled(names.map((n) => loadJson(`${dir}${n}.json`)));
-  return Object.fromEntries(
+  const out = Object.fromEntries(
     names.map((n, i) => [n, results[i].status === 'fulfilled' ? results[i].value : null]),
   );
+  return sinGoleadores ? { ...out, scorers: null } : out;
 }
 
-// Todas las ligas de CONFIG.ligas: [{ clave, nombre, dir, data }]. Una liga sin meta.json
-// (todavía no se publicó) queda afuera.
-export async function loadLigas() {
-  const ligas = await Promise.all(CONFIG.ligas.map(async (l) => ({ ...l, data: await loadAll(l.dir) })));
+// Las ligas de CONFIG.ligas: [{ clave, nombre, dir, data }]. Una liga sin meta.json (todavía no
+// se publicó) queda afuera. `grupo` limita a las de ese grupo (el Inicio pide solo 'argentina':
+// no baja los archivos de Europa).
+export async function loadLigas({ grupo = null } = {}) {
+  const pedidas = CONFIG.ligas.filter((l) => !grupo || l.grupo === grupo);
+  const ligas = await Promise.all(pedidas.map(async (l) => ({ ...l, data: await loadAll(l.dir, l) })));
   return ligas.filter((l, i) => i === 0 || l.data.meta);
 }
 

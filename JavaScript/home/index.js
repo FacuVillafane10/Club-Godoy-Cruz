@@ -88,7 +88,7 @@ async function init() {
   const root = $('temporada');
   if (!root) return;
 
-  const [cargadas] = await Promise.all([loadLigas(), clubListo]);
+  const [cargadas] = await Promise.all([loadLigas({ grupo: 'argentina' }), clubListo]);
   root.setAttribute('aria-busy', 'false');
   const club = completarClub(cargadas[0].data);
   pintarClub(club);

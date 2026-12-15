@@ -118,9 +118,24 @@ test('config: grupos y ligas con claves únicas, cada liga en un grupo que exist
   }
 });
 
-test('config: las ligas publicadas hoy quedan en Argentina (Primera y Nacional)', () => {
+test('config: Argentina (Primera y Nacional) y las 5 grandes ligas de Europa', () => {
   const gs = agruparLigas(CONFIG.grupos, CONFIG.ligas);
-  assert.deepEqual(claves(gs), [['argentina', ['primera', 'nacional']]]);
+  assert.deepEqual(claves(gs), [
+    ['argentina', ['primera', 'nacional']],
+    ['europa', ['premier', 'laliga', 'serie-a', 'bundesliga', 'ligue-1']],
+  ]);
+});
+
+test('config: las ligas de Europa del sitio coinciden con las que baja el workflow', async () => {
+  const { DATA_CONFIG } = await import('../config.mjs');
+  const sitio = CONFIG.ligas.filter((l) => l.grupo === 'europa');
+  const datos = DATA_CONFIG.ligas.filter((l) => l.calendarios === false);
+  assert.deepEqual(sitio.map((l) => l.clave), datos.map((l) => l.clave));
+  for (const l of sitio) {
+    assert.equal(`data/${l.dir}`.replace(/\/$/, ''), datos.find((d) => d.clave === l.clave).dir);
+    assert.equal(l.porClub, false, `${l.clave}: no se filtra por club`);
+    assert.equal(datos.find((d) => d.clave === l.clave).espn.teamId, null, `${l.clave}: sin equipo propio`);
+  }
 });
 
 test('el service worker guarda grupos-ligas.js para verse sin señal', () => {
