@@ -356,6 +356,8 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const statsBody = teamId ? await client.get(`${SITE}/${league}/statistics?season=${year}`) : null;
 
   const standings = normalizeStandings(standingsBody, mapTeam, zonas);
+  // Liga de una sola tabla: ESPN la nombra en inglés ("2026-27 English Premier League").
+  if (config.espn.nombreTabla && standings.tables.length === 1) standings.tables[0].name = config.espn.nombreTabla;
   const matches = normalizeFixtures(scheduleBody, mapTeam);
   const participa = matches.length > 0;
   const scorers = normalizeScorers(statsBody, mapTeam, participa ? teamId : null, scorersLimit);
