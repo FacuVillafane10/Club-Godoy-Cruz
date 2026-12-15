@@ -662,7 +662,7 @@
 
 .liga-partido {
   display: grid;
-  grid-template-columns: 4rem 1fr auto 1fr;
+  grid-template-columns: 4rem minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 0.5rem;
   min-height: 52px;
@@ -700,6 +700,8 @@
     margin: 0;
   }
 }
+
+.liga-nombre { min-width: 0; overflow-wrap: anywhere; }  // nombres largos (Borussia Mönchengladbach) no ensanchan la página
 
 .liga-local { justify-content: flex-end; text-align: right; }
 
