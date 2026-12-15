@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "season": 2026,
+  "competition": {
+    "id": "espn-esp.1",
+    "name": "LaLiga",
+    "phase": "2026"
+  },
+  "team": null,
+  "status": "en-curso",
+  "startsAt": "2026-08-15",
+  "source": "espn",
+  "updatedAt": "2026-12-15T18:54:21.017Z"
+}

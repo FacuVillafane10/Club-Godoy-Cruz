@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "season": 2026,
+  "competition": {
+    "id": "espn-ita.1",
+    "name": "Serie A",
+    "phase": "2026"
+  },
+  "team": null,
+  "status": "en-curso",
+  "startsAt": "2026-08-22",
+  "source": "espn",
+  "updatedAt": "2026-12-15T18:54:25.202Z"
+}
