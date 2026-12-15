@@ -58,6 +58,29 @@ export function tema(id) {
   };
 }
 
+// Equipos del selector, separados por liga: primero los de Primera y abajo los de Primera Nacional.
+// `primera` y `nacional`: equipos { id, name, logo } de la tabla de cada liga. Un equipo que está en las
+// dos (no debería) queda en Primera; cada grupo va en orden alfabético y uno vacío no se devuelve.
+export const GRUPOS_CLUBES = [
+  { clave: 'primera', nombre: 'Primera' },
+  { clave: 'nacional', nombre: 'Primera Nacional' },
+];
+
+export function agruparClubes(primera = [], nacional = []) {
+  const vistos = new Set();
+  const sin = (lista) => lista.filter((t) => t?.id && !vistos.has(t.id) && vistos.add(t.id));
+  const orden = (a, b) => a.name.localeCompare(b.name, 'es');
+  const listas = { primera: sin(primera).sort(orden), nacional: sin(nacional).sort(orden) };
+  return GRUPOS_CLUBES.map((g) => ({ ...g, equipos: listas[g.clave] })).filter((g) => g.equipos.length);
+}
+
+// Lo mismo, a partir de la lista de temas (sin datos): cada club en la liga que dice `liga`.
+export function clubesDeLaLista() {
+  const equipo = ([id, c]) => ({ id, name: c.nombre, logo: c.codigo ? `fotos/escudos/${c.codigo}.png` : null });
+  const de = (liga) => Object.entries(CLUBES).filter(([, c]) => (c.liga ?? 'primera') === liga).map(equipo);
+  return agruparClubes(de('primera'), de('nacional'));
+}
+
 // ---------------------------------------------------------------------------
 // Datos del club elegido (a partir de data/fixtures.json)
 // ---------------------------------------------------------------------------

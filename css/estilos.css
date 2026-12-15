@@ -464,6 +464,19 @@ body > main {
   color: #56627a;
 }
 
+.club-grupo {
+  margin-bottom: 1rem;
+}
+
+.club-grupo-titulo {
+  margin: 0.75rem 1.25rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #56627a;
+}
+
 .club-grilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
@@ -2162,6 +2175,64 @@ main .temporada .nav-pills .nav-link.active {
 }
 .apoyar-club p:last-child {
   margin: 0;
+}
+
+.sugerencias-form {
+  max-width: 40rem;
+  border-top: 6px solid var(--club-primario, #2b3a55);
+  padding-top: 1.25rem;
+}
+
+.sugerencias-trampa {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+}
+
+.sugerencias-campo {
+  margin-bottom: 1.25rem;
+}
+.sugerencias-campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+.sugerencias-campo textarea,
+.sugerencias-campo input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #56627a;
+  border-radius: 4px;
+  font: inherit;
+}
+.sugerencias-campo textarea:focus-visible,
+.sugerencias-campo input:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 1px;
+}
+.sugerencias-campo textarea {
+  resize: vertical;
+}
+
+.sugerencias-opcional {
+  font-weight: 400;
+  color: #56627a;
+}
+
+.sugerencias-form button[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sugerencias-estado {
+  min-height: 1.5rem;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 700;
+  color: var(--club-primario, #2b3a55);
+}
+.sugerencias-estado--error {
+  color: #b3261e;
 }
 
 .partidos-pagina .datos-mensaje {

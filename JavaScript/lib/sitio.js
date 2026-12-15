@@ -4,7 +4,7 @@ import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
 import { el } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
-import { clubActual, elegirClub, yaEligio } from './club.js';
+import { agruparClubes, clubActual, clubesDeLaLista, elegirClub, yaEligio } from './club.js';
 
 export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png' };
 
@@ -62,15 +62,17 @@ function plantelSoloDelTomba(club) {
 // Selector
 // ---------------------------------------------------------------------------
 
-// Equipos de la temporada (tabla de posiciones); si no se puede leer, los de la lista de temas.
+// Equipos de cada liga (su tabla de posiciones), Primera arriba y Primera Nacional abajo. Si una
+// liga no se puede leer se muestra la otra; si no se puede leer ninguna, la lista de temas.
+const equiposDe = (standings) => (standings?.tables ?? []).flatMap((t) => t.rows.map((r) => r.team));
+
 async function equiposDisponibles() {
-  try {
-    const standings = await loadJson('standings.json');
-    const equipos = new Map();
-    for (const t of standings.tables ?? []) for (const r of t.rows) equipos.set(r.team.id, r.team);
-    if (equipos.size) return [...equipos.values()];
-  } catch { /* sin datos: lista fija */ }
-  return Object.entries(CLUBES).map(([id, c]) => ({ id, name: c.nombre, logo: `fotos/escudos/${c.codigo}.png` }));
+  const [primera, nacional] = await Promise.allSettled([loadJson('standings.json'), loadJson('nacional/standings.json')]);
+  const grupos = agruparClubes(
+    equiposDe(primera.value),
+    equiposDe(nacional.value),
+  );
+  return grupos.length ? grupos : clubesDeLaLista();
 }
 
 let dialogo = null;
@@ -83,7 +85,7 @@ function elegir(club) {
 
 async function armarDialogo() {
   const actual = clubActual();
-  const equipos = (await equiposDisponibles()).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const grupos = await equiposDisponibles();
   const opcion = (t) => {
     const b = el('button', { type: 'button', class: 'club-opcion', 'aria-pressed': String(actual?.id === t.id) },
       t.logo ? el('img', { src: url(t.logo), alt: '', width: 40, height: 40, loading: 'lazy' }) : null,
@@ -101,7 +103,9 @@ async function armarDialogo() {
       cerrar),
     el('p', { class: 'club-dialogo-bajada' },
       'El sitio toma los colores de tu club y te muestra sus partidos y goleadores, además de toda la Primera. Lo podés cambiar cuando quieras.'),
-    el('div', { class: 'club-grilla' }, equipos.map(opcion)),
+    grupos.map((g) => el('section', { class: 'club-grupo', 'aria-labelledby': `club-grupo-${g.clave}` },
+      el('h3', { id: `club-grupo-${g.clave}`, class: 'club-grupo-titulo' }, g.nombre),
+      el('div', { class: 'club-grilla' }, g.equipos.map(opcion)))),
     ninguno);
   // Cerrar sin elegir: la primera vez cuenta como "sin club", para no volver a preguntar en cada página.
   const alCerrar = () => { if (!yaEligio()) elegirClub(null); };
