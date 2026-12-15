@@ -2,7 +2,7 @@
 
 Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de la Primera argentina, **con los colores del club de quien lo visita**. Empezó como el sitio de Godoy Cruz Antonio Tomba, el club del que soy hincha (lo de esa época está en `archivo/tomba/` y en el tag `tomba-v1`).
 
-**Ver sitio:** https://clubgodoycruz.netlify.app/
+**Ver sitio:** https://hinchadeprimera.netlify.app/
 
 > Proyecto personal de aprendizaje, **sin relación oficial con los clubes ni con la Liga**. Los nombres, escudos y colores pertenecen a sus respectivos dueños.
 

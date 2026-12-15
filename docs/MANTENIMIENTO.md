@@ -36,7 +36,7 @@ Con `source: 'manual'`, todos los datos salen de un archivo por temporada, por e
 
 ### Cómo actualizar la carga manual después de cada fecha
 
-**Desde el panel de carga (pensado para el celular):** <https://clubgodoycruz.netlify.app/admin/>
+**Desde el panel de carga (pensado para el celular):** <https://hinchadeprimera.netlify.app/admin/>
 
 Es [Sveltia CMS](https://sveltiacms.app/), gratis: un formulario que edita `data/manual/` y guarda con un commit en `main`. Configuración en `admin/config.yml`.
 

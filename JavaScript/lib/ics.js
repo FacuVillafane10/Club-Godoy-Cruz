@@ -3,6 +3,8 @@
 // (data/calendarios/{club}.ics, al que se suscriben los calendarios para recibir cambios de horario).
 
 const DURACION_MIN = 120;
+// Dominio fijo del UID: no cambia con el nombre del sitio, para que los calendarios ya suscriptos
+// no dupliquen los partidos.
 const DOMINIO = 'clubgodoycruz.netlify.app';
 
 // Un partido cargado sin hora queda a las 00:00 hora argentina: se toma como "hora a confirmar".
