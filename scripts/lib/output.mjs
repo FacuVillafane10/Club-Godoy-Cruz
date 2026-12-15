@@ -1,6 +1,6 @@
 // Funciones compartidas por los generadores de data/ (carga manual y API).
 
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FILES } from './validate.mjs';
 import { calendario } from '../../JavaScript/lib/ics.js';
@@ -41,19 +41,58 @@ export function writeData(dir, data) {
   for (const name of FILES) writeFileSync(join(dir, `${name}.json`), JSON.stringify(data[name], null, 2) + '\n');
 }
 
-// Calendario de partidos de Godoy Cruz (para suscribirse desde el celular).
-// Solo existe si el Tomba juega el torneo y hay partidos.
+// Calendarios por club (para suscribirse desde el celular): data/calendarios/{id}.ics con
+// los partidos de la temporada de cada equipo. Salen de los partidos de la liga y, con la
+// carga manual, de los partidos del equipo propio. Se borran los de equipos que ya no están.
+export const ICS_DIR = 'calendarios';
+// data/partidos.ics era el calendario del Tomba cuando el sitio era solo de Godoy Cruz: se
+// sigue generando igual para quien ya estaba suscripto.
+export const ICS_HEREDADO = { archivo: 'partidos.ics', club: 'godoy-cruz' };
+
+export function partidosPorClub(data) {
+  const clubes = new Map();
+  const sumar = (team, m) => {
+    if (!team?.id) return;
+    if (!clubes.has(team.id)) clubes.set(team.id, { nombre: team.name, partidos: new Map() });
+    clubes.get(team.id).partidos.set(m.id, m);
+  };
+  for (const m of [...(data.fixtures?.league?.matches ?? []), ...(data.fixtures?.matches ?? [])]) {
+    sumar(m.home, m);
+    sumar(m.away, m);
+  }
+  return new Map([...clubes].map(([id, c]) => [id, { nombre: c.nombre, partidos: [...c.partidos.values()] }]));
+}
+
+const escribirSiCambia = (file, txt) => {
+  if (existsSync(file) && readFileSync(file, 'utf8') === txt) return false;
+  writeFileSync(file, txt);
+  return true;
+};
+
 export function writeIcs(dir, data, log = console.log) {
-  const icsFile = join(dir, 'partidos.ics');
-  if (data.meta.team && data.fixtures.matches.length) {
-    const comp = [data.meta.competition.name, data.meta.competition.phase].filter(Boolean).join(' ');
-    const ics = calendario(data.fixtures.matches, { nombre: 'Godoy Cruz - Partidos', competencia: comp });
-    if (!existsSync(icsFile) || readFileSync(icsFile, 'utf8') !== ics) {
-      writeFileSync(icsFile, ics);
-      log(`✓ ${icsFile} actualizado (${data.fixtures.matches.length} partidos).`);
+  const carpeta = join(dir, ICS_DIR);
+  mkdirSync(carpeta, { recursive: true });
+  const competencia = data.meta?.competition?.name ?? '';
+  const clubes = partidosPorClub(data);
+  let cambios = 0;
+  for (const [id, { nombre, partidos }] of clubes) {
+    const ics = calendario(partidos, { nombre: `${nombre} - Partidos`, competencia });
+    if (escribirSiCambia(join(carpeta, `${id}.ics`), ics)) cambios += 1;
+  }
+  for (const f of readdirSync(carpeta)) {
+    if (f.endsWith('.ics') && !clubes.has(f.slice(0, -4))) {
+      rmSync(join(carpeta, f));
+      log(`✓ ${ICS_DIR}/${f} eliminado (el equipo no está en la temporada).`);
     }
-  } else if (existsSync(icsFile)) {
-    rmSync(icsFile);
-    log(`✓ ${icsFile} eliminado (sin partidos de Godoy Cruz).`);
+  }
+  if (cambios) log(`✓ ${cambios} calendario(s) actualizados en ${carpeta}/ (${clubes.size} clubes).`);
+
+  const heredado = join(dir, ICS_HEREDADO.archivo);
+  const tomba = clubes.get(ICS_HEREDADO.club);
+  if (tomba) {
+    escribirSiCambia(heredado, calendario(tomba.partidos, { nombre: `${tomba.nombre} - Partidos`, competencia }));
+  } else if (existsSync(heredado)) {
+    rmSync(heredado);
+    log(`✓ ${heredado} eliminado (sin partidos de ${ICS_HEREDADO.club}).`);
   }
 }

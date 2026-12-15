@@ -16,12 +16,8 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-let teamId = CONFIG.teamId;
-// El id de Godoy Cruz depende del proveedor de datos: se toma de meta.json al iniciar.
-export function setTeamId(id) {
-  if (id) teamId = String(id);
-}
-export const isTomba = (team) => team?.id === teamId;
+// true si el equipo es el club elegido (JavaScript/lib/club.js).
+export { esClub } from '../lib/club.js';
 
 // Escudo chico junto al nombre. Decorativo (alt vacío): el nombre ya está al lado.
 // Si la imagen no carga se quita, sin dejar el ícono de imagen rota.

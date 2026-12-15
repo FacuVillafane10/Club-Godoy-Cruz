@@ -1,16 +1,29 @@
 {
-  "name": "Godoy Cruz · Sitio de un hincha",
-  "short_name": "Tomba",
-  "description": "Partidos, tabla, goleadores e historia de Godoy Cruz. Sitio no oficial hecho por un hincha.",
+  "name": "Primera · Sitio de un hincha",
+  "short_name": "Primera",
+  "description": "Tabla, partidos y goleadores de la Primera argentina, con los colores de tu club. Sitio no oficial hecho por un hincha.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0a4d9e",
+  "theme_color": "#2b3a55",
   "icons": [
-    { "src": "fotos/icono-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "fotos/icono-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "fotos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "fotos/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "fotos/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "fotos/icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

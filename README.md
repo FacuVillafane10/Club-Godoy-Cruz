@@ -1,56 +1,42 @@
-# Godoy Cruz Antonio Tomba · Sitio de un hincha
+# Primera · Sitio de práctica
 
-[![CI](https://github.com/FacuVillafane10/Club-Godoy-Cruz/actions/workflows/ci.yml/badge.svg)](https://github.com/FacuVillafane10/Club-Godoy-Cruz/actions/workflows/ci.yml)
-
-Sitio no oficial sobre el club del que soy hincha, con la temporada del Tomba actualizada sola: resultados, tabla, goleadores, plantel y el marcador en vivo cuando juega. Se puede instalar en el celular como una app y se ve sin señal.
+Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de la Primera argentina, **con los colores del club de quien lo visita**. Empezó como el sitio de Godoy Cruz Antonio Tomba, el club del que soy hincha (lo de esa época está en `archivo/tomba/` y en el tag `tomba-v1`).
 
 **Ver sitio:** https://clubgodoycruz.netlify.app/
 
-<p align="center">
-  <img src="docs/captura-escritorio.png" alt="Inicio del sitio en una computadora: escudo, nombre del club y el último partido" width="68%" />
-  <img src="docs/captura-celular.png" alt="Inicio del sitio en un celular, con la barra de navegación abajo" width="26%" />
-</p>
-
-> Proyecto personal, **sin relación oficial con el club**. Los nombres, escudos e imágenes pertenecen a sus respectivos dueños.
-
-## Qué tiene
-
-- **Datos que se actualizan solos.** Un workflow de GitHub Actions corre cada hora, baja la tabla y los partidos de ESPN y los goleadores y el plantel de Promiedos, los valida y publica solo si algo cambió. Si una fuente falla, el sitio sigue con los últimos datos buenos.
-- **Marcador en vivo.** Mientras juega el Tomba, la página consulta el resultado cada 30 segundos desde el navegador.
-- **App instalable que funciona sin señal.** Manifest y service worker propios: las páginas y los datos se piden primero a la red y, sin conexión, se muestra la última copia guardada.
-- **Calendario.** Los partidos se pueden agendar o suscribir desde el celular (archivo `.ics` que se regenera con cada cambio de horario).
-- **Pensado primero para el celular.** Barra de navegación abajo, tablas que muestran lo importante con un botón para ver el resto y animaciones que respetan "reducir movimiento".
-- **Accesible y listo para compartir.** HTML semántico, textos alternativos, foco visible, y en cada página título, descripción e imagen para la vista previa en WhatsApp y redes.
-
-## Desafíos que resolví
-
-- **Dos fuentes que no coinciden.** ESPN y Promiedos escriben distinto los nombres ("Ronaldo Martínez" y "R. Martínez") y a veces asignan mal un gol. Los datos se cruzan por jugador y partido, y las correcciones se cargan en un solo lugar sin tocar la caché.
-- **Una API sin rangos de fechas.** ESPN no acepta pedir varios días juntos, así que se pide día por día y los días terminados quedan en caché para no volver a pedirlos.
-- **Que nada roto llegue al sitio.** Cada corrida valida los datos antes de publicar, y los tests del adaptador corren en CI en cada pull request.
-
-## Tecnologías
-
-- HTML5, CSS3 con **Sass** (parciales en `sass/partials/`) y **Bootstrap 5**.
-- **JavaScript** sin frameworks, con módulos ES (`JavaScript/`).
-- **Node.js** para los scripts de datos y los tests (`node --test`, sin dependencias).
-- **GitHub Actions** para actualizar los datos y correr los tests.
-- **Netlify** para publicar: cada push a `main` sale solo y cada PR tiene su vista previa.
+> Proyecto personal de aprendizaje, **sin relación oficial con los clubes ni con la Liga**. Los nombres, escudos y colores pertenecen a sus respectivos dueños.
 
 ## Páginas
 
-- **Inicio:** el último partido en grande, la racha de resultados, el próximo partido con cuenta regresiva, tabla y goleadores.
-- **Partidos:** fixture completo por liga, campaña y suscripción al calendario.
-- **Estadio:** historia del Feliciano Gambarte y cómo llegar.
-- **Plantel:** jugadores con filtro por posición.
-- **Historia**, **Contacto** y **Apoyá el sitio**.
+- **Inicio**: portada con el escudo y los colores del club elegido, accesos rápidos, próximo partido del club (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados del club, tabla de posiciones, goleadores del torneo y del club, con el club destacado). Sin club, se ve la liga sola.
+- **Partidos**: pestaña del club (fixture de la temporada, campaña y suscripción al calendario) y pestaña *Primera* (todos los partidos del torneo actual, por fecha, con goleadores).
+- **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).
+
+## Club elegido
+
+- La primera visita abre un selector con los escudos de la temporada (botón *Tu club* / *Cambiar club* en el menú para cambiarlo). También se puede elegir *Sin club*.
+- Se guarda en el navegador (`localStorage`): no hay usuarios ni servidor. Un link con `?equipo=<id>` (por ejemplo `?equipo=boca-juniors`) elige el club y queda guardado; sirve para compartir.
+- Quien tenía instalado el sitio del Tomba sigue con Godoy Cruz sin que se le pregunte (lo detecta por la caché vieja del service worker).
+- Colores: `JavaScript/lib/clubes.js` (color principal, dos colores de camiseta y el dibujo de las franjas: bastones, franja, banda, mitad o liso). Son aproximados: si un club se ve raro, se corrige ahí. `npm test` controla que todos se lean bien (contraste AA). Un club que no está en la lista (un ascendido) usa el tema neutro y el escudo de ESPN.
+- Los estilos usan variables CSS (`--club-primario`, `--club-oscuro`, `--club-claro`, `--club-c1`, `--club-c2`) a través de `$azul`, `$azul-noche` y `$azul-claro` en `sass/partials/_variables.scss`. Un script corto en el `<head>` de cada página las aplica antes de pintar.
+
+## Tecnologías
+
+- HTML5 y CSS3, con estilos escritos en **Sass** y organizados en parciales (`sass/partials/`).
+- **Bootstrap 5** para la grilla y los componentes.
+- **JavaScript** sin frameworks (módulos ES).
+- Diseño adaptable con media queries.
+- Publicado con GitHub Pages.
 
 ## Cómo correrlo
 
-La página lee los datos de `data/*.json` con `fetch`, que no funciona al abrir el archivo con doble clic. Hay que servirlo con un servidor local:
+La página principal lee los datos de `data/*.json` con `fetch`, que no funciona al abrir el archivo con doble clic (`file://`). Hay que servirlo con un servidor local:
 
 ```bash
 python3 -m http.server 8000   # y abrir http://localhost:8000
 ```
+
+También sirve la extensión *Live Server* de VS Code. En GitHub Pages funciona sin cambios.
 
 Para modificar los estilos hay que compilar Sass:
 
@@ -59,16 +45,16 @@ npm install
 npm run sass:watch   # compila sass/estilos.scss en css/estilos.css
 ```
 
-Tests y validación de datos:
+## Datos de la temporada
 
-```bash
-npm test
-npm run validate:data
-```
+La página lee `data/*.json` (Primera) y `data/nacional/*.json` (Primera Nacional). Esos archivos no se editan a mano: los generan los workflows de GitHub Actions, que bajan la tabla y los partidos de ESPN y los goleadores de Promiedos, validan y publican solo si algo cambió. Gratis y sin clave.
 
-## Mantenimiento
+- **Club elegido**: no hay equipo propio en los datos. El navegador filtra de `fixtures.league.matches` los partidos del club elegido (`JavaScript/lib/club.js`, `vistaDelClub`) y de ahí salen su próximo partido, el tablero con la racha, la campaña, el fixture y sus goleadores. Godoy Cruz conserva además los goleadores de Promiedos en la liga en la que juega.
+- **Calendarios**: cada corrida de ESPN genera `data/calendarios/{club}.ics` para todos los clubes (y `data/partidos.ics`, el de siempre, para Godoy Cruz).
+- **En vivo**: mientras se juega un partido de cualquiera de las ligas, el navegador consulta el marcador cada 30 segundos.
+- **Plantel**: solo para Godoy Cruz (los datos son de Promiedos). Historia, estadio y contacto del Tomba están archivados en `archivo/tomba/`.
 
-Cómo funciona cada fuente de datos, cómo cargar la temporada a mano desde el panel `/admin/` y cómo está organizado el código: [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md).
+Cómo funciona cada fuente, cómo cargar la temporada a mano desde `/admin/` y cómo está organizado el código: [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md).
 
 ## Autor
 

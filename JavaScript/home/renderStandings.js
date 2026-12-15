@@ -1,4 +1,4 @@
-import { botonVerMas, el, escudo, isTomba, message } from './dom.js';
+import { botonVerMas, el, escudo, esClub, message } from './dom.js';
 
 const COLS = [
   ['played', 'PJ', 'Partidos jugados', true],
@@ -26,9 +26,9 @@ function averagesRows(table) {
       el('abbr', { title: `Puntos ${y}` }, String(y)))));
   const body = table.rows.map((r) => {
     const zone = zoneFor(table, r.position);
-    const tomba = isTomba(r.team);
-    return el('tr', { class: [tomba ? 'es-tomba' : '', zone ? `zona--${zone.type}` : ''].join(' ').trim() || null,
-      'aria-current': tomba ? 'true' : null },
+    const propio = esClub(r.team);
+    return el('tr', { class: [propio ? 'es-club' : '', zone ? `zona--${zone.type}` : ''].join(' ').trim() || null,
+      'aria-current': propio ? 'true' : null },
     el('td', { class: 'tabla-pos' }, r.position),
     teamHeader(r.team),
     el('td', { class: 'text-center fw-bold' }, r.average.toFixed(3)),
@@ -60,11 +60,11 @@ function standardRows(table) {
 
   const body = table.rows.map((r) => {
     const zone = zoneFor(table, r.position);
-    const tomba = isTomba(r.team);
-    // En el celular se muestran los que clasifican (y el Tomba); el resto con "Ver tabla completa".
-    const extra = !tomba && r.position > corte;
-    return el('tr', { class: [tomba ? 'es-tomba' : '', zone ? `zona--${zone.type}` : '', extra ? 'fila-extra' : ''].join(' ').trim() || null,
-      'aria-current': tomba ? 'true' : null },
+    const propio = esClub(r.team);
+    // En el celular se muestran los que clasifican (y el club elegido); el resto con "Ver tabla completa".
+    const extra = !propio && r.position > corte;
+    return el('tr', { class: [propio ? 'es-club' : '', zone ? `zona--${zone.type}` : '', extra ? 'fila-extra' : ''].join(' ').trim() || null,
+      'aria-current': propio ? 'true' : null },
     el('td', { class: 'tabla-pos' }, r.position),
     teamHeader(r.team),
     COLS.map(([key, , , always]) => {
@@ -79,7 +79,7 @@ function wrapTable(table, head, body) {
   const legend = (table.zones ?? []).map((z) =>
     el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
 
-  const recortada = table.type !== 'promedios' && table.rows.some((r) => !isTomba(r.team) && r.position > (table.zones?.[0]?.to ?? 8));
+  const recortada = table.type !== 'promedios' && table.rows.some((r) => !esClub(r.team) && r.position > (table.zones?.[0]?.to ?? 8));
   return el('div', { class: `tabla-posiciones${recortada ? ' recortada' : ''}` },
     el('div', { class: 'table-responsive' },
       el('table', { class: 'table table-sm table-hover align-middle mb-2' },
@@ -122,5 +122,5 @@ export function renderStandings(container, standings) {
     : el('h3', { class: 'datos-subtitulo' }, tables[0].name);
 
   container.append(tabs, panel);
-  show(Math.max(0, tables.findIndex((t) => t.rows.some((r) => isTomba(r.team)))));
+  show(Math.max(0, tables.findIndex((t) => t.rows.some((r) => esClub(r.team)))));
 }

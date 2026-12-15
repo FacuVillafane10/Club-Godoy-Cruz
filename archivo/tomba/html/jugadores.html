@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plantel · Godoy Cruz</title>
+    <meta name="description" content="Plantel profesional de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
+    <meta name="author" content="Un hincha de Godoy Cruz" />
+    <meta name="theme-color" content="#0a4d9e" />
+    <link rel="canonical" href="https://clubgodoycruz.netlify.app/html/jugadores.html" />
+
+    <!-- Vista previa al compartir (WhatsApp, redes) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Godoy Cruz · Sitio de un hincha" />
+    <meta property="og:title" content="Plantel · Godoy Cruz" />
+    <meta property="og:description" content="Plantel profesional de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
+    <meta property="og:url" content="https://clubgodoycruz.netlify.app/html/jugadores.html" />
+    <meta property="og:image" content="https://clubgodoycruz.netlify.app/fotos/compartir-2.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Escudo de Godoy Cruz sobre bastones azules y blancos" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../fotos/iconoTomba.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../fotos/icono-180.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Tomba" />
+    <script type="module" src="../JavaScript/lib/registrar-sw.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Merriweather+Sans:wght@400..800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../css/estilos.css" />
+    <script src="https://kit.fontawesome.com/404b2a9cfb.js" crossorigin="anonymous" defer></script>
+    <script type="module" src="../JavaScript/jugadores.js"></script>
+  </head>
+  <body>
+    <header class="sitio-header">
+      <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Principal">
+        <div class="container">
+          <a class="marca" href="../index.html">
+            <img src="../fotos/escudo-tomba.webp" alt="" class="marca-escudo" width="48" height="48" />
+            <span>
+              <span class="marca-nombre">Godoy Cruz</span>
+              <span class="marca-nota">Sitio de un hincha</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./partidos.html">Partidos</a></li>
+            <li class="nav-item"><a class="nav-link" href="./estadio.html">Estadio</a></li>
+            <li class="nav-item"><a class="nav-link" href="./jugadores.html" aria-current="page">Plantel</a></li>
+            <li class="nav-item"><a class="nav-link" href="./historia.html">Historia</a></li>
+            <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="jugadores">
+      <div class="pagina-cabecera">
+        <div class="container">
+          <h1 class="pagina-titulo">Plantel profesional</h1>
+          <div id="plantel-info" class="plantel-info"></div>
+        </div>
+      </div>
+      <div class="container">
+        <img src="../fotos/imagenes/plantel-profesional.webp" alt="Foto grupal del plantel profesional 2025 en el estadio" class="plantel-foto" width="1437" height="651" />
+      </div>
+
+      <!-- Dejo para mas adelante realizar el carrousel si es necesario -->
+
+      <!--   <h2 class="titulo-jugadores text-center text-primary p-5">NUESTRAS FIGURAS</h2>
+        
+        <div id="jugadoresCarrusel" class="carousel slide container my-5" data-bs-ride="carousel">
+ <div class="carousel-inner">
+
+  <div class="carousel-item active">
+    <div class="card text-center mx-auto d-flex justify-content-center align-items-center">
+      <img src="../fotos/jugadores/santino-andino.webp" class="card-img-top" width="1000" height="653" loading="lazy" decoding="async" alt="Jugador 1">
+      <div class="card-body">
+        <h3 class="card-title">Santino Andino</h3>
+        <p class="card-text">Posición: Delantero</p>
+        <div class="info-extra">
+          <p>Edad: 26 años</p>
+          <p>Altura: 1.80 m</p>
+          <p>Goles: 12 esta temporada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <div class="card text-center mx-auto d-flex justify-content-center align-items-center">
+      <img src="../fotos/jugadores/pol-fernandez.webp" class="card-img-top" width="610" height="457" loading="lazy" decoding="async" alt="Jugador 2">
+      <div class="card-body">
+        <h3 class="card-title">Pol Fernandez</h3>
+        <p class="card-text">Posición: Mediocampista</p>
+        <div class="info-extra">
+          <p>Edad: 31 años</p>
+          <p>Altura: 1.78 m</p>
+          <p>Goles: 5 esta temporada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <div class="card text-center mx-auto d-flex justify-content-center align-items-center" >
+      <img src="../fotos/jugadores/lucas-arce.jpeg" class="card-img-top" width="1000" height="563" loading="lazy" decoding="async" alt="Jugador 3">
+      <div class="card-body">
+        <h3 class="card-title">Lucas Arce</h3>
+        <p class="card-text">Posición: Defensor</p>
+        <div class="info-extra">
+          <p>Edad: 22 años</p>
+          <p>Altura: 1.79 m</p>
+          <p>Goles: 2 esta temporada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <div class="card text-center mx-auto d-flex justify-content-center align-items-center" >
+      <img src="../fotos/jugadores/franco-petroli.jpeg" class="card-img-top" width="1200" height="675" loading="lazy" decoding="async" alt="Jugador 4">
+      <div class="card-body">
+        <h3 class="card-title">Franco Petroli</h3>
+        <p class="card-text">Posición: Arquero</p>
+        <div class="info-extra">
+          <p>Edad: 27 años</p>
+          <p>Altura: 1.78 m</p>
+          <p>Goles: 0 esta temporada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#jugadoresCarrusel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#jugadoresCarrusel" data-bs-slide="next">
+    <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div> -->
+
+      <!-- Nueva sección: Plantel completo -->
+      <div class="container">
+        <h2 class="plantel-subtitulo">Plantel completo</h2>
+
+        <!-- Filtros -->
+        <div class="filter-section" role="group" aria-label="Filtrar por posición">
+          <div class="container text-center">
+            <p class="filtro-titulo">Filtrar por posición</p>
+            <button
+              class="btn btn-outline-light filter-btn active"
+              type="button"
+              data-position="all"
+              aria-pressed="true"
+            >
+              <i class="fa-solid fa-users me-1"></i>Todos
+            </button>
+            <button
+              class="btn btn-outline-light filter-btn"
+              type="button"
+              data-position="arquero"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-shield me-1"></i>Arqueros
+            </button>
+            <button
+              class="btn btn-outline-light filter-btn"
+              type="button"
+              data-position="defensor"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-user-shield me-1"></i>Defensores
+            </button>
+            <button
+              class="btn btn-outline-light filter-btn"
+              type="button"
+              data-position="mediocampista"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-running me-1"></i>Mediocampistas
+            </button>
+            <button
+              class="btn btn-outline-light filter-btn"
+              type="button"
+              data-position="delantero"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-futbol me-1"></i>Delanteros
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de jugadores -->
+        <div class="row g-4" id="playersGrid" aria-live="polite" aria-busy="true">
+          <p class="visually-hidden">Cargando el plantel…</p>
+        </div>
+        <noscript><p class="datos-mensaje">Activá JavaScript para ver el plantel.</p></noscript>
+      </div>
+    </main>
+    <nav class="nav-inferior" aria-label="Secciones">
+      <ul>
+        <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span></a></li>
+        <li><a href="./partidos.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Partidos</span></a></li>
+        <li><a href="./estadio.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Estadio</span></a></li>
+        <li><a href="./jugadores.html" aria-current="page"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Plantel</span></a></li>
+        <li><a href="./historia.html"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Historia</span></a></li>
+      </ul>
+    </nav>
+
+    <footer class="sitio-footer">
+      <div class="container sitio-footer-contenido">
+        <img src="../fotos/escudo-tomba.webp" alt="" class="sitio-footer-escudo" width="64" height="64" />
+        <div>
+          <p class="sitio-footer-nombre">Godoy Cruz Antonio Tomba</p>
+          <p>Balcarce 477, Godoy Cruz, Mendoza</p>
+          <p class="sitio-footer-nota">Sitio no oficial hecho por un hincha. Sin relación con el club.</p>
+          <p class="sitio-footer-autor">Hecho por <a href="https://github.com/FacuVillafane10" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> FacuVillafane10</a></p>
+          <p class="sitio-footer-autor"><a href="./apoyar.html">¿Te sirve el sitio? Apoyalo</a></p>
+          <p class="sitio-footer-autor" data-instalar hidden><button type="button" class="sitio-footer-boton"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Instalar la app</button></p>
+        </div>
+      </div>
+    </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

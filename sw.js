@@ -6,7 +6,10 @@
 // - Imágenes y fuentes: primero la copia guardada (no cambian), y se completa desde la red.
 // Al cambiar VERSION se descarta la caché anterior.
 
-const VERSION = 'tomba-v10';
+// Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
+// por el prefijo 'tomba-' de su caché.
+const VERSION = 'primera-v1';
+const MARCA_TOMBA = 'vino-del-tomba';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
 const BASE = [
@@ -14,14 +17,10 @@ const BASE = [
   'index.html',
   '404.html',
   'html/partidos.html',
-  'html/estadio.html',
   'html/jugadores.html',
-  'html/historia.html',
-  'html/contacto.html',
   'html/apoyar.html',
   'css/estilos.css',
   'manifest.webmanifest',
-  'fotos/escudo-tomba.webp',
   'fotos/ligas/primera.webp',
   'fotos/ligas/nacional.webp',
   'fotos/icono-192.png',
@@ -29,7 +28,6 @@ const BASE = [
   'JavaScript/home/config.js',
   'JavaScript/home/dataService.js',
   'JavaScript/home/dom.js',
-  'JavaScript/home/renderEfemeride.js',
   'JavaScript/home/renderFixtures.js',
   'JavaScript/home/renderMeta.js',
   'JavaScript/home/renderProximo.js',
@@ -38,13 +36,15 @@ const BASE = [
   'JavaScript/home/renderTablero.js',
   'JavaScript/lib/agendar.js',
   'JavaScript/lib/campania.js',
-  'JavaScript/lib/efemerides.js',
+  'JavaScript/lib/club.js',
+  'JavaScript/lib/clubes.js',
   'JavaScript/lib/envivo.js',
-  'JavaScript/lib/grupos-ligas.js',
   'JavaScript/lib/espn-partido.js',
+  'JavaScript/lib/grupos-ligas.js',
   'JavaScript/lib/ics.js',
   'JavaScript/lib/instalar.js',
   'JavaScript/lib/registrar-sw.js',
+  'JavaScript/lib/sitio.js',
   'JavaScript/partidos/index.js',
   'JavaScript/jugadores.js',
   'data/meta.json',
@@ -71,7 +71,11 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const nombre of await caches.keys()) if (nombre !== VERSION) await caches.delete(nombre);
+    const nombres = await caches.keys();
+    // Instalación del sitio del Tomba: se deja una marca para que siga con Godoy Cruz
+    // (JavaScript/lib/sitio.js) aunque su caché se borre antes de que abra una página.
+    if (nombres.some((n) => n.startsWith('tomba-'))) await caches.open(MARCA_TOMBA);
+    for (const nombre of nombres) if (nombre !== VERSION && nombre !== MARCA_TOMBA) await caches.delete(nombre);
     await self.clients.claim();
   })());
 });

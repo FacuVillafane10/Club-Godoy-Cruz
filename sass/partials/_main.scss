@@ -207,7 +207,7 @@ $perdido: #c8102e;
   }
 }
 
-.tablero-lado:not(.es-tomba) .tablero-nombre { color: #c9d6ea; }
+.tablero-lado:not(.es-club) .tablero-nombre { color: #c9d6ea; }
 
 .tablero-goles {
   margin: 0.5rem 0 0;
@@ -457,7 +457,7 @@ $perdido: #c8102e;
   font-size: clamp(1rem, 2.6vw, 1.4rem);
   line-height: 1.2;
 
-  &.es-tomba { color: $azul; }
+  &.es-club { color: $azul; }
 
   .escudo {
     width: clamp(48px, 9vw, 72px);
@@ -593,6 +593,8 @@ $perdido: #c8102e;
 
   &:hover { background: $azul; color: #fff; }
 }
+
+button.acceso { font-family: inherit; }
 
 // Un día como hoy / Para recordar
 .efemeride {

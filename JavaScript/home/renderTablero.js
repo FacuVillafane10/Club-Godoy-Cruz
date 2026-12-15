@@ -1,7 +1,7 @@
 // Tablero de la portada: el partido del Tomba en grande (en juego o el último jugado) y la
 // racha de los últimos resultados. Tocar una ficha de la racha muestra ese partido en el tablero.
 import { CONFIG } from './config.js';
-import { el, escudo, isTomba } from './dom.js';
+import { el, escudo, esClub } from './dom.js';
 import { textoEnJuego } from '../lib/envivo.js';
 
 const RACHA = 10;
@@ -17,10 +17,10 @@ const RESULTADO = {
 };
 
 // Ganado / empatado / perdido para el Tomba. En un empate definido por penales se toma el
-// ganador del detalle ("Godoy Cruz ganó 4-3 en los penales").
+// ganador del detalle (" 4-3 en los penales").
 export function resultado(m) {
   if (m.status !== 'finalizado' || !m.score) return null;
-  const local = isTomba(m.home);
+  const local = esClub(m.home);
   const propios = local ? m.score.home : m.score.away;
   const rival = local ? m.score.away : m.score.home;
   if (propios > rival) return 'g';
@@ -57,7 +57,7 @@ function goleadores(m, lado) {
 
 function lado(m, cual) {
   const team = m[cual];
-  return el('div', { class: `tablero-lado tablero-lado--${cual}${isTomba(team) ? ' es-tomba' : ''}` },
+  return el('div', { class: `tablero-lado tablero-lado--${cual}${esClub(team) ? ' es-club' : ''}` },
     el('div', { class: 'tablero-equipo' }, escudo(team), el('span', { class: 'tablero-nombre' }, team.name)),
     goleadores(m, cual));
 }
@@ -131,7 +131,7 @@ export function renderTablero(container, meta, fixtures) {
   const lista = racha(matches);
   const fichas = lista.map((m) => {
     const r = resultado(m);
-    const rival = isTomba(m.home) ? m.away : m.home;
+    const rival = esClub(m.home) ? m.away : m.home;
     const b = el('button', {
       type: 'button',
       class: `racha-ficha racha-ficha--${r}`,

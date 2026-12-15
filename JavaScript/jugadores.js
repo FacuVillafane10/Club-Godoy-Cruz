@@ -5,6 +5,8 @@ import { loadJson } from './home/dataService.js';
 import { CONFIG } from './home/config.js';
 import { el, message, timeAgo } from './home/dom.js';
 import { edad } from './lib/edad.js';
+import { clubActual } from './lib/club.js';
+import { PLANTEL, clubListo } from './lib/sitio.js';
 
 const POSICION = { arquero: 'Arquero', defensor: 'Defensor', mediocampista: 'Mediocampista', delantero: 'Delantero' };
 const ORDEN = Object.keys(POSICION);
@@ -49,6 +51,12 @@ function filtrar(posicion) {
 }
 
 async function init() {
+  await clubListo;
+  if (clubActual()?.id !== PLANTEL) {
+    grid.replaceChildren(message('El plantel solo está disponible para Godoy Cruz. Elegí ese club para verlo.', 'info'));
+    grid.setAttribute('aria-busy', 'false');
+    return;
+  }
   for (const b of botones) b.addEventListener('click', () => filtrar(b.dataset.position));
   let plantel;
   try {

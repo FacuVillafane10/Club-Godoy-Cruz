@@ -1,0 +1,77 @@
+// Tema por club: colores legibles, datos completos y cálculos de partidos y goleadores del club.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { CLUBES, NEUTRO, PATRONES } from '../../JavaScript/lib/clubes.js';
+import { contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
+import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
+
+const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
+
+test('colores: legibles para cada club (AA) y patrón conocido', () => {
+  for (const [id, c] of Object.entries({ ...CLUBES, neutro: NEUTRO })) {
+    const { v, p } = tema(id === 'neutro' ? null : id);
+    assert.ok(PATRONES.includes(p), `${id}: patrón ${p}`);
+    // Texto blanco sobre el color del club (botones, encabezado) y el color como texto sobre blanco.
+    assert.ok(contraste(v['--club-primario'], '#ffffff') >= 4.5, `${id}: primario vs blanco ${contraste(v['--club-primario'], '#ffffff').toFixed(2)}`);
+    assert.ok(contraste(v['--club-oscuro'], '#ffffff') >= 7, `${id}: oscuro vs blanco`);
+    // Fondos suaves: texto normal y el color del club encima.
+    assert.ok(contraste(v['--club-claro'], TINTA) >= 7, `${id}: claro vs tinta`);
+    assert.ok(contraste(v['--club-claro'], v['--club-primario']) >= 4.5, `${id}: primario sobre claro ${contraste(v['--club-claro'], v['--club-primario']).toFixed(2)}`);
+    for (const k of ['--club-c1', '--club-c2']) assert.match(v[k], /^#[0-9a-f]{6}$/i, `${id}: ${k}`);
+  }
+});
+
+test('clubes: todos los equipos de ESPN tienen tema y escudo', () => {
+  for (const [codigo, nombre] of Object.values(EQUIPOS_ESPN)) {
+    const c = CLUBES[slug(nombre)];
+    assert.ok(c, `${nombre} (${slug(nombre)}) sin tema en JavaScript/lib/clubes.js`);
+    assert.equal(c.codigo, codigo, `${nombre}: código`);
+  }
+  // Los de la temporada en curso, con el id que usa data/.
+  const standings = JSON.parse(readFileSync('data/standings.json', 'utf8'));
+  for (const t of standings.tables) for (const r of t.rows) assert.ok(CLUBES[r.team.id], `${r.team.id} sin tema`);
+  for (const c of Object.values(CLUBES)) {
+    if (!['COL', 'DMA'].includes(c.codigo)) assert.ok(existsSync(`fotos/escudos/${c.codigo}.png`), `falta el escudo ${c.codigo}`);
+  }
+});
+
+test('mezclar y contraste', () => {
+  assert.equal(mezclar('#000000', '#ffffff', 0.5), '#808080');
+  assert.equal(Math.round(contraste('#000000', '#ffffff')), 21);
+});
+
+const eq = (id, name) => ({ id, name, shortName: name.slice(0, 3).toUpperCase(), logo: `fotos/escudos/${name.slice(0, 3).toUpperCase()}.png` });
+const GOD = eq('godoy-cruz', 'Godoy Cruz');
+const BOC = eq('boca-juniors', 'Boca Juniors');
+const RIV = eq('river-plate', 'River Plate');
+const m = (id, date, home, away, goals) => ({ id, date, status: 'finalizado', home, away, score: { home: 0, away: 0 }, goals });
+
+test('partidos del club: liga y equipo propio, sin repetir y en orden', () => {
+  const fixtures = {
+    matches: [m('1', '2027-02-01T21:00:00-03:00', GOD, BOC)],
+    league: { name: 'x', matches: [m('2', '2027-01-20T21:00:00-03:00', RIV, GOD), m('1', '2027-02-01T21:00:00-03:00', GOD, BOC), m('3', '2027-01-25T21:00:00-03:00', BOC, RIV)] },
+  };
+  assert.deepEqual(partidosDelClub(fixtures, 'godoy-cruz').map((x) => x.id), ['2', '1']);
+  assert.deepEqual(partidosDelClub(fixtures, null), []);
+  assert.equal(equipoEnDatos('river-plate', { fixtures }).name, 'River Plate');
+});
+
+test('goleadores del club: suma por jugador, sin goles en contra, con penales y puestos compartidos', () => {
+  const partidos = [
+    m('1', '2027-01-20', GOD, BOC, [
+      { team: 'home', player: 'A. Auzmendi', minute: "10'" },
+      { team: 'home', player: 'X. Rival', minute: "20'", ownGoal: true },
+      { team: 'away', player: 'E. Cavani', minute: "30'" },
+      { team: 'home', player: 'S. Andino', minute: "40'", penalty: true },
+    ]),
+    m('2', '2027-01-27', RIV, GOD, [{ team: 'away', player: 'A. Auzmendi', minute: "5'", penalty: true }]),
+  ];
+  const g = goleadoresDelClub(partidos, 'godoy-cruz');
+  assert.deepEqual(g.map((s) => [s.rank, s.player.name, s.goals, s.penalties]), [
+    [1, 'A. Auzmendi', 2, 1],
+    [2, 'S. Andino', 1, 1],
+  ]);
+  assert.equal(g[0].team.id, 'godoy-cruz');
+  assert.deepEqual(goleadoresDelClub(partidos, 'boca-juniors').map((s) => s.player.name), ['E. Cavani']);
+});

@@ -272,12 +272,12 @@ async function mainEspn(config) {
     }
   }
   if (args.has('--dry-run')) return;
-  // Calendario del Tomba: siempre en data/partidos.ics (la dirección de la suscripción no
-  // cambia aunque el Tomba cambie de liga), desde la liga en la que juega. Solo se borra si
-  // todas las ligas se bajaron bien y en ninguna está el Tomba.
-  const tomba = resultados.find((r) => r.data?.meta.team);
-  if (tomba) writeIcs(OUT_DIR, tomba.data);
-  else if (resultados.every((r) => r.completa)) writeIcs(OUT_DIR, { meta: { team: null }, fixtures: { matches: [] } });
+  // Calendarios por club (data/calendarios/{club}.ics) con los partidos de todas las ligas, y
+  // data/partidos.ics para Godoy Cruz (la dirección de la suscripción de siempre). Solo se
+  // escriben si todas las ligas se bajaron bien: con una caída se borrarían los clubes de esa liga.
+  if (!resultados.every((r) => r.completa)) return;
+  const partidos = resultados.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]);
+  writeIcs(OUT_DIR, { meta: { competition: null }, fixtures: { matches: [], league: { matches: partidos } } });
 }
 
 async function main() {

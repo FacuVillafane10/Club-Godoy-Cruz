@@ -26,5 +26,6 @@ export async function loadLigas() {
   return ligas.filter((l, i) => i === 0 || l.data.meta);
 }
 
-// La liga en la que juega el Tomba (null si no juega ninguna de las publicadas).
-export const ligaDelTomba = (ligas) => ligas.find((l) => l.data.meta?.team) ?? null;
+// La liga en la que juega el club elegido: la de sus datos propios (meta.team) y, si no, la
+// primera donde aparece en el fixture. `vista` es la liga ya filtrada por club (vistaDelClub).
+export const ligaDelClub = (ligas) => ligas.find((l) => l.data.meta?.team) ?? null;

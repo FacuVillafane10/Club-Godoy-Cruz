@@ -1,7 +1,9 @@
-// Página de Partidos: fixture completo de Godoy Cruz, campaña y calendario.
+// Página de Partidos: fixture, campaña y calendario del club elegido, y las ligas completas.
 import { CONFIG } from '../home/config.js';
-import { ligaDelTomba, loadLigas } from '../home/dataService.js';
-import { el, escudo, isTomba, message, setTeamId } from '../home/dom.js';
+import { loadLigas } from '../home/dataService.js';
+import { el, escudo, esClub, message } from '../home/dom.js';
+import { completarClub, vistaDelClub } from '../lib/club.js';
+import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
@@ -22,14 +24,14 @@ const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute
 
 const ETIQUETAS = { g: 'Ganado', e: 'Empatado', p: 'Perdido' };
 
-// Ganado/empatado/perdido solo tiene sentido en partidos del Tomba.
+// Ganado/empatado/perdido solo tiene sentido en partidos del club elegido.
 function resultado(m) {
-  const key = resultadoDe(m, isTomba);
+  const key = resultadoDe(m, esClub);
   return key ? { key, label: ETIQUETAS[key] } : null;
 }
 
 function equipo(team) {
-  return el('span', { class: `fixture-equipo${isTomba(team) ? ' es-tomba' : ''}` },
+  return el('span', { class: `fixture-equipo${esClub(team) ? ' es-club' : ''}` },
     escudo(team),
     el('span', { class: 'd-none d-sm-inline' }, team.name),
     el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
@@ -80,7 +82,7 @@ const goles = (l) => `${l.gf}-${l.gc}`;
 
 // Campaña: los totales grandes y, abajo, la misma campaña separada en local y visitante.
 function campania(matches) {
-  const { total, local, visitante } = resumenCampania(matches, isTomba);
+  const { total, local, visitante } = resumenCampania(matches, esClub);
   if (!total.pj) return null;
   const dato = (n, txt) => el('div', { class: 'campania-dato' }, el('dt', {}, txt), el('dd', {}, n));
   const celda = (n) => el('td', {}, n);
@@ -104,8 +106,9 @@ function campania(matches) {
 // ahí el botón destacado es Google Calendar.
 const esAndroid = () => /android/i.test(navigator.userAgentData?.platform ?? navigator.userAgent);
 
-function suscripcion() {
-  const ics = new URL('partidos.ics', CONFIG.dataPath);
+// Calendario del club: data/calendarios/{id}.ics (lo genera el workflow de datos).
+function suscripcion(club) {
+  const ics = new URL(`calendarios/${club.id}.ics`, CONFIG.dataPath);
   const webcal = `webcal://${ics.host}${ics.pathname}`;
   const google = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`;
   const android = esAndroid();
@@ -115,11 +118,11 @@ function suscripcion() {
   const item = (titulo, texto) => el('li', {}, el('strong', {}, titulo), ` ${texto}`);
   return el('section', { id: 'calendario', class: 'suscripcion', 'aria-labelledby': 'suscripcion-titulo' },
     el('div', {},
-      el('h2', { id: 'suscripcion-titulo', class: 'suscripcion-titulo' }, 'Los partidos en tu calendario'),
+      el('h2', { id: 'suscripcion-titulo', class: 'suscripcion-titulo' }, `Los partidos de ${club.nombre} en tu calendario`),
       el('p', {}, 'Suscribite una vez y los cambios de día y horario se actualizan solos.')),
     el('div', { class: 'suscripcion-acciones' },
       ...(android ? [conGoogle, suscribirme] : [suscribirme, conGoogle]),
-      boton('Descargar .ics', { href: ics.href, download: 'godoy-cruz-partidos.ics' })),
+      boton('Descargar .ics', { href: ics.href, download: `${club.id}-partidos.ics` })),
     el('details', { class: 'suscripcion-ayuda' },
       el('summary', {}, '¿Cuál elijo?'),
       el('ul', {},
@@ -135,7 +138,7 @@ function lista(titulo, id, matches, competencia) {
     el('ol', { class: 'fixture-lista' }, matches.map((m) => partido(m, competencia))));
 }
 
-// Filtros de Jugados: dónde jugó el Tomba y cómo le fue. Se combinan, y quedan elegidos
+// Filtros de Jugados: dónde jugó el club y cómo le fue. Se combinan, y quedan elegidos
 // cuando la página se redibuja (marcador en vivo o datos nuevos).
 let filtroJugados = normalizarFiltro();
 
@@ -157,7 +160,7 @@ function jugadosConFiltros(matches, competencia) {
     })));
 
   function aplicar() {
-    const conteos = conteosFiltro(matches, filtroJugados, isTomba);
+    const conteos = conteosFiltro(matches, filtroJugados, esClub);
     for (const clave of Object.keys(FILTROS)) {
       for (const [valor] of FILTROS[clave]) {
         const { b, cantidad } = botones[`${clave}:${valor}`];
@@ -165,7 +168,7 @@ function jugadosConFiltros(matches, competencia) {
         cantidad.textContent = conteos[clave][valor];
       }
     }
-    const visibles = filtrarPartidos(matches, filtroJugados, isTomba);
+    const visibles = filtrarPartidos(matches, filtroJugados, esClub);
     const todos = visibles.length === matches.length;
     cuenta.textContent = todos
       ? `${matches.length} partidos jugados.`
@@ -248,10 +251,10 @@ function golesDeLado(goals, lado) {
 
 function filaLiga(m) {
   const jugado = JUGADOS.includes(m.status) && m.score;
-  const tomba = isTomba(m.home) || isTomba(m.away);
-  const lado = (t, cls) => el('span', { class: `liga-equipo ${cls}${isTomba(t) ? ' es-tomba' : ''}` },
+  const propio = esClub(m.home) || esClub(m.away);
+  const lado = (t, cls) => el('span', { class: `liga-equipo ${cls}${esClub(t) ? ' es-club' : ''}` },
     cls === 'liga-local' ? [el('span', { class: 'liga-nombre' }, t.name), escudo(t)] : [escudo(t), el('span', { class: 'liga-nombre' }, t.name)]);
-  return el('li', { class: `liga-partido${tomba ? ' liga-partido--tomba' : ''}${m.status === 'en-juego' ? ' liga-partido--vivo' : ''}` },
+  return el('li', { class: `liga-partido${propio ? ' liga-partido--tomba' : ''}${m.status === 'en-juego' ? ' liga-partido--vivo' : ''}` },
     el('span', { class: 'liga-estado', 'data-reloj': m.status === 'en-juego' ? m.id : null, 'data-reloj-corto': true }, estadoCorto(m)),
     lado(m.home, 'liga-local'),
     el('span', { class: 'liga-marcador', 'aria-label': jugado ? `${m.score.home} a ${m.score.away}` : 'contra' },
@@ -356,12 +359,20 @@ function panelLiga(league, clave) {
   return [el('div', { class: 'liga-navegacion' }, anterior, selector, siguiente), menu, cuerpo];
 }
 
-// Pestaña Godoy Cruz: fixture, campaña y calendario del Tomba.
-function panelTomba(meta, fixtures, competencia) {
+// Pestaña del club elegido: fixture, campaña y calendario.
+function panelClub(meta, fixtures, competencia, club) {
+  if (!club) {
+    const elegir = el('button', { type: 'button', class: 'boton boton--lleno' }, 'Elegir mi club');
+    elegir.addEventListener('click', abrirSelector);
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'Elegí tu club para ver su fixture.'),
+      el('p', {}, 'Vas a ver sus partidos de la temporada, la campaña y el calendario para el celular.'),
+      el('p', {}, elegir))];
+  }
   if (meta.team === null) {
     return [el('div', { class: 'partidos-vacio' },
-      el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? 'Godoy Cruz no juega este torneo.'),
-      el('p', {}, 'El fixture del Tomba aparece acá apenas se publique. Los partidos de cada liga están en los botones de arriba.'))];
+      el('p', { class: 'partidos-vacio-titulo' }, meta.notice ?? `${club.nombre} no juega este torneo.`),
+      el('p', {}, `El fixture de ${club.nombre} aparece acá apenas se publique. Los partidos de cada liga están en los botones de arriba.`))];
   }
   if (!fixtures.matches.length) {
     return [el('div', { class: 'partidos-vacio' },
@@ -374,7 +385,7 @@ function panelTomba(meta, fixtures, competencia) {
   return [
     meta.status === 'ejemplo' || meta.notice ? el('p', { class: 'datos-aviso', role: 'note' }, meta.notice ?? 'Datos de ejemplo.') : '',
     campania(orden) ?? '',
-    suscripcion(),
+    suscripcion(club),
     proximos.length ? lista('Próximos', 'proximos-titulo', proximos, competencia) : '',
     jugados.length ? jugadosConFiltros(jugados, competencia) : '',
   ];
@@ -435,10 +446,10 @@ const panel = (id, ...contenido) => el('div', { role: 'tabpanel', id: `panel-${i
 // La última liga mirada en cada grupo: al volver al grupo (o al redibujar) se abre esa.
 const ultimaLiga = {};
 
-// Dos niveles: arriba Godoy Cruz y los grupos (Argentina, Europa, Copas); abajo, las ligas del
+// Dos niveles: arriba el club elegido y los grupos (Argentina, Europa, Copas); abajo, las ligas del
 // grupo elegido en una fila que se desliza de costado. La vista queda en la dirección
 // (#tomba, #primera, #nacional…) para poder compartir el link.
-function navegacion({ grupos, contenidoTomba, contenidoLiga }, vista) {
+function navegacion({ grupos, contenidoClub, contenidoLiga, nombreClub }, vista) {
   const elegirLiga = {};
 
   function panelGrupo(g) {
@@ -464,11 +475,11 @@ function navegacion({ grupos, contenidoTomba, contenidoLiga }, vista) {
 
   const ids = [TOMBA, ...grupos.map((g) => g.clave)];
   const cuerpos = [
-    panel(TOMBA, ...contenidoTomba()),
+    panel(TOMBA, ...contenidoClub()),
     ...grupos.map((g) => panel(`grupo-${g.clave}`, ...panelGrupo(g))),
   ];
   const fila = filaDePestanias(
-    [{ id: TOMBA, contenido: 'Godoy Cruz' }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
+    [{ id: TOMBA, contenido: nombreClub }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
     { etiqueta: 'Partidos', clase: 'partidos-tabs', claseBoton: 'partidos-tab', onElegir: (i) => mostrar(i) },
   );
   function mostrar(i, liga = null) {
@@ -484,30 +495,35 @@ function navegacion({ grupos, contenidoTomba, contenidoLiga }, vista) {
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
-  const ligas = (await loadLigas()).filter((l) => l.data.meta && l.data.fixtures);
+  const [cargadas] = await Promise.all([loadLigas(), clubListo]);
+  const crudas = cargadas.filter((l) => l.data.meta && l.data.fixtures);
   root.setAttribute('aria-busy', 'false');
   cont.replaceChildren();
 
-  if (!ligas.length) {
+  if (!crudas.length) {
     cont.append(message('No se pudieron cargar los partidos. Probá recargar la página.', 'error'));
     return;
   }
-  // La pestaña Godoy Cruz sale de la liga en la que juega; si no juega ninguna, la primera
-  // liga muestra su aviso.
-  const tomba = ligaDelTomba(ligas);
-  const { meta, fixtures } = (tomba ?? ligas[0]).data;
-  setTeamId(meta.team?.id);
+  const club = completarClub(crudas[0].data);
+  pintarClub(club);
+  // Cada liga se filtra por el club elegido; la pestaña del club sale de la liga en la que juega
+  // (o, si no juega ninguna, de la primera, que muestra su aviso).
+  const ligas = crudas.map((l) => ({ ...l, data: vistaDelClub(l.data, club) }));
+  const propia = ligas.find((l) => l.data.meta.team) ?? null;
+  const { meta, fixtures } = (propia ?? ligas[0]).data;
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
   $('partidos-torneo').textContent = competencia;
 
   // Las ligas agrupadas (Argentina, Europa, Copas). La vista abierta queda en la dirección
-  // (#tomba, #primera, #nacional…): al redibujar se conserva.
+  // (#tomba, #primera, #nacional…): al redibujar se conserva. #tomba es la pestaña del club
+  // (se llama así por los links de cuando el sitio era solo de Godoy Cruz).
   const grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
   const dibujar = () => {
-    const vista = elegirVista(location.hash, grupos, { porDefecto: tomba ? TOMBA : ligas[0].clave, ultimaLiga });
+    const vista = elegirVista(location.hash, grupos, { porDefecto: propia ? TOMBA : ligas[0].clave, ultimaLiga });
     cont.replaceChildren(...navegacion({
       grupos,
-      contenidoTomba: () => panelTomba(meta, fixtures, competencia),
+      nombreClub: club?.nombre ?? 'Tu club',
+      contenidoClub: () => panelClub(meta, fixtures, competencia, club),
       contenidoLiga: (l) => panelLiga(l.data.fixtures.league, l.clave),
     }, vista));
   };
