@@ -14,8 +14,8 @@ backend:
 media_folder: fotos/subidas
 public_folder: /fotos/subidas
 
-site_url: https://clubgodoycruz.netlify.app
-display_url: https://clubgodoycruz.netlify.app
+site_url: https://hinchadeprimera.netlify.app
+display_url: https://hinchadeprimera.netlify.app
 
 output:
   omit_empty_optional_fields: true

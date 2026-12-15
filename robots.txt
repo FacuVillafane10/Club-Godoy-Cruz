@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://clubgodoycruz.netlify.app/sitemap.xml
+Sitemap: https://hinchadeprimera.netlify.app/sitemap.xml
