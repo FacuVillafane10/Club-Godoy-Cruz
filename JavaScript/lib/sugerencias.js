@@ -4,6 +4,22 @@
 const form = document.querySelector('[data-sugerencias]');
 const estado = document.querySelector('[data-sugerencias-estado]');
 
+// Freno contra envíos repetidos: una sugerencia cada ESPERA_MS por navegador.
+// Es solo del lado del cliente (no frena un POST directo), pero evita el spam casual.
+const CLAVE_ULTIMO = 'sugerencia-ultima';
+const ESPERA_MS = 2 * 60 * 1000;
+
+function segundosDeEspera() {
+  try {
+    const ultimo = Number(localStorage.getItem(CLAVE_ULTIMO));
+    if (!ultimo) return 0;
+    const falta = ESPERA_MS - (Date.now() - ultimo);
+    return falta > 0 ? Math.ceil(falta / 1000) : 0;
+  } catch {
+    return 0;
+  }
+}
+
 if (form && estado) {
   const aviso = (texto, error = false) => {
     estado.textContent = texto;
@@ -12,6 +28,11 @@ if (form && estado) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const espera = segundosDeEspera();
+    if (espera) {
+      aviso(`Ya mandaste una hace poco. Probá de nuevo en ${espera} s.`, true);
+      return;
+    }
     const boton = form.querySelector('button[type="submit"]');
     boton.disabled = true;
     aviso('Enviando…');
@@ -23,6 +44,11 @@ if (form && estado) {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       form.reset();
+      try {
+        localStorage.setItem(CLAVE_ULTIMO, String(Date.now()));
+      } catch {
+        // sin localStorage: no hay freno, pero el envío ya salió
+      }
       aviso('¡Gracias! Recibí tu sugerencia.');
     } catch {
       aviso('No se pudo enviar. Probá de nuevo en un rato.', true);
