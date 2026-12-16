@@ -7146,51 +7146,30 @@
         "matchday": 19
       },
       {
-        "id": "401882746",
+        "id": "401882742",
         "round": "Fecha 21",
-        "date": "2027-01-10T00:00:00-03:00",
+        "date": "2027-01-08T17:00:00-03:00",
         "status": "programado",
         "home": {
-          "id": "alaves",
-          "name": "Alavés",
-          "shortName": "ALA",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+          "id": "elche",
+          "name": "Elche",
+          "shortName": "ELC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
         },
         "away": {
-          "id": "real-sociedad",
-          "name": "Real Sociedad",
-          "shortName": "RSO",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png"
+          "id": "getafe",
+          "name": "Getafe",
+          "shortName": "GET",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
         },
         "score": null,
-        "venue": "Mendizorrotza",
+        "venue": "Estadio Martínez Valero",
         "matchday": 21
-      },
-      {
-        "id": "401882745",
-        "round": "Fecha 16",
-        "date": "2027-01-10T00:00:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "athletic-club",
-          "name": "Athletic Club",
-          "shortName": "ATH",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
-        },
-        "away": {
-          "id": "villarreal",
-          "name": "Villarreal",
-          "shortName": "VIL",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
-        },
-        "score": null,
-        "venue": "San Mamés",
-        "matchday": 16
       },
       {
         "id": "401882744",
         "round": "Fecha 21",
-        "date": "2027-01-10T00:00:00-03:00",
+        "date": "2027-01-09T10:00:00-03:00",
         "status": "programado",
         "home": {
           "id": "atletico-madrid",
@@ -7211,7 +7190,7 @@
       {
         "id": "401882743",
         "round": "Fecha 5",
-        "date": "2027-01-10T00:00:00-03:00",
+        "date": "2027-01-09T12:15:00-03:00",
         "status": "programado",
         "home": {
           "id": "deportivo",
@@ -7230,72 +7209,30 @@
         "matchday": 5
       },
       {
-        "id": "401882742",
+        "id": "401882737",
         "round": "Fecha 21",
-        "date": "2027-01-10T00:00:00-03:00",
+        "date": "2027-01-09T14:30:00-03:00",
         "status": "programado",
         "home": {
-          "id": "elche",
-          "name": "Elche",
-          "shortName": "ELC",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
+          "id": "valencia",
+          "name": "Valencia",
+          "shortName": "VAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
         },
         "away": {
-          "id": "getafe",
-          "name": "Getafe",
-          "shortName": "GET",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+          "id": "malaga",
+          "name": "Málaga",
+          "shortName": "MCF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
         },
         "score": null,
-        "venue": "Estadio Martínez Valero",
-        "matchday": 21
-      },
-      {
-        "id": "401882741",
-        "round": "Fecha 20",
-        "date": "2027-01-10T00:00:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "espanyol",
-          "name": "Espanyol",
-          "shortName": "ESP",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png"
-        },
-        "away": {
-          "id": "real-betis",
-          "name": "Real Betis",
-          "shortName": "BET",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
-        },
-        "score": null,
-        "venue": "RCDE Stadium",
-        "matchday": 20
-      },
-      {
-        "id": "401882740",
-        "round": "Fecha 21",
-        "date": "2027-01-10T00:00:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "osasuna",
-          "name": "Osasuna",
-          "shortName": "OSA",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
-        },
-        "away": {
-          "id": "barcelona",
-          "name": "Barcelona",
-          "shortName": "BAR",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
-        },
-        "score": null,
-        "venue": "El Sadar",
+        "venue": "Mestalla Stadium",
         "matchday": 21
       },
       {
         "id": "401882739",
         "round": "Fecha 18",
-        "date": "2027-01-10T00:00:00-03:00",
+        "date": "2027-01-09T17:00:00-03:00",
         "status": "programado",
         "home": {
           "id": "real-madrid",
@@ -7314,9 +7251,93 @@
         "matchday": 18
       },
       {
+        "id": "401882746",
+        "round": "Fecha 21",
+        "date": "2027-01-10T10:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "alaves",
+          "name": "Alavés",
+          "shortName": "ALA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+        },
+        "away": {
+          "id": "real-sociedad",
+          "name": "Real Sociedad",
+          "shortName": "RSO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png"
+        },
+        "score": null,
+        "venue": "Mendizorrotza",
+        "matchday": 21
+      },
+      {
+        "id": "401882741",
+        "round": "Fecha 20",
+        "date": "2027-01-10T12:15:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "espanyol",
+          "name": "Espanyol",
+          "shortName": "ESP",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png"
+        },
+        "away": {
+          "id": "real-betis",
+          "name": "Real Betis",
+          "shortName": "BET",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
+        },
+        "score": null,
+        "venue": "RCDE Stadium",
+        "matchday": 20
+      },
+      {
+        "id": "401882745",
+        "round": "Fecha 16",
+        "date": "2027-01-10T14:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "athletic-club",
+          "name": "Athletic Club",
+          "shortName": "ATH",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+        },
+        "away": {
+          "id": "villarreal",
+          "name": "Villarreal",
+          "shortName": "VIL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
+        },
+        "score": null,
+        "venue": "San Mamés",
+        "matchday": 16
+      },
+      {
+        "id": "401882740",
+        "round": "Fecha 21",
+        "date": "2027-01-10T17:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "osasuna",
+          "name": "Osasuna",
+          "shortName": "OSA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
+        },
+        "away": {
+          "id": "barcelona",
+          "name": "Barcelona",
+          "shortName": "BAR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
+        },
+        "score": null,
+        "venue": "El Sadar",
+        "matchday": 21
+      },
+      {
         "id": "401882738",
         "round": "Fecha 21",
-        "date": "2027-01-10T00:00:00-03:00",
+        "date": "2027-01-11T17:00:00-03:00",
         "status": "programado",
         "home": {
           "id": "sevilla",
@@ -7332,27 +7353,6 @@
         },
         "score": null,
         "venue": "Ramón Sánchez Pizjuán Stadium",
-        "matchday": 21
-      },
-      {
-        "id": "401882737",
-        "round": "Fecha 21",
-        "date": "2027-01-10T00:00:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "valencia",
-          "name": "Valencia",
-          "shortName": "VAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
-        },
-        "away": {
-          "id": "malaga",
-          "name": "Málaga",
-          "shortName": "MCF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
-        },
-        "score": null,
-        "venue": "Mestalla Stadium",
         "matchday": 21
       },
       {
