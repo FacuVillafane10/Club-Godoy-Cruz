@@ -11,7 +11,9 @@
     "data:probe": "node scripts/fetch-data.mjs --probe",
     "data:build": "node scripts/build-data.mjs",
     "data:logos": "node scripts/fetch-logos.mjs",
-    "data:plantel": "node scripts/fetch-plantel.mjs"
+    "data:plantel": "node scripts/fetch-plantel.mjs",
+    "compartir": "node scripts/build-compartir.mjs",
+    "compartir:check": "node scripts/build-compartir.mjs --check"
   },
   "type": "module"
 }

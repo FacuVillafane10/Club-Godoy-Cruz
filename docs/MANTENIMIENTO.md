@@ -119,6 +119,20 @@ Los escudos están en `fotos/escudos/{CÓDIGO}.png` (el código de `equipos` en 
 
 La relación código → equipo de la API está en `scripts/lib/escudos.mjs` (nombres posibles o `id`). Si un nombre no coincide o coincide con más de uno, ese equipo queda sin escudo y el log del workflow muestra candidatos; se corrige ahí y se vuelve a correr. Un equipo sin escudo se muestra solo con el nombre.
 
+### Vista previa por club al compartir
+
+WhatsApp y las redes no ejecutan JavaScript: arman la vista previa con las etiquetas Open Graph del HTML tal como llega. Como el club se elige en el navegador, un link `?equipo=boca-juniors` mostraría la vista previa general. Por eso cada club de `JavaScript/lib/clubes.js` tiene:
+
+- **Una página chica**, `club/{id}/index.html`: título, descripción e imagen del club, y una redirección inmediata a `/#equipo={id}` (`JavaScript/lib/club.js` lee `#equipo=` igual que `?equipo=`). Es lo que conviene compartir: `https://hinchadeprimera.netlify.app/club/boca-juniors/`.
+- **Una imagen** de 1200 × 630, `fotos/vista-previa/{id}.png`: el dibujo de su camiseta (los mismos patrones que el sitio) con el escudo en un círculo blanco. Sin texto: el nombre va en el título de la vista previa.
+- **Dos reglas en `_redirects`** (Netlify): `/?equipo={id}` y `/index.html?equipo={id}` van con un 302 a la página del club, así los links de siempre también tienen su vista previa. Un id que no está en la lista (o `?equipo=` vacío) sigue yendo al inicio como antes.
+
+Todo lo arma `scripts/build-compartir.mjs` (`npm run compartir`), sin dependencias: el PNG se escribe con `scripts/lib/png.mjs` y la tarjeta se dibuja en `scripts/lib/tarjeta-club.mjs`. El escudo es el de `fotos/escudos/` y, si el club no tiene uno propio, el de ESPN que trae `data/`. Una imagen se vuelve a dibujar solo si cambió algo del club (la huella está en `fotos/vista-previa/indice.json`); para redibujar todas, `--todos` o subir `VERSION_TARJETA`. Las reglas van entre las marcas del bloque de `_redirects`: lo de afuera se puede editar a mano.
+
+El workflow **Vista previa por club** lo corre solo al cambiar en main `clubes.js`, los escudos o el generador, y publica el commit; también se puede correr a mano. El CI avisa si algo quedó desactualizado (por ejemplo, un color cambiado desde la web de GitHub) y falla solo si una regla lleva a una página que no existe. La dirección del sitio sale del `<link rel="canonical">` de `index.html`: si cambia el nombre en Netlify, se cambia ahí (y en el resto de las páginas) y se vuelve a correr.
+
+WhatsApp y las redes guardan la vista previa de cada link por un tiempo. La dirección de la imagen lleva su huella (`?v=`), así un cambio no queda tapado por la imagen vieja, pero un link ya compartido puede seguir mostrando la vista previa anterior.
+
 ### Estructura del código
 
 ```

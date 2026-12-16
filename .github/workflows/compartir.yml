@@ -1,0 +1,62 @@
+name: Vista previa por club
+
+# Arma la página chica de cada club (club/{id}/), su imagen para WhatsApp y redes
+# (fotos/vista-previa/) y las reglas de _redirects para los links ?equipo=.
+# Corre al cambiar en main los clubes, los escudos o el generador, y a mano desde Actions.
+# Baja de ESPN los escudos de los clubes que no tienen uno propio en fotos/escudos/.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'JavaScript/lib/clubes.js'
+      - 'fotos/escudos/**'
+      - 'index.html'
+      - 'scripts/build-compartir.mjs'
+      - 'scripts/lib/png.mjs'
+      - 'scripts/lib/tarjeta-club.mjs'
+      - '.github/workflows/compartir.yml'
+  workflow_dispatch:
+    inputs:
+      todos:
+        description: 'Volver a dibujar todas las imágenes'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vista-previa-club
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Generar
+        run: node scripts/build-compartir.mjs ${{ inputs.todos && '--todos' || '' }}
+      - name: Publicar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add club fotos/vista-previa _redirects
+            if git diff --cached --quiet; then
+              echo "Sin cambios."
+              exit 0
+            fi
+            git commit -q -m "Actualizar vista previa por club"
+            git push && exit 0
+            # Entró otro commit mientras tanto (por ejemplo, los datos de cada hora): se vuelve
+            # a generar sobre lo último de main.
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node scripts/build-compartir.mjs
+            sleep 3
+          done
+          exit 1
