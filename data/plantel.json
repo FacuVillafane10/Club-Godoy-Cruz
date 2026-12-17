@@ -15,16 +15,6 @@
   ],
   "jugadores": [
     {
-      "id": "juan-strumia",
-      "nombre": "Juan Strumia",
-      "nacionalidad": "Argentina",
-      "posicion": "arquero",
-      "puesto": "Arquero",
-      "nacimiento": "1999-10-14",
-      "altura": 1.87,
-      "foto": null
-    },
-    {
       "id": "roberto-ramirez",
       "nombre": "Roberto Ramírez",
       "nacionalidad": "Argentina",
@@ -32,6 +22,16 @@
       "puesto": "Arquero",
       "nacimiento": "1996-07-07",
       "altura": 1.88,
+      "foto": null
+    },
+    {
+      "id": "juan-strumia",
+      "nombre": "Juan Strumia",
+      "nacionalidad": "Argentina",
+      "posicion": "arquero",
+      "puesto": "Arquero",
+      "nacimiento": "1999-10-14",
+      "altura": 1.87,
       "foto": null
     },
     {
@@ -55,6 +55,16 @@
       "foto": null
     },
     {
+      "id": "diego-viera",
+      "nombre": "Diego Viera",
+      "nacionalidad": "Paraguay",
+      "posicion": "defensor",
+      "puesto": "Defensa Central",
+      "nacimiento": "1991-04-30",
+      "altura": 1.85,
+      "foto": null
+    },
+    {
       "id": "esteban-burgos",
       "nombre": "Esteban Burgos",
       "nacionalidad": "Argentina",
@@ -72,16 +82,6 @@
       "puesto": "Defensa Central",
       "nacimiento": "2000-07-11",
       "altura": 1.84,
-      "foto": null
-    },
-    {
-      "id": "diego-viera",
-      "nombre": "Diego Viera",
-      "nacionalidad": "Paraguay",
-      "posicion": "defensor",
-      "puesto": "Defensa Central",
-      "nacimiento": "1991-04-30",
-      "altura": 1.85,
       "foto": null
     },
     {
@@ -155,16 +155,6 @@
       "foto": null
     },
     {
-      "id": "benjamin-schamine",
-      "nombre": "Benjamin Schamine",
-      "nacionalidad": "Argentina",
-      "posicion": "mediocampista",
-      "puesto": "Centrocampista defensivo",
-      "nacimiento": "2003-10-24",
-      "altura": 1.78,
-      "foto": null
-    },
-    {
       "id": "juan-andrada",
       "nombre": "Juan Andrada",
       "nacionalidad": "Argentina",
@@ -172,6 +162,16 @@
       "puesto": "Centrocampista defensivo",
       "nacimiento": "1995-01-04",
       "altura": 1.89,
+      "foto": null
+    },
+    {
+      "id": "benjamin-schamine",
+      "nombre": "Benjamin Schamine",
+      "nacionalidad": "Argentina",
+      "posicion": "mediocampista",
+      "puesto": "Centrocampista defensivo",
+      "nacimiento": "2003-10-24",
+      "altura": 1.78,
       "foto": null
     },
     {
@@ -326,5 +326,5 @@
     }
   ],
   "fuente": "promiedos",
-  "actualizado": "2026-12-16T19:37:49.859Z"
+  "actualizado": "2026-12-17T16:01:40.405Z"
 }
