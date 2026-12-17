@@ -141,15 +141,32 @@ export function goleadoresDelClub(partidos, id) {
 const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado: no se recuerda */ } };
 
-// Link con ?equipo=boca-juniors (o ?equipo= vacío para "sin club"): se guarda y se saca de la dirección.
+// Club pedido en la dirección: ?equipo=boca-juniors (el link para compartir) o #equipo=boca-juniors
+// (al que lleva la página de vista previa del club, club/{id}/, ver scripts/build-compartir.mjs).
+// El valor vacío es "sin club". Devuelve { id, href } con la dirección ya sin el pedido, o null.
+export function pedidoDeLaDireccion(href) {
+  const url = new URL(href);
+  const hash = new URLSearchParams(url.hash.slice(1));
+  let id = null;
+  if (url.searchParams.has(PARAMETRO)) {
+    id = url.searchParams.get(PARAMETRO);
+    url.searchParams.delete(PARAMETRO);
+  }
+  if (hash.has(PARAMETRO)) {
+    id = hash.get(PARAMETRO);
+    url.hash = '';
+  }
+  return id === null ? null : { id: id.trim().toLowerCase(), href: url.href };
+}
+
+// El club pedido en la dirección se guarda y se saca de la dirección.
 function desdeLaDireccion() {
   if (typeof location === 'undefined') return;
-  const url = new URL(location.href);
-  if (!url.searchParams.has(PARAMETRO)) return;
-  const id = url.searchParams.get(PARAMETRO).trim().toLowerCase();
+  const pedido = pedidoDeLaDireccion(location.href);
+  if (!pedido) return;
+  const { id } = pedido;
   elegirClub(id ? { id, nombre: CLUBES[id]?.nombre ?? id, logo: null } : null);
-  url.searchParams.delete(PARAMETRO);
-  history.replaceState(null, '', url.href);
+  history.replaceState(null, '', pedido.href);
 }
 
 // true si la persona ya eligió (un club o ninguno).

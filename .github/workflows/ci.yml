@@ -24,3 +24,5 @@ jobs:
         run: npm run data:build -- --check
       - name: Validar data/
         run: npm run validate:data
+      - name: Vista previa por club al día
+        run: npm run compartir:check
