@@ -130,7 +130,7 @@ function armarBuscador(grupos, opciones, secciones) {
     type: 'search',
     id: 'club-buscar',
     class: 'club-buscar-campo',
-    placeholder: 'Por ejemplo: Güemes, Boca, Talleres',
+    placeholder: 'Por ejemplo: Güemes, Boca, River',
     autocomplete: 'off',
     autocapitalize: 'off',
     spellcheck: 'false',
