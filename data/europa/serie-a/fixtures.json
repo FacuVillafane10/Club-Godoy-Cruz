@@ -6239,7 +6239,7 @@
         "id": "401875016",
         "round": "Fecha 16",
         "date": "2026-12-18T14:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "frosinone",
           "name": "Frosinone",
@@ -6252,8 +6252,18 @@
           "shortName": "LAZ",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 1
+        },
         "venue": "Stadio Benito Stirpe",
+        "goals": [
+          {
+            "team": "away",
+            "player": "F. Dele-Bashiru",
+            "minute": "29'"
+          }
+        ],
         "matchday": 16
       },
       {
