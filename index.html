@@ -64,7 +64,9 @@
     <main>
         <section class="portada" aria-labelledby="portada-titulo">
         <div class="portada-bastones" aria-hidden="true"></div>
-        <img src="./fotos/icono-192.png" alt="" class="portada-escudo" width="180" height="180" />
+        <img src="./fotos/icono-192.png" alt="" class="portada-escudo" width="180" height="180" fetchpriority="high" />
+        <!-- Escudo del club guardado antes de pintar, para que no aparezca primero el del sitio (los cambia también JavaScript/lib/sitio.js). Con ?equipo= o #equipo= en la dirección manda club.js. -->
+        <script>try{if(!/[?&#]equipo=/.test(location.href)){var c=localStorage.getItem('club'),i=JSON.parse(localStorage.getItem('club-info'));if(c&&i&&i.id===c&&i.logo){var u=new URL(i.logo,document.baseURI).href;document.querySelectorAll('.marca-escudo,.portada-escudo').forEach(function(e){e.src=u});document.querySelector('.portada-escudo').alt='Escudo de '+i.nombre}}}catch(e){}</script>
         <h1 id="portada-titulo" class="portada-titulo">Primera <span class="portada-titulo-sub">Liga Profesional</span></h1>
         <p class="portada-bajada">Tabla, partidos y goleadores de toda la Primera.</p>
         <div id="tablero" class="tablero container" hidden></div>
