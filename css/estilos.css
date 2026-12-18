@@ -186,13 +186,6 @@ body > main {
   border-inline: 0;
 }
 
-.sitio-header .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.6);
-}
-.sitio-header .navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
-}
-
 @media (min-width: 768px) and (max-width: 991.98px) {
   .marca-nota {
     display: none;
@@ -206,16 +199,8 @@ body > main {
   }
 }
 @media (max-width: 767.98px) {
-  .sitio-header .navbar-nav {
-    padding: 0.5rem 0 1rem;
-  }
-  .sitio-header .navbar-nav .nav-link {
-    font-size: 1.15rem;
-    border-bottom: 0;
-    border-left: 4px solid transparent;
-  }
-  .sitio-header .navbar-nav .nav-link[aria-current=page] {
-    border-left-color: #fff;
+  .sitio-header .navbar-collapse {
+    display: none;
   }
 }
 .sitio-footer {
