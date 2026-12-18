@@ -220,13 +220,11 @@ body > main {
 }
 .sitio-footer {
   margin-top: 4rem;
+  background: var(--club-oscuro, #18202f);
+  color: #fff;
 }
 .sitio-footer :focus-visible {
   outline-color: #fff;
-}
-.sitio-footer {
-  background: var(--club-oscuro, #18202f);
-  color: #fff;
 }
 .sitio-footer::before {
   content: "";
@@ -808,7 +806,7 @@ body > main {
   font-variant-numeric: tabular-nums;
   color: var(--club-oscuro, #18202f);
   background: #fff;
-  box-shadow: inset 0 -0.5em 0 rgba(var(--club-primario, #2b3a55), 0.07);
+  box-shadow: inset 0 -0.5em 0 color-mix(in srgb, var(--club-primario, #2b3a55) 7%, transparent);
 }
 
 .tablero-guion {
@@ -1130,14 +1128,15 @@ body > main {
 .proximo-fila ~ .proximo-acciones {
   justify-content: center;
 }
-.proximo-acciones .proximo-nota {
+
+.proximo-nota {
   max-width: 52ch;
   margin: 0.75rem auto 0;
   text-align: center;
   font-size: 0.85rem;
   color: #56627a;
 }
-.proximo-acciones .proximo-nota a {
+.proximo-nota a {
   color: var(--club-primario, #2b3a55);
   font-weight: 700;
 }

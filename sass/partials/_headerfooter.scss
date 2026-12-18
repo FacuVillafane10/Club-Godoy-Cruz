@@ -196,10 +196,10 @@ body > main { flex: 1 0 auto; }
 // Pie
 .sitio-footer {
   margin-top: 4rem;
-
-  :focus-visible { outline-color: #fff; }
   background: $azul-noche;
   color: #fff;
+
+  :focus-visible { outline-color: #fff; }
 
   &::before {
     content: '';
