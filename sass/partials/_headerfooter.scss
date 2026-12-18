@@ -400,6 +400,8 @@ body > main {
 // Selector de club: diálogo con la grilla de escudos.
 .club-dialogo {
   width: min(44rem, calc(100vw - 1.5rem));
+  // Alto fijo (el de la lista completa): al filtrar, el diálogo no se achica y el buscador no salta.
+  height: calc(100dvh - 2rem);
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
@@ -451,7 +453,49 @@ body > main {
   color: $gris;
 }
 
+// Buscador del selector: queda arriba al bajar por la grilla.
+.club-buscar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 1.25rem 0.25rem;
+  background: #fff;
+  border-bottom: 1px solid $borde-suave;
+  margin-bottom: 0.5rem;
+}
+
+.club-buscar-etiqueta {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.club-buscar-campo {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid $gris;
+  border-radius: $radio;
+  background: #fff;
+  color: $tinta;
+  font: inherit;
+  font-size: 1rem; // 16px o más: el celular no hace zoom al tocar el campo
+
+  &::placeholder { color: $gris; opacity: 1; }
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 1px; }
+}
+
+.club-buscar-estado {
+  min-height: 1.4em;
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: $gris;
+}
+
 .club-grupo { margin-bottom: 1rem; }
+
+.club-grupo[hidden],
+.club-opcion[hidden] { display: none; }
 
 .club-grupo-titulo {
   margin: 0.75rem 1.25rem 0.5rem;

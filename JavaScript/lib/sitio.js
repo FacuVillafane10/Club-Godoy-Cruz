@@ -4,7 +4,7 @@ import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
 import { el, icono } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
-import { agruparClubes, clubActual, clubesDeLaLista, elegirClub, yaEligio } from './club.js';
+import { agruparClubes, clubActual, clubesDeLaLista, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
 export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png' };
 
@@ -76,6 +76,7 @@ async function equiposDisponibles() {
 }
 
 let dialogo = null;
+let buscador = null;
 
 function elegir(club) {
   elegirClub(club);
@@ -86,16 +87,22 @@ function elegir(club) {
 async function armarDialogo() {
   const actual = clubActual();
   const grupos = await equiposDisponibles();
+  const opciones = new Map(); // id del equipo -> su botón
   const opcion = (t) => {
     const b = el('button', { type: 'button', class: 'club-opcion', 'aria-pressed': String(actual?.id === t.id) },
       t.logo ? el('img', { src: url(t.logo), alt: '', width: 40, height: 40, loading: 'lazy' }) : null,
       el('span', {}, t.name));
     b.addEventListener('click', () => elegir({ id: t.id, nombre: t.name, logo: t.logo ?? null }));
+    opciones.set(t.id, b);
     return b;
   };
   const ninguno = el('button', { type: 'button', class: 'club-ninguno', 'aria-pressed': String(yaEligio() && !actual) }, 'Sin club: solo la liga');
   ninguno.addEventListener('click', () => elegir(null));
   const cerrar = el('button', { type: 'button', class: 'club-cerrar', 'aria-label': 'Cerrar' }, '×');
+  const secciones = grupos.map((g) => el('section', { class: 'club-grupo', 'aria-labelledby': `club-grupo-${g.clave}` },
+    el('h3', { id: `club-grupo-${g.clave}`, class: 'club-grupo-titulo' }, g.nombre),
+    el('div', { class: 'club-grilla' }, g.equipos.map(opcion))));
+  buscador = armarBuscador(grupos, opciones, secciones);
 
   const d = el('dialog', { class: 'club-dialogo', 'aria-labelledby': 'club-dialogo-titulo' },
     el('div', { class: 'club-dialogo-cabecera' },
@@ -103,9 +110,8 @@ async function armarDialogo() {
       cerrar),
     el('p', { class: 'club-dialogo-bajada' },
       'El sitio toma los colores de tu club y te muestra sus partidos y goleadores, además de toda la Primera. Lo podés cambiar cuando quieras.'),
-    grupos.map((g) => el('section', { class: 'club-grupo', 'aria-labelledby': `club-grupo-${g.clave}` },
-      el('h3', { id: `club-grupo-${g.clave}`, class: 'club-grupo-titulo' }, g.nombre),
-      el('div', { class: 'club-grilla' }, g.equipos.map(opcion)))),
+    buscador.nodo,
+    el('div', { id: 'club-lista' }, secciones),
     ninguno);
   // Cerrar sin elegir: la primera vez cuenta como "sin club", para no volver a preguntar en cada página.
   const alCerrar = () => { if (!yaEligio()) elegirClub(null); };
@@ -116,10 +122,73 @@ async function armarDialogo() {
   return d;
 }
 
+// Campo de búsqueda arriba de la grilla: filtra mientras se escribe (las funciones puras están en
+// club.js), Enter elige el primer club que queda, flecha abajo pasa a la grilla y Escape borra la
+// búsqueda antes de cerrar. El total de resultados se avisa en una región aria-live.
+function armarBuscador(grupos, opciones, secciones) {
+  const campo = el('input', {
+    type: 'search',
+    id: 'club-buscar',
+    class: 'club-buscar-campo',
+    placeholder: 'Por ejemplo: Güemes, Boca, Talleres',
+    autocomplete: 'off',
+    autocapitalize: 'off',
+    spellcheck: 'false',
+    enterkeyhint: 'go',
+    'aria-controls': 'club-lista',
+    'aria-describedby': 'club-buscar-estado',
+  });
+  const estado = el('p', { id: 'club-buscar-estado', class: 'club-buscar-estado', role: 'status', 'aria-live': 'polite' });
+  let visibles = grupos.flatMap((g) => g.equipos);
+  let aviso = null;
+
+  const filtrar = () => {
+    const quedan = filtrarClubes(grupos, campo.value);
+    visibles = quedan.flatMap((g) => g.equipos);
+    const ids = new Set(visibles.map((t) => t.id));
+    for (const [id, b] of opciones) b.hidden = !ids.has(id);
+    const conEquipos = new Set(quedan.map((g) => g.clave));
+    grupos.forEach((g, i) => { secciones[i].hidden = !conEquipos.has(g.clave); });
+    // El aviso espera a que se deje de escribir, para no leer un número por cada letra.
+    clearTimeout(aviso);
+    const texto = textoResultados(visibles.length, campo.value);
+    aviso = setTimeout(() => { estado.textContent = texto; }, texto && visibles.length ? 400 : 0);
+  };
+
+  campo.addEventListener('input', filtrar);
+  campo.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (visibles.length) opciones.get(visibles[0].id)?.click();
+    } else if (e.key === 'ArrowDown' && visibles.length) {
+      e.preventDefault();
+      opciones.get(visibles[0].id)?.focus();
+    } else if (e.key === 'Escape' && campo.value) {
+      // Primero borra; con el campo vacío, Escape cierra el diálogo como siempre.
+      e.preventDefault();
+      e.stopPropagation();
+      campo.value = '';
+      filtrar();
+    }
+  });
+
+  const nodo = el('div', { class: 'club-buscar', role: 'search' },
+    el('label', { for: 'club-buscar', class: 'club-buscar-etiqueta' }, 'Buscá tu club'),
+    campo,
+    estado);
+  const limpiar = () => { campo.value = ''; filtrar(); estado.textContent = ''; clearTimeout(aviso); };
+  return { nodo, campo, limpiar };
+}
+
 export async function abrirSelector() {
   dialogo ??= await armarDialogo();
+  buscador.limpiar();
   if (!dialogo.open) dialogo.showModal();
-  dialogo.querySelector('[aria-pressed="true"]')?.focus();
+  // Con un club elegido, el foco va a ese club. Si no, al buscador, salvo en pantallas táctiles,
+  // donde abriría el teclado encima de la grilla antes de que se vea.
+  const elegido = dialogo.querySelector('[aria-pressed="true"]');
+  if (elegido) elegido.focus();
+  else if (matchMedia('(pointer: fine)').matches) buscador.campo.focus();
 }
 
 // Quien ya tenía instalado el sitio del Tomba (service worker con caché "tomba-v…", o la marca
