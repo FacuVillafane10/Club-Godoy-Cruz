@@ -1,4 +1,4 @@
-import { el, formatDay, timeAgo } from './dom.js';
+import { el, formatDay, icono, timeAgo } from './dom.js';
 
 export function renderMeta(container, meta, { aviso = true } = {}) {
   container.replaceChildren();
@@ -9,7 +9,7 @@ export function renderMeta(container, meta, { aviso = true } = {}) {
 
   if (aviso && (meta.status === 'ejemplo' || meta.notice)) {
     container.append(el('p', { class: 'datos-aviso', role: 'note' },
-      el('i', { class: 'fa-solid fa-circle-info', 'aria-hidden': 'true' }), ' ', meta.notice ?? 'Datos de ejemplo.'));
+      icono('circle-info'), ' ', meta.notice ?? 'Datos de ejemplo.'));
   }
 
   const upd = el('time', { datetime: meta.updatedAt, title: new Date(meta.updatedAt).toLocaleString('es-AR') },

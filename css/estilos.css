@@ -28,6 +28,16 @@ body > main {
   outline-offset: 2px;
 }
 
+.icono {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  flex: none;
+  overflow: visible;
+}
+
 @view-transition {
   navigation: auto;
 }
@@ -365,8 +375,8 @@ body > main {
     text-decoration: none;
     position: relative;
   }
-  .nav-inferior a i,
-  .nav-inferior button i {
+  .nav-inferior a .icono,
+  .nav-inferior button .icono {
     font-size: 1.15rem;
   }
   .nav-inferior a[aria-current=page],
@@ -1194,7 +1204,7 @@ body > main {
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
-.acceso i {
+.acceso .icono {
   font-size: 1rem;
 }
 .acceso:hover {
@@ -1279,7 +1289,7 @@ button.acceso {
 .instalar-pasos li + li {
   margin-top: 0.6rem;
 }
-.instalar-pasos .fa-solid {
+.instalar-pasos .icono {
   color: var(--club-primario, #2b3a55);
 }
 
@@ -1397,7 +1407,7 @@ main .temporada .datos-aviso {
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
 }
-main .temporada .datos-aviso i {
+main .temporada .datos-aviso .icono {
   color: var(--club-primario, #2b3a55);
 }
 main .temporada .datos-actualizado {

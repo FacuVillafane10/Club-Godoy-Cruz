@@ -2,7 +2,7 @@
 // selector de club (botones con data-elegir-club). Se carga en cada página como módulo.
 import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
-import { el } from '../home/dom.js';
+import { el, icono } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
 import { agruparClubes, clubActual, clubesDeLaLista, elegirClub, yaEligio } from './club.js';
 
@@ -54,7 +54,7 @@ function plantelSoloDelTomba(club) {
   if (menu) sumar(menu, { li: { class: 'nav-item' }, a: { class: 'nav-link' }, hijos: ['Plantel'] });
   const inferior = document.querySelector('.nav-inferior ul');
   if (inferior) {
-    sumar(inferior, { li: {}, a: {}, hijos: [el('i', { class: 'fa-solid fa-shirt', 'aria-hidden': 'true' }), el('span', {}, 'Plantel')] });
+    sumar(inferior, { li: {}, a: {}, hijos: [icono('shirt'), el('span', {}, 'Plantel')] });
   }
 }
 

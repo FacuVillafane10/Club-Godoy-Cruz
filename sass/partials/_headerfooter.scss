@@ -26,6 +26,18 @@ body > main { flex: 1 0 auto; }
   outline-offset: 2px;
 }
 
+// Íconos del sprite fotos/iconos.svg (reemplazan a Font Awesome): toman el tamaño y el color
+// del texto, con el mismo ancho fijo y la misma alineación que tenían los <i class="fa-…">.
+.icono {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  flex: none;
+  overflow: visible;
+}
+
 // Al cambiar de página: fundido corto y el encabezado queda quieto (donde el navegador lo soporte).
 @view-transition { navigation: auto; }
 
@@ -334,7 +346,7 @@ body > main { flex: 1 0 auto; }
       text-decoration: none;
       position: relative;
 
-      i { font-size: 1.15rem; }
+      .icono { font-size: 1.15rem; }
 
       &[aria-current='page'] {
         color: $azul;

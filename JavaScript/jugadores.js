@@ -3,7 +3,7 @@
 // ("all", "arquero", "defensor", "mediocampista" o "delantero").
 import { loadJson } from './home/dataService.js';
 import { CONFIG } from './home/config.js';
-import { el, message, timeAgo } from './home/dom.js';
+import { el, icono, message, timeAgo } from './home/dom.js';
 import { edad } from './lib/edad.js';
 import { clubActual } from './lib/club.js';
 import { PLANTEL, clubListo } from './lib/sitio.js';
@@ -24,7 +24,7 @@ function tarjeta(j) {
   const imagen = j.foto
     ? el('img', { src: new URL(j.foto, CONFIG.siteRoot).href, class: 'card-img-top', loading: 'lazy', alt: j.nombre })
     : el('div', { class: 'player-sin-foto', 'aria-hidden': 'true' }, iniciales(j.nombre));
-  const dato = (icono, texto) => (texto ? el('p', { class: 'mb-1' }, el('i', { class: `fa-solid ${icono} me-1`, 'aria-hidden': 'true' }), texto) : null);
+  const dato = (nombre, texto) => (texto ? el('p', { class: 'mb-1' }, icono(nombre, 'me-1'), texto) : null);
   return el('div', { class: 'col-lg-3 col-md-4 col-sm-6 player-item', 'data-position': j.posicion },
     el('div', { class: 'card player-card' },
       el('div', { class: 'position-relative' },
@@ -33,10 +33,10 @@ function tarjeta(j) {
       el('div', { class: 'card-body text-center' },
         el('h3', { class: 'card-title h5' }, j.nombre),
         el('div', { class: 'player-stats' },
-          dato('fa-shirt', j.puesto && j.puesto !== POSICION[j.posicion] ? j.puesto : null),
-          dato('fa-calendar', anios !== null ? `${anios} años` : null),
-          dato('fa-ruler-vertical', j.altura ? `${j.altura.toFixed(2)} m` : null),
-          dato('fa-flag', j.nacionalidad)))));
+          dato('shirt', j.puesto && j.puesto !== POSICION[j.posicion] ? j.puesto : null),
+          dato('calendar', anios !== null ? `${anios} años` : null),
+          dato('ruler-vertical', j.altura ? `${j.altura.toFixed(2)} m` : null),
+          dato('flag', j.nacionalidad)))));
 }
 
 function filtrar(posicion) {

@@ -8,7 +8,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-v1';
+const VERSION = 'primera-v2';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
@@ -30,6 +30,7 @@ const BASE = [
   'fotos/ligas/bundesliga.webp',
   'fotos/ligas/ligue-1.webp',
   'fotos/icono-192.png',
+  'fotos/iconos.svg',
   'JavaScript/home/index.js',
   'JavaScript/home/config.js',
   'JavaScript/home/dataService.js',
@@ -63,8 +64,8 @@ const BASE = [
   'data/nacional/scorers.json',
 ];
 
-// Recursos de terceros que el sitio necesita para verse bien (estilos, fuentes, íconos).
-const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com', 'kit.fontawesome.com', 'ka-f.fontawesome.com'];
+// Recursos de terceros que el sitio necesita para verse bien (estilos y fuentes).
+const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
