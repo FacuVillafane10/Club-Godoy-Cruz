@@ -6,12 +6,6 @@
 // Los selectores van bajo `main .temporada` para ganarle a los estilos
 // generales de `main h3`.
 
-$clasifica: #2e8b57;
-$descenso: #c8102e;
-$otra-zona: #c76a00;
-$ganado: $clasifica;
-$empatado: #8a94a6;
-$perdido: $descenso;
 
 main .temporada {
   padding: 3rem 0.75rem 1rem;
@@ -285,7 +279,7 @@ main .temporada {
 
     &--vs {
       color: $gris;
-      border-color: #c5ccd8;
+      border-color: $borde-control;
     }
   }
 
@@ -296,7 +290,7 @@ main .temporada {
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
 
-    > :not(caption) > * > * { border-bottom-color: #e3e7ee; }
+    > :not(caption) > * > * { border-bottom-color: $borde-suave; }
 
     thead th {
       color: $gris;
@@ -363,7 +357,7 @@ main .temporada {
 
     .nav-link {
       border-radius: 0;
-      border: 1px solid #c5ccd8;
+      border: 1px solid $borde-control;
       color: $tinta;
       padding: 0.3rem 0.9rem;
       font-size: 0.9rem;

@@ -4,7 +4,7 @@
 
 .partidos-pagina {
   .datos-mensaje { color: $gris; margin: 0; }
-  .datos-mensaje--error { color: #c8102e; }
+  .datos-mensaje--error { color: $perdido; }
 
   .datos-aviso {
     display: inline-block;
@@ -280,9 +280,9 @@
   border-bottom: 1px solid $borde;
   border-left: 5px solid transparent;
 
-  &--g { border-left-color: #2e8b57; }
-  &--e { border-left-color: #8a94a6; }
-  &--p { border-left-color: #c8102e; }
+  &--g { border-left-color: $ganado; }
+  &--e { border-left-color: $empatado; }
+  &--p { border-left-color: $perdido; }
 }
 
 .fixture-fecha {
@@ -323,7 +323,7 @@
   font-weight: 700;
   color: $tinta;
 
-  &--vivo { color: #c8102e; }
+  &--vivo { color: $perdido; }
 }
 
 .fixture-fila {
@@ -669,7 +669,7 @@
   border-bottom: 1px solid $borde;
 
   &--club { background: $azul-claro; }
-  &--vivo .liga-estado { color: #c8102e; }
+  &--vivo .liga-estado { color: $perdido; }
 }
 
 .liga-estado {

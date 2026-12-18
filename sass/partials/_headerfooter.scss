@@ -404,12 +404,12 @@ body > main {
   padding: 0;
   border: 0;
   border-top: 6px solid $azul;
-  border-radius: 6px;
+  border-radius: $radio;
   color: $tinta;
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
   overflow: auto;
 
-  &::backdrop { background: rgb(10 18 32 / 0.55); }
+  &::backdrop { background: $velo; }
 
   @media (prefers-reduced-motion: no-preference) {
     &[open] { animation: aparecer 0.18s ease-out; }
@@ -476,7 +476,7 @@ body > main {
   min-height: 56px;
   padding: 0.5rem 0.6rem;
   border: 1px solid $borde;
-  border-radius: 6px;
+  border-radius: $radio;
   background: #fff;
   color: $tinta;
   font-weight: 600;

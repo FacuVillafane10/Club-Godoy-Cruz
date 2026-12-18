@@ -1294,13 +1294,13 @@ button.acceso {
 .instalar-dialogo {
   max-width: min(26rem, 100vw - 2rem);
   border: 2px solid var(--club-primario, #2b3a55);
-  border-radius: 0;
+  border-radius: 6px;
   padding: 1.25rem 1.5rem 1.5rem;
   color: #12223b;
   font-family: "Merriweather Sans", system-ui, sans-serif;
 }
 .instalar-dialogo::backdrop {
-  background: rgba(6, 42, 87, 0.6);
+  background: rgba(10, 18, 32, 0.55);
 }
 
 .instalar-pasos {
@@ -1595,7 +1595,7 @@ main .temporada .partido--g {
   border-left-color: #2e8b57;
 }
 main .temporada .partido--e {
-  border-left-color: #8a94a6;
+  border-left-color: #6b7891;
 }
 main .temporada .partido--p {
   border-left-color: #c8102e;
@@ -2554,7 +2554,7 @@ main .temporada .nav-pills .nav-link.active {
   border-left-color: #2e8b57;
 }
 .fixture--e {
-  border-left-color: #8a94a6;
+  border-left-color: #6b7891;
 }
 .fixture--p {
   border-left-color: #c8102e;
