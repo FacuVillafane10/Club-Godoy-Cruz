@@ -13,6 +13,18 @@ const COLS = [
 
 const zoneFor = (table, pos) => (table.zones ?? []).find((z) => pos >= z.from && pos <= z.to);
 
+// Última posición del bloque de zonas que arranca en el 1° sin huecos (1°, 2° a 8°… → 8).
+// Sin zona en el 1°, se cortan los primeros 8.
+export function corteDe(table) {
+  const zonas = [...(table.zones ?? [])].sort((a, b) => a.from - b.from);
+  let corte = 0;
+  for (const z of zonas) {
+    if (z.from > corte + 1) break;
+    corte = Math.max(corte, z.to);
+  }
+  return corte || 8;
+}
+
 // Promedios: columnas propias (promedio, puntos, PJ y una columna por temporada).
 function averagesRows(table) {
   const seasons = table.seasons ?? [];
@@ -50,7 +62,7 @@ function renderTable(table) {
 }
 
 function standardRows(table) {
-  const corte = table.zones?.[0]?.to ?? 8;
+  const corte = corteDe(table);
   const head = el('tr', {},
     el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
     el('th', { scope: 'col' }, 'Equipo'),
@@ -79,7 +91,7 @@ function wrapTable(table, head, body) {
   const legend = (table.zones ?? []).map((z) =>
     el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
 
-  const recortada = table.type !== 'promedios' && table.rows.some((r) => !esClub(r.team) && r.position > (table.zones?.[0]?.to ?? 8));
+  const recortada = table.type !== 'promedios' && table.rows.some((r) => !esClub(r.team) && r.position > corteDe(table));
   return el('div', { class: `tabla-posiciones${recortada ? ' recortada' : ''}` },
     el('div', { class: 'table-responsive' },
       el('table', { class: 'table table-sm table-hover align-middle mb-2' },
