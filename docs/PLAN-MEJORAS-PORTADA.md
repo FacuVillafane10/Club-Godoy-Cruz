@@ -2,7 +2,7 @@
 
 > Plan de implementación pensado para que lo ejecute otro desarrollador o un modelo de IA, paso por paso.
 > Hallazgos confirmados sobre el código de `main` a diciembre de 2026: los dos bugs del bloque 0 se ven en `css/estilos.css`.
-> El plan no se probó en un navegador.
+> Implementado en el PR #60 (FacuVillafane10/Club-Godoy-Cruz). El paso 16 está escrito como quedó, no como se propuso al principio: ver ahí el porqué.
 
 ## Contexto y reglas
 - Sitio estático: HTML + Sass (compilado a `css/estilos.css`, que se commitea) + JS en módulos ES sin frameworks. Se publica en Netlify.
@@ -77,19 +77,24 @@
     - `$velo: rgb(10 18 32 / 0.55)`, para los dos `::backdrop`. Hoy `.instalar-dialogo` usa `rgba(6, 42, 87, .6)`, el azul viejo del Tomba.
     - `$radio: 6px`. La identidad del sitio son bloques rectos: dejá `border-radius: 999px` solo en `.acceso` y `.club-ninguno`, y usá `$radio` en `.club-dialogo`, `.club-opcion` e `.instalar-dialogo`, que hoy tiene `0`.
 16. **Grilla de «Temporada» sin huecos en escritorio.**
-    - Hoy hay dos filas de Bootstrap con columnas cruzadas (5/7 y después 7/5). La tabla tiene 28 filas y deja un hueco grande debajo de «Últimos resultados».
-    - `index.html`: cambiá `<div class="row g-4">` por `<div id="temporada-grilla" class="temporada-grilla" data-modo="club">` y sacale la clase `col-*` a los cuatro `div#col-*`.
+    - Antes había dos filas de Bootstrap con columnas cruzadas (5/7 y después 7/5). Cada fila medía lo que la tarjeta más alta, y quedaban ~400 px vacíos al lado de «Últimos resultados» y de «Goleadores del club».
+    - `index.html`: `<div class="row g-4">` pasa a `<div id="temporada-grilla" class="temporada-grilla" data-modo="club">`, y los cuatro `div#col-*` quedan sin clase `col-*`.
     - `_datos.scss`, dentro de `main .temporada`:
-      - `.temporada-grilla { display: grid; gap: 1.5rem; align-items: start; }`
-      - Ponele `grid-area` a cada columna: `#col-partidos` resultados, `#col-tabla` tabla, `#col-goleadores` goleadores, `#col-goleadores-club` club.
-      - En el celular, una sola columna con el orden de hoy (resultados, tabla, goleadores, club).
+      - `.temporada-grilla { display: grid; gap: 1.5rem; align-items: start; }` y `> [hidden] { display: none; }`.
+      - En el celular, una sola columna con el orden del HTML (resultados, tabla, goleadores del torneo, goleadores del club).
       - Desde 992 px:
-        - `[data-modo='club']`: columnas `5fr 7fr`, áreas `"resultados tabla" "club tabla" "goleadores goleadores"`.
-        - `[data-modo='liga']`: `1fr 1fr`, `"tabla goleadores"`.
-        - `[data-modo='solo-tabla']`: `"tabla"`.
-      - `.datos-card { margin-bottom: 0 }`: el espacio ahora lo da el `gap`.
-    - `JavaScript/home/index.js`: en `renderTemporada`, sacá `clasesOriginales` y los cambios de `className`. Asigná `$('temporada-grilla').dataset.modo`: `'club'` por defecto, `'liga'` si `meta.team === null`, y `'solo-tabla'` si además no hay goleadores. Mantené los `hidden` como están hoy.
-    - Para aceptar: en 1280 px, con Godoy Cruz elegido, «Goleadores del club» queda debajo de «Últimos resultados», a la izquierda de la tabla, y «Goleadores del torneo» ocupa todo el ancho abajo. Sin club, la tabla y los goleadores quedan lado a lado.
+        - `[data-modo='club']`: columnas `1fr 1fr`, áreas `'resultados tabla' 'goleadores tabla' 'goleadores club'`. Es una grilla escalonada: cada tarjeta ocupa las filas que necesita.
+        - `[data-modo='liga']`: `1fr 1fr`, `'tabla goleadores'`.
+        - `[data-modo='solo-tabla']`: `'tabla'`.
+        - Los `grid-area` de `#col-partidos` (resultados), `#col-tabla` (tabla), `#col-goleadores` (goleadores) y `#col-goleadores-club` (club) van **dentro** del media query. Sin `grid-template-areas` (celular), un área con nombre que no existe hace que el navegador cree columnas implícitas de más.
+      - No hace falta tocar `.datos-card`: cada tarjeta es la única hija de su `div#col-*`, así que `:last-child` ya le saca el margen de abajo.
+    - `JavaScript/home/index.js`: en `renderTemporada` ya no se guardan ni se cambian clases (`clasesOriginales`). Se asigna `$('temporada-grilla').dataset.modo`: `'club'` por defecto, `'liga'` si `meta.team === null` y `'solo-tabla'` si además no hay goleadores. Los `hidden` quedan como estaban.
+    - **Por qué no quedó como se propuso al principio.** El plan original era `5fr 7fr` con las áreas `"resultados tabla" "club tabla" "goleadores goleadores"`. Lo medimos en 1280 px antes de cambiar nada:
+      - Con «Goleadores del torneo» a todo el ancho, la sección quedaba más alta que antes (~1850 px contra ~1720 con Godoy Cruz).
+      - En la columna angosta (`5fr`, ~455 px), los nombres de los goleadores ocupan dos renglones y esa tarjeta pasa de 895 a 1186 px: con Boca, la sección crecía de ~1580 a ~1616 px.
+      - Con dos columnas iguales (~546 px) ninguna tabla se corta ni se desborda.
+    - Resultado medido en 1280 px: con Godoy Cruz, de ~1720 a ~1344 px de alto; con Boca, de ~1580 a ~1325 px. Sin club y en el celular no cambia nada.
+    - Para aceptar: en 1280 px, con un club elegido, «Goleadores del torneo» queda debajo de «Últimos resultados» y «Goleadores del club» debajo de la tabla, sin huecos grandes. Sin club, la tabla y los goleadores quedan lado a lado. En 375 px, el orden es el mismo de antes. Ninguna `.table-responsive` tiene desplazamiento horizontal.
 
 ## Fuera de alcance (no hacer)
 - No cambies `scripts/` ni el formato de `data/*.json`, salvo el test del paso 14.
