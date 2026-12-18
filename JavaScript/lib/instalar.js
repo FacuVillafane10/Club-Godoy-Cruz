@@ -11,6 +11,8 @@
 // La tarjeta aparece desde la segunda visita, solo en pantallas táctiles, y "Ahora no" la
 // oculta para siempre. El link del pie queda para quien cambie de idea.
 
+import { icono } from '../home/dom.js';
+
 const CLAVE_VISITAS = 'tomba-visitas';
 const CLAVE_CERRADA = 'tomba-instalar-cerrada';
 
@@ -48,7 +50,6 @@ function crear(tag, attrs = {}, ...hijos) {
   n.append(...hijos);
   return n;
 }
-const icono = (clase) => crear('i', { class: `fa-solid ${clase}`, 'aria-hidden': 'true' });
 
 // Pasos para iPhone/iPad, en un <dialog> que se crea la primera vez.
 let dialogo = null;
@@ -58,7 +59,7 @@ function mostrarPasos() {
     dialogo = crear('dialog', { class: 'instalar-dialogo', 'aria-labelledby': 'instalar-dialogo-titulo' },
       crear('h2', { id: 'instalar-dialogo-titulo', class: 'instalar-titulo' }, 'Instalar en el iPhone o iPad'),
       crear('ol', { class: 'instalar-pasos' },
-        crear('li', {}, 'Tocá ', crear('strong', {}, 'Compartir '), icono('fa-arrow-up-from-bracket'),
+        crear('li', {}, 'Tocá ', crear('strong', {}, 'Compartir '), icono('arrow-up-from-bracket'),
           ' (abajo en Safari; arriba, en la barra de direcciones, en Chrome).'),
         crear('li', {}, 'Elegí ', crear('strong', {}, 'Agregar a inicio'), '. Si no aparece, bajá o tocá ', crear('strong', {}, 'Ver más'), '.'),
         crear('li', {}, 'Tocá ', crear('strong', {}, 'Agregar'), '. El escudo del Tomba queda en tu pantalla de inicio.')),
@@ -101,7 +102,7 @@ function tarjeta(cont) {
     cont.hidden = true;
   });
   cont.replaceChildren(
-    crear('span', { class: 'instalar-icono', 'aria-hidden': 'true' }, icono('fa-mobile-screen-button')),
+    crear('span', { class: 'instalar-icono', 'aria-hidden': 'true' }, icono('mobile-screen-button')),
     crear('div', { class: 'instalar-cuerpo' },
       crear('h2', { id: 'instalar-titulo', class: 'instalar-titulo' }, 'Tené al Tomba en el celular'),
       crear('p', { class: 'instalar-texto' }, 'Instalá el sitio como app: abre directo desde la pantalla de inicio y se ve aunque no tengas señal, con lo último que cargaste.'),

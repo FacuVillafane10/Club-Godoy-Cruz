@@ -7,6 +7,7 @@ import { agruparClubes, clubesDeLaLista, contraste, goleadoresDelClub, mezclar, 
 import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
 
 const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
+const SOBRE_OSCURO = '#c9d6ea'; // texto secundario del tablero (sass/partials/_main.scss)
 
 test('colores: legibles para cada club (AA) y patrón conocido', () => {
   for (const [id, c] of Object.entries({ ...CLUBES, neutro: NEUTRO })) {
@@ -15,6 +16,8 @@ test('colores: legibles para cada club (AA) y patrón conocido', () => {
     // Texto blanco sobre el color del club (botones, encabezado) y el color como texto sobre blanco.
     assert.ok(contraste(v['--club-primario'], '#ffffff') >= 4.5, `${id}: primario vs blanco ${contraste(v['--club-primario'], '#ffffff').toFixed(2)}`);
     assert.ok(contraste(v['--club-oscuro'], '#ffffff') >= 7, `${id}: oscuro vs blanco`);
+    // Texto secundario claro sobre el fondo oscuro del tablero de la portada (sass/partials/_main.scss).
+    assert.ok(contraste(v['--club-oscuro'], SOBRE_OSCURO) >= 4.5, `${id}: texto claro sobre oscuro ${contraste(v['--club-oscuro'], SOBRE_OSCURO).toFixed(2)}`);
     // Fondos suaves: texto normal y el color del club encima.
     assert.ok(contraste(v['--club-claro'], TINTA) >= 7, `${id}: claro vs tinta`);
     assert.ok(contraste(v['--club-claro'], v['--club-primario']) >= 4.5, `${id}: primario sobre claro ${contraste(v['--club-claro'], v['--club-primario']).toFixed(2)}`);

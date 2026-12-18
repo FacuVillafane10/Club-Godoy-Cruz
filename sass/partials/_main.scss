@@ -115,8 +115,6 @@
 // Es lo único fuerte de la portada: azul noche, números condensados en blanco.
 $tablero-fondo: $azul-noche;
 $condensada: 'Barlow Condensed', 'Barlow', sans-serif;
-$ganado: #2e8b57;
-$perdido: #c8102e;
 
 .tablero {
   max-width: 860px;
@@ -150,7 +148,7 @@ $perdido: #c8102e;
   gap: 0.25rem 1rem;
   margin-bottom: 1rem;
   font-size: 0.95rem;
-  color: #c9d6ea;
+  color: $sobre-oscuro;
 }
 
 .tablero-estado {
@@ -207,13 +205,13 @@ $perdido: #c8102e;
   }
 }
 
-.tablero-lado:not(.es-club) .tablero-nombre { color: #c9d6ea; }
+.tablero-lado:not(.es-club) .tablero-nombre { color: $sobre-oscuro; }
 
 .tablero-goles {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: #c9d6ea;
+  color: $sobre-oscuro;
 }
 
 .tablero-marcador {
@@ -235,7 +233,8 @@ $perdido: #c8102e;
   font-variant-numeric: tabular-nums;
   color: $azul-noche;
   background: #fff;
-  box-shadow: inset 0 -0.5em 0 rgba($azul, 0.07);
+  // $azul es una variable CSS: Sass no puede aplicarle rgba(), por eso color-mix().
+  box-shadow: inset 0 -0.5em 0 color-mix(in srgb, #{$azul} 7%, transparent);
 }
 
 .tablero-guion {
@@ -258,7 +257,7 @@ $perdido: #c8102e;
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
   text-align: center;
-  color: #c9d6ea;
+  color: $sobre-oscuro;
 }
 
 .tablero-detalle + .tablero-cancha { margin-top: 0.15rem; }
@@ -299,7 +298,7 @@ $perdido: #c8102e;
   transition: transform 0.12s;
 
   &--g { background: $ganado; }
-  &--e { background: #6b7891; }
+  &--e { background: $empatado; }
   &--p { background: $perdido; }
 
   &:hover { transform: translateY(-2px); }
@@ -318,7 +317,7 @@ $perdido: #c8102e;
 .racha-ayuda {
   margin: 0.6rem 0 0;
   font-size: 0.8rem;
-  color: #c9d6ea;
+  color: $sobre-oscuro;
 }
 
 @media (max-width: 767.98px) {
@@ -516,8 +515,10 @@ $perdido: #c8102e;
   margin: 0;
 
   .proximo-fila ~ & { justify-content: center; }
+}
 
-// Bajo Agendar: la diferencia con suscribirse al calendario.
+// Bajo Agendar: la diferencia con suscribirse al calendario. Es hermana de .proximo-acciones
+// (renderProximo.js), no hija.
 .proximo-nota {
   max-width: 52ch;
   margin: 0.75rem auto 0;
@@ -526,7 +527,6 @@ $perdido: #c8102e;
   color: $gris;
 
   a { color: $azul; font-weight: 700; }
-}
 }
 
 .proximo-boton {
@@ -589,7 +589,7 @@ $perdido: #c8102e;
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s, transform 0.1s;
 
-  i { font-size: 1rem; }
+  .icono { font-size: 1rem; }
 
   &:hover { background: $azul; color: #fff; }
 }
@@ -652,12 +652,12 @@ button.acceso { font-family: inherit; }
 .instalar-dialogo {
   max-width: min(26rem, calc(100vw - 2rem));
   border: 2px solid $azul;
-  border-radius: 0;
+  border-radius: $radio;
   padding: 1.25rem 1.5rem 1.5rem;
   color: $tinta;
   font-family: $texto;
 
-  &::backdrop { background: rgba(6, 42, 87, 0.6); }
+  &::backdrop { background: $velo; }
 }
 
 .instalar-pasos {
@@ -666,7 +666,7 @@ button.acceso { font-family: inherit; }
 
   li + li { margin-top: 0.6rem; }
 
-  .fa-solid { color: $azul; }
+  .icono { color: $azul; }
 }
 
 .efemeride-titulo {

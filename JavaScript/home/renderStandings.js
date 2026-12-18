@@ -119,7 +119,7 @@ export function renderStandings(container, standings) {
         b.addEventListener('click', () => show(i));
         return b;
       }))
-    : el('h3', { class: 'datos-subtitulo' }, tables[0].name);
+    : el('h4', { class: 'datos-subtitulo' }, tables[0].name);
 
   container.append(tabs, panel);
   show(Math.max(0, tables.findIndex((t) => t.rows.some((r) => esClub(r.team)))));
