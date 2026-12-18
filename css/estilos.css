@@ -1511,6 +1511,39 @@ main .temporada .lider-goles {
   font-size: 1.05rem;
   margin-top: 0.35rem !important;
 }
+main .temporada .temporada-grilla {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+main .temporada .temporada-grilla > [hidden] {
+  display: none;
+}
+@media (min-width: 992px) {
+  main .temporada .temporada-grilla[data-modo=club] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "resultados tabla" "goleadores tabla" "goleadores club";
+  }
+  main .temporada .temporada-grilla[data-modo=liga] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "tabla goleadores";
+  }
+  main .temporada .temporada-grilla[data-modo=solo-tabla] {
+    grid-template-areas: "tabla";
+  }
+  main .temporada .temporada-grilla > #col-partidos {
+    grid-area: resultados;
+  }
+  main .temporada .temporada-grilla > #col-tabla {
+    grid-area: tabla;
+  }
+  main .temporada .temporada-grilla > #col-goleadores {
+    grid-area: goleadores;
+  }
+  main .temporada .temporada-grilla > #col-goleadores-club {
+    grid-area: club;
+  }
+}
 main .temporada .datos-card {
   position: relative;
   background: #fff;

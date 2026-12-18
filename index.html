@@ -100,8 +100,9 @@
           <div id="datos-lider" class="lider" hidden></div>
         </header>
 
-        <div class="row g-4">
-          <div id="col-partidos" class="col-lg-5">
+        <!-- La distribución depende de data-modo (club / liga / solo-tabla): sass/partials/_datos.scss y JavaScript/home/index.js. -->
+        <div id="temporada-grilla" class="temporada-grilla" data-modo="club">
+          <div id="col-partidos">
             <article class="datos-card">
               <h3 class="datos-card-titulo">Últimos resultados</h3>
               <div id="datos-resultados"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
@@ -109,21 +110,21 @@
             </article>
           </div>
 
-          <div id="col-tabla" class="col-lg-7">
+          <div id="col-tabla">
             <article class="datos-card">
               <h3 class="datos-card-titulo">Tabla de posiciones</h3>
               <div id="datos-tabla"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
 
-          <div id="col-goleadores" class="col-lg-7">
+          <div id="col-goleadores">
             <article class="datos-card">
               <h3 class="datos-card-titulo">Goleadores del torneo</h3>
               <div id="datos-goleadores"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
 
-          <div id="col-goleadores-club" class="col-lg-5">
+          <div id="col-goleadores-club">
             <article class="datos-card datos-card--club">
               <h3 id="goleadores-club-titulo" class="datos-card-titulo">Goleadores del club</h3>
               <div id="datos-goleadores-club"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>

@@ -138,6 +138,41 @@ main .temporada {
     margin-top: 0.35rem !important;
   }
 
+  // Grilla de las tarjetas. En el celular, una columna en el orden del HTML (resultados, tabla,
+  // goleadores del torneo, del club). En escritorio, con el club (data-modo='club'), dos
+  // columnas escalonadas: cada tarjeta ocupa las filas que necesita y no quedan huecos grandes
+  // al lado de la tabla. data-modo lo pone JavaScript/home/index.js.
+  .temporada-grilla {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+
+    > [hidden] { display: none; }
+
+    @media (min-width: 992px) {
+      &[data-modo='club'] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          'resultados tabla'
+          'goleadores tabla'
+          'goleadores club';
+      }
+
+      &[data-modo='liga'] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 'tabla goleadores';
+      }
+
+      &[data-modo='solo-tabla'] { grid-template-areas: 'tabla'; }
+
+      // Solo acá: sin grid-template-areas (celular), un área con nombre crearía columnas de más.
+      > #col-partidos { grid-area: resultados; }
+      > #col-tabla { grid-area: tabla; }
+      > #col-goleadores { grid-area: goleadores; }
+      > #col-goleadores-club { grid-area: club; }
+    }
+  }
+
   // Bloques: sin sombra ni redondeo; una franja de bastones a la izquierda
   .datos-card {
     position: relative;

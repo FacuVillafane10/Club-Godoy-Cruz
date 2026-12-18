@@ -13,18 +13,16 @@ import { clubListo, pintarClub } from '../lib/sitio.js';
 
 const $ = (id) => document.getElementById(id);
 
-// Clases de las columnas tal como están en el HTML (con el club en el torneo).
 const COLUMNAS = ['col-partidos', 'col-tabla', 'col-goleadores', 'col-goleadores-club'];
-const clasesOriginales = Object.fromEntries(COLUMNAS.map((id) => [id, $(id)?.className]));
 
 // Sección Temporada de una liga: tabla, goleadores y, si el club la juega, sus resultados
 // y sus goleadores.
 function renderTemporada(liga, club) {
   const { data } = liga;
-  for (const id of COLUMNAS) {
-    $(id).className = clasesOriginales[id];
-    $(id).hidden = false;
-  }
+  for (const id of COLUMNAS) $(id).hidden = false;
+  // Distribución de la grilla (sass/partials/_datos.scss): 'club' con las cuatro tarjetas,
+  // 'liga' con la tabla y los goleadores lado a lado, 'solo-tabla' a todo el ancho.
+  let modo = 'club';
   $('temporada-titulo').textContent = data.meta?.season ? `Temporada ${data.meta.season}` : 'Temporada';
   if (data.meta?.team) $('goleadores-club-titulo').textContent = `Goleadores de ${data.meta.team.name}`;
 
@@ -33,14 +31,14 @@ function renderTemporada(liga, club) {
   if (data.meta && data.meta.team === null) {
     $('col-partidos').hidden = true;
     $('col-goleadores-club').hidden = true;
-    $('col-goleadores').className = 'col-lg-6';
-    $('col-tabla').className = 'col-lg-6';
+    modo = 'liga';
     // Sin goleadores cargados no se muestra una tarjeta vacía: la tabla ocupa todo el ancho.
     if (data.scorers && !data.scorers.league.length) {
       $('col-goleadores').hidden = true;
-      $('col-tabla').className = 'col-12';
+      modo = 'solo-tabla';
     }
   }
+  $('temporada-grilla').dataset.modo = modo;
 
   // Si el club no juega, el aviso va en el bloque destacado de arriba y no se repite acá.
   renderMeta($('datos-meta'), data.meta, { aviso: data.meta?.team !== null });
