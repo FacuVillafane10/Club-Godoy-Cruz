@@ -400,6 +400,8 @@ body > main {
 // Selector de club: diálogo con la grilla de escudos.
 .club-dialogo {
   width: min(44rem, calc(100vw - 1.5rem));
+  // Alto fijo (el de la lista completa): al filtrar, el diálogo no se achica y el buscador no salta.
+  height: calc(100dvh - 2rem);
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
