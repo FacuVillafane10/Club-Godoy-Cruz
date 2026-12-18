@@ -26,6 +26,23 @@
         {
           "position": 2,
           "team": {
+            "id": "bayern-munich",
+            "name": "Bayern Munich",
+            "shortName": "MUN",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+          },
+          "played": 14,
+          "won": 8,
+          "drawn": 5,
+          "lost": 1,
+          "goalsFor": 34,
+          "goalsAgainst": 13,
+          "goalDiff": 21,
+          "points": 29
+        },
+        {
+          "position": 3,
+          "team": {
             "id": "bayer-leverkusen",
             "name": "Bayer Leverkusen",
             "shortName": "B04",
@@ -41,7 +58,7 @@
           "points": 28
         },
         {
-          "position": 3,
+          "position": 4,
           "team": {
             "id": "sc-freiburg",
             "name": "SC Freiburg",
@@ -56,23 +73,6 @@
           "goalsAgainst": 14,
           "goalDiff": 14,
           "points": 27
-        },
-        {
-          "position": 4,
-          "team": {
-            "id": "bayern-munich",
-            "name": "Bayern Munich",
-            "shortName": "MUN",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
-          },
-          "played": 13,
-          "won": 7,
-          "drawn": 5,
-          "lost": 1,
-          "goalsFor": 32,
-          "goalsAgainst": 13,
-          "goalDiff": 19,
-          "points": 26
         },
         {
           "position": 5,
@@ -116,13 +116,13 @@
             "shortName": "SVW",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
           },
-          "played": 13,
+          "played": 14,
           "won": 5,
           "drawn": 4,
-          "lost": 4,
+          "lost": 5,
           "goalsFor": 25,
-          "goalsAgainst": 23,
-          "goalDiff": 2,
+          "goalsAgainst": 25,
+          "goalDiff": 0,
           "points": 19
         },
         {
