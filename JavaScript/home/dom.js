@@ -76,8 +76,16 @@ export function timeAgo(iso) {
 
 // "Ver tabla completa" / "Ver menos": abre y cierra el contenedor `.recortada` más cercano.
 // Solo se ve en el celular (en pantallas grandes la tabla ya está entera).
+let recortadas = 0;
 export function botonVerMas(texto) {
   const b = el('button', { type: 'button', class: 'tabla-mas', 'aria-expanded': 'false' }, texto);
+  // aria-controls se completa cuando el botón ya está dentro de su .recortada.
+  queueMicrotask(() => {
+    const caja = b.closest('.recortada');
+    if (!caja) return;
+    caja.id ||= `recortada-${++recortadas}`;
+    b.setAttribute('aria-controls', caja.id);
+  });
   b.addEventListener('click', () => {
     const caja = b.closest('.recortada');
     const abierta = caja.classList.toggle('abierta');
