@@ -1,4 +1,5 @@
-import { loadLigas } from './dataService.js';
+import { CONFIG } from './config.js';
+import { loadJson, loadLiga } from './dataService.js';
 import { renderMeta } from './renderMeta.js';
 import { el } from './dom.js';
 import { renderStandings } from './renderStandings.js';
@@ -7,7 +8,7 @@ import { renderLeader, renderScorers } from './renderScorers.js';
 import { renderProximo } from './renderProximo.js';
 import { renderTablero } from './renderTablero.js';
 import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
-import { completarClub, vistaDelClub } from '../lib/club.js';
+import { clubActual, completarClub, vistaDelClub } from '../lib/club.js';
 import { clubListo, pintarClub } from '../lib/sitio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -84,53 +85,96 @@ function textoAyuda(liga, ligas, propia, club) {
   return `Estás viendo la ${torneo(liga)}, donde ${club.nombre} no juega. Tocá «${propia.nombre}» para volver a su liga.`;
 }
 
+// Liga en la que conviene empezar: la primera cuya tabla tiene al club elegido (las tablas son
+// chicas; los fixtures, sobre todo el de Nacional, no). Sin club, o si no aparece, la primera.
+const ligaCandidata = (tablas, clubId) => Math.max(0, tablas.findIndex((st) =>
+  Boolean(clubId) && (st?.tables ?? []).some((t) => t.rows.some((r) => r.team?.id === clubId))));
+
 async function init() {
   const root = $('temporada');
   if (!root) return;
 
-  const [cargadas] = await Promise.all([loadLigas({ grupo: 'argentina' }), clubListo]);
+  // 1. Tablas de las ligas argentinas y la liga candidata entera: con eso se pinta todo.
+  //    Las otras ligas se bajan después, sin apuro, para el selector Primera / Nacional.
+  const pedidas = CONFIG.ligas.filter((l) => l.grupo === 'argentina');
+  const [tablas] = await Promise.all([
+    Promise.all(pedidas.map((l) => loadJson(`${l.dir}standings.json`, { prioridad: 'high' }).catch(() => null))),
+    clubListo,
+  ]);
+  let iCandidata = ligaCandidata(tablas, clubActual()?.id);
+  const cargar = (i, prioridad) => loadLiga(pedidas[i], { prioridad, ya: tablas[i] ? { standings: tablas[i] } : {} });
+  let primera = await cargar(iCandidata, 'high');
+  // Una liga sin meta.json todavía no se publicó: se empieza por la primera, como antes.
+  if (!primera.data.meta && iCandidata !== 0) {
+    iCandidata = 0;
+    primera = await cargar(0, 'high');
+  }
+
   root.setAttribute('aria-busy', 'false');
-  const club = completarClub(cargadas[0].data);
+  const club = completarClub(primera.data);
   pintarClub(club);
   // Cada liga se filtra por el club elegido: sus partidos y sus goleadores salen de los de la liga.
-  const ligas = cargadas.map((l) => ({ ...l, data: vistaDelClub(l.data, club) }));
-  const propia = ligas.find((l) => l.data.meta?.team) ?? null;
-  const principal = propia ?? ligas[0];
+  const vista = (l) => ({ ...l, data: vistaDelClub(l.data, club) });
+
+  let ligas = [vista(primera)];
+  let propia = ligas[0].data.meta?.team ? ligas[0] : null;
+  let principal = propia ?? ligas[0];
+  let actual = principal;
 
   // Si en la liga del club ya no le quedan partidos (torneo terminado) y otra liga tiene un
   // aviso, el bloque muestra ese aviso.
   const quedanPartidos = (l) => (l?.data.fixtures?.matches ?? []).some((m) => !['finalizado', 'suspendido'].includes(m.status));
   // (Es el aviso cargado a mano de Godoy Cruz; en los demás clubes el aviso es solo el de cada liga.)
-  const conAviso = club?.id === 'godoy-cruz' ? ligas.find((l) => l.data.meta?.notice) : null;
+  const conAviso = () => (club?.id === 'godoy-cruz' ? ligas.find((l) => l.data.meta?.notice) : null);
   // El partido en juego va en el tablero de la portada: el bloque de abajo muestra el siguiente.
   const dibujarProximo = () => {
+    const aviso = conAviso();
     if (propia) renderTablero($('tablero'), propia.data.meta, propia.data.fixtures);
-    if (propia && !quedanPartidos(propia) && conAviso) renderProximo($('proximo'), { ...conAviso.data.meta, team: null }, conAviso.data.fixtures);
+    if (propia && !quedanPartidos(propia) && aviso) renderProximo($('proximo'), { ...aviso.data.meta, team: null }, aviso.data.fixtures);
     else renderProximo($('proximo'), principal.data.meta, principal.data.fixtures, { omitirEnJuego: Boolean(propia) });
   };
-  dibujarProximo();
 
-  let actual = principal;
+  // Mientras se juega un partido, el marcador se actualiza sin esperar a data/.
+  const seguir = (liga) => seguirEnVivo({
+    meta: liga.data.meta,
+    fixtures: liga.data.fixtures,
+    onCambio: ({ cambios }) => {
+      if (cambios) {
+        if (liga === principal) dibujarProximo();
+        if (liga === actual) renderFixtures(null, $('datos-resultados'), liga.data.fixtures);
+      }
+      pintarRelojes(document, liga.data.fixtures.matches);
+    },
+  });
+
+  dibujarProximo();
+  renderTemporada(principal, club);
+  seguir(ligas[0]);
+
+  // 2. El resto de las ligas, en el orden de CONFIG. Una sin meta.json queda afuera.
+  const resto = await Promise.all(pedidas.map((_, i) => (i === iCandidata ? null : cargar(i, 'low'))));
+  const antes = { principal, aviso: conAviso() };
+  const yaMostrada = ligas[0];
+  ligas = pedidas
+    .map((_, i) => (i === iCandidata ? yaMostrada : resto[i]?.data.meta ? vista(resto[i]) : null))
+    .filter(Boolean);
+  for (const l of ligas) if (l !== yaMostrada) seguir(l);
+
+  // Si el club no estaba en ninguna tabla (por ejemplo, un ascendido) pero juega en otra liga,
+  // la portada pasa a esa liga.
+  propia = ligas.find((l) => l.data.meta?.team) ?? null;
+  principal = propia ?? ligas.find((l) => l.clave === pedidas[0].clave) ?? ligas[0];
+  if (principal !== antes.principal || conAviso() !== antes.aviso) dibujarProximo();
+  if (principal !== antes.principal) {
+    actual = principal;
+    renderTemporada(principal, club);
+  }
+
   selectorDeLigas($('temporada-ligas'), ligas, principal, propia, club, (liga) => {
+    if (liga === actual) return; // ya está en pantalla
     actual = liga;
     renderTemporada(liga, club);
   });
-  if (ligas.length < 2) renderTemporada(principal, club);
-
-  // Mientras se juega un partido, el marcador se actualiza sin esperar a data/.
-  for (const liga of ligas) {
-    seguirEnVivo({
-      meta: liga.data.meta,
-      fixtures: liga.data.fixtures,
-      onCambio: ({ cambios }) => {
-        if (cambios) {
-          if (liga === principal) dibujarProximo();
-          if (liga === actual) renderFixtures(null, $('datos-resultados'), liga.data.fixtures);
-        }
-        pintarRelojes(document, liga.data.fixtures.matches);
-      },
-    });
-  }
 }
 
 init();
