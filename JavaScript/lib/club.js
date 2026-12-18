@@ -81,6 +81,36 @@ export function clubesDeLaLista() {
   return agruparClubes(de('primera'), de('nacional'));
 }
 
+// Buscador del selector. Compara sin tildes, diéresis ni mayúsculas ("guemes" encuentra Güemes),
+// sin apóstrofos ("newells") y con los paréntesis y guiones como espacios ("estudiantes lp").
+export const normalizar = (texto) => String(texto ?? '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/['’.]/g, '')
+  .replace(/[^a-z0-9]+/g, ' ')
+  .trim();
+
+// Los grupos de agruparClubes con los equipos que tienen todas las palabras buscadas en el nombre
+// (en cualquier orden y en cualquier parte: "san juan" encuentra San Martín (San Juan)). Sin
+// búsqueda devuelve todos; un grupo sin coincidencias no se devuelve.
+export function filtrarClubes(grupos, busqueda) {
+  const palabras = normalizar(busqueda).split(' ').filter(Boolean);
+  if (!palabras.length) return grupos;
+  const coincide = (t) => {
+    const nombre = normalizar(t.name);
+    return palabras.every((p) => nombre.includes(p));
+  };
+  return grupos.map((g) => ({ ...g, equipos: g.equipos.filter(coincide) })).filter((g) => g.equipos.length);
+}
+
+// Lo que el buscador avisa (en pantalla y al lector de pantalla) después de filtrar.
+export function textoResultados(cantidad, busqueda) {
+  if (!normalizar(busqueda)) return '';
+  if (!cantidad) return `Ningún club coincide con "${String(busqueda).trim()}". Probá con otra parte del nombre.`;
+  return cantidad === 1 ? '1 club. Enter para elegirlo.' : `${cantidad} clubes. Enter elige el primero.`;
+}
+
 // ---------------------------------------------------------------------------
 // Datos del club elegido (a partir de data/fixtures.json)
 // ---------------------------------------------------------------------------

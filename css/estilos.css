@@ -478,8 +478,56 @@ body > main:focus {
   color: #56627a;
 }
 
+.club-buscar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 1.25rem 0.25rem;
+  background: #fff;
+  border-bottom: 1px solid #e3e7ee;
+  margin-bottom: 0.5rem;
+}
+
+.club-buscar-etiqueta {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.club-buscar-campo {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #56627a;
+  border-radius: 6px;
+  background: #fff;
+  color: #12223b;
+  font: inherit;
+  font-size: 1rem;
+}
+.club-buscar-campo::placeholder {
+  color: #56627a;
+  opacity: 1;
+}
+.club-buscar-campo:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 1px;
+}
+
+.club-buscar-estado {
+  min-height: 1.4em;
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: #56627a;
+}
+
 .club-grupo {
   margin-bottom: 1rem;
+}
+
+.club-grupo[hidden],
+.club-opcion[hidden] {
+  display: none;
 }
 
 .club-grupo-titulo {
