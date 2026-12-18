@@ -6,7 +6,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { font-size: 100%; }
+html {
+  font-size: 100%;
+  // Encabezado fijo: un salto a un #ancla (#temporada, #calendario) no queda tapado.
+  scroll-padding-top: 5.5rem;
+}
 
 body {
   margin: 0;
@@ -19,7 +23,29 @@ body {
   flex-direction: column;
 }
 
-body > main { flex: 1 0 auto; }
+body > main {
+  flex: 1 0 auto;
+
+  // Recibe el foco desde "Saltar al contenido" (tabindex="-1"): sin borde, no es un control.
+  &:focus { outline: none; }
+}
+
+// "Saltar al contenido": primer enlace de cada página, se ve solo con el teclado.
+.saltar {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: $tinta;
+  font-weight: 700;
+  border: 2px solid $azul;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus { transform: none; }
+}
 
 :focus-visible {
   outline: 3px solid $azul;

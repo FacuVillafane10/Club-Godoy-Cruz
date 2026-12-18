@@ -6,6 +6,7 @@
 
 html {
   font-size: 100%;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -21,6 +22,26 @@ body {
 
 body > main {
   flex: 1 0 auto;
+}
+body > main:focus {
+  outline: none;
+}
+
+.saltar {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #12223b;
+  font-weight: 700;
+  border: 2px solid var(--club-primario, #2b3a55);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.saltar:focus {
+  transform: none;
 }
 
 :focus-visible {
@@ -2364,7 +2385,6 @@ main .temporada .nav-pills .nav-link.active {
   padding: 1.25rem 1.5rem;
   margin-bottom: 3rem;
   position: relative;
-  scroll-margin-top: 5.5rem;
 }
 .suscripcion::before {
   content: "";

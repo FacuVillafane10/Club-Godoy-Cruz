@@ -40,6 +40,7 @@
     <script>try{if(!sessionStorage.getItem('portada')){document.documentElement.classList.add('entrada');sessionStorage.setItem('portada','1')}}catch(e){}</script>
   </head>
   <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="sitio-header">
       <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Principal">
         <div class="container">
@@ -61,7 +62,9 @@
       </nav>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
+      <!-- Lo que cambia solo durante un partido en vivo (gol, final) se anuncia acá: renderTablero.js. -->
+      <p id="anuncio" class="visually-hidden" role="status"></p>
         <section class="portada" aria-labelledby="portada-titulo">
         <div class="portada-bastones" aria-hidden="true"></div>
         <img src="./fotos/icono-192.png" alt="" class="portada-escudo" width="180" height="180" fetchpriority="high" />
@@ -83,7 +86,7 @@
       </nav>
 
       <div class="container">
-        <section id="proximo" class="proximo" aria-live="polite" hidden></section>
+        <section id="proximo" class="proximo" hidden></section>
         <section id="instalar" class="instalar" aria-labelledby="instalar-titulo" hidden></section>
       </div>
 
@@ -145,7 +148,7 @@
         <div>
           <p class="sitio-footer-nombre">Primera</p>
           <p class="sitio-footer-nota">Sitio no oficial hecho por un hincha. Sin relación con los clubes ni con la Liga. Escudos y colores de sus dueños.</p>
-          <p class="sitio-footer-autor">Hecho por <a href="https://github.com/FacuVillafane10" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-github"></use></svg> FacuVillafane10</a></p>
+          <p class="sitio-footer-autor">Hecho por <a href="https://github.com/FacuVillafane10" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-github"></use></svg> FacuVillafane10<span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
           <p class="sitio-footer-autor"><a href="./html/apoyar.html">¿Te sirve el sitio? Apoyalo</a></p>
           <p class="sitio-footer-autor"><a href="./html/sugerencias.html">¿Una idea? Mandame una sugerencia</a></p>
           <p class="sitio-footer-autor" data-instalar hidden><button type="button" class="sitio-footer-boton"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-mobile-screen-button"></use></svg> Instalar la app</button></p>
