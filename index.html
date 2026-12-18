@@ -80,7 +80,7 @@
         <ul class="accesos-lista">
           <li><a class="acceso" href="./html/partidos.html"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-calendar-days"></use></svg>Partidos</a></li>
           <li><a class="acceso" href="./html/partidos.html#primera"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-futbol"></use></svg>Toda la Primera</a></li>
-          <li><a class="acceso" href="#temporada"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-table-list"></use></svg>Tabla</a></li>
+          <li><a class="acceso" href="#tabla"><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-table-list"></use></svg>Tabla</a></li>
           <li><button type="button" class="acceso" data-elegir-club><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-shield-halved"></use></svg><span class="club-boton-texto">Tu club</span></button></li>
         </ul>
       </nav>
@@ -111,8 +111,8 @@
           </div>
 
           <div id="col-tabla">
-            <article class="datos-card">
-              <h3 class="datos-card-titulo">Tabla de posiciones</h3>
+            <article id="tabla" class="datos-card" aria-labelledby="tabla-titulo">
+              <h3 id="tabla-titulo" class="datos-card-titulo">Tabla de posiciones</h3>
               <div id="datos-tabla"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
             </article>
           </div>
