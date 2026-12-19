@@ -741,7 +741,108 @@
   .liga-equipo { font-size: 0.9rem; }
 }
 
+// Cómo ver una liga: "Por día" o "Todo el torneo" (mismas píldoras que los filtros de Jugados)
+.liga-modos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.liga-modo {
+  min-height: 44px;
+  padding: 0.3rem 1rem;
+  border: 2px solid $azul;
+  border-radius: 999px;
+  background: #fff;
+  color: $azul;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover { background: $azul-claro; }
+  &[aria-pressed='true'] { background: $azul; color: #fff; }
+}
+
+// Por día: el día en la barra de colores y, abajo, el buscador de fecha
+.liga-dia-actual {
+  margin: 0;
+  color: #fff;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.liga-buscar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: -0.5rem 0 1.25rem;
+}
+
+.liga-buscar-texto {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $gris;
+}
+
+.liga-buscar-campo {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 2px solid $azul;
+  border-radius: 4px;
+  background: #fff;
+  color: $tinta;
+  font-family: $texto;
+  font-size: 1rem;
+
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; }
+}
+
+.liga-buscar-hoy,
+.liga-saltar {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid $azul;
+  border-radius: 4px;
+  background: #fff;
+  color: $azul;
+  font-weight: 700;
+
+  &:hover { background: $azul-claro; }
+  &[hidden] { display: none; }
+}
+
+.liga-dia-aviso {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-left: 4px solid $azul;
+  background: $azul-claro;
+  font-size: 0.9rem;
+}
+
+.liga-dia-vacio {
+  padding: 1rem 0;
+  text-align: center;
+
+  .partidos-vacio-titulo { margin: 0 0 0.75rem; }
+}
+
+.liga-saltar-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
 // En pantallas grandes, ancho de lectura cómodo
+.liga-modos,
+.liga-buscar,
 .liga-navegacion,
 .liga-menu,
 .liga-cuerpo {

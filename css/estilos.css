@@ -3167,6 +3167,117 @@ main .temporada .nav-pills .nav-link.active {
     font-size: 0.9rem;
   }
 }
+.liga-modos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.liga-modo {
+  min-height: 44px;
+  padding: 0.3rem 1rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+}
+.liga-modo:hover {
+  background: var(--club-claro, #e8eaee);
+}
+.liga-modo[aria-pressed=true] {
+  background: var(--club-primario, #2b3a55);
+  color: #fff;
+}
+
+.liga-dia-actual {
+  margin: 0;
+  color: #fff;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.liga-buscar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: -0.5rem 0 1.25rem;
+}
+
+.liga-buscar-texto {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #56627a;
+}
+
+.liga-buscar-campo {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 4px;
+  background: #fff;
+  color: #12223b;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
+  font-size: 1rem;
+}
+.liga-buscar-campo:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 2px;
+}
+
+.liga-buscar-hoy,
+.liga-saltar {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-weight: 700;
+}
+.liga-buscar-hoy:hover,
+.liga-saltar:hover {
+  background: var(--club-claro, #e8eaee);
+}
+.liga-buscar-hoy[hidden],
+.liga-saltar[hidden] {
+  display: none;
+}
+
+.liga-dia-aviso {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-left: 4px solid var(--club-primario, #2b3a55);
+  background: var(--club-claro, #e8eaee);
+  font-size: 0.9rem;
+}
+
+.liga-dia-vacio {
+  padding: 1rem 0;
+  text-align: center;
+}
+.liga-dia-vacio .partidos-vacio-titulo {
+  margin: 0 0 0.75rem;
+}
+
+.liga-saltar-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.liga-modos,
+.liga-buscar,
 .liga-navegacion,
 .liga-menu,
 .liga-cuerpo {
