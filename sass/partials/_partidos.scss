@@ -1011,3 +1011,99 @@
   max-width: 46rem;
   margin-inline: auto;
 }
+
+// Cuotas 1 X 2 (solo informativas). Están en cada partido por jugar, ocultas hasta que se prende
+// el interruptor "Ver cuotas" (clase ver-cuotas en la página).
+.cuotas-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cuotas-interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: $tinta;
+  font-weight: 700;
+
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; }
+}
+
+.cuotas-interruptor-pista {
+  position: relative;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: $borde-control;
+  transition: background-color 0.15s;
+
+  .cuotas-interruptor[aria-checked='true'] & { background: $azul; }
+}
+
+.cuotas-interruptor-bola {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+
+  .cuotas-interruptor[aria-checked='true'] & { transform: translateX(1.1rem); }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.cuotas-aviso {
+  display: none;
+  margin: 0;
+  font-size: 0.8rem;
+  color: $gris;
+
+  .ver-cuotas & { display: block; }
+}
+
+.cuotas {
+  display: none;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: $tinta;
+
+  .ver-cuotas & { display: flex; }
+}
+
+.liga-cuotas {
+  grid-column: 2 / -1;
+  margin-top: 0.3rem;
+}
+
+.fixture-cuotas { margin-top: 0.4rem; }
+
+.cuota {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-width: 4.2rem;
+  justify-content: center;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid $borde;
+  border-radius: 4px;
+  background: $cal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.cuota-marca {
+  color: $gris;
+  font-weight: 400;
+}
