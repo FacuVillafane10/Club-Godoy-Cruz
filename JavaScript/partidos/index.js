@@ -528,7 +528,9 @@ async function init() {
       contenidoLiga: (l) => {
         const partidos = panelLiga(l.data.fixtures.league, l.clave);
         if (l.porClub !== false) return partidos;
-        // Ligas sin club propio (Europa): la tabla va arriba de los partidos.
+        // Ligas sin club propio (Europa): la tabla va arriba de los partidos. Una copa sin tabla
+        // (Trofeo de Campeones) muestra solo los partidos.
+        if (!l.data.standings?.tables?.length) return partidos;
         const tabla = el('div', { class: 'liga-tabla' });
         renderStandings(tabla, l.data.standings);
         return [tabla, el('h3', { class: 'datos-subtitulo' }, 'Partidos'), ...partidos];

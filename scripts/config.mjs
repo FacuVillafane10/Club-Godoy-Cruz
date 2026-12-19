@@ -100,6 +100,16 @@ export const DATA_CONFIG = {
     })),
   ].filter((l) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(l.clave)),
 
+  // Copas de un solo cruce que ESPN no tiene: se bajan de Promiedos (solo partidos, sin tabla ni
+  // goleadores). `promiedos` es la página de la copa. DATA_LIGAS=trofeo-campeones baja solo esa.
+  copas: [
+    {
+      clave: 'trofeo-campeones',
+      dir: 'data/copas/trofeo-de-campeones',
+      promiedos: 'league/trofeo-de-campeones/hcif',
+    },
+  ].filter((c) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(c.clave)),
+
   // API-Football (sin uso: el plan gratuito no cubre la temporada en curso).
   provider: 'api-football',
 

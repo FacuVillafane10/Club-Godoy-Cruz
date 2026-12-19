@@ -118,12 +118,20 @@ test('config: grupos y ligas con claves únicas, cada liga en un grupo que exist
   }
 });
 
-test('config: Argentina (Primera y Nacional) y las 5 grandes ligas de Europa', () => {
+test('config: Argentina (Primera y Nacional), las 5 grandes ligas de Europa y las copas', () => {
   const gs = agruparLigas(CONFIG.grupos, CONFIG.ligas);
   assert.deepEqual(claves(gs), [
     ['argentina', ['primera', 'nacional']],
     ['europa', ['premier', 'laliga', 'serie-a', 'bundesliga', 'ligue-1']],
+    ['copas', ['trofeo-campeones']],
   ]);
+});
+
+test('config: las copas del sitio coinciden con las que baja el workflow', async () => {
+  const { DATA_CONFIG } = await import('../config.mjs');
+  const sitio = CONFIG.ligas.filter((l) => l.grupo === 'copas');
+  assert.deepEqual(sitio.map((l) => l.clave), DATA_CONFIG.copas.map((c) => c.clave));
+  for (const l of sitio) assert.equal(`data/${l.dir}`.replace(/\/$/, ''), DATA_CONFIG.copas.find((c) => c.clave === l.clave).dir);
 });
 
 test('config: las ligas de Europa del sitio coinciden con las que baja el workflow', async () => {
