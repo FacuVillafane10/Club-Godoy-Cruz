@@ -12,7 +12,7 @@ import {
   FILTROS, conteosFiltro, filtrarPartidos, normalizarFiltro, resultadoDe, resumenCampania,
 } from '../lib/campania.js';
 import {
-  TOMBA, agruparLigas, elegirVista, hashDeVista, moverIndice,
+  TOMBA, agruparLigas, elegirVista,
 } from '../lib/grupos-ligas.js';
 import {
   agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
@@ -618,50 +618,10 @@ function escudoLiga(liga) {
   return img;
 }
 
-// Fila de pestañas (role="tab"): clic o flechas del teclado para moverse.
-function filaDePestanias(items, { etiqueta, clase, claseBoton, onElegir }) {
-  const botones = items.map((it, i) => {
-    const b = el('button', {
-      type: 'button', role: 'tab', id: `tab-${it.id}`, class: claseBoton, 'aria-controls': `panel-${it.id}`, title: it.title ?? null,
-    }, it.contenido);
-    b.addEventListener('click', () => onElegir(i, true));
-    b.addEventListener('keydown', (e) => {
-      const j = moverIndice(i, items.length, e.key);
-      if (j === i || j < 0) return;
-      e.preventDefault();
-      onElegir(j, true);
-      botones[j].focus();
-    });
-    return b;
-  });
-  const marcar = (i) => botones.forEach((b, j) => {
-    b.setAttribute('aria-selected', String(i === j));
-    b.tabIndex = i === j ? 0 : -1;
-  });
-  return { fila: el('div', { class: clase, role: 'tablist', 'aria-label': etiqueta }, botones), botones, marcar };
-}
-
-// En el celular la fila de ligas se desliza de costado: lleva la elegida a la vista.
-function centrar(fila, boton, suave) {
-  requestAnimationFrame(() => {
-    if (fila.scrollWidth <= fila.clientWidth) return;
-    const destino = boton.offsetLeft - (fila.clientWidth - boton.offsetWidth) / 2;
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    fila.scrollTo({ left: Math.max(0, destino), behavior: suave && !quieto ? 'smooth' : 'auto' });
-  });
-}
-
-const panel = (id, ...contenido) => el('div', { role: 'tabpanel', id: `panel-${id}`, class: 'partidos-panel', 'aria-labelledby': `tab-${id}` }, ...contenido);
-
-// La última liga mirada en cada grupo: al volver al grupo (o al redibujar) se abre esa.
-const ultimaLiga = {};
-
-// Dos niveles: arriba el club elegido y los grupos (Argentina, Europa, Copas); abajo, las ligas del
-// grupo elegido en una fila que se desliza de costado. La vista queda en la dirección
-// (#todas, #tomba, #primera, #nacional…) para poder compartir el link. Antes de todo va "Todas",
-// con los partidos de todas las ligas juntas.
-// Qué ver (Todas, el club, Argentina, Europa…): un botón con la opción elegida y una flechita que
-// despliega la lista, cada una con su nombre y su logo. Entran todas las que haya sin ocupar más
+// Qué ver (Todas, el club, Primera, Nacional, Premier League…): un botón con la opción elegida y una
+// flechita que despliega la lista, cada liga por separado con su nombre y su logo, bajo el título de
+// su grupo (Argentina, Europa…). La vista queda en la dirección (#todas, #tomba, #primera…) para
+// poder compartir el link. Entran todas las que haya sin ocupar más
 // lugar en el celular. Escape o un clic afuera la cierran.
 let listenerVista = null;
 
@@ -671,14 +631,18 @@ function selectorVista(items, onElegir) {
   const boton = el('button', {
     type: 'button', class: 'vista-selector', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'vista-menu',
   }, el('span', { class: 'vista-selector-etiqueta' }, 'Ver'), iconoActual, textoActual, el('span', { class: 'vista-selector-flecha', 'aria-hidden': 'true' }));
+  const filas = [];
   const opciones = items.map((it, i) => {
     // El nombre primero y los logos a la derecha, así los nombres quedan alineados.
     const b = el('button', { type: 'button', class: 'vista-opcion', 'aria-current': 'false' },
       el('span', { class: 'vista-opcion-nombre' }, it.nombre), el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, it.icono()));
     b.addEventListener('click', () => { onElegir(i); cerrar(true); });
+    // Título del grupo (Argentina, Europa…) antes de su primera liga.
+    if (it.grupo && it.grupo !== items[i - 1]?.grupo) filas.push(el('p', { class: 'vista-menu-titulo', 'aria-hidden': 'true' }, it.grupo));
+    filas.push(b);
     return b;
   });
-  const menu = el('div', { id: 'vista-menu', class: 'vista-menu', hidden: true, role: 'group', 'aria-label': 'Qué partidos ver' }, opciones);
+  const menu = el('div', { id: 'vista-menu', class: 'vista-menu', hidden: true, role: 'group', 'aria-label': 'Qué partidos ver' }, filas);
   let actual = 0;
 
   const abierto = () => !menu.hidden;
@@ -722,60 +686,39 @@ function selectorVista(items, onElegir) {
 // Logos de cada opción del selector.
 const iconoTodas = () => icono('futbol');
 const iconoClub = (club) => () => escudo(club) ?? icono('shield-halved');
-const logosGrupo = (g) => () => el('span', { class: 'vista-logos' }, g.ligas.slice(0, 3).map(escudoLiga));
 
 function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub, club }, vista) {
   pestaniasDia.clear();
-  const elegirLiga = {};
+  const ligas = grupos.flatMap((g) => g.ligas.map((l) => ({ ...l, nombreGrupo: g.nombre })));
 
-  function panelGrupo(g) {
-    const cuerpos = g.ligas.map((l) => panel(l.clave, ...contenidoLiga(l)));
-    const items = g.ligas.map((l) => ({
-      id: l.clave,
-      title: l.data.meta?.competition?.name ?? null,
-      contenido: [escudoLiga(l), el('span', { class: 'liga-chip-nombre' }, l.nombre)],
-    }));
-    const fila = filaDePestanias(items, {
-      etiqueta: `Ligas de ${g.nombre}`, clase: 'ligas-chips', claseBoton: 'liga-chip', onElegir: (i, suave) => mostrar(i, suave),
-    });
-    function mostrar(i, suave = false) {
-      fila.marcar(i);
-      cuerpos.forEach((c, j) => { c.hidden = i !== j; });
-      ultimaLiga[g.clave] = g.ligas[i].clave;
-      centrar(fila.fila, fila.botones[i], suave);
-      history.replaceState(null, '', hashDeVista({ grupo: g.clave, liga: g.ligas[i].clave }));
-    }
-    elegirLiga[g.clave] = (clave) => mostrar(Math.max(0, g.ligas.findIndex((l) => l.clave === clave)));
-    return [fila.fila, ...cuerpos];
-  }
-
-  // "Ver solo…" de cada liga en Todas: abre su grupo en esa liga.
+  // "Ver solo…" de cada liga en Todas: abre esa liga.
   const irALiga = (clave) => {
-    const v = elegirVista(`#${clave}`, grupos);
-    mostrar(Math.max(0, ids.indexOf(v.grupo)), v.liga);
+    mostrar(Math.max(0, ids.indexOf(clave)));
     selector.nodo.scrollIntoView({ block: 'nearest' });
   };
 
-  const ids = [TODAS, TOMBA, ...grupos.map((g) => g.clave)];
+  // Cada liga es una opción de la lista (con el nombre de su grupo como título arriba).
+  const ids = [TODAS, TOMBA, ...ligas.map((l) => l.clave)];
   const items = [
     { nombre: 'Todas', icono: iconoTodas },
     { nombre: nombreClub, icono: iconoClub(club) },
-    ...grupos.map((g) => ({ nombre: g.nombre, icono: logosGrupo(g) })),
+    ...ligas.map((l) => ({ nombre: l.nombre, icono: () => escudoLiga(l), grupo: l.nombreGrupo })),
   ];
   const seccion = (id, nombre, ...contenido) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre }, ...contenido);
   const cuerpos = [
     seccion(TODAS, 'Todas las ligas', ...contenidoTodas(irALiga)),
     seccion(TOMBA, nombreClub, ...contenidoClub()),
-    ...grupos.map((g) => seccion(`grupo-${g.clave}`, g.nombre, ...panelGrupo(g))),
+    ...ligas.map((l) => seccion(l.clave, l.nombre, ...contenidoLiga(l))),
   ];
   const selector = selectorVista(items, (i) => mostrar(i));
-  function mostrar(i, liga = null) {
+  function mostrar(i) {
     selector.marcar(i);
     cuerpos.forEach((c, j) => { c.hidden = i !== j; });
-    if (ids[i] === TOMBA || ids[i] === TODAS) history.replaceState(null, '', hashDeVista({ grupo: ids[i], liga: null }));
-    else elegirLiga[ids[i]](liga ?? ultimaLiga[ids[i]]);
+    history.replaceState(null, '', `#${ids[i]}`);
   }
-  mostrar(Math.max(0, ids.indexOf(vista.grupo)), vista.liga);
+  // #argentina o #europa (links viejos) abren la primera liga del grupo.
+  const abrir = vista.grupo === TODAS || vista.grupo === TOMBA ? vista.grupo : vista.liga;
+  mostrar(Math.max(0, ids.indexOf(abrir)));
   return [selector.nodo, ...cuerpos];
 }
 
@@ -808,7 +751,7 @@ async function init() {
   const dibujar = () => {
     // Sin nada en la dirección se abre "Todas"; #calendario (el link del inicio) abre el club.
     const porDefecto = location.hash === '#calendario' ? TOMBA : TODAS;
-    const vista = elegirVista(location.hash, grupos, { porDefecto, ultimaLiga });
+    const vista = elegirVista(location.hash, grupos, { porDefecto });
     cont.replaceChildren(...navegacion({
       grupos,
       nombreClub: club?.nombre ?? 'Tu club',
