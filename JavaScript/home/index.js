@@ -94,7 +94,7 @@ async function init() {
 
   // 1. Tablas de las ligas argentinas y la liga candidata entera: con eso se pinta todo.
   //    Las otras ligas se bajan después, sin apuro, para el selector Primera / Nacional.
-  const pedidas = CONFIG.ligas.filter((l) => l.grupo === 'argentina');
+  const pedidas = CONFIG.ligas.filter((l) => l.grupo === 'argentina' && !l.copa);
   const [tablas] = await Promise.all([
     Promise.all(pedidas.map((l) => loadJson(`${l.dir}standings.json`, { prioridad: 'high' }).catch(() => null))),
     clubListo,

@@ -25,6 +25,9 @@ export const CONFIG = {
   ligas: [
     { clave: 'primera', nombre: 'Primera', dir: '', grupo: 'argentina', sigla: 'LPF', escudo: 'fotos/ligas/primera.webp' },
     { clave: 'nacional', nombre: 'Nacional', dir: 'nacional/', grupo: 'argentina', sigla: 'PN', escudo: 'fotos/ligas/nacional.webp' },
+    // Copas de un solo cruce (de Promiedos): solo partidos, sin tabla ni goleadores. `copa: true`
+    // las deja en su grupo de Partidos pero afuera de la Temporada del Inicio (Primera / Nacional).
+    { clave: 'trofeo-campeones', nombre: 'Trofeo de Campeones', dir: 'copas/trofeo-de-campeones/', grupo: 'argentina', copa: true, sigla: 'TC', escudo: 'fotos/ligas/trofeo-campeones.webp', porClub: false, sinGoleadores: true },
     // Europa: solo tabla y partidos. `porClub: false` = no se filtran por el club elegido.
     // `sinGoleadores`: no tienen goleadores, así que no se pide scorers.json.
     ...[
@@ -34,7 +37,5 @@ export const CONFIG = {
       ['bundesliga', 'Bundesliga', 'BL'],
       ['ligue-1', 'Ligue 1', 'L1'],
     ].map(([clave, nombre, sigla]) => ({ clave, nombre, dir: `europa/${clave}/`, grupo: 'europa', sigla, escudo: `fotos/ligas/${clave}.webp`, porClub: false, sinGoleadores: true })),
-    // Copas de un solo cruce (de Promiedos): solo partidos, sin tabla ni goleadores.
-    { clave: 'trofeo-campeones', nombre: 'Trofeo de Campeones', dir: 'copas/trofeo-de-campeones/', grupo: 'copas', sigla: 'TC', escudo: 'fotos/ligas/trofeo-campeones.webp', porClub: false, sinGoleadores: true },
   ],
 };
