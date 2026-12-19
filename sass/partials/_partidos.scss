@@ -840,6 +840,13 @@
   gap: 0.5rem;
 }
 
+// Ligas de Europa: la tabla va debajo de los partidos, separada.
+.liga-tabla-seccion {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid $borde;
+}
+
 // En pantallas grandes, ancho de lectura cómodo
 .liga-modos,
 .liga-buscar,

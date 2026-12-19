@@ -653,10 +653,11 @@ async function init() {
       contenidoLiga: (l) => {
         const partidos = panelLiga(l.data.fixtures.league, l.clave, l.nombre);
         if (l.porClub !== false) return partidos;
-        // Ligas sin club propio (Europa): la tabla va arriba de los partidos.
+        // Ligas sin club propio (Europa): primero los partidos (los de hoy y los que se están
+        // jugando) y abajo la tabla.
         const tabla = el('div', { class: 'liga-tabla' });
         renderStandings(tabla, l.data.standings);
-        return [tabla, el('h3', { class: 'datos-subtitulo' }, 'Partidos'), ...partidos];
+        return [...partidos, el('section', { class: 'liga-tabla-seccion', 'aria-label': 'Tabla de posiciones' }, tabla)];
       },
     }, vista));
   };
