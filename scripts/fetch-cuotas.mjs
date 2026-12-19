@@ -1,4 +1,5 @@
-// Cuotas 1 X 2 de The Odds API (the-odds-api.com) para los partidos por jugar, en data/cuotas.json.
+// Cuotas 1 X 2 de The Odds API (the-odds-api.com) en data/cuotas.json. Se consultan para los partidos
+// por jugar; las de un partido que ya empezó quedan guardadas como estaban (las de antes del inicio).
 //
 // Uso: ODDS_API_KEY=... node scripts/fetch-cuotas.mjs [--todas] [--dry-run]
 //   --todas    consulta también las ligas de Europa (si no, solo a la hora de EUROPA_HORA_UTC)

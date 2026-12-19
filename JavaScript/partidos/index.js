@@ -33,8 +33,9 @@ const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute
 
 const ETIQUETAS = { g: 'Ganado', e: 'Empatado', p: 'Perdido' };
 
-// Cuotas de data/cuotas.json (null si no hay). Se dibujan siempre en los partidos por jugar y
-// solo se ven con el interruptor "Ver cuotas" (clase ver-cuotas en la página).
+// Cuotas de data/cuotas.json (null si no hay). Se dibujan siempre en los partidos que las tienen
+// (en los ya empezados, las de antes del inicio) y solo se ven con el interruptor "Ver cuotas"
+// (clase ver-cuotas en la página).
 let cuotas = null;
 
 function filaCuotas(m, cls) {
@@ -43,7 +44,7 @@ function filaCuotas(m, cls) {
   const [l, e, v] = [c.l, c.e, c.v].map(formatoCuota);
   const celda = (marca, valor) => el('span', { class: 'cuota' }, el('span', { class: 'cuota-marca' }, marca), valor);
   return el('span', {
-    class: `cuotas ${cls}`, role: 'note', 'aria-label': `Cuotas: gana ${m.home.name} ${l}, empate ${e}, gana ${m.away.name} ${v}`,
+    class: `cuotas ${cls}`, role: 'note', 'aria-label': `${m.status === 'programado' ? 'Cuotas' : 'Cuotas antes del partido'}: gana ${m.home.name} ${l}, empate ${e}, gana ${m.away.name} ${v}`,
   }, celda('1', l), celda('X', e), celda('2', v));
 }
 

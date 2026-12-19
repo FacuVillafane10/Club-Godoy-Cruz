@@ -63,19 +63,20 @@ test('cruzarCuotas: por nombres y horario, con otros nombres y local/visitante i
   assert.deepEqual(sinCruzar, ['Boca Juniors - Lanus', 'Barracas Central - Platense']);
 });
 
-test('combinarCuotas: quedan solo partidos por empezar y las nuevas pisan a las viejas', () => {
+test('combinarCuotas: las de partidos ya empezados quedan como estaban y las nuevas pisan solo a los por empezar', () => {
   const ahora = new Date('2026-12-19T15:00:00Z');
   const partidos = [
     partido('1', 'A', 'B', '2026-12-19T19:00:00Z'),
-    partido('2', 'C', 'D', '2026-12-19T14:00:00Z'), // ya empezó por horario
-    partido('3', 'E', 'F', '2026-12-20T19:00:00Z', 'postergado'),
-    partido('4', 'G', 'H', '2026-12-21T19:00:00Z'),
+    partido('2', 'C', 'D', '2026-12-19T14:00:00Z', 'en-juego'),
+    partido('3', 'E', 'F', '2026-12-10T19:00:00Z', 'finalizado'),
+    partido('4', 'G', 'H', '2026-09-01T19:00:00Z', 'finalizado'), // hace más de 60 días
   ];
-  const viejas = { 1: { l: 2, e: 3, v: 4, casas: 2, at: 'x' }, 2: { l: 1, e: 1, v: 1 }, 3: { l: 1, e: 1, v: 1 }, 4: { l: 5, e: 4, v: 1.5, casas: 3, at: 'y' }, 9: { l: 1, e: 1, v: 1 } };
-  const nuevas = { 1: { l: 2.1, e: 3, v: 3.9, casas: 4 } };
+  const viejas = { 1: { l: 2, e: 3, v: 4, at: 'x' }, 2: { l: 1.5, e: 4, v: 6, at: 'y' }, 3: { l: 2.2, e: 3, v: 3.1, at: 'z' }, 4: { l: 1, e: 1, v: 1 }, 9: { l: 1, e: 1, v: 1 } };
+  const nuevas = { 1: { l: 2.1, e: 3, v: 3.9, casas: 4 }, 2: { l: 1.1, e: 9, v: 20, casas: 4 } };
   assert.deepEqual(combinarCuotas(viejas, nuevas, partidos, ahora), {
     1: { l: 2.1, e: 3, v: 3.9, casas: 4, at: ahora.toISOString() },
-    4: { l: 5, e: 4, v: 1.5, casas: 3, at: 'y' },
+    2: { l: 1.5, e: 4, v: 6, at: 'y' },
+    3: { l: 2.2, e: 3, v: 3.1, at: 'z' },
   });
 });
 
@@ -86,13 +87,14 @@ test('tienePartidosPronto', () => {
   assert.equal(tienePartidosPronto([partido('1', 'A', 'B', '2026-12-20T19:00:00Z', 'postergado')], 3, ahora), false);
 });
 
-test('página: cuota solo de partidos por empezar, con dos decimales', () => {
-  const ahora = new Date('2026-12-19T15:00:00Z');
-  const cuotas = { partidos: { 1: { l: 1.7, e: 3.4, v: 5 }, 2: { l: 2, e: 3, v: 4 } } };
-  assert.deepEqual(cuotaVisible(cuotas, partido('1', 'A', 'B', '2026-12-19T19:00:00Z'), ahora), { l: 1.7, e: 3.4, v: 5 });
-  assert.equal(cuotaVisible(cuotas, partido('2', 'A', 'B', '2026-12-19T14:00:00Z'), ahora), null);
-  assert.equal(cuotaVisible(cuotas, partido('1', 'A', 'B', '2026-12-19T19:00:00Z', 'en-juego'), ahora), null);
-  assert.equal(cuotaVisible(null, partido('1', 'A', 'B', '2026-12-19T19:00:00Z'), ahora), null);
+test('página: cuotas de antes del inicio también en partidos jugados, no en postergados', () => {
+  const cuotas = { partidos: { 1: { l: 1.7, e: 3.4, v: 5 } } };
+  assert.deepEqual(cuotaVisible(cuotas, partido('1', 'A', 'B', '2026-12-19T19:00:00Z')), { l: 1.7, e: 3.4, v: 5 });
+  assert.deepEqual(cuotaVisible(cuotas, partido('1', 'A', 'B', '2026-12-19T19:00:00Z', 'en-juego')), { l: 1.7, e: 3.4, v: 5 });
+  assert.deepEqual(cuotaVisible(cuotas, partido('1', 'A', 'B', '2026-12-19T19:00:00Z', 'finalizado')), { l: 1.7, e: 3.4, v: 5 });
+  assert.equal(cuotaVisible(cuotas, partido('1', 'A', 'B', '2026-12-19T19:00:00Z', 'postergado')), null);
+  assert.equal(cuotaVisible(cuotas, partido('2', 'A', 'B', '2026-12-19T19:00:00Z')), null);
+  assert.equal(cuotaVisible(null, partido('1', 'A', 'B', '2026-12-19T19:00:00Z')), null);
   assert.equal(formatoCuota(1.7), '1,70');
   assert.equal(formatoCuota(12), '12,00');
 });
