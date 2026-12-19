@@ -33,6 +33,7 @@ const OTROS_NOMBRES = {
   'FC Cologne': 'FC Koln Cologne',
   'Bayern Munich': 'Bayern Munchen Munich',
   'Paris Saint-Germain': 'Paris Saint Germain PSG',
+  Deportivo: 'Deportivo La Coruna', // "Deportivo" solo queda vacío (es relleno)
 };
 const comoEspn = (nombre) => OTROS_NOMBRES[nombre] ?? nombre;
 

@@ -41,6 +41,7 @@ test('cruzarCuotas: por nombres y horario, con otros nombres y local/visitante i
     partido('4', 'Independiente', 'Huracán', '2026-12-20T21:00:00-03:00'),
     partido('5', 'Boca Juniors', 'Lanús', '2026-12-10T21:00:00-03:00', 'finalizado'),
     partido('6', 'Internazionale', 'Juventus', '2026-12-21T16:45:00-03:00'),
+    partido('7', 'Deportivo', 'Real Madrid', '2026-12-20T17:00:00-03:00'),
   ];
   const eventos = [
     evento('River Plate', 'Belgrano', '2026-12-19T19:30:00Z', [[1.7, 3.4, 5]]),
@@ -49,6 +50,7 @@ test('cruzarCuotas: por nombres y horario, con otros nombres y local/visitante i
     evento('Boca Juniors', 'Lanus', '2026-12-10T21:00:00Z', [[1.5, 4, 6]]), // ya jugado
     evento('Inter Milan', 'Juventus', '2026-12-21T19:45:00Z', [[2, 3.3, 3.8]]),
     evento('Barracas Central', 'Platense', '2026-12-22T19:00:00Z', [[2.5, 3, 3]]), // no está en ESPN
+    evento('Deportivo La Coruña', 'Real Madrid', '2026-12-20T20:00:00Z', [[11, 7, 1.22]]),
   ];
   const { cuotas, sinCruzar } = cruzarCuotas(eventos, partidos);
   assert.deepEqual(cuotas['1'], { l: 1.7, e: 3.4, v: 5, casas: 1 });
@@ -57,6 +59,7 @@ test('cruzarCuotas: por nombres y horario, con otros nombres y local/visitante i
   assert.equal(cuotas['3'], undefined);
   assert.equal(cuotas['5'], undefined);
   assert.deepEqual(cuotas['6'], { l: 2, e: 3.3, v: 3.8, casas: 1 });
+  assert.deepEqual(cuotas['7'], { l: 11, e: 7, v: 1.22, casas: 1 });
   assert.deepEqual(sinCruzar, ['Boca Juniors - Lanus', 'Barracas Central - Platense']);
 });
 
