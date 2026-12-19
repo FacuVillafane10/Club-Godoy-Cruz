@@ -504,7 +504,9 @@ function panelTodas(ligas, irALiga) {
   }
   const orden = ligas.map((l) => l.clave);
   const bloque = ({ liga, rondas }) => {
-    const solo = el('button', { type: 'button', class: 'liga-bloque-solo' }, `Ver solo ${liga.nombre}`);
+    // Corto ("Ver solo") para que quede al lado del nombre en todas las ligas; el nombre completo
+    // va para lectores de pantalla.
+    const solo = el('button', { type: 'button', class: 'liga-bloque-solo', 'aria-label': `Ver solo ${liga.nombre}` }, 'Ver solo');
     solo.addEventListener('click', () => irALiga(liga.clave));
     return el('section', { class: 'liga-bloque', 'aria-label': liga.nombre },
       el('div', { class: 'liga-bloque-cabecera' },
