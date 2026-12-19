@@ -6030,7 +6030,7 @@
         "id": "401879203",
         "round": "Fecha 16",
         "date": "2026-12-19T09:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "brentford",
           "name": "Brentford",
@@ -6043,8 +6043,38 @@
           "shortName": "NEW",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 4
+        },
         "venue": "Gtech Community Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "D. Ouattara",
+            "minute": "4'"
+          },
+          {
+            "team": "away",
+            "player": "H. Barnes",
+            "minute": "34'"
+          },
+          {
+            "team": "away",
+            "player": "Joelinton",
+            "minute": "47'"
+          },
+          {
+            "team": "away",
+            "player": "H. Barnes",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "M. Fernandez-Pardo",
+            "minute": "57'"
+          }
+        ],
         "matchday": 16
       },
       {

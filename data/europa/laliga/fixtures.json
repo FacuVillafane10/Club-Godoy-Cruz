@@ -6729,7 +6729,7 @@
         "id": "401882758",
         "round": "Fecha 19",
         "date": "2026-12-19T10:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "sevilla",
           "name": "Sevilla",
@@ -6742,8 +6742,23 @@
           "shortName": "RAC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 0
+        },
         "venue": "Ramón Sánchez Pizjuán Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Ure",
+            "minute": "14'"
+          },
+          {
+            "team": "home",
+            "player": "R. Vargas",
+            "minute": "34'"
+          }
+        ],
         "matchday": 19
       },
       {

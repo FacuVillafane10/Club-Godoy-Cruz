@@ -6362,7 +6362,7 @@
         "id": "401874973",
         "round": "Fecha 16",
         "date": "2026-12-19T11:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "sassuolo",
           "name": "Sassuolo",
@@ -6375,7 +6375,10 @@
           "shortName": "PAR",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "Mapei Stadium",
         "matchday": 16
       },
