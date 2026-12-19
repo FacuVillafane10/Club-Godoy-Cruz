@@ -79,3 +79,19 @@ export function agruparPorRonda(partidos) {
   }
   return [...grupos].map(([ronda, lista]) => ({ ronda, partidos: lista }));
 }
+
+// Filtro "En vivo": los partidos que se están jugando, por horario de inicio.
+export function partidosEnVivo(matches) {
+  return (matches ?? [])
+    .filter((m) => m.status === 'en-juego')
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+}
+
+// El próximo partido programado desde `ahora` (para avisar cuándo vuelve a haber uno en vivo).
+// `sinHora(m.date)`, si se pasa, descarta los de hora a confirmar. null si no hay.
+export function proximoPartido(matches, ahora, sinHora = () => false) {
+  const t = new Date(ahora).getTime();
+  return (matches ?? [])
+    .filter((m) => m.status === 'programado' && new Date(m.date).getTime() >= t && !sinHora(m.date))
+    .sort((a, b) => new Date(a.date) - new Date(b.date))[0] ?? null;
+}
