@@ -2865,6 +2865,10 @@ main .temporada .nav-pills .nav-link.active {
   height: 26px;
   object-fit: contain;
 }
+.vista-icono .vista-logo-todas {
+  width: auto;
+  height: 22px;
+}
 .vista-icono .liga-chip-escudo,
 .vista-icono .liga-chip-sigla {
   width: 26px;
