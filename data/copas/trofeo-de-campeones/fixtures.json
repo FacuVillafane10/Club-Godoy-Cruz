@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "teamId": null,
+  "matches": [],
+  "league": {
+    "name": "Trofeo de Campeones 2026",
+    "matches": [
+      {
+        "id": "ejcbefb",
+        "round": "Final",
+        "date": "2026-12-19T19:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "score": null,
+        "venue": null
+      }
+    ]
+  }
+}

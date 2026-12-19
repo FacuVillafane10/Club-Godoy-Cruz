@@ -821,7 +821,8 @@ async function init() {
         const partidos = panelLiga(l.data.fixtures.league, l.clave, l.nombre);
         if (l.porClub !== false) return partidos;
         // Ligas sin club propio (Europa): primero los partidos (los de hoy y los que se están
-        // jugando) y abajo la tabla.
+        // jugando) y abajo la tabla. Una copa sin tabla (Trofeo de Campeones) muestra solo los partidos.
+        if (!l.data.standings?.tables?.length) return partidos;
         const tabla = el('div', { class: 'liga-tabla' });
         renderStandings(tabla, l.data.standings);
         return [...partidos, el('section', { class: 'liga-tabla-seccion', 'aria-label': 'Tabla de posiciones' }, tabla)];

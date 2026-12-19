@@ -16,6 +16,7 @@ import { DATA_CONFIG } from './config.mjs';
 import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
 import * as espn from './providers/espn.mjs';
 import * as promiedos from './providers/promiedos.mjs';
+import { fetchCopa } from './providers/promiedos-copa.mjs';
 import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
 import { corregirGoleadores, corregirPartidos } from './lib/correcciones.mjs';
@@ -271,6 +272,20 @@ async function mainEspn(config) {
       if (client) console.log(statsLine(client));
     }
   }
+  // Copas de Promiedos: si una falla, las demás y las ligas se publican igual.
+  const copas = [];
+  for (const copa of config.copas ?? []) {
+    try {
+      console.log(`\n== ${copa.clave} (Promiedos ${copa.promiedos}) → ${copa.dir}/`);
+      const data = await fetchCopa(promiedos.createClient(), copa, { logos: localLogos() });
+      const ok = publicar(data, copa.dir);
+      if (!ok) process.exitCode = 1;
+      else copas.push(data);
+    } catch (e) {
+      console.error(`\n✗ ${copa.clave}: ${e.message}`);
+      process.exitCode = 1;
+    }
+  }
   if (args.has('--dry-run')) return;
   // Calendarios por club (data/calendarios/{club}.ics) con los partidos de todas las ligas, y
   // data/partidos.ics para Godoy Cruz (la dirección de la suscripción de siempre). Solo se
@@ -278,7 +293,10 @@ async function mainEspn(config) {
   // Las ligas con `calendarios: false` (Europa) no entran: no hay club propio que suscribir.
   const conCalendario = resultados.filter((r) => r.liga.calendarios !== false);
   if (!conCalendario.length || !conCalendario.every((r) => r.completa)) return;
-  const partidos = conCalendario.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]);
+  const partidos = [
+    ...conCalendario.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]),
+    ...copas.flatMap((c) => c.fixtures.league.matches),
+  ];
   writeIcs(OUT_DIR, { meta: { competition: null }, fixtures: { matches: [], league: { matches: partidos } } });
 }
 

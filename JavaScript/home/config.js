@@ -34,5 +34,7 @@ export const CONFIG = {
       ['bundesliga', 'Bundesliga', 'BL'],
       ['ligue-1', 'Ligue 1', 'L1'],
     ].map(([clave, nombre, sigla]) => ({ clave, nombre, dir: `europa/${clave}/`, grupo: 'europa', sigla, escudo: `fotos/ligas/${clave}.webp`, porClub: false, sinGoleadores: true })),
+    // Copas de un solo cruce (de Promiedos): solo partidos, sin tabla ni goleadores.
+    { clave: 'trofeo-campeones', nombre: 'Trofeo de Campeones', dir: 'copas/trofeo-de-campeones/', grupo: 'copas', sigla: 'TC', escudo: 'fotos/ligas/trofeo-campeones.webp', porClub: false, sinGoleadores: true },
   ],
 };

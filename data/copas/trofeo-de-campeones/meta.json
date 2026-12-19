@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "season": 2026,
+  "competition": {
+    "id": "promiedos-hcif",
+    "name": "Trofeo de Campeones",
+    "phase": "2026"
+  },
+  "team": null,
+  "status": "pretemporada",
+  "startsAt": "2026-12-19",
+  "source": "promiedos",
+  "updatedAt": "2026-12-19T20:41:52.488Z"
+}
