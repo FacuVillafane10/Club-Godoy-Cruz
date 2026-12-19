@@ -453,8 +453,9 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     const proximo = proximoPartido(league.matches, new Date(), horaAConfirmar);
     const verHoy = el('button', { type: 'button', class: 'liga-saltar' }, 'Ver todos los partidos');
     verHoy.addEventListener('click', () => { cambiarVivo(false); vivo.focus(); });
+    const diaProximo = proximo ? claveDia(proximo.date, tz) : null;
     const cuando = proximo
-      ? `El próximo empieza el ${diaLargo(claveDia(proximo.date, tz), hoy)} a las ${horaFmt.format(new Date(proximo.date))}: ${proximo.home.name} - ${proximo.away.name}${proximo.liga ? ` (${proximo.liga.nombre})` : ''}.`
+      ? `El próximo empieza ${diaProximo === hoy ? 'hoy' : `el ${diaLargo(diaProximo, hoy)}`} a las ${horaFmt.format(new Date(proximo.date))}: ${proximo.home.name} - ${proximo.away.name}${proximo.liga ? ` (${proximo.liga.nombre})` : ''}.`
       : '';
     cuerpo.replaceChildren(el('div', { class: 'liga-dia-vacio' },
       el('p', { class: 'partidos-vacio-titulo' }, `No hay partidos en vivo de ${nombre} en este momento.`),
