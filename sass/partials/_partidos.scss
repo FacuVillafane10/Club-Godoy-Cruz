@@ -852,12 +852,12 @@
   margin-top: 1.75rem;
 }
 
+// El botón queda siempre a la derecha del nombre: si el nombre es largo, se parte en dos líneas.
 .liga-bloque-cabecera {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.75rem;
   margin-bottom: 0.75rem;
   padding-bottom: 0.4rem;
   border-bottom: 3px solid $azul;
@@ -867,6 +867,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
   margin: 0;
   font-family: $titulos;
   font-size: 1.35rem;
@@ -875,14 +876,16 @@
 }
 
 .liga-bloque-solo {
+  flex: none;
   min-height: 44px;
-  padding: 0 0.9rem;
+  padding: 0 0.8rem;
+  white-space: nowrap;
   border: 2px solid $azul;
   border-radius: 999px;
   background: #fff;
   color: $azul;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 
   &:hover { background: $azul-claro; }
 }
