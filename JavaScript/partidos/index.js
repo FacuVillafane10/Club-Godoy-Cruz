@@ -14,6 +14,9 @@ import {
 import {
   TOMBA, agruparLigas, elegirVista, hashDeVista, moverIndice,
 } from '../lib/grupos-ligas.js';
+import {
+  agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
+} from '../lib/partidos-dia.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -284,13 +287,8 @@ function partidosDeEtapa(etapa) {
 const etapaElegida = {};
 const listeners = {};
 
-// Pestaña de una liga (clave: 'primera' o 'nacional'): todos sus partidos, una fecha a la vez.
-function panelLiga(league, clave) {
-  if (!league?.matches?.length) {
-    return [el('div', { class: 'partidos-vacio' },
-      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
-      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
-  }
+// Todo el torneo de una liga (clave: 'primera' o 'nacional'): una fecha a la vez.
+function panelFechas(league, clave) {
   const lista = etapas(league.matches);
   // Se abre en la etapa del próximo partido (o del que se está jugando); si terminó todo, la última.
   const proxima = lista.findIndex((e) => e.partidos.some((m) => !['finalizado', 'suspendido'].includes(m.status)));
@@ -358,6 +356,133 @@ function panelLiga(league, clave) {
   mostrar(actual);
 
   return [el('div', { class: 'liga-navegacion' }, anterior, selector, siguiente), menu, cuerpo];
+}
+
+// Partidos por día (calendario): se abre en los de hoy; con flechas se pasa al día anterior o
+// siguiente con partidos, y el campo de fecha busca un día puntual.
+// Lo elegido en cada liga (modo y día) se mantiene al redibujar por el marcador en vivo. Si no se
+// eligió un día, se vuelve a calcular en cada dibujo: pasada la medianoche, "hoy" es el día nuevo.
+const modoLiga = {};
+const diaElegido = {};
+
+// Mediodía de Argentina del día 'AAAA-MM-DD' (Argentina no tiene horario de verano: -03:00).
+const aFecha = (dia) => new Date(`${dia}T12:00:00-03:00`);
+
+// "sábado 19/12" (con el año si no es el de hoy: "sábado 2/1/2027").
+function diaLargo(dia, hoy) {
+  const [anio, mes, d] = dia.split('-').map(Number);
+  const anioTxt = hoy && anio !== Number(hoy.slice(0, 4)) ? `/${anio}` : '';
+  return `${semanaFmt.format(aFecha(dia))} ${d}/${mes}${anioTxt}`;
+}
+const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+function panelDia(league, clave, nombre) {
+  const tz = CONFIG.timeZone;
+  const dias = diasConPartidos(league.matches, tz);
+  const hoy = claveDia(new Date(), tz);
+  const inicial = diaInicial(dias, hoy);
+
+  const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día anterior con partidos' }, '‹');
+  const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día siguiente con partidos' }, '›');
+  const titulo = el('p', { class: 'liga-dia-actual' });
+  const campo = el('input', {
+    type: 'date', id: `buscar-dia-${clave}`, class: 'liga-buscar-campo', min: dias[0], max: dias[dias.length - 1],
+  });
+  const volverHoy = el('button', { type: 'button', class: 'liga-buscar-hoy' }, 'Volver a hoy');
+  const buscador = el('div', { class: 'liga-buscar' },
+    el('label', { class: 'liga-buscar-texto', for: campo.id }, 'Buscar un día'), campo, volverHoy);
+  const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
+
+  const ir = (dia) => {
+    diaElegido[clave] = dia;
+    mostrar();
+  };
+  anterior.addEventListener('click', () => ir(diaVecino(dias, diaElegido[clave] ?? inicial.dia, -1)));
+  siguiente.addEventListener('click', () => ir(diaVecino(dias, diaElegido[clave] ?? inicial.dia, 1)));
+  campo.addEventListener('change', () => { if (esDiaValido(campo.value)) ir(campo.value); });
+  volverHoy.addEventListener('click', () => {
+    delete diaElegido[clave];
+    mostrar();
+    anterior.focus();
+  });
+
+  // Botón para saltar a otro día con partidos (desde un día vacío).
+  const saltar = (texto, dia) => {
+    if (!dia) return '';
+    const b = el('button', { type: 'button', class: 'liga-saltar' }, `${texto}: ${diaLargo(dia, hoy)}`);
+    b.addEventListener('click', () => ir(dia));
+    return b;
+  };
+
+  function mostrar() {
+    const elegido = diaElegido[clave] ?? null;
+    const dia = elegido ?? inicial.dia;
+    const anteriorDia = diaVecino(dias, dia, -1);
+    const siguienteDia = diaVecino(dias, dia, 1);
+    titulo.textContent = dia === hoy ? `Hoy, ${diaLargo(dia, hoy)}` : mayuscula(diaLargo(dia, hoy));
+    campo.value = dia;
+    anterior.disabled = !anteriorDia;
+    siguiente.disabled = !siguienteDia;
+    volverHoy.hidden = !elegido;
+
+    // Sin un día elegido y sin partidos hoy, se muestran los próximos (o los últimos) y se avisa.
+    let aviso = '';
+    if (!elegido && inicial.motivo === 'proximo') aviso = `Hoy no hay partidos de ${nombre}. Estos son los próximos, del ${diaLargo(dia, hoy)}.`;
+    if (!elegido && inicial.motivo === 'ultimo') aviso = `No quedan partidos programados de ${nombre}. Estos son los últimos, del ${diaLargo(dia, hoy)}.`;
+
+    const partidos = partidosDelDia(league.matches, dia, tz);
+    const contenido = partidos.length
+      ? agruparPorRonda(partidos).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
+        el('h3', { class: 'liga-dia-titulo' }, ronda),
+        el('ol', { class: 'liga-lista' }, ms.map(filaLiga))))
+      : [el('div', { class: 'liga-dia-vacio' },
+        el('p', { class: 'partidos-vacio-titulo' }, `No hay partidos de ${nombre} el ${diaLargo(dia, hoy)}.`),
+        el('div', { class: 'liga-saltar-fila' }, saltar('Anteriores', anteriorDia), saltar('Próximos', siguienteDia)))];
+    cuerpo.replaceChildren(
+      aviso ? el('p', { class: 'liga-dia-aviso', role: 'note' }, aviso) : '',
+      ...contenido,
+    );
+  }
+  mostrar();
+
+  return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
+}
+
+// Pestaña de una liga: arriba se elige cómo verla. "Por día" (lo que se abre) muestra los partidos
+// de hoy y permite buscar un día; "Todo el torneo" recorre la liga fecha por fecha.
+function panelLiga(league, clave, nombre) {
+  if (!league?.matches?.length) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
+      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
+  }
+  const cuerpo = el('div', {});
+  const botones = {};
+  const modo = (valor, texto) => {
+    const b = el('button', { type: 'button', class: 'liga-modo', 'aria-pressed': 'false' }, texto);
+    b.addEventListener('click', () => {
+      modoLiga[clave] = valor;
+      pintar();
+    });
+    botones[valor] = b;
+    return b;
+  };
+  const fila = el('div', { class: 'liga-modos', role: 'group', 'aria-label': `Cómo ver los partidos de ${nombre}` },
+    modo('dia', 'Por día'), modo('torneo', 'Todo el torneo'));
+
+  function pintar() {
+    const actual = modoLiga[clave] ?? 'dia';
+    for (const [valor, b] of Object.entries(botones)) b.setAttribute('aria-pressed', String(valor === actual));
+    if (actual === 'torneo') {
+      cuerpo.replaceChildren(...panelFechas(league, clave));
+    } else {
+      // El menú de fechas escucha clics en el documento: se descarta al salir de "Todo el torneo".
+      listeners[clave]?.abort();
+      cuerpo.replaceChildren(...panelDia(league, clave, nombre));
+    }
+  }
+  pintar();
+  return [fila, cuerpo];
 }
 
 // Pestaña del club elegido: fixture, campaña y calendario.
@@ -526,7 +651,7 @@ async function init() {
       nombreClub: club?.nombre ?? 'Tu club',
       contenidoClub: () => panelClub(meta, fixtures, competencia, club),
       contenidoLiga: (l) => {
-        const partidos = panelLiga(l.data.fixtures.league, l.clave);
+        const partidos = panelLiga(l.data.fixtures.league, l.clave, l.nombre);
         if (l.porClub !== false) return partidos;
         // Ligas sin club propio (Europa): la tabla va arriba de los partidos.
         const tabla = el('div', { class: 'liga-tabla' });
@@ -550,7 +675,9 @@ async function init() {
       onCambio: ({ cambios }) => {
         pendiente ||= cambios;
         const menuAbierto = [...cont.querySelectorAll('.liga-menu')].some((m) => !m.hidden);
-        if (pendiente && !menuAbierto) {
+        // Tampoco mientras se está buscando un día (el calendario del campo se cerraría).
+        const buscando = document.activeElement?.matches?.('.liga-buscar-campo') ?? false;
+        if (pendiente && !menuAbierto && !buscando) {
           dibujar();
           pendiente = false;
         }
