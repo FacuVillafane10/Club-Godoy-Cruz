@@ -432,6 +432,18 @@
   @media (min-width: 768px) { max-width: 26rem; }
 }
 
+// Etiqueta chica arriba del campo, como en un formulario.
+.vista-etiqueta {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: $gris;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+// El campo: blanco con borde, la opción elegida y la flechita. Sin logo cuando son todas las ligas.
 .vista-selector {
   display: flex;
   align-items: center;
@@ -439,25 +451,24 @@
   width: 100%;
   min-height: 52px;
   padding: 0.4rem 1rem;
-  border: 2px solid $azul;
-  border-radius: 6px;
-  background: $azul;
-  color: #fff;
+  border: 2px solid $borde;
+  border-radius: 8px;
+  background: #fff;
+  color: $tinta;
   font-family: $titulos;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
 
-  &:hover { filter: brightness(1.1); }
-  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; }
-  &[aria-expanded='true'] .vista-selector-flecha { transform: rotate(180deg); }
-}
+  &:hover { border-color: $azul; }
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; border-color: $azul; }
+  &[aria-expanded='true'] {
+    border-color: $azul;
 
-.vista-selector-etiqueta {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.8;
+    .vista-selector-flecha { transform: rotate(180deg); }
+  }
 }
 
 .vista-selector-texto { flex: 1; min-width: 0; }
@@ -468,26 +479,26 @@
   height: 0;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
-  border-top: 8px solid currentColor;
+  border-top: 8px solid $azul;
   transition: transform 0.15s;
 }
 
-// Logo de cada opción, sobre blanco para que se vea en cualquier color de club.
+// Logo de cada liga. En la opción marcada (fondo del club) va sobre blanco para que se vea.
 .vista-icono {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 4px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 2px;
   border-radius: 6px;
-  background: #fff;
   color: $azul;
+
+  &[hidden] { display: none; }
 
   .icono { font-size: 1.15rem; }
   .escudo { width: 26px; height: 26px; object-fit: contain; }
-  .vista-logo-todas { width: auto; height: 22px; }
   .liga-chip-escudo,
   .liga-chip-sigla { width: 26px; height: 26px; }
   .liga-chip-sigla { font-size: 0.55rem; }
@@ -526,7 +537,12 @@
 
   &:hover { background: $azul-claro; }
   &:focus-visible { outline: 3px solid $azul; outline-offset: -3px; }
-  &[aria-current='true'] { background: $azul; color: #fff; }
+  &[aria-current='true'] {
+    background: $azul;
+    color: #fff;
+
+    .vista-icono { background: #fff; }
+  }
 }
 
 .vista-opcion-nombre { flex: 1; min-width: 0; }

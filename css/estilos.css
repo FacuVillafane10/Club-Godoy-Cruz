@@ -2796,6 +2796,16 @@ main .temporada .nav-pills .nav-link.active {
   }
 }
 
+.vista-etiqueta {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #56627a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .vista-selector {
   display: flex;
   align-items: center;
@@ -2803,31 +2813,30 @@ main .temporada .nav-pills .nav-link.active {
   width: 100%;
   min-height: 52px;
   padding: 0.4rem 1rem;
-  border: 2px solid var(--club-primario, #2b3a55);
-  border-radius: 6px;
-  background: var(--club-primario, #2b3a55);
-  color: #fff;
+  border: 2px solid #d5dce7;
+  border-radius: 8px;
+  background: #fff;
+  color: #12223b;
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
 }
 .vista-selector:hover {
-  filter: brightness(1.1);
+  border-color: var(--club-primario, #2b3a55);
 }
 .vista-selector:focus-visible {
   outline: 3px solid var(--club-primario, #2b3a55);
   outline-offset: 2px;
+  border-color: var(--club-primario, #2b3a55);
+}
+.vista-selector[aria-expanded=true] {
+  border-color: var(--club-primario, #2b3a55);
 }
 .vista-selector[aria-expanded=true] .vista-selector-flecha {
   transform: rotate(180deg);
-}
-
-.vista-selector-etiqueta {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.8;
 }
 
 .vista-selector-texto {
@@ -2841,7 +2850,7 @@ main .temporada .nav-pills .nav-link.active {
   height: 0;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
-  border-top: 8px solid currentColor;
+  border-top: 8px solid var(--club-primario, #2b3a55);
   transition: transform 0.15s;
 }
 
@@ -2850,12 +2859,14 @@ main .temporada .nav-pills .nav-link.active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 4px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 2px;
   border-radius: 6px;
-  background: #fff;
   color: var(--club-primario, #2b3a55);
+}
+.vista-icono[hidden] {
+  display: none;
 }
 .vista-icono .icono {
   font-size: 1.15rem;
@@ -2864,10 +2875,6 @@ main .temporada .nav-pills .nav-link.active {
   width: 26px;
   height: 26px;
   object-fit: contain;
-}
-.vista-icono .vista-logo-todas {
-  width: auto;
-  height: 22px;
 }
 .vista-icono .liga-chip-escudo,
 .vista-icono .liga-chip-sigla {
@@ -2918,6 +2925,9 @@ main .temporada .nav-pills .nav-link.active {
 .vista-opcion[aria-current=true] {
   background: var(--club-primario, #2b3a55);
   color: #fff;
+}
+.vista-opcion[aria-current=true] .vista-icono {
+  background: #fff;
 }
 
 .vista-opcion-nombre {
