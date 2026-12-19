@@ -626,16 +626,23 @@ function escudoLiga(liga) {
 let listenerVista = null;
 
 function selectorVista(items, onElegir) {
+  // Como un campo de formulario: la etiqueta "Liga" arriba y, en el botón, el logo (si tiene) y el
+  // nombre de lo elegido con la flechita.
   const iconoActual = el('span', { class: 'vista-icono', 'aria-hidden': 'true' });
   const textoActual = el('span', { class: 'vista-selector-texto' });
+  const etiqueta = el('span', { id: 'vista-etiqueta', class: 'vista-etiqueta' }, 'Liga');
   const boton = el('button', {
     type: 'button', class: 'vista-selector', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'vista-menu',
-  }, el('span', { class: 'vista-selector-etiqueta' }, 'Ver'), iconoActual, textoActual, el('span', { class: 'vista-selector-flecha', 'aria-hidden': 'true' }));
+    'aria-labelledby': 'vista-etiqueta vista-selector-texto',
+  }, iconoActual, textoActual, el('span', { class: 'vista-selector-flecha', 'aria-hidden': 'true' }));
+  textoActual.id = 'vista-selector-texto';
+  // Un logo, o nada si la opción no tiene (Todas).
+  const logo = (it) => it.icono?.() ?? null;
   const filas = [];
   const opciones = items.map((it, i) => {
     // El nombre primero y los logos a la derecha, así los nombres quedan alineados.
     const b = el('button', { type: 'button', class: 'vista-opcion', 'aria-current': 'false' },
-      el('span', { class: 'vista-opcion-nombre' }, it.nombre), el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, it.icono()));
+      el('span', { class: 'vista-opcion-nombre' }, it.nombre), it.icono ? el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, logo(it)) : null);
     b.addEventListener('click', () => { onElegir(i); cerrar(true); });
     // Título del grupo (Argentina, Europa…) antes de su primera liga.
     if (it.grupo && it.grupo !== items[i - 1]?.grupo) filas.push(el('p', { class: 'vista-menu-titulo', 'aria-hidden': 'true' }, it.grupo));
@@ -676,22 +683,16 @@ function selectorVista(items, onElegir) {
 
   function marcar(i) {
     actual = i;
-    iconoActual.replaceChildren(items[i].icono());
+    const ic = logo(items[i]);
+    iconoActual.replaceChildren(...(ic ? [ic] : []));
+    iconoActual.hidden = !ic;
     textoActual.textContent = items[i].nombre;
     opciones.forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
   }
-  return { nodo: el('div', { class: 'vista' }, boton, menu), boton, marcar };
+  return { nodo: el('div', { class: 'vista' }, etiqueta, boton, menu), boton, marcar };
 }
 
-// Logos de cada opción del selector.
-// "Todas": el logo de FIFA (fotos/ligas/todas-fifa.png); si no carga, la pelota.
-const iconoTodas = () => {
-  const img = el('img', {
-    class: 'vista-logo-todas', src: new URL('fotos/ligas/todas-fifa.png', CONFIG.siteRoot).href, alt: '', width: 66, height: 22, decoding: 'async',
-  });
-  img.addEventListener('error', () => img.replaceWith(icono('futbol')), { once: true });
-  return img;
-};
+// Logos de cada opción del selector ("Todas las ligas" va sin logo).
 const iconoClub = (club) => () => escudo(club) ?? icono('shield-halved');
 
 function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub, club }, vista) {
@@ -707,7 +708,7 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
   // Cada liga es una opción de la lista (con el nombre de su grupo como título arriba).
   const ids = [TODAS, TOMBA, ...ligas.map((l) => l.clave)];
   const items = [
-    { nombre: 'Todas', icono: iconoTodas },
+    { nombre: 'Todas las ligas' },
     { nombre: nombreClub, icono: iconoClub(club) },
     ...ligas.map((l) => ({ nombre: l.nombre, icono: () => escudoLiga(l), grupo: l.nombreGrupo })),
   ];
