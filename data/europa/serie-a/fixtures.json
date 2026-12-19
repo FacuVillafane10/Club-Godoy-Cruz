@@ -6239,7 +6239,7 @@
         "id": "401875016",
         "round": "Fecha 16",
         "date": "2026-12-18T14:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "frosinone",
           "name": "Frosinone",
@@ -6253,8 +6253,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png"
         },
         "score": {
-          "home": 0,
-          "away": 1
+          "home": 2,
+          "away": 6
         },
         "venue": "Stadio Benito Stirpe",
         "goals": [
@@ -6262,6 +6262,42 @@
             "team": "away",
             "player": "F. Dele-Bashiru",
             "minute": "29'"
+          },
+          {
+            "team": "away",
+            "player": "G. Isaksen",
+            "minute": "44'"
+          },
+          {
+            "team": "away",
+            "player": "N. Rovella",
+            "minute": "46'"
+          },
+          {
+            "team": "away",
+            "player": "N. Rovella",
+            "minute": "55'"
+          },
+          {
+            "team": "away",
+            "player": "M. Zaccagni",
+            "minute": "63'"
+          },
+          {
+            "team": "away",
+            "player": "D. Frattesi",
+            "minute": "64'"
+          },
+          {
+            "team": "home",
+            "player": "A. Raimondo",
+            "minute": "82'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "R. Schmid",
+            "minute": "86'"
           }
         ],
         "matchday": 16
@@ -6270,7 +6306,7 @@
         "id": "401874996",
         "round": "Fecha 16",
         "date": "2026-12-18T16:45:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "lecce",
           "name": "Lecce",
@@ -6283,15 +6319,50 @@
           "shortName": "INT",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 5
+        },
         "venue": "Via Del Mare",
+        "goals": [
+          {
+            "team": "away",
+            "player": "P. Esposito",
+            "minute": "15'"
+          },
+          {
+            "team": "away",
+            "player": "N. Barella",
+            "minute": "17'"
+          },
+          {
+            "team": "away",
+            "player": "N. Barella",
+            "minute": "43'"
+          },
+          {
+            "team": "home",
+            "player": "W. Geubbels",
+            "minute": "55'"
+          },
+          {
+            "team": "away",
+            "player": "M. Thuram",
+            "minute": "64'"
+          },
+          {
+            "team": "away",
+            "player": "A. Bonny",
+            "minute": "83'"
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401874973",
         "round": "Fecha 16",
         "date": "2026-12-19T11:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "sassuolo",
           "name": "Sassuolo",
@@ -6304,15 +6375,47 @@
           "shortName": "PAR",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
         },
-        "score": null,
+        "score": {
+          "home": 4,
+          "away": 1
+        },
         "venue": "Mapei Stadium",
+        "goals": [
+          {
+            "team": "away",
+            "player": "E. Valeri",
+            "minute": "40'"
+          },
+          {
+            "team": "home",
+            "player": "S. Esposito",
+            "minute": "68'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "K. Thorstvedt",
+            "minute": "89'"
+          },
+          {
+            "team": "home",
+            "player": "E. Valeri",
+            "minute": "90'+1'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "B. Domínguez",
+            "minute": "90'+6'"
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401875044",
         "round": "Fecha 16",
         "date": "2026-12-19T14:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "ac-milan",
           "name": "AC Milan",
@@ -6325,8 +6428,23 @@
           "shortName": "COMO",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "San Siro",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Pulisic",
+            "minute": "40'"
+          },
+          {
+            "team": "away",
+            "player": "N. Paz",
+            "minute": "62'"
+          }
+        ],
         "matchday": 16
       },
       {

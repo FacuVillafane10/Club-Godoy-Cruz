@@ -1,0 +1,62 @@
+name: Cuotas
+
+# Cuotas 1 X 2 (solo informativas) de The Odds API para los partidos por jugar, en
+# data/cuotas.json. La página de Partidos las muestra solo si el visitante prende "Ver cuotas".
+# Necesita el secreto ODDS_API_KEY (plan gratis de the-odds-api.com, 500 consultas por mes):
+# sin él no hace nada. Argentina en cada corrida, Europa una vez por día (ver
+# scripts/fetch-cuotas.mjs).
+on:
+  schedule:
+    - cron: '41 */3 * * *' # cada 3 horas, al minuto 41
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: 'Consultar también las ligas de Europa ahora'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cuotas
+  cancel-in-progress: false
+
+jobs:
+  cuotas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      TODAS: ${{ inputs.todas && '--todas' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Bajar cuotas
+        run: node scripts/fetch-cuotas.mjs $TODAS
+
+      - name: Publicar cambios
+        if: ${{ !cancelled() && env.ODDS_API_KEY != '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add data/cuotas.json 2>/dev/null || true
+            if git diff --cached --quiet; then
+              echo "Sin cambios en data/cuotas.json."
+              exit 0
+            fi
+            git commit -q -m "Actualizar cuotas"
+            git push && exit 0
+            # Entró otro commit (datos de ESPN): se rehace sobre lo último de main sin volver a
+            # consultar la API (las cuotas ya bajadas se guardan aparte).
+            cp data/cuotas.json /tmp/cuotas.json
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp /tmp/cuotas.json data/cuotas.json
+            sleep 3
+          done
+          exit 1

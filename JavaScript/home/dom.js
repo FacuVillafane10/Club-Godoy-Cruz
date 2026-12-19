@@ -16,6 +16,20 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+// Ícono del sprite fotos/iconos.svg (Font Awesome Free): icono('house'). Decorativo: el texto
+// va al lado. `clase` suma clases (por ejemplo 'me-1').
+const SVG = 'http://www.w3.org/2000/svg';
+export function icono(nombre, clase = '') {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', `icono${clase ? ` ${clase}` : ''}`);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(SVG, 'use');
+  use.setAttribute('href', `${CONFIG.siteRoot}fotos/iconos.svg#i-${nombre}`);
+  svg.append(use);
+  return svg;
+}
+
 // true si el equipo es el club elegido (JavaScript/lib/club.js).
 export { esClub } from '../lib/club.js';
 
@@ -62,8 +76,16 @@ export function timeAgo(iso) {
 
 // "Ver tabla completa" / "Ver menos": abre y cierra el contenedor `.recortada` más cercano.
 // Solo se ve en el celular (en pantallas grandes la tabla ya está entera).
+let recortadas = 0;
 export function botonVerMas(texto) {
   const b = el('button', { type: 'button', class: 'tabla-mas', 'aria-expanded': 'false' }, texto);
+  // aria-controls se completa cuando el botón ya está dentro de su .recortada.
+  queueMicrotask(() => {
+    const caja = b.closest('.recortada');
+    if (!caja) return;
+    caja.id ||= `recortada-${++recortadas}`;
+    b.setAttribute('aria-controls', caja.id);
+  });
   b.addEventListener('click', () => {
     const caja = b.closest('.recortada');
     const abierta = caja.classList.toggle('abierta');

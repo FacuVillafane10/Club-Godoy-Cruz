@@ -11,6 +11,27 @@ $cal: #eef2f7;           // filas y bloques alternos
 $tinta: #12223b;         // texto
 $gris: #56627a;          // texto secundario (AA sobre blanco)
 $borde: #d5dce7;
+$borde-suave: #e3e7ee;   // separadores dentro de tablas
+$borde-control: #c5ccd8; // botones y marcadores apagados
+
+// Texto secundario sobre el fondo oscuro del club (tablero de la portada). Legible (AA) sobre
+// --club-oscuro de todos los clubes: lo controla scripts/test/clubes.test.mjs.
+$sobre-oscuro: #c9d6ea;
+
+// Resultados y zonas de la tabla. Mismos tonos en todo el sitio.
+$ganado: #2e8b57;
+$empatado: #6b7891;      // 3:1 o más sobre $cal (borde) y con texto blanco grande (fichas)
+$perdido: #c8102e;
+$clasifica: $ganado;
+$descenso: $perdido;
+$otra-zona: #c76a00;
+
+// Fondo detrás de los diálogos (selector de club, pasos para instalar).
+$velo: rgb(10 18 32 / 0.55);
+
+// Redondeo de diálogos y tarjetas elegibles. La identidad son bloques rectos: el resto va sin
+// redondeo y los accesos rápidos, en píldora.
+$radio: 6px;
 
 // Compatibilidad con los parciales que usan el nombre anterior.
 $Tomba: $azul;

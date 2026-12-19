@@ -6,6 +6,7 @@
 
 html {
   font-size: 100%;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -22,10 +23,40 @@ body {
 body > main {
   flex: 1 0 auto;
 }
+body > main:focus {
+  outline: none;
+}
+
+.saltar {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #12223b;
+  font-weight: 700;
+  border: 2px solid var(--club-primario, #2b3a55);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.saltar:focus {
+  transform: none;
+}
 
 :focus-visible {
   outline: 3px solid var(--club-primario, #2b3a55);
   outline-offset: 2px;
+}
+
+.icono {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  flex: none;
+  overflow: visible;
 }
 
 @view-transition {
@@ -186,13 +217,6 @@ body > main {
   border-inline: 0;
 }
 
-.sitio-header .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.6);
-}
-.sitio-header .navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
-}
-
 @media (min-width: 768px) and (max-width: 991.98px) {
   .marca-nota {
     display: none;
@@ -206,27 +230,17 @@ body > main {
   }
 }
 @media (max-width: 767.98px) {
-  .sitio-header .navbar-nav {
-    padding: 0.5rem 0 1rem;
-  }
-  .sitio-header .navbar-nav .nav-link {
-    font-size: 1.15rem;
-    border-bottom: 0;
-    border-left: 4px solid transparent;
-  }
-  .sitio-header .navbar-nav .nav-link[aria-current=page] {
-    border-left-color: #fff;
+  .sitio-header .navbar-collapse {
+    display: none;
   }
 }
 .sitio-footer {
   margin-top: 4rem;
+  background: var(--club-oscuro, #18202f);
+  color: #fff;
 }
 .sitio-footer :focus-visible {
   outline-color: #fff;
-}
-.sitio-footer {
-  background: var(--club-oscuro, #18202f);
-  color: #fff;
 }
 .sitio-footer::before {
   content: "";
@@ -382,8 +396,8 @@ body > main {
     text-decoration: none;
     position: relative;
   }
-  .nav-inferior a i,
-  .nav-inferior button i {
+  .nav-inferior a .icono,
+  .nav-inferior button .icono {
     font-size: 1.15rem;
   }
   .nav-inferior a[aria-current=page],
@@ -410,6 +424,7 @@ body > main {
 }
 .club-dialogo {
   width: min(44rem, 100vw - 1.5rem);
+  height: calc(100dvh - 2rem);
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
@@ -464,8 +479,56 @@ body > main {
   color: #56627a;
 }
 
+.club-buscar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 1.25rem 0.25rem;
+  background: #fff;
+  border-bottom: 1px solid #e3e7ee;
+  margin-bottom: 0.5rem;
+}
+
+.club-buscar-etiqueta {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.club-buscar-campo {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #56627a;
+  border-radius: 6px;
+  background: #fff;
+  color: #12223b;
+  font: inherit;
+  font-size: 1rem;
+}
+.club-buscar-campo::placeholder {
+  color: #56627a;
+  opacity: 1;
+}
+.club-buscar-campo:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 1px;
+}
+
+.club-buscar-estado {
+  min-height: 1.4em;
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: #56627a;
+}
+
 .club-grupo {
   margin-bottom: 1rem;
+}
+
+.club-grupo[hidden],
+.club-opcion[hidden] {
+  display: none;
 }
 
 .club-grupo-titulo {
@@ -808,7 +871,7 @@ body > main {
   font-variant-numeric: tabular-nums;
   color: var(--club-oscuro, #18202f);
   background: #fff;
-  box-shadow: inset 0 -0.5em 0 rgba(var(--club-primario, #2b3a55), 0.07);
+  box-shadow: inset 0 -0.5em 0 color-mix(in srgb, var(--club-primario, #2b3a55) 7%, transparent);
 }
 
 .tablero-guion {
@@ -1130,14 +1193,15 @@ body > main {
 .proximo-fila ~ .proximo-acciones {
   justify-content: center;
 }
-.proximo-acciones .proximo-nota {
+
+.proximo-nota {
   max-width: 52ch;
   margin: 0.75rem auto 0;
   text-align: center;
   font-size: 0.85rem;
   color: #56627a;
 }
-.proximo-acciones .proximo-nota a {
+.proximo-nota a {
   color: var(--club-primario, #2b3a55);
   font-weight: 700;
 }
@@ -1210,7 +1274,7 @@ body > main {
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
-.acceso i {
+.acceso .icono {
   font-size: 1rem;
 }
 .acceso:hover {
@@ -1279,13 +1343,13 @@ button.acceso {
 .instalar-dialogo {
   max-width: min(26rem, 100vw - 2rem);
   border: 2px solid var(--club-primario, #2b3a55);
-  border-radius: 0;
+  border-radius: 6px;
   padding: 1.25rem 1.5rem 1.5rem;
   color: #12223b;
   font-family: "Merriweather Sans", system-ui, sans-serif;
 }
 .instalar-dialogo::backdrop {
-  background: rgba(6, 42, 87, 0.6);
+  background: rgba(10, 18, 32, 0.55);
 }
 
 .instalar-pasos {
@@ -1295,7 +1359,7 @@ button.acceso {
 .instalar-pasos li + li {
   margin-top: 0.6rem;
 }
-.instalar-pasos .fa-solid {
+.instalar-pasos .icono {
   color: var(--club-primario, #2b3a55);
 }
 
@@ -1413,7 +1477,7 @@ main .temporada .datos-aviso {
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
 }
-main .temporada .datos-aviso i {
+main .temporada .datos-aviso .icono {
   color: var(--club-primario, #2b3a55);
 }
 main .temporada .datos-actualizado {
@@ -1495,6 +1559,39 @@ main .temporada .lider-goles {
   color: var(--club-primario, #2b3a55);
   font-size: 1.05rem;
   margin-top: 0.35rem !important;
+}
+main .temporada .temporada-grilla {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+main .temporada .temporada-grilla > [hidden] {
+  display: none;
+}
+@media (min-width: 992px) {
+  main .temporada .temporada-grilla[data-modo=club] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "resultados tabla" "goleadores tabla" "goleadores club";
+  }
+  main .temporada .temporada-grilla[data-modo=liga] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "tabla goleadores";
+  }
+  main .temporada .temporada-grilla[data-modo=solo-tabla] {
+    grid-template-areas: "tabla";
+  }
+  main .temporada .temporada-grilla > #col-partidos {
+    grid-area: resultados;
+  }
+  main .temporada .temporada-grilla > #col-tabla {
+    grid-area: tabla;
+  }
+  main .temporada .temporada-grilla > #col-goleadores {
+    grid-area: goleadores;
+  }
+  main .temporada .temporada-grilla > #col-goleadores-club {
+    grid-area: club;
+  }
 }
 main .temporada .datos-card {
   position: relative;
@@ -1580,7 +1677,7 @@ main .temporada .partido--g {
   border-left-color: #2e8b57;
 }
 main .temporada .partido--e {
-  border-left-color: #8a94a6;
+  border-left-color: #6b7891;
 }
 main .temporada .partido--p {
   border-left-color: #c8102e;
@@ -2370,7 +2467,6 @@ main .temporada .nav-pills .nav-link.active {
   padding: 1.25rem 1.5rem;
   margin-bottom: 3rem;
   position: relative;
-  scroll-margin-top: 5.5rem;
 }
 .suscripcion::before {
   content: "";
@@ -2540,7 +2636,7 @@ main .temporada .nav-pills .nav-link.active {
   border-left-color: #2e8b57;
 }
 .fixture--e {
-  border-left-color: #8a94a6;
+  border-left-color: #6b7891;
 }
 .fixture--p {
   border-left-color: #c8102e;
@@ -2690,49 +2786,162 @@ main .temporada .nav-pills .nav-link.active {
   color: var(--club-primario, #2b3a55);
 }
 
-.partidos-tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 2px solid var(--club-primario, #2b3a55);
+.vista {
+  position: relative;
+  margin-bottom: 1.5rem;
 }
-@media (max-width: 575.98px) {
-  .partidos-tabs {
-    gap: 0.35rem;
+@media (min-width: 768px) {
+  .vista {
+    max-width: 26rem;
   }
 }
 
-.partidos-tab {
-  flex: 1 1 0;
-  min-height: 48px;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--club-primario, #2b3a55);
-  border-bottom: 0;
+.vista-etiqueta {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #56627a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vista-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 1rem;
+  border: 2px solid #d5dce7;
+  border-radius: 8px;
   background: #fff;
-  color: var(--club-primario, #2b3a55);
+  color: #12223b;
   font-family: "Barlow", "Merriweather Sans", sans-serif;
   font-weight: 700;
   font-size: 1.15rem;
-  transition: background-color 0.15s, color 0.15s;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
 }
-.partidos-tab[aria-selected=true] {
+.vista-selector:hover {
+  border-color: var(--club-primario, #2b3a55);
+}
+.vista-selector:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 2px;
+  border-color: var(--club-primario, #2b3a55);
+}
+.vista-selector[aria-expanded=true] {
+  border-color: var(--club-primario, #2b3a55);
+}
+.vista-selector[aria-expanded=true] .vista-selector-flecha {
+  transform: rotate(180deg);
+}
+
+.vista-selector-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.vista-selector-flecha {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid var(--club-primario, #2b3a55);
+  transition: transform 0.15s;
+}
+
+.vista-icono {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 2px;
+  border-radius: 6px;
+  color: var(--club-primario, #2b3a55);
+}
+.vista-icono[hidden] {
+  display: none;
+}
+.vista-icono .icono {
+  font-size: 1.15rem;
+}
+.vista-icono .escudo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+.vista-icono .liga-chip-escudo,
+.vista-icono .liga-chip-sigla {
+  width: 26px;
+  height: 26px;
+}
+.vista-icono .liga-chip-sigla {
+  font-size: 0.55rem;
+}
+
+.vista-menu {
+  display: grid;
+  margin-top: 4px;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 6px;
+  background: #fff;
+  animation: aparecer 0.15s ease-out;
+}
+.vista-menu[hidden] {
+  display: none;
+}
+
+.vista-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #12223b;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: left;
+}
+.vista-opcion:hover {
+  background: var(--club-claro, #e8eaee);
+}
+.vista-opcion:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: -3px;
+}
+.vista-opcion[aria-current=true] {
   background: var(--club-primario, #2b3a55);
   color: #fff;
 }
-.partidos-tab:not([aria-selected=true]):hover {
-  background: var(--club-claro, #e8eaee);
+.vista-opcion[aria-current=true] .vista-icono {
+  background: #fff;
 }
-@media (max-width: 575.98px) {
-  .partidos-tab {
-    padding: 0.4rem 0.2rem;
-    font-size: clamp(0.9rem, 3.8vw, 1.15rem);
-  }
+
+.vista-opcion-nombre {
+  flex: 1;
+  min-width: 0;
 }
-@media (min-width: 768px) {
-  .partidos-tab {
-    flex: 0 0 auto;
-    min-width: 12rem;
-  }
+
+.vista-menu-titulo {
+  margin: 0.5rem 0.75rem 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #56627a;
 }
 
 .partidos-panel[hidden] {
@@ -2741,56 +2950,6 @@ main .temporada .nav-pills .nav-link.active {
 
 .partidos-panel {
   animation: aparecer 0.2s ease-out;
-}
-
-.ligas-chips {
-  position: relative;
-  display: flex;
-  gap: 0.5rem;
-  margin: -0.75rem 0 1.25rem;
-  padding: 0.25rem 2rem 0.5rem 0.1rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
-}
-.ligas-chips::-webkit-scrollbar {
-  display: none;
-}
-@media (min-width: 768px) {
-  .ligas-chips {
-    flex-wrap: wrap;
-    padding-right: 0.1rem;
-    overflow-x: visible;
-    mask-image: none;
-  }
-}
-
-.liga-chip {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.3rem 1rem 0.3rem 0.35rem;
-  border: 2px solid #d5dce7;
-  border-radius: 999px;
-  background: #fff;
-  color: #12223b;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
-  font-weight: 700;
-  font-size: 1rem;
-  white-space: nowrap;
-  scroll-snap-align: start;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-.liga-chip:hover {
-  border-color: var(--club-primario, #2b3a55);
-}
-.liga-chip[aria-selected=true] {
-  background: var(--club-primario, #2b3a55);
-  border-color: var(--club-primario, #2b3a55);
-  color: #fff;
 }
 
 .liga-chip-sigla,
@@ -2809,9 +2968,6 @@ main .temporada .nav-pills .nav-link.active {
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-}
-.liga-chip[aria-selected=true] .liga-chip-sigla {
-  background: #fff;
 }
 
 .liga-chip-escudo {
@@ -3071,11 +3227,335 @@ main .temporada .nav-pills .nav-link.active {
     font-size: 0.9rem;
   }
 }
+.liga-modos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.liga-modo {
+  min-height: 44px;
+  padding: 0.3rem 1rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+}
+.liga-modo:hover {
+  background: var(--club-claro, #e8eaee);
+}
+.liga-modo[aria-pressed=true] {
+  background: var(--club-primario, #2b3a55);
+  color: #fff;
+}
+
+.liga-dia-actual {
+  margin: 0;
+  color: #fff;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.liga-buscar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: -0.5rem 0 1.25rem;
+}
+
+.liga-buscar-texto {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #56627a;
+}
+
+.liga-buscar-campo {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 4px;
+  background: #fff;
+  color: #12223b;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
+  font-size: 1rem;
+}
+.liga-buscar-campo:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 2px;
+}
+
+.liga-buscar-dia {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+.liga-buscar-dia[hidden] {
+  display: none;
+}
+
+.liga-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid #c8102e;
+  border-radius: 999px;
+  background: #fff;
+  color: #c8102e;
+  font-weight: 700;
+}
+.liga-vivo:hover {
+  background: rgba(200, 16, 46, 0.08);
+}
+.liga-vivo[aria-pressed=true] {
+  background: #c8102e;
+  color: #fff;
+}
+
+.liga-vivo-punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .liga-vivo:not([aria-pressed=true]) .liga-vivo-punto {
+    animation: liga-vivo-latido 1.6s ease-in-out infinite;
+  }
+}
+
+.liga-vivo-cantidad {
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(200, 16, 46, 0.12);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.liga-vivo[aria-pressed=true] .liga-vivo-cantidad {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes liga-vivo-latido {
+  50% {
+    opacity: 0.35;
+  }
+}
+.liga-buscar-hoy,
+.liga-saltar {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-weight: 700;
+}
+.liga-buscar-hoy:hover,
+.liga-saltar:hover {
+  background: var(--club-claro, #e8eaee);
+}
+.liga-buscar-hoy[hidden],
+.liga-saltar[hidden] {
+  display: none;
+}
+
+.liga-dia-aviso {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-left: 4px solid var(--club-primario, #2b3a55);
+  background: var(--club-claro, #e8eaee);
+  font-size: 0.9rem;
+}
+
+.liga-dia-vacio {
+  padding: 1rem 0;
+  text-align: center;
+}
+.liga-dia-vacio .partidos-vacio-titulo {
+  margin: 0 0 0.75rem;
+}
+
+.liga-saltar-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.liga-tabla-seccion {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #d5dce7;
+}
+
+.liga-bloque + .liga-bloque {
+  margin-top: 1.75rem;
+}
+
+.liga-bloque-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--club-primario, #2b3a55);
+}
+
+.liga-bloque-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #12223b;
+}
+
+.liga-bloque-solo {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  white-space: nowrap;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.liga-bloque-solo:hover {
+  background: var(--club-claro, #e8eaee);
+}
+
+.liga-modos,
+.liga-buscar,
 .liga-navegacion,
 .liga-menu,
 .liga-cuerpo {
   max-width: 46rem;
   margin-inline: auto;
+}
+
+.cuotas-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cuotas-interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: #12223b;
+  font-weight: 700;
+}
+.cuotas-interruptor:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 2px;
+}
+
+.cuotas-interruptor-pista {
+  position: relative;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #c5ccd8;
+  transition: background-color 0.15s;
+}
+.cuotas-interruptor[aria-checked=true] .cuotas-interruptor-pista {
+  background: var(--club-primario, #2b3a55);
+}
+
+.cuotas-interruptor-bola {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0/0.3);
+  transition: transform 0.15s;
+}
+.cuotas-interruptor[aria-checked=true] .cuotas-interruptor-bola {
+  transform: translateX(1.1rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuotas-interruptor-bola {
+    transition: none;
+  }
+}
+
+.cuotas-aviso {
+  display: none;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #56627a;
+}
+.ver-cuotas .cuotas-aviso {
+  display: block;
+}
+
+.cuotas {
+  display: none;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #12223b;
+}
+.ver-cuotas .cuotas {
+  display: flex;
+}
+
+.liga-cuotas {
+  grid-column: 2/-1;
+  margin-top: 0.3rem;
+}
+
+.fixture-cuotas {
+  margin-top: 0.4rem;
+}
+
+.cuota {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-width: 4.2rem;
+  justify-content: center;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #d5dce7;
+  border-radius: 4px;
+  background: #eef2f7;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.cuota-marca {
+  color: #56627a;
+  font-weight: 400;
 }
 
 .plantel-foto {

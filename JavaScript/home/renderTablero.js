@@ -100,15 +100,57 @@ function resumen(lista) {
     .join(', ');
 }
 
+// Entre una llamada y otra (el marcador en vivo vuelve a dibujar el tablero): el partido que
+// eligió la persona en la racha y el último estado conocido de cada partido, para anunciar
+// solo lo que cambió.
+let elegidoId = null;
+const vistos = new Map();
+
+const marcadorTexto = (m) => `${m.home.name} ${m.score?.home ?? 0}, ${m.away.name} ${m.score?.away ?? 0}`;
+
+// Texto para el lector de pantalla si el partido cambió desde la última vez; null si no.
+export function cambioEnVivo(antes, m) {
+  if (!antes) return null;
+  if (antes.status !== 'finalizado' && m.status === 'finalizado') return `Terminó. ${marcadorTexto(m)}.`;
+  if (m.status !== 'en-juego') return null;
+  if (antes.status !== 'en-juego') return `Empezó ${m.home.name} contra ${m.away.name}.`;
+  const goles = (s) => (s?.home ?? 0) + (s?.away ?? 0);
+  if (goles(m.score) > goles(antes.score)) return `Gol. ${marcadorTexto(m)}.`;
+  if (JSON.stringify(m.score) !== JSON.stringify(antes.score)) return `Marcador: ${marcadorTexto(m)}.`;
+  return null;
+}
+
+function anunciar(matches) {
+  const textos = [];
+  for (const m of matches) {
+    const texto = cambioEnVivo(vistos.get(m.id), m);
+    if (texto) textos.push(texto);
+    vistos.set(m.id, { status: m.status, score: m.score ? { ...m.score } : null });
+  }
+  const region = document.getElementById('anuncio');
+  if (!textos.length || !region) return;
+  // Se vacía y se escribe en el cuadro siguiente para que el mismo texto se anuncie otra vez.
+  region.textContent = '';
+  requestAnimationFrame(() => { region.textContent = textos.join(' '); });
+}
+
 export function renderTablero(container, meta, fixtures) {
+  // Si el foco estaba en una ficha de la racha, vuelve a la misma ficha después de redibujar.
+  const fichaConFoco = container.contains(document.activeElement) ? document.activeElement.dataset?.id ?? null : null;
   container.replaceChildren();
   container.hidden = true;
   const matches = fixtures?.matches ?? [];
-  const inicial = partidoDestacado(matches);
-  if (!meta?.team || !inicial) return;
+  anunciar(matches);
+  const destacado = partidoDestacado(matches);
+  if (!meta?.team || !destacado) return;
+  const lista = racha(matches);
+  // El partido en juego manda (y la elección anterior se olvida: al terminar se ve su resultado);
+  // si no, el que se eligió en la racha, si sigue en ella.
+  if (destacado.status === 'en-juego') elegidoId = null;
+  const inicial = lista.find((m) => m.id === elegidoId) ?? destacado;
 
   const competencia = meta.competition?.name ?? '';
-  const partido = el('div', { class: 'tablero-partido', 'aria-live': 'polite' });
+  const partido = el('div', { class: 'tablero-partido' });
   let actual = null;
 
   function mostrar(m, { animar = false } = {}) {
@@ -128,7 +170,6 @@ export function renderTablero(container, meta, fixtures) {
     fichas.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === m.id)));
   }
 
-  const lista = racha(matches);
   const fichas = lista.map((m) => {
     const r = resultado(m);
     const rival = esClub(m.home) ? m.away : m.home;
@@ -140,7 +181,10 @@ export function renderTablero(container, meta, fixtures) {
       'aria-label': `${m.round}, contra ${rival.name}: ${m.score.home} a ${m.score.away}, ${RESULTADO[r].texto}`,
       title: `${m.round}: ${m.home.name} ${m.score.home}-${m.score.away} ${m.away.name}`,
     }, RESULTADO[r].letra);
-    b.addEventListener('click', () => mostrar(m, { animar: actual !== m }));
+    b.addEventListener('click', () => {
+      elegidoId = m.id;
+      mostrar(m, { animar: actual !== m });
+    });
     return b;
   });
 
@@ -154,4 +198,5 @@ export function renderTablero(container, meta, fixtures) {
   container.append(partido, rachaBloque);
   mostrar(inicial);
   container.hidden = false;
+  if (fichaConFoco) fichas.find((b) => b.dataset.id === fichaConFoco)?.focus({ preventScroll: true });
 }

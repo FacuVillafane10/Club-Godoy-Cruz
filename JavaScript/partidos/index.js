@@ -1,7 +1,7 @@
 // Página de Partidos: fixture, campaña y calendario del club elegido, y las ligas completas.
 import { CONFIG } from '../home/config.js';
-import { loadLigas } from '../home/dataService.js';
-import { el, escudo, esClub, message } from '../home/dom.js';
+import { loadJson, loadLigas } from '../home/dataService.js';
+import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
@@ -12,8 +12,16 @@ import {
   FILTROS, conteosFiltro, filtrarPartidos, normalizarFiltro, resultadoDe, resumenCampania,
 } from '../lib/campania.js';
 import {
-  TOMBA, agruparLigas, elegirVista, hashDeVista, moverIndice,
+  TOMBA, agruparLigas, elegirVista,
 } from '../lib/grupos-ligas.js';
+import {
+  agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
+  partidosEnVivo, proximoPartido,
+} from '../lib/partidos-dia.js';
+import { TODAS, agruparPorLiga, partidosDeLigas } from '../lib/todas-ligas.js';
+import {
+  cuotaVisible, formatoCuota, guardarVerCuotas, verCuotasGuardado,
+} from '../lib/cuotas.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -24,6 +32,21 @@ const semanaFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'long', time
 const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone });
 
 const ETIQUETAS = { g: 'Ganado', e: 'Empatado', p: 'Perdido' };
+
+// Cuotas de data/cuotas.json (null si no hay). Se dibujan siempre en los partidos que las tienen
+// (en los ya empezados, las de antes del inicio) y solo se ven con el interruptor "Ver cuotas"
+// (clase ver-cuotas en la página).
+let cuotas = null;
+
+function filaCuotas(m, cls) {
+  const c = cuotaVisible(cuotas, m);
+  if (!c) return null;
+  const [l, e, v] = [c.l, c.e, c.v].map(formatoCuota);
+  const celda = (marca, valor) => el('span', { class: 'cuota' }, el('span', { class: 'cuota-marca' }, marca), valor);
+  return el('span', {
+    class: `cuotas ${cls}`, role: 'note', 'aria-label': `${m.status === 'programado' ? 'Cuotas' : 'Cuotas antes del partido'}: gana ${m.home.name} ${l}, empate ${e}, gana ${m.away.name} ${v}`,
+  }, celda('1', l), celda('X', e), celda('2', v));
+}
 
 // Ganado/empatado/perdido solo tiene sentido en partidos del club elegido.
 function resultado(m) {
@@ -75,6 +98,7 @@ function partido(m, competencia) {
         jugado && m.goals?.length ? el('span', { class: 'fixture-goles fixture-goles--local' }, golesDeLado(m.goals, 'home')) : null,
         jugado && m.goals?.length ? el('span', { class: 'fixture-goles fixture-goles--visitante' }, golesDeLado(m.goals, 'away')) : null),
       m.venue ? el('p', { class: 'fixture-cancha' }, m.venue) : null,
+      filaCuotas(m, 'fixture-cuotas'),
       res ? el('span', { class: 'visually-hidden' }, res.label) : null),
     boton);
 }
@@ -263,7 +287,8 @@ function filaLiga(m) {
     lado(m.away, 'liga-visitante'),
     m.goals?.length ? el('span', { class: 'liga-goles liga-goles--local' }, golesDeLado(m.goals, 'home')) : null,
     m.goals?.length ? el('span', { class: 'liga-goles liga-goles--visitante' }, golesDeLado(m.goals, 'away')) : null,
-    m.detail ? el('span', { class: 'liga-detalle' }, m.detail) : null);
+    m.detail ? el('span', { class: 'liga-detalle' }, m.detail) : null,
+    filaCuotas(m, 'liga-cuotas'));
 }
 
 function partidosDeEtapa(etapa) {
@@ -284,13 +309,8 @@ function partidosDeEtapa(etapa) {
 const etapaElegida = {};
 const listeners = {};
 
-// Pestaña de una liga (clave: 'primera' o 'nacional'): todos sus partidos, una fecha a la vez.
-function panelLiga(league, clave) {
-  if (!league?.matches?.length) {
-    return [el('div', { class: 'partidos-vacio' },
-      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
-      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
-  }
+// Todo el torneo de una liga (clave: 'primera' o 'nacional'): una fecha a la vez.
+function panelFechas(league, clave) {
   const lista = etapas(league.matches);
   // Se abre en la etapa del próximo partido (o del que se está jugando); si terminó todo, la última.
   const proxima = lista.findIndex((e) => e.partidos.some((m) => !['finalizado', 'suspendido'].includes(m.status)));
@@ -360,6 +380,215 @@ function panelLiga(league, clave) {
   return [el('div', { class: 'liga-navegacion' }, anterior, selector, siguiente), menu, cuerpo];
 }
 
+// Partidos por día (calendario): se abre en los de hoy; con flechas se pasa al día anterior o
+// siguiente con partidos, y el campo de fecha busca un día puntual.
+// Lo elegido en cada liga (modo y día) se mantiene al redibujar por el marcador en vivo. Si no se
+// eligió un día, se vuelve a calcular en cada dibujo: pasada la medianoche, "hoy" es el día nuevo.
+const modoLiga = {};
+const diaElegido = {};
+
+// Mediodía de Argentina del día 'AAAA-MM-DD' (Argentina no tiene horario de verano: -03:00).
+const aFecha = (dia) => new Date(`${dia}T12:00:00-03:00`);
+
+// "sábado 19/12" (con el año si no es el de hoy: "sábado 2/1/2027").
+function diaLargo(dia, hoy) {
+  const [anio, mes, d] = dia.split('-').map(Number);
+  const anioTxt = hoy && anio !== Number(hoy.slice(0, 4)) ? `/${anio}` : '';
+  return `${semanaFmt.format(aFecha(dia))} ${d}/${mes}${anioTxt}`;
+}
+const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Partidos de un día de una liga, por ronda ("Fecha 17"), como las tablas de resultados de siempre.
+const porRonda = (partidos) => agruparPorRonda(partidos).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
+  el('h3', { class: 'liga-dia-titulo' }, ronda),
+  el('ol', { class: 'liga-lista' }, ms.map(filaLiga))));
+
+// Filtro "En vivo": vale para Todas y para cada liga, y queda elegido al cambiar de pestaña o al
+// redibujar por el marcador en vivo.
+let soloEnVivo = false;
+// Todas las pestañas ya están dibujadas (ocultas): al cambiar el filtro se redibujan todas.
+const pestaniasDia = new Set();
+
+// `contenido(partidos)`: cómo dibujar los partidos del día elegido; por defecto, por ronda.
+// "Todas" los separa por liga.
+function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = {}) {
+  const tz = CONFIG.timeZone;
+  const dias = diasConPartidos(league.matches, tz);
+  const hoy = claveDia(new Date(), tz);
+  const inicial = diaInicial(dias, hoy);
+
+  const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día anterior con partidos' }, '‹');
+  const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día siguiente con partidos' }, '›');
+  const titulo = el('p', { class: 'liga-dia-actual' });
+  const campo = el('input', {
+    type: 'date', id: `buscar-dia-${clave}`, class: 'liga-buscar-campo', min: dias[0], max: dias[dias.length - 1],
+  });
+  const volverHoy = el('button', { type: 'button', class: 'liga-buscar-hoy' }, 'Volver a hoy');
+  const enVivo = partidosEnVivo(league.matches);
+  const vivo = el('button', {
+    type: 'button', class: 'liga-vivo', 'aria-pressed': 'false', 'aria-label': `Solo en vivo: ${enVivo.length} ${enVivo.length === 1 ? 'partido' : 'partidos'}`,
+  }, el('span', { class: 'liga-vivo-punto', 'aria-hidden': 'true' }), 'En vivo', ' ', el('span', { class: 'liga-vivo-cantidad', 'aria-hidden': 'true' }, String(enVivo.length)));
+  const busqueda = el('span', { class: 'liga-buscar-dia' },
+    el('label', { class: 'liga-buscar-texto', for: campo.id }, 'Buscar un día'), campo, volverHoy);
+  const buscador = el('div', { class: 'liga-buscar' }, busqueda, vivo);
+  const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
+
+  const ir = (dia) => {
+    diaElegido[clave] = dia;
+    mostrar();
+  };
+  anterior.addEventListener('click', () => ir(diaVecino(dias, diaElegido[clave] ?? inicial.dia, -1)));
+  siguiente.addEventListener('click', () => ir(diaVecino(dias, diaElegido[clave] ?? inicial.dia, 1)));
+  campo.addEventListener('change', () => { if (esDiaValido(campo.value)) ir(campo.value); });
+  volverHoy.addEventListener('click', () => {
+    delete diaElegido[clave];
+    mostrar();
+    anterior.focus();
+  });
+  const cambiarVivo = (valor) => {
+    soloEnVivo = valor;
+    for (const otra of pestaniasDia) if (otra.isConnected()) otra.mostrar();
+  };
+  vivo.addEventListener('click', () => cambiarVivo(!soloEnVivo));
+
+  // Botón para saltar a otro día con partidos (desde un día vacío).
+  const saltar = (texto, dia) => {
+    if (!dia) return '';
+    const b = el('button', { type: 'button', class: 'liga-saltar' }, `${texto}: ${diaLargo(dia, hoy)}`);
+    b.addEventListener('click', () => ir(dia));
+    return b;
+  };
+
+  // Solo en vivo: los que se están jugando ahora, de cualquier día (uno que empezó antes de la
+  // medianoche sigue acá). Sin ninguno, se avisa cuándo empieza el próximo.
+  function mostrarEnVivo() {
+    titulo.textContent = 'En vivo ahora';
+    anterior.disabled = true;
+    siguiente.disabled = true;
+    busqueda.hidden = true;
+    if (enVivo.length) {
+      cuerpo.replaceChildren(...dibujarDia(enVivo));
+      return;
+    }
+    const proximo = proximoPartido(league.matches, new Date(), horaAConfirmar);
+    const verHoy = el('button', { type: 'button', class: 'liga-saltar' }, 'Ver todos los partidos');
+    verHoy.addEventListener('click', () => { cambiarVivo(false); vivo.focus(); });
+    const diaProximo = proximo ? claveDia(proximo.date, tz) : null;
+    const cuando = proximo
+      ? `El próximo empieza ${diaProximo === hoy ? 'hoy' : `el ${diaLargo(diaProximo, hoy)}`} a las ${horaFmt.format(new Date(proximo.date))}: ${proximo.home.name} - ${proximo.away.name}${proximo.liga ? ` (${proximo.liga.nombre})` : ''}.`
+      : '';
+    cuerpo.replaceChildren(el('div', { class: 'liga-dia-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, `No hay partidos en vivo de ${nombre} en este momento.`),
+      cuando ? el('p', {}, cuando) : '',
+      el('div', { class: 'liga-saltar-fila' }, verHoy)));
+  }
+
+  function mostrar() {
+    vivo.setAttribute('aria-pressed', String(soloEnVivo));
+    if (soloEnVivo) {
+      mostrarEnVivo();
+      return;
+    }
+    busqueda.hidden = false;
+    const elegido = diaElegido[clave] ?? null;
+    const dia = elegido ?? inicial.dia;
+    const anteriorDia = diaVecino(dias, dia, -1);
+    const siguienteDia = diaVecino(dias, dia, 1);
+    titulo.textContent = dia === hoy ? `Hoy, ${diaLargo(dia, hoy)}` : mayuscula(diaLargo(dia, hoy));
+    campo.value = dia;
+    anterior.disabled = !anteriorDia;
+    siguiente.disabled = !siguienteDia;
+    volverHoy.hidden = !elegido;
+
+    // Sin un día elegido y sin partidos hoy, se muestran los próximos (o los últimos) y se avisa.
+    let aviso = '';
+    if (!elegido && inicial.motivo === 'proximo') aviso = `Hoy no hay partidos de ${nombre}. Estos son los próximos, del ${diaLargo(dia, hoy)}.`;
+    if (!elegido && inicial.motivo === 'ultimo') aviso = `No quedan partidos programados de ${nombre}. Estos son los últimos, del ${diaLargo(dia, hoy)}.`;
+
+    const partidos = partidosDelDia(league.matches, dia, tz);
+    const contenido = partidos.length
+      ? dibujarDia(partidos)
+      : [el('div', { class: 'liga-dia-vacio' },
+        el('p', { class: 'partidos-vacio-titulo' }, `No hay partidos de ${nombre} el ${diaLargo(dia, hoy)}.`),
+        el('div', { class: 'liga-saltar-fila' }, saltar('Anteriores', anteriorDia), saltar('Próximos', siguienteDia)))];
+    cuerpo.replaceChildren(
+      aviso ? el('p', { class: 'liga-dia-aviso', role: 'note' }, aviso) : '',
+      ...contenido,
+    );
+  }
+  mostrar();
+  pestaniasDia.add({ mostrar, isConnected: () => cuerpo.isConnected });
+
+  return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
+}
+
+// Pestaña de una liga: arriba se elige cómo verla. "Por día" (lo que se abre) muestra los partidos
+// de hoy y permite buscar un día; "Todo el torneo" recorre la liga fecha por fecha.
+function panelLiga(league, clave, nombre) {
+  if (!league?.matches?.length) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
+      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
+  }
+  const cuerpo = el('div', {});
+  const botones = {};
+  const modo = (valor, texto) => {
+    const b = el('button', { type: 'button', class: 'liga-modo', 'aria-pressed': 'false' }, texto);
+    b.addEventListener('click', () => {
+      modoLiga[clave] = valor;
+      pintar();
+    });
+    botones[valor] = b;
+    return b;
+  };
+  const fila = el('div', { class: 'liga-modos', role: 'group', 'aria-label': `Cómo ver los partidos de ${nombre}` },
+    modo('dia', 'Por día'), modo('torneo', 'Todo el torneo'));
+
+  function pintar() {
+    const actual = modoLiga[clave] ?? 'dia';
+    for (const [valor, b] of Object.entries(botones)) b.setAttribute('aria-pressed', String(valor === actual));
+    if (actual === 'torneo') {
+      cuerpo.replaceChildren(...panelFechas(league, clave));
+    } else {
+      // El menú de fechas escucha clics en el documento: se descarta al salir de "Todo el torneo".
+      listeners[clave]?.abort();
+      cuerpo.replaceChildren(...panelDia(league, clave, nombre));
+    }
+  }
+  pintar();
+  return [fila, cuerpo];
+}
+
+// Pestaña "Todas" (la que se abre al entrar): los partidos de todas las ligas por día (hoy,
+// flechas y buscador, como en "Por día" de cada liga), un bloque por liga con su nombre y su logo.
+// Para ver una sola, su botón "Ver solo…" (o el grupo y la liga de arriba). No tiene "Todo el
+// torneo": recorrer fecha por fecha solo tiene sentido dentro de una liga.
+function panelTodas(ligas, irALiga) {
+  const matches = partidosDeLigas(ligas, (l) => l.data.fixtures.league?.matches);
+  if (!matches.length) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos.'),
+      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
+  }
+  const orden = ligas.map((l) => l.clave);
+  const bloque = ({ liga, rondas }) => {
+    // Corto ("Ver solo") para que quede al lado del nombre en todas las ligas; el nombre completo
+    // va para lectores de pantalla.
+    const solo = el('button', { type: 'button', class: 'liga-bloque-solo', 'aria-label': `Ver solo ${liga.nombre}` }, 'Ver solo');
+    solo.addEventListener('click', () => irALiga(liga.clave));
+    return el('section', { class: 'liga-bloque', 'aria-label': liga.nombre },
+      el('div', { class: 'liga-bloque-cabecera' },
+        el('h3', { class: 'liga-bloque-titulo' }, escudoLiga(liga), el('span', {}, liga.nombre)),
+        solo),
+      rondas.map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
+        el('h4', { class: 'liga-dia-titulo' }, ronda),
+        el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
+  };
+  return panelDia({ matches }, TODAS, 'ninguna liga', {
+    contenido: (partidos) => agruparPorLiga(partidos, orden).map(bloque),
+  });
+}
+
 // Pestaña del club elegido: fixture, campaña y calendario.
 function panelClub(meta, fixtures, competencia, club) {
   if (!club) {
@@ -409,94 +638,153 @@ function escudoLiga(liga) {
   return img;
 }
 
-// Fila de pestañas (role="tab"): clic o flechas del teclado para moverse.
-function filaDePestanias(items, { etiqueta, clase, claseBoton, onElegir }) {
-  const botones = items.map((it, i) => {
-    const b = el('button', {
-      type: 'button', role: 'tab', id: `tab-${it.id}`, class: claseBoton, 'aria-controls': `panel-${it.id}`, title: it.title ?? null,
-    }, it.contenido);
-    b.addEventListener('click', () => onElegir(i, true));
-    b.addEventListener('keydown', (e) => {
-      const j = moverIndice(i, items.length, e.key);
-      if (j === i || j < 0) return;
-      e.preventDefault();
-      onElegir(j, true);
-      botones[j].focus();
-    });
+// Qué ver (Todas, el club, Primera, Nacional, Premier League…): un botón con la opción elegida y una
+// flechita que despliega la lista, cada liga por separado con su nombre y su logo, bajo el título de
+// su grupo (Argentina, Europa…). La vista queda en la dirección (#todas, #tomba, #primera…) para
+// poder compartir el link. Entran todas las que haya sin ocupar más
+// lugar en el celular. Escape o un clic afuera la cierran.
+let listenerVista = null;
+
+function selectorVista(items, onElegir) {
+  // Como un campo de formulario: la etiqueta "Liga" arriba y, en el botón, el logo (si tiene) y el
+  // nombre de lo elegido con la flechita.
+  const iconoActual = el('span', { class: 'vista-icono', 'aria-hidden': 'true' });
+  const textoActual = el('span', { class: 'vista-selector-texto' });
+  const etiqueta = el('span', { id: 'vista-etiqueta', class: 'vista-etiqueta' }, 'Liga');
+  const boton = el('button', {
+    type: 'button', class: 'vista-selector', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'vista-menu',
+    'aria-labelledby': 'vista-etiqueta vista-selector-texto',
+  }, iconoActual, textoActual, el('span', { class: 'vista-selector-flecha', 'aria-hidden': 'true' }));
+  textoActual.id = 'vista-selector-texto';
+  // Un logo, o nada si la opción no tiene (Todas).
+  const logo = (it) => it.icono?.() ?? null;
+  const filas = [];
+  const opciones = items.map((it, i) => {
+    // El nombre primero y los logos a la derecha, así los nombres quedan alineados.
+    const b = el('button', { type: 'button', class: 'vista-opcion', 'aria-current': 'false' },
+      el('span', { class: 'vista-opcion-nombre' }, it.nombre), it.icono ? el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, logo(it)) : null);
+    b.addEventListener('click', () => { onElegir(i); cerrar(true); });
+    // Título del grupo (Argentina, Europa…) antes de su primera liga.
+    if (it.grupo && it.grupo !== items[i - 1]?.grupo) filas.push(el('p', { class: 'vista-menu-titulo', 'aria-hidden': 'true' }, it.grupo));
+    filas.push(b);
     return b;
   });
-  const marcar = (i) => botones.forEach((b, j) => {
-    b.setAttribute('aria-selected', String(i === j));
-    b.tabIndex = i === j ? 0 : -1;
-  });
-  return { fila: el('div', { class: clase, role: 'tablist', 'aria-label': etiqueta }, botones), botones, marcar };
-}
+  const menu = el('div', { id: 'vista-menu', class: 'vista-menu', hidden: true, role: 'group', 'aria-label': 'Qué partidos ver' }, filas);
+  let actual = 0;
 
-// En el celular la fila de ligas se desliza de costado: lleva la elegida a la vista.
-function centrar(fila, boton, suave) {
-  requestAnimationFrame(() => {
-    if (fila.scrollWidth <= fila.clientWidth) return;
-    const destino = boton.offsetLeft - (fila.clientWidth - boton.offsetWidth) / 2;
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    fila.scrollTo({ left: Math.max(0, destino), behavior: suave && !quieto ? 'smooth' : 'auto' });
-  });
-}
-
-const panel = (id, ...contenido) => el('div', { role: 'tabpanel', id: `panel-${id}`, class: 'partidos-panel', 'aria-labelledby': `tab-${id}` }, ...contenido);
-
-// La última liga mirada en cada grupo: al volver al grupo (o al redibujar) se abre esa.
-const ultimaLiga = {};
-
-// Dos niveles: arriba el club elegido y los grupos (Argentina, Europa, Copas); abajo, las ligas del
-// grupo elegido en una fila que se desliza de costado. La vista queda en la dirección
-// (#tomba, #primera, #nacional…) para poder compartir el link.
-function navegacion({ grupos, contenidoClub, contenidoLiga, nombreClub }, vista) {
-  const elegirLiga = {};
-
-  function panelGrupo(g) {
-    const cuerpos = g.ligas.map((l) => panel(l.clave, ...contenidoLiga(l)));
-    const items = g.ligas.map((l) => ({
-      id: l.clave,
-      title: l.data.meta?.competition?.name ?? null,
-      contenido: [escudoLiga(l), el('span', { class: 'liga-chip-nombre' }, l.nombre)],
-    }));
-    const fila = filaDePestanias(items, {
-      etiqueta: `Ligas de ${g.nombre}`, clase: 'ligas-chips', claseBoton: 'liga-chip', onElegir: (i, suave) => mostrar(i, suave),
-    });
-    function mostrar(i, suave = false) {
-      fila.marcar(i);
-      cuerpos.forEach((c, j) => { c.hidden = i !== j; });
-      ultimaLiga[g.clave] = g.ligas[i].clave;
-      centrar(fila.fila, fila.botones[i], suave);
-      history.replaceState(null, '', hashDeVista({ grupo: g.clave, liga: g.ligas[i].clave }));
-    }
-    elegirLiga[g.clave] = (clave) => mostrar(Math.max(0, g.ligas.findIndex((l) => l.clave === clave)));
-    return [fila.fila, ...cuerpos];
+  const abierto = () => !menu.hidden;
+  function cerrar(volverFoco = false) {
+    menu.hidden = true;
+    boton.setAttribute('aria-expanded', 'false');
+    if (volverFoco) boton.focus();
   }
+  function abrir() {
+    menu.hidden = false;
+    boton.setAttribute('aria-expanded', 'true');
+    opciones[actual]?.focus();
+  }
+  boton.addEventListener('click', () => (abierto() ? cerrar() : abrir()));
+  boton.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && !abierto()) { e.preventDefault(); abrir(); }
+  });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { cerrar(true); return; }
+    const i = opciones.indexOf(document.activeElement);
+    const j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opciones.length - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    opciones[(j + opciones.length) % opciones.length].focus();
+  });
+  listenerVista?.abort();
+  listenerVista = new AbortController();
+  document.addEventListener('click', (e) => {
+    if (abierto() && !menu.contains(e.target) && !boton.contains(e.target)) cerrar();
+  }, { signal: listenerVista.signal });
 
-  const ids = [TOMBA, ...grupos.map((g) => g.clave)];
-  const cuerpos = [
-    panel(TOMBA, ...contenidoClub()),
-    ...grupos.map((g) => panel(`grupo-${g.clave}`, ...panelGrupo(g))),
+  function marcar(i) {
+    actual = i;
+    const ic = logo(items[i]);
+    iconoActual.replaceChildren(...(ic ? [ic] : []));
+    iconoActual.hidden = !ic;
+    textoActual.textContent = items[i].nombre;
+    opciones.forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
+  }
+  return { nodo: el('div', { class: 'vista' }, etiqueta, boton, menu), boton, marcar };
+}
+
+// Logos de cada opción del selector ("Todas las ligas" va sin logo).
+const iconoClub = (club) => () => escudo(club) ?? icono('shield-halved');
+
+function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub, club }, vista) {
+  pestaniasDia.clear();
+  const ligas = grupos.flatMap((g) => g.ligas.map((l) => ({ ...l, nombreGrupo: g.nombre })));
+
+  // "Ver solo…" de cada liga en Todas: abre esa liga.
+  const irALiga = (clave) => {
+    mostrar(Math.max(0, ids.indexOf(clave)));
+    selector.nodo.scrollIntoView({ block: 'nearest' });
+  };
+
+  // Cada liga es una opción de la lista (con el nombre de su grupo como título arriba).
+  const ids = [TODAS, TOMBA, ...ligas.map((l) => l.clave)];
+  const items = [
+    { nombre: 'Todas las ligas' },
+    { nombre: nombreClub, icono: iconoClub(club) },
+    ...ligas.map((l) => ({ nombre: l.nombre, icono: () => escudoLiga(l), grupo: l.nombreGrupo })),
   ];
-  const fila = filaDePestanias(
-    [{ id: TOMBA, contenido: nombreClub }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
-    { etiqueta: 'Partidos', clase: 'partidos-tabs', claseBoton: 'partidos-tab', onElegir: (i) => mostrar(i) },
-  );
-  function mostrar(i, liga = null) {
-    fila.marcar(i);
+  const seccion = (id, nombre, ...contenido) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre }, ...contenido);
+  const cuerpos = [
+    seccion(TODAS, 'Todas las ligas', ...contenidoTodas(irALiga)),
+    seccion(TOMBA, nombreClub, ...contenidoClub()),
+    ...ligas.map((l) => seccion(l.clave, l.nombre, ...contenidoLiga(l))),
+  ];
+  const selector = selectorVista(items, (i) => mostrar(i));
+  function mostrar(i) {
+    selector.marcar(i);
     cuerpos.forEach((c, j) => { c.hidden = i !== j; });
-    if (ids[i] === TOMBA) history.replaceState(null, '', hashDeVista({ grupo: TOMBA, liga: null }));
-    else elegirLiga[ids[i]](liga ?? ultimaLiga[ids[i]]);
+    history.replaceState(null, '', `#${ids[i]}`);
   }
-  mostrar(Math.max(0, ids.indexOf(vista.grupo)), vista.liga);
-  return [fila.fila, ...cuerpos];
+  // #argentina o #europa (links viejos) abren la primera liga del grupo.
+  const abrir = vista.grupo === TODAS || vista.grupo === TOMBA ? vista.grupo : vista.liga;
+  mostrar(Math.max(0, ids.indexOf(abrir)));
+  return [selector.nodo, ...cuerpos];
+}
+
+// Interruptor "Ver cuotas", arriba de los partidos: apagado salvo que el visitante lo prenda (queda
+// guardado). Al prenderlo aparecen las cuotas y el aviso de que son solo informativas.
+const horaCuotasFmt = new Intl.DateTimeFormat(CONFIG.locale, {
+  day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone,
+});
+
+function interruptorCuotas(root) {
+  const boton = el('button', { type: 'button', class: 'cuotas-interruptor', role: 'switch', 'aria-checked': 'false' },
+    el('span', { class: 'cuotas-interruptor-pista', 'aria-hidden': 'true' }, el('span', { class: 'cuotas-interruptor-bola' })),
+    'Ver cuotas');
+  const actualizado = cuotas.actualizado ? ` · Actualizadas ${horaCuotasFmt.format(new Date(cuotas.actualizado))}` : '';
+  const aviso = el('p', { class: 'cuotas-aviso', id: 'cuotas-aviso' },
+    `Solo informativo · +18 · Jugá responsablemente${actualizado}`);
+  boton.setAttribute('aria-describedby', aviso.id);
+  const poner = (valor) => {
+    boton.setAttribute('aria-checked', String(valor));
+    root.classList.toggle('ver-cuotas', valor);
+  };
+  boton.addEventListener('click', () => {
+    const valor = boton.getAttribute('aria-checked') !== 'true';
+    guardarVerCuotas(valor);
+    poner(valor);
+  });
+  poner(verCuotasGuardado());
+  return el('div', { class: 'cuotas-control' }, boton, aviso);
 }
 
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
-  const [cargadas] = await Promise.all([loadLigas(), clubListo]);
+  const [cargadas, cuotasCargadas] = await Promise.all([loadLigas(), loadJson('cuotas.json').catch(() => null), clubListo]);
+  if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
+    cuotas = cuotasCargadas;
+    cont.before(interruptorCuotas(root));
+  }
   const crudas = cargadas.filter((l) => l.data.meta && l.data.fixtures);
   root.setAttribute('aria-busy', 'false');
   cont.replaceChildren();
@@ -516,24 +804,28 @@ async function init() {
   $('partidos-torneo').textContent = competencia;
 
   // Las ligas agrupadas (Argentina, Europa, Copas). La vista abierta queda en la dirección
-  // (#tomba, #primera, #nacional…): al redibujar se conserva. #tomba es la pestaña del club
+  // (#todas, #tomba, #primera…): al redibujar se conserva. #tomba es la pestaña del club
   // (se llama así por los links de cuando el sitio era solo de Godoy Cruz).
   const grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
   const dibujar = () => {
-    const vista = elegirVista(location.hash, grupos, { porDefecto: propia ? TOMBA : ligas[0].clave, ultimaLiga });
+    // Sin nada en la dirección se abre "Todas"; #calendario (el link del inicio) abre el club.
+    const porDefecto = location.hash === '#calendario' ? TOMBA : TODAS;
+    const vista = elegirVista(location.hash, grupos, { porDefecto });
     cont.replaceChildren(...navegacion({
       grupos,
       nombreClub: club?.nombre ?? 'Tu club',
+      club,
+      contenidoTodas: (irALiga) => panelTodas(ligas, irALiga),
       contenidoClub: () => panelClub(meta, fixtures, competencia, club),
       contenidoLiga: (l) => {
-        const partidos = panelLiga(l.data.fixtures.league, l.clave);
+        const partidos = panelLiga(l.data.fixtures.league, l.clave, l.nombre);
         if (l.porClub !== false) return partidos;
-        // Ligas sin club propio (Europa): la tabla va arriba de los partidos. Una copa sin tabla
-        // (Trofeo de Campeones) muestra solo los partidos.
+        // Ligas sin club propio (Europa): primero los partidos (los de hoy y los que se están
+        // jugando) y abajo la tabla. Una copa sin tabla (Trofeo de Campeones) muestra solo los partidos.
         if (!l.data.standings?.tables?.length) return partidos;
         const tabla = el('div', { class: 'liga-tabla' });
         renderStandings(tabla, l.data.standings);
-        return [tabla, el('h3', { class: 'datos-subtitulo' }, 'Partidos'), ...partidos];
+        return [...partidos, el('section', { class: 'liga-tabla-seccion', 'aria-label': 'Tabla de posiciones' }, tabla)];
       },
     }, vista));
   };
@@ -551,8 +843,10 @@ async function init() {
       fixtures: f,
       onCambio: ({ cambios }) => {
         pendiente ||= cambios;
-        const menuAbierto = [...cont.querySelectorAll('.liga-menu')].some((m) => !m.hidden);
-        if (pendiente && !menuAbierto) {
+        const menuAbierto = [...cont.querySelectorAll('.liga-menu, .vista-menu')].some((m) => !m.hidden);
+        // Tampoco mientras se está buscando un día (el calendario del campo se cerraría).
+        const buscando = document.activeElement?.matches?.('.liga-buscar-campo') ?? false;
+        if (pendiente && !menuAbierto && !buscando) {
           dibujar();
           pendiente = false;
         }

@@ -8,7 +8,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-v2';
+const VERSION = 'primera-v15';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
@@ -31,6 +31,7 @@ const BASE = [
   'fotos/ligas/ligue-1.webp',
   'fotos/ligas/trofeo-campeones.webp',
   'fotos/icono-192.png',
+  'fotos/iconos.svg',
   'JavaScript/home/index.js',
   'JavaScript/home/config.js',
   'JavaScript/home/dataService.js',
@@ -45,10 +46,13 @@ const BASE = [
   'JavaScript/lib/campania.js',
   'JavaScript/lib/club.js',
   'JavaScript/lib/clubes.js',
+  'JavaScript/lib/cuotas.js',
   'JavaScript/lib/envivo.js',
   'JavaScript/lib/espn-partido.js',
   'JavaScript/lib/grupos-ligas.js',
   'JavaScript/lib/ics.js',
+  'JavaScript/lib/partidos-dia.js',
+  'JavaScript/lib/todas-ligas.js',
   'JavaScript/lib/instalar.js',
   'JavaScript/lib/registrar-sw.js',
   'JavaScript/lib/sitio.js',
@@ -64,8 +68,8 @@ const BASE = [
   'data/nacional/scorers.json',
 ];
 
-// Recursos de terceros que el sitio necesita para verse bien (estilos, fuentes, íconos).
-const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com', 'kit.fontawesome.com', 'ka-f.fontawesome.com'];
+// Recursos de terceros que el sitio necesita para verse bien (estilos y fuentes).
+const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

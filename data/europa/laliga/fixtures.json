@@ -6729,7 +6729,7 @@
         "id": "401882758",
         "round": "Fecha 19",
         "date": "2026-12-19T10:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "sevilla",
           "name": "Sevilla",
@@ -6742,15 +6742,40 @@
           "shortName": "RAC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png"
         },
-        "score": null,
+        "score": {
+          "home": 4,
+          "away": 0
+        },
         "venue": "Ramón Sánchez Pizjuán Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Ure",
+            "minute": "14'"
+          },
+          {
+            "team": "home",
+            "player": "R. Vargas",
+            "minute": "34'"
+          },
+          {
+            "team": "home",
+            "player": "G. Kochorashvili",
+            "minute": "83'"
+          },
+          {
+            "team": "home",
+            "player": "M. Scuri",
+            "minute": "90'"
+          }
+        ],
         "matchday": 19
       },
       {
         "id": "401882757",
         "round": "Fecha 17",
         "date": "2026-12-19T12:15:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "valencia",
           "name": "Valencia",
@@ -6763,15 +6788,31 @@
           "shortName": "ESP",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 2
+        },
         "venue": "Mestalla Stadium",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Fernández",
+            "minute": "9'"
+          },
+          {
+            "team": "away",
+            "player": "Copete",
+            "minute": "45'+1'",
+            "ownGoal": true
+          }
+        ],
         "matchday": 17
       },
       {
         "id": "401882760",
         "round": "Fecha 19",
         "date": "2026-12-19T14:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "osasuna",
           "name": "Osasuna",
@@ -6784,8 +6825,33 @@
           "shortName": "VIL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 3
+        },
         "venue": "El Sadar",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Oroz",
+            "minute": "5'"
+          },
+          {
+            "team": "away",
+            "player": "C. Romero",
+            "minute": "8'"
+          },
+          {
+            "team": "away",
+            "player": "G. Mikautadze",
+            "minute": "31'"
+          },
+          {
+            "team": "away",
+            "player": "G. Mikautadze",
+            "minute": "35'"
+          }
+        ],
         "matchday": 19
       },
       {

@@ -39,11 +39,17 @@ function equipo(team) {
 }
 
 let reloj = null;
+// La cuenta regresiva no se recalcula con la pestaña oculta; al volver se pone al día enseguida.
+let alVolver = null;
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) alVolver?.(); });
+}
 
 // omitirEnJuego: el partido en juego ya está en el tablero de la portada; acá va el siguiente.
 export function renderProximo(container, meta, fixtures, { omitirEnJuego = false } = {}) {
   container.replaceChildren();
   clearInterval(reloj);
+  alVolver = null;
   container.hidden = true;
   if (!meta || !fixtures) return;
 
@@ -88,7 +94,10 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
     cuenta.textContent = texto;
   };
   actualizar();
-  if (!enJuego) reloj = setInterval(actualizar, 60000);
+  if (!enJuego) {
+    alVolver = actualizar;
+    reloj = setInterval(() => { if (!document.hidden) actualizar(); }, 60000);
+  }
 
   const agendar = enJuego ? null : el('button', { type: 'button', class: 'proximo-boton proximo-boton--lleno' }, 'Agendar');
   agendar?.addEventListener('click', () => agendarPartido(m, competencia));

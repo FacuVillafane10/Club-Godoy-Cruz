@@ -4,7 +4,7 @@
 
 .partidos-pagina {
   .datos-mensaje { color: $gris; margin: 0; }
-  .datos-mensaje--error { color: #c8102e; }
+  .datos-mensaje--error { color: $perdido; }
 
   .datos-aviso {
     display: inline-block;
@@ -133,7 +133,6 @@
   padding: 1.25rem 1.5rem;
   margin-bottom: 3rem;
   position: relative;
-  scroll-margin-top: 5.5rem; // desde el inicio se llega con #calendario; el encabezado es fijo
 
   &::before {
     content: '';
@@ -281,9 +280,9 @@
   border-bottom: 1px solid $borde;
   border-left: 5px solid transparent;
 
-  &--g { border-left-color: #2e8b57; }
-  &--e { border-left-color: #8a94a6; }
-  &--p { border-left-color: #c8102e; }
+  &--g { border-left-color: $ganado; }
+  &--e { border-left-color: $empatado; }
+  &--p { border-left-color: $perdido; }
 }
 
 .fixture-fecha {
@@ -324,7 +323,7 @@
   font-weight: 700;
   color: $tinta;
 
-  &--vivo { color: #c8102e; }
+  &--vivo { color: $perdido; }
 }
 
 .fixture-fila {
@@ -424,85 +423,144 @@
   color: $azul;
 }
 
-// Pestañas de arriba: Godoy Cruz y los grupos de ligas (Argentina, Europa, Copas)
-.partidos-tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 2px solid $azul;
+// Qué ver (Todas, el club, Argentina, Europa…): un botón con la opción elegida que despliega la
+// lista, cada opción con su logo. Entran todas las que haya sin ocupar más lugar.
+.vista {
+  position: relative;
+  margin-bottom: 1.5rem;
 
-  // Cuatro botones en el ancho de un celular chico.
-  @media (max-width: 575.98px) { gap: 0.35rem; }
+  @media (min-width: 768px) { max-width: 26rem; }
 }
 
-.partidos-tab {
-  flex: 1 1 0;
-  min-height: 48px;
-  padding: 0.5rem 1rem;
-  border: 2px solid $azul;
-  border-bottom: 0;
+// Etiqueta chica arriba del campo, como en un formulario.
+.vista-etiqueta {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: $gris;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+// El campo: blanco con borde, la opción elegida y la flechita. Sin logo cuando son todas las ligas.
+.vista-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 1rem;
+  border: 2px solid $borde;
+  border-radius: 8px;
   background: #fff;
-  color: $azul;
+  color: $tinta;
   font-family: $titulos;
   font-weight: 700;
   font-size: 1.15rem;
-  transition: background-color 0.15s, color 0.15s;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
 
-  &[aria-selected='true'] { background: $azul; color: #fff; }
-  &:not([aria-selected='true']):hover { background: $azul-claro; }
+  &:hover { border-color: $azul; }
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; border-color: $azul; }
+  &[aria-expanded='true'] {
+    border-color: $azul;
 
-  @media (max-width: 575.98px) { padding: 0.4rem 0.2rem; font-size: clamp(0.9rem, 3.8vw, 1.15rem); }
-  @media (min-width: 768px) { flex: 0 0 auto; min-width: 12rem; }
+    .vista-selector-flecha { transform: rotate(180deg); }
+  }
+}
+
+.vista-selector-texto { flex: 1; min-width: 0; }
+
+.vista-selector-flecha {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid $azul;
+  transition: transform 0.15s;
+}
+
+// Logo de cada liga. En la opción marcada (fondo del club) va sobre blanco para que se vea.
+.vista-icono {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 2px;
+  border-radius: 6px;
+  color: $azul;
+
+  &[hidden] { display: none; }
+
+  .icono { font-size: 1.15rem; }
+  .escudo { width: 26px; height: 26px; object-fit: contain; }
+  .liga-chip-escudo,
+  .liga-chip-sigla { width: 26px; height: 26px; }
+  .liga-chip-sigla { font-size: 0.55rem; }
+}
+
+// La lista se abre entera debajo del botón, empujando el contenido: se baja con la página, sin
+// un scroll propio que en el celular no se nota.
+.vista-menu {
+  display: grid;
+  margin-top: 4px;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border: 2px solid $azul;
+  border-radius: 6px;
+  background: #fff;
+  animation: aparecer 0.15s ease-out;
+
+  &[hidden] { display: none; }
+}
+
+.vista-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: $tinta;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: left;
+
+  &:hover { background: $azul-claro; }
+  &:focus-visible { outline: 3px solid $azul; outline-offset: -3px; }
+  &[aria-current='true'] {
+    background: $azul;
+    color: #fff;
+
+    .vista-icono { background: #fff; }
+  }
+}
+
+.vista-opcion-nombre { flex: 1; min-width: 0; }
+
+// Título de cada grupo (Argentina, Europa…) arriba de sus ligas.
+.vista-menu-titulo {
+  margin: 0.5rem 0.75rem 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $gris;
 }
 
 .partidos-panel[hidden] { display: none; }
 .partidos-panel { animation: aparecer 0.2s ease-out; }
 
-// Ligas del grupo elegido: botones con escudo. En el celular la fila se desliza de costado
-// (el borde derecho se esfuma para que se note que hay más); en escritorio bajan de renglón.
-.ligas-chips {
-  position: relative;
-  display: flex;
-  gap: 0.5rem;
-  margin: -0.75rem 0 1.25rem;
-  padding: 0.25rem 2rem 0.5rem 0.1rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
-
-  &::-webkit-scrollbar { display: none; }
-
-  @media (min-width: 768px) {
-    flex-wrap: wrap;
-    padding-right: 0.1rem;
-    overflow-x: visible;
-    mask-image: none;
-  }
-}
-
-.liga-chip {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.3rem 1rem 0.3rem 0.35rem;
-  border: 2px solid $borde;
-  border-radius: 999px;
-  background: #fff;
-  color: $tinta;
-  font-family: $titulos;
-  font-weight: 700;
-  font-size: 1rem;
-  white-space: nowrap;
-  scroll-snap-align: start;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-
-  &:hover { border-color: $azul; }
-  &[aria-selected='true'] { background: $azul; border-color: $azul; color: #fff; }
-}
-
+// Escudo de cada liga (en el desplegable y en Todas): la imagen o, sin imagen, la sigla.
 .liga-chip-sigla,
 .liga-chip-escudo {
   flex: 0 0 auto;
@@ -521,7 +579,6 @@
   font-weight: 800;
   letter-spacing: 0.02em;
 
-  .liga-chip[aria-selected='true'] & { background: #fff; }
 }
 
 // Con escudo: la imagen entera (los escudos de liga son alargados), sin recortar en círculo.
@@ -670,7 +727,7 @@
   border-bottom: 1px solid $borde;
 
   &--club { background: $azul-claro; }
-  &--vivo .liga-estado { color: #c8102e; }
+  &--vivo .liga-estado { color: $perdido; }
 }
 
 .liga-estado {
@@ -742,10 +799,311 @@
   .liga-equipo { font-size: 0.9rem; }
 }
 
+// Cómo ver una liga: "Por día" o "Todo el torneo" (mismas píldoras que los filtros de Jugados)
+.liga-modos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.liga-modo {
+  min-height: 44px;
+  padding: 0.3rem 1rem;
+  border: 2px solid $azul;
+  border-radius: 999px;
+  background: #fff;
+  color: $azul;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover { background: $azul-claro; }
+  &[aria-pressed='true'] { background: $azul; color: #fff; }
+}
+
+// Por día: el día en la barra de colores y, abajo, el buscador de fecha
+.liga-dia-actual {
+  margin: 0;
+  color: #fff;
+  font-family: $titulos;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.liga-buscar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: -0.5rem 0 1.25rem;
+}
+
+.liga-buscar-texto {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $gris;
+}
+
+.liga-buscar-campo {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 2px solid $azul;
+  border-radius: 4px;
+  background: #fff;
+  color: $tinta;
+  font-family: $texto;
+  font-size: 1rem;
+
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; }
+}
+
+// "Buscar un día" y el campo van juntos; el filtro "En vivo" al lado (abajo en el celular angosto)
+.liga-buscar-dia {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+
+  &[hidden] { display: none; }
+}
+
+// Filtro "En vivo": píldora con punto rojo y cantidad de partidos en juego
+.liga-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid $perdido;
+  border-radius: 999px;
+  background: #fff;
+  color: $perdido;
+  font-weight: 700;
+
+  &:hover { background: rgba($perdido, 0.08); }
+  &[aria-pressed='true'] { background: $perdido; color: #fff; }
+}
+
+.liga-vivo-punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+
+  @media (prefers-reduced-motion: no-preference) {
+    .liga-vivo:not([aria-pressed='true']) & { animation: liga-vivo-latido 1.6s ease-in-out infinite; }
+  }
+}
+
+.liga-vivo-cantidad {
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba($perdido, 0.12);
+  font-size: 0.85rem;
+  text-align: center;
+
+  .liga-vivo[aria-pressed='true'] & { background: rgba(#fff, 0.25); }
+}
+
+@keyframes liga-vivo-latido {
+  50% { opacity: 0.35; }
+}
+
+.liga-buscar-hoy,
+.liga-saltar {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid $azul;
+  border-radius: 4px;
+  background: #fff;
+  color: $azul;
+  font-weight: 700;
+
+  &:hover { background: $azul-claro; }
+  &[hidden] { display: none; }
+}
+
+.liga-dia-aviso {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-left: 4px solid $azul;
+  background: $azul-claro;
+  font-size: 0.9rem;
+}
+
+.liga-dia-vacio {
+  padding: 1rem 0;
+  text-align: center;
+
+  .partidos-vacio-titulo { margin: 0 0 0.75rem; }
+}
+
+.liga-saltar-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+// Ligas de Europa: la tabla va debajo de los partidos, separada.
+.liga-tabla-seccion {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid $borde;
+}
+
+// Todas: un bloque por liga, con su logo y su nombre, y el botón para ver solo esa liga
+.liga-bloque + .liga-bloque {
+  margin-top: 1.75rem;
+}
+
+// El botón queda siempre a la derecha del nombre: si el nombre es largo, se parte en dos líneas.
+.liga-bloque-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid $azul;
+}
+
+.liga-bloque-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  font-family: $titulos;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $tinta;
+}
+
+.liga-bloque-solo {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  white-space: nowrap;
+  border: 2px solid $azul;
+  border-radius: 999px;
+  background: #fff;
+  color: $azul;
+  font-weight: 700;
+  font-size: 0.85rem;
+
+  &:hover { background: $azul-claro; }
+}
+
 // En pantallas grandes, ancho de lectura cómodo
+.liga-modos,
+.liga-buscar,
 .liga-navegacion,
 .liga-menu,
 .liga-cuerpo {
   max-width: 46rem;
   margin-inline: auto;
+}
+
+// Cuotas 1 X 2 (solo informativas). Están en cada partido por jugar, ocultas hasta que se prende
+// el interruptor "Ver cuotas" (clase ver-cuotas en la página).
+.cuotas-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cuotas-interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: $tinta;
+  font-weight: 700;
+
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; }
+}
+
+.cuotas-interruptor-pista {
+  position: relative;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: $borde-control;
+  transition: background-color 0.15s;
+
+  .cuotas-interruptor[aria-checked='true'] & { background: $azul; }
+}
+
+.cuotas-interruptor-bola {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+
+  .cuotas-interruptor[aria-checked='true'] & { transform: translateX(1.1rem); }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.cuotas-aviso {
+  display: none;
+  margin: 0;
+  font-size: 0.8rem;
+  color: $gris;
+
+  .ver-cuotas & { display: block; }
+}
+
+.cuotas {
+  display: none;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: $tinta;
+
+  .ver-cuotas & { display: flex; }
+}
+
+.liga-cuotas {
+  grid-column: 2 / -1;
+  margin-top: 0.3rem;
+}
+
+.fixture-cuotas { margin-top: 0.4rem; }
+
+.cuota {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-width: 4.2rem;
+  justify-content: center;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid $borde;
+  border-radius: 4px;
+  background: $cal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.cuota-marca {
+  color: $gris;
+  font-weight: 400;
 }

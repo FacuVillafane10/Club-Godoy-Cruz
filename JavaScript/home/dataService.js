@@ -2,22 +2,29 @@ import { CONFIG } from './config.js';
 
 // Lee un JSON de data/. Agrega un parámetro con la hora para que el navegador
 // no muestre una copia vieja después de cada actualización del workflow.
-export async function loadJson(name) {
+// `prioridad` ('high' o 'low') le dice al navegador qué pedir primero; el que no la entiende la ignora.
+export async function loadJson(name, { prioridad } = {}) {
   const bust = Math.floor(Date.now() / (5 * 60 * 1000)); // cambia cada 5 minutos
-  const res = await fetch(new URL(`${name}?v=${bust}`, CONFIG.dataPath));
+  const res = await fetch(new URL(`${name}?v=${bust}`, CONFIG.dataPath), prioridad ? { priority: prioridad } : undefined);
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
   return res.json();
 }
 
 // Carga todos los archivos de una liga (dir: '' o 'nacional/') en paralelo; si uno falla,
 // los demás se muestran igual.
-export async function loadAll(dir = '', { sinGoleadores = false } = {}) {
+// `ya`: archivos que ya se bajaron ({ standings }), para no pedirlos otra vez.
+export async function loadAll(dir = '', { sinGoleadores = false } = {}, { prioridad, ya = {} } = {}) {
   const names = sinGoleadores ? ['meta', 'standings', 'fixtures'] : ['meta', 'standings', 'fixtures', 'scorers'];
-  const results = await Promise.allSettled(names.map((n) => loadJson(`${dir}${n}.json`)));
+  const results = await Promise.allSettled(names.map((n) => (ya[n] ? ya[n] : loadJson(`${dir}${n}.json`, { prioridad }))));
   const out = Object.fromEntries(
     names.map((n, i) => [n, results[i].status === 'fulfilled' ? results[i].value : null]),
   );
   return sinGoleadores ? { ...out, scorers: null } : out;
+}
+
+// Una liga de CONFIG.ligas con sus archivos: { clave, nombre, dir, data }.
+export async function loadLiga(liga, opciones = {}) {
+  return { ...liga, data: await loadAll(liga.dir, liga, opciones) };
 }
 
 // Las ligas de CONFIG.ligas: [{ clave, nombre, dir, data }]. Una liga sin meta.json (todavía no

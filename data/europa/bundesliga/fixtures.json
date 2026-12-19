@@ -5113,7 +5113,7 @@
         "id": "401884700",
         "round": "Fecha 14",
         "date": "2026-12-18T16:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "bayern-munich",
           "name": "Bayern Munich",
@@ -5126,15 +5126,30 @@
           "shortName": "SVW",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 0
+        },
         "venue": "Allianz Arena",
+        "goals": [
+          {
+            "team": "home",
+            "player": "L. Díaz",
+            "minute": "13'"
+          },
+          {
+            "team": "home",
+            "player": "D. Upamecano",
+            "minute": "66'"
+          }
+        ],
         "matchday": 14
       },
       {
         "id": "401884698",
         "round": "Fecha 14",
         "date": "2026-12-19T11:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "bayer-leverkusen",
           "name": "Bayer Leverkusen",
@@ -5147,15 +5162,46 @@
           "shortName": "SGE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
         },
-        "score": null,
+        "score": {
+          "home": 4,
+          "away": 1
+        },
         "venue": "BayArena",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Moreira",
+            "minute": "11'"
+          },
+          {
+            "team": "home",
+            "player": "P. Schick",
+            "minute": "83'",
+            "penalty": true
+          },
+          {
+            "team": "home",
+            "player": "A. Moreira",
+            "minute": "88'"
+          },
+          {
+            "team": "away",
+            "player": "M. Pimpong",
+            "minute": "90'"
+          },
+          {
+            "team": "home",
+            "player": "N. Tella",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 14
       },
       {
         "id": "401884696",
         "round": "Fecha 14",
         "date": "2026-12-19T11:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "fc-augsburg",
           "name": "FC Augsburg",
@@ -5168,15 +5214,46 @@
           "shortName": "SCP",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png"
         },
-        "score": null,
+        "score": {
+          "home": 3,
+          "away": 2
+        },
         "venue": "WWK Arena",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Tigges",
+            "minute": "20'"
+          },
+          {
+            "team": "home",
+            "player": "M. Gregoritsch",
+            "minute": "62'"
+          },
+          {
+            "team": "home",
+            "player": "J. Ter Horst",
+            "minute": "71'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "A. Claude-Maurice",
+            "minute": "75'"
+          },
+          {
+            "team": "away",
+            "player": "M. Pieringer",
+            "minute": "82'"
+          }
+        ],
         "matchday": 14
       },
       {
         "id": "401884695",
         "round": "Fecha 14",
         "date": "2026-12-19T11:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "mainz",
           "name": "Mainz",
@@ -5189,15 +5266,40 @@
           "shortName": "KOE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 2
+        },
         "venue": "MEWA ARENA",
+        "goals": [
+          {
+            "team": "home",
+            "player": "P. Tietz",
+            "minute": "4'"
+          },
+          {
+            "team": "home",
+            "player": "S. Posch",
+            "minute": "11'"
+          },
+          {
+            "team": "away",
+            "player": "S. El Mala",
+            "minute": "21'"
+          },
+          {
+            "team": "away",
+            "player": "S. Sebulonsen",
+            "minute": "65'"
+          }
+        ],
         "matchday": 14
       },
       {
         "id": "401884692",
         "round": "Fecha 14",
         "date": "2026-12-19T11:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "sv-elversberg",
           "name": "SV Elversberg",
@@ -5210,15 +5312,30 @@
           "shortName": "HSV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "URSAPHARM-Arena an der Kaiserlinde",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Grønbaek",
+            "minute": "49'"
+          },
+          {
+            "team": "home",
+            "player": "F. Onyeka",
+            "minute": "52'"
+          }
+        ],
         "matchday": 14
       },
       {
         "id": "401884699",
         "round": "Fecha 14",
         "date": "2026-12-19T14:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "rb-leipzig",
           "name": "RB Leipzig",
@@ -5231,8 +5348,18 @@
           "shortName": "DOR",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 0
+        },
         "venue": "Red Bull Arena",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Nkunku",
+            "minute": "10'"
+          }
+        ],
         "matchday": 14
       },
       {

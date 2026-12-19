@@ -6,7 +6,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { font-size: 100%; }
+html {
+  font-size: 100%;
+  // Encabezado fijo: un salto a un #ancla (#tabla, #calendario) no queda tapado.
+  scroll-padding-top: 5.5rem;
+}
 
 body {
   margin: 0;
@@ -19,11 +23,45 @@ body {
   flex-direction: column;
 }
 
-body > main { flex: 1 0 auto; }
+body > main {
+  flex: 1 0 auto;
+
+  // Recibe el foco desde "Saltar al contenido" (tabindex="-1"): sin borde, no es un control.
+  &:focus { outline: none; }
+}
+
+// "Saltar al contenido": primer enlace de cada página, se ve solo con el teclado.
+.saltar {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: $tinta;
+  font-weight: 700;
+  border: 2px solid $azul;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus { transform: none; }
+}
 
 :focus-visible {
   outline: 3px solid $azul;
   outline-offset: 2px;
+}
+
+// Íconos del sprite fotos/iconos.svg (reemplazan a Font Awesome): toman el tamaño y el color
+// del texto, con el mismo ancho fijo y la misma alineación que tenían los <i class="fa-…">.
+.icono {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  flex: none;
+  overflow: visible;
 }
 
 // Al cambiar de página: fundido corto y el encabezado queda quieto (donde el navegador lo soporte).
@@ -159,12 +197,6 @@ body > main { flex: 1 0 auto; }
   }
 }
 
-.sitio-header .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.6);
-
-  &:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
-}
-
 // Tablet: seis enlaces y la marca en una sola línea.
 @media (min-width: 768px) and (max-width: 991.98px) {
   .marca-nota { display: none; }
@@ -179,27 +211,19 @@ body > main { flex: 1 0 auto; }
   }
 }
 
+// Celular: el menú de arriba no se muestra (no hay botón para abrirlo); las secciones están en
+// .nav-inferior, que tiene los mismos enlaces.
 @media (max-width: 767.98px) {
-  .sitio-header .navbar-nav {
-    padding: 0.5rem 0 1rem;
-
-    .nav-link {
-      font-size: 1.15rem;
-      border-bottom: 0;
-      border-left: 4px solid transparent;
-
-      &[aria-current='page'] { border-left-color: #fff; }
-    }
-  }
+  .sitio-header .navbar-collapse { display: none; }
 }
 
 // Pie
 .sitio-footer {
   margin-top: 4rem;
-
-  :focus-visible { outline-color: #fff; }
   background: $azul-noche;
   color: #fff;
+
+  :focus-visible { outline-color: #fff; }
 
   &::before {
     content: '';
@@ -348,7 +372,7 @@ body > main { flex: 1 0 auto; }
       text-decoration: none;
       position: relative;
 
-      i { font-size: 1.15rem; }
+      .icono { font-size: 1.15rem; }
 
       &[aria-current='page'] {
         color: $azul;
@@ -376,16 +400,18 @@ body > main { flex: 1 0 auto; }
 // Selector de club: diálogo con la grilla de escudos.
 .club-dialogo {
   width: min(44rem, calc(100vw - 1.5rem));
+  // Alto fijo (el de la lista completa): al filtrar, el diálogo no se achica y el buscador no salta.
+  height: calc(100dvh - 2rem);
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
   border-top: 6px solid $azul;
-  border-radius: 6px;
+  border-radius: $radio;
   color: $tinta;
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
   overflow: auto;
 
-  &::backdrop { background: rgb(10 18 32 / 0.55); }
+  &::backdrop { background: $velo; }
 
   @media (prefers-reduced-motion: no-preference) {
     &[open] { animation: aparecer 0.18s ease-out; }
@@ -427,7 +453,49 @@ body > main { flex: 1 0 auto; }
   color: $gris;
 }
 
+// Buscador del selector: queda arriba al bajar por la grilla.
+.club-buscar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 1.25rem 0.25rem;
+  background: #fff;
+  border-bottom: 1px solid $borde-suave;
+  margin-bottom: 0.5rem;
+}
+
+.club-buscar-etiqueta {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.club-buscar-campo {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid $gris;
+  border-radius: $radio;
+  background: #fff;
+  color: $tinta;
+  font: inherit;
+  font-size: 1rem; // 16px o más: el celular no hace zoom al tocar el campo
+
+  &::placeholder { color: $gris; opacity: 1; }
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 1px; }
+}
+
+.club-buscar-estado {
+  min-height: 1.4em;
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: $gris;
+}
+
 .club-grupo { margin-bottom: 1rem; }
+
+.club-grupo[hidden],
+.club-opcion[hidden] { display: none; }
 
 .club-grupo-titulo {
   margin: 0.75rem 1.25rem 0.5rem;
@@ -452,7 +520,7 @@ body > main { flex: 1 0 auto; }
   min-height: 56px;
   padding: 0.5rem 0.6rem;
   border: 1px solid $borde;
-  border-radius: 6px;
+  border-radius: $radio;
   background: #fff;
   color: $tinta;
   font-weight: 600;

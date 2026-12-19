@@ -4,6 +4,8 @@
 // Arriba van los grupos (más la pestaña Godoy Cruz) y abajo las ligas del grupo elegido.
 // Un grupo sin ligas publicadas no se muestra, así el visitante nunca ve una pestaña vacía.
 
+import { TODAS } from './todas-ligas.js';
+
 export const TOMBA = 'tomba';
 
 // Grupos con sus ligas, en el orden de la configuración. `grupos`: [{ clave, nombre }];
@@ -27,12 +29,14 @@ export function agruparLigas(grupos, ligas) {
 }
 
 // Qué abrir según la dirección (#tomba, #argentina, #primera…) y lo que se eligió antes.
-// - '#tomba' (o vacío, o algo desconocido) abre Godoy Cruz si el Tomba juega alguna liga.
+// - '#todas' abre la pestaña con todas las ligas juntas.
+// - '#tomba' abre la pestaña del club elegido.
+// - Vacío o algo desconocido abre `porDefecto`.
 // - '#<liga>' abre esa liga dentro de su grupo (así siguen andando los links #primera y #nacional).
 // - '#<grupo>' abre el grupo en la liga que se miró por última vez, o en la primera.
-// `porDefecto`: qué abrir si la dirección no dice nada ('tomba' o una clave de liga).
-// Devuelve { grupo, liga }: grupo es 'tomba' o la clave del grupo; liga, la clave de la liga
-// (null en Godoy Cruz).
+// `porDefecto`: qué abrir si la dirección no dice nada ('todas', 'tomba' o una clave de liga).
+// Devuelve { grupo, liga }: grupo es 'todas', 'tomba' o la clave del grupo; liga, la clave de la
+// liga (null en Todas y en el club).
 export function elegirVista(hash, grupos, { porDefecto = TOMBA, ultimaLiga = {} } = {}) {
   const pedida = String(hash ?? '').replace(/^#/, '');
   const enGrupo = (g, clave) => {
@@ -41,7 +45,7 @@ export function elegirVista(hash, grupos, { porDefecto = TOMBA, ultimaLiga = {} 
   };
   const buscar = (clave) => {
     if (!clave) return null;
-    if (clave === TOMBA) return { grupo: TOMBA, liga: null };
+    if (clave === TOMBA || clave === TODAS) return { grupo: clave, liga: null };
     const deLiga = grupos.find((g) => g.ligas.some((l) => l.clave === clave));
     if (deLiga) return enGrupo(deLiga, clave);
     const grupo = grupos.find((g) => g.clave === clave);
