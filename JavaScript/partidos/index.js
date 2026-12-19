@@ -16,6 +16,7 @@ import {
 } from '../lib/grupos-ligas.js';
 import {
   agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
+  partidosEnVivo, proximoPartido,
 } from '../lib/partidos-dia.js';
 import { TODAS, agruparPorLiga, partidosDeLigas } from '../lib/todas-ligas.js';
 
@@ -382,6 +383,12 @@ const porRonda = (partidos) => agruparPorRonda(partidos).map(({ ronda, partidos:
   el('h3', { class: 'liga-dia-titulo' }, ronda),
   el('ol', { class: 'liga-lista' }, ms.map(filaLiga))));
 
+// Filtro "En vivo": vale para Todas y para cada liga, y queda elegido al cambiar de pestaña o al
+// redibujar por el marcador en vivo.
+let soloEnVivo = false;
+// Todas las pestañas ya están dibujadas (ocultas): al cambiar el filtro se redibujan todas.
+const pestaniasDia = new Set();
+
 // `contenido(partidos)`: cómo dibujar los partidos del día elegido; por defecto, por ronda.
 // "Todas" los separa por liga.
 function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = {}) {
@@ -397,8 +404,13 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     type: 'date', id: `buscar-dia-${clave}`, class: 'liga-buscar-campo', min: dias[0], max: dias[dias.length - 1],
   });
   const volverHoy = el('button', { type: 'button', class: 'liga-buscar-hoy' }, 'Volver a hoy');
-  const buscador = el('div', { class: 'liga-buscar' },
+  const enVivo = partidosEnVivo(league.matches);
+  const vivo = el('button', {
+    type: 'button', class: 'liga-vivo', 'aria-pressed': 'false', 'aria-label': `Solo en vivo: ${enVivo.length} ${enVivo.length === 1 ? 'partido' : 'partidos'}`,
+  }, el('span', { class: 'liga-vivo-punto', 'aria-hidden': 'true' }), 'En vivo', ' ', el('span', { class: 'liga-vivo-cantidad', 'aria-hidden': 'true' }, String(enVivo.length)));
+  const busqueda = el('span', { class: 'liga-buscar-dia' },
     el('label', { class: 'liga-buscar-texto', for: campo.id }, 'Buscar un día'), campo, volverHoy);
+  const buscador = el('div', { class: 'liga-buscar' }, busqueda, vivo);
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
 
   const ir = (dia) => {
@@ -413,6 +425,11 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     mostrar();
     anterior.focus();
   });
+  const cambiarVivo = (valor) => {
+    soloEnVivo = valor;
+    for (const otra of pestaniasDia) if (otra.isConnected()) otra.mostrar();
+  };
+  vivo.addEventListener('click', () => cambiarVivo(!soloEnVivo));
 
   // Botón para saltar a otro día con partidos (desde un día vacío).
   const saltar = (texto, dia) => {
@@ -422,7 +439,37 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     return b;
   };
 
+  // Solo en vivo: los que se están jugando ahora, de cualquier día (uno que empezó antes de la
+  // medianoche sigue acá). Sin ninguno, se avisa cuándo empieza el próximo.
+  function mostrarEnVivo() {
+    titulo.textContent = 'En vivo ahora';
+    anterior.disabled = true;
+    siguiente.disabled = true;
+    busqueda.hidden = true;
+    if (enVivo.length) {
+      cuerpo.replaceChildren(...dibujarDia(enVivo));
+      return;
+    }
+    const proximo = proximoPartido(league.matches, new Date(), horaAConfirmar);
+    const verHoy = el('button', { type: 'button', class: 'liga-saltar' }, 'Ver todos los partidos');
+    verHoy.addEventListener('click', () => { cambiarVivo(false); vivo.focus(); });
+    const diaProximo = proximo ? claveDia(proximo.date, tz) : null;
+    const cuando = proximo
+      ? `El próximo empieza ${diaProximo === hoy ? 'hoy' : `el ${diaLargo(diaProximo, hoy)}`} a las ${horaFmt.format(new Date(proximo.date))}: ${proximo.home.name} - ${proximo.away.name}${proximo.liga ? ` (${proximo.liga.nombre})` : ''}.`
+      : '';
+    cuerpo.replaceChildren(el('div', { class: 'liga-dia-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, `No hay partidos en vivo de ${nombre} en este momento.`),
+      cuando ? el('p', {}, cuando) : '',
+      el('div', { class: 'liga-saltar-fila' }, verHoy)));
+  }
+
   function mostrar() {
+    vivo.setAttribute('aria-pressed', String(soloEnVivo));
+    if (soloEnVivo) {
+      mostrarEnVivo();
+      return;
+    }
+    busqueda.hidden = false;
     const elegido = diaElegido[clave] ?? null;
     const dia = elegido ?? inicial.dia;
     const anteriorDia = diaVecino(dias, dia, -1);
@@ -450,6 +497,7 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     );
   }
   mostrar();
+  pestaniasDia.add({ mostrar, isConnected: () => cuerpo.isConnected });
 
   return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
 }
@@ -613,6 +661,7 @@ const ultimaLiga = {};
 // (#todas, #tomba, #primera, #nacional…) para poder compartir el link. Antes de todo va "Todas",
 // con los partidos de todas las ligas juntas.
 function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub }, vista) {
+  pestaniasDia.clear();
   const elegirLiga = {};
 
   function panelGrupo(g) {

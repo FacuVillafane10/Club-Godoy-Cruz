@@ -3234,6 +3234,66 @@ main .temporada .nav-pills .nav-link.active {
   outline-offset: 2px;
 }
 
+.liga-buscar-dia {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+.liga-buscar-dia[hidden] {
+  display: none;
+}
+
+.liga-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid #c8102e;
+  border-radius: 999px;
+  background: #fff;
+  color: #c8102e;
+  font-weight: 700;
+}
+.liga-vivo:hover {
+  background: rgba(200, 16, 46, 0.08);
+}
+.liga-vivo[aria-pressed=true] {
+  background: #c8102e;
+  color: #fff;
+}
+
+.liga-vivo-punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .liga-vivo:not([aria-pressed=true]) .liga-vivo-punto {
+    animation: liga-vivo-latido 1.6s ease-in-out infinite;
+  }
+}
+
+.liga-vivo-cantidad {
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(200, 16, 46, 0.12);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.liga-vivo[aria-pressed=true] .liga-vivo-cantidad {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes liga-vivo-latido {
+  50% {
+    opacity: 0.35;
+  }
+}
 .liga-buscar-hoy,
 .liga-saltar {
   min-height: 44px;

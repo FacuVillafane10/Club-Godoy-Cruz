@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
+  partidosEnVivo, proximoPartido,
 } from '../../JavaScript/lib/partidos-dia.js';
 import { CONFIG } from '../../JavaScript/home/config.js';
 
@@ -87,4 +88,30 @@ test('los datos de cada liga tienen fechas que se pueden ubicar en un día', () 
       assert.ok(claveDia(m.date, CONFIG.timeZone), `${liga.clave}: partido ${m.id} sin fecha válida (${m.date})`);
     }
   }
+});
+
+const conEstado = (id, date, status) => ({ id, date, status, round: 'Fecha 1' });
+const ESTADOS = [
+  conEstado('fin', '2026-12-19T12:00:00-03:00', 'finalizado'),
+  conEstado('vivo2', '2026-12-19T17:30:00-03:00', 'en-juego'),
+  conEstado('vivo1', '2026-12-19T17:00:00-03:00', 'en-juego'),
+  conEstado('prox2', '2026-12-20T15:00:00-03:00', 'programado'),
+  conEstado('prox1', '2026-12-19T21:00:00-03:00', 'programado'),
+  conEstado('post', '2026-12-19T19:00:00-03:00', 'postergado'),
+  conEstado('viejo', '2026-12-18T21:00:00-03:00', 'programado'),
+];
+
+test('partidosEnVivo: solo los que se están jugando, por horario', () => {
+  assert.deepEqual(partidosEnVivo(ESTADOS).map((m) => m.id), ['vivo1', 'vivo2']);
+  assert.deepEqual(partidosEnVivo(ESTADOS.filter((m) => m.status !== 'en-juego')), []);
+  assert.deepEqual(partidosEnVivo(undefined), []);
+});
+
+test('proximoPartido: el próximo programado desde ahora (no postergados ni ya pasados)', () => {
+  const ahora = '2026-12-19T18:00:00-03:00';
+  assert.equal(proximoPartido(ESTADOS, ahora).id, 'prox1');
+  // Sin los de hora a confirmar.
+  assert.equal(proximoPartido(ESTADOS, ahora, (d) => d.startsWith('2026-12-19T21')).id, 'prox2');
+  assert.equal(proximoPartido(ESTADOS, '2026-12-21T00:00:00-03:00'), null);
+  assert.equal(proximoPartido([], ahora), null);
 });
