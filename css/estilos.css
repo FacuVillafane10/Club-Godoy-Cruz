@@ -3282,6 +3282,46 @@ main .temporada .nav-pills .nav-link.active {
   border-top: 2px solid #d5dce7;
 }
 
+.liga-bloque + .liga-bloque {
+  margin-top: 1.75rem;
+}
+
+.liga-bloque-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--club-primario, #2b3a55);
+}
+
+.liga-bloque-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #12223b;
+}
+
+.liga-bloque-solo {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.liga-bloque-solo:hover {
+  background: var(--club-claro, #e8eaee);
+}
+
 .liga-modos,
 .liga-buscar,
 .liga-navegacion,

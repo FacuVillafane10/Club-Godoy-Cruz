@@ -17,6 +17,7 @@ import {
 import {
   agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
 } from '../lib/partidos-dia.js';
+import { TODAS, agruparPorLiga, partidosDeLigas } from '../lib/todas-ligas.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -376,7 +377,14 @@ function diaLargo(dia, hoy) {
 }
 const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
-function panelDia(league, clave, nombre) {
+// Partidos de un día de una liga, por ronda ("Fecha 17"), como las tablas de resultados de siempre.
+const porRonda = (partidos) => agruparPorRonda(partidos).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
+  el('h3', { class: 'liga-dia-titulo' }, ronda),
+  el('ol', { class: 'liga-lista' }, ms.map(filaLiga))));
+
+// `contenido(partidos)`: cómo dibujar los partidos del día elegido; por defecto, por ronda.
+// "Todas" los separa por liga.
+function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = {}) {
   const tz = CONFIG.timeZone;
   const dias = diasConPartidos(league.matches, tz);
   const hoy = claveDia(new Date(), tz);
@@ -432,9 +440,7 @@ function panelDia(league, clave, nombre) {
 
     const partidos = partidosDelDia(league.matches, dia, tz);
     const contenido = partidos.length
-      ? agruparPorRonda(partidos).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
-        el('h3', { class: 'liga-dia-titulo' }, ronda),
-        el('ol', { class: 'liga-lista' }, ms.map(filaLiga))))
+      ? dibujarDia(partidos)
       : [el('div', { class: 'liga-dia-vacio' },
         el('p', { class: 'partidos-vacio-titulo' }, `No hay partidos de ${nombre} el ${diaLargo(dia, hoy)}.`),
         el('div', { class: 'liga-saltar-fila' }, saltar('Anteriores', anteriorDia), saltar('Próximos', siguienteDia)))];
@@ -483,6 +489,34 @@ function panelLiga(league, clave, nombre) {
   }
   pintar();
   return [fila, cuerpo];
+}
+
+// Pestaña "Todas" (la que se abre al entrar): los partidos de todas las ligas por día (hoy,
+// flechas y buscador, como en "Por día" de cada liga), un bloque por liga con su nombre y su logo.
+// Para ver una sola, su botón "Ver solo…" (o el grupo y la liga de arriba). No tiene "Todo el
+// torneo": recorrer fecha por fecha solo tiene sentido dentro de una liga.
+function panelTodas(ligas, irALiga) {
+  const matches = partidosDeLigas(ligas, (l) => l.data.fixtures.league?.matches);
+  if (!matches.length) {
+    return [el('div', { class: 'partidos-vacio' },
+      el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos.'),
+      el('p', {}, 'Aparecen acá apenas se publique el fixture.'))];
+  }
+  const orden = ligas.map((l) => l.clave);
+  const bloque = ({ liga, rondas }) => {
+    const solo = el('button', { type: 'button', class: 'liga-bloque-solo' }, `Ver solo ${liga.nombre}`);
+    solo.addEventListener('click', () => irALiga(liga.clave));
+    return el('section', { class: 'liga-bloque', 'aria-label': liga.nombre },
+      el('div', { class: 'liga-bloque-cabecera' },
+        el('h3', { class: 'liga-bloque-titulo' }, escudoLiga(liga), el('span', {}, liga.nombre)),
+        solo),
+      rondas.map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
+        el('h4', { class: 'liga-dia-titulo' }, ronda),
+        el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
+  };
+  return panelDia({ matches }, TODAS, 'ninguna liga', {
+    contenido: (partidos) => agruparPorLiga(partidos, orden).map(bloque),
+  });
 }
 
 // Pestaña del club elegido: fixture, campaña y calendario.
@@ -574,8 +608,9 @@ const ultimaLiga = {};
 
 // Dos niveles: arriba el club elegido y los grupos (Argentina, Europa, Copas); abajo, las ligas del
 // grupo elegido en una fila que se desliza de costado. La vista queda en la dirección
-// (#tomba, #primera, #nacional…) para poder compartir el link.
-function navegacion({ grupos, contenidoClub, contenidoLiga, nombreClub }, vista) {
+// (#todas, #tomba, #primera, #nacional…) para poder compartir el link. Antes de todo va "Todas",
+// con los partidos de todas las ligas juntas.
+function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub }, vista) {
   const elegirLiga = {};
 
   function panelGrupo(g) {
@@ -599,19 +634,27 @@ function navegacion({ grupos, contenidoClub, contenidoLiga, nombreClub }, vista)
     return [fila.fila, ...cuerpos];
   }
 
-  const ids = [TOMBA, ...grupos.map((g) => g.clave)];
+  // "Ver solo…" de cada liga en Todas: abre su grupo en esa liga.
+  const irALiga = (clave) => {
+    const v = elegirVista(`#${clave}`, grupos);
+    mostrar(Math.max(0, ids.indexOf(v.grupo)), v.liga);
+    fila.botones[ids.indexOf(v.grupo)]?.scrollIntoView({ block: 'nearest' });
+  };
+
+  const ids = [TODAS, TOMBA, ...grupos.map((g) => g.clave)];
   const cuerpos = [
+    panel(TODAS, ...contenidoTodas(irALiga)),
     panel(TOMBA, ...contenidoClub()),
     ...grupos.map((g) => panel(`grupo-${g.clave}`, ...panelGrupo(g))),
   ];
   const fila = filaDePestanias(
-    [{ id: TOMBA, contenido: nombreClub }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
+    [{ id: TODAS, contenido: 'Todas' }, { id: TOMBA, contenido: nombreClub }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
     { etiqueta: 'Partidos', clase: 'partidos-tabs', claseBoton: 'partidos-tab', onElegir: (i) => mostrar(i) },
   );
   function mostrar(i, liga = null) {
     fila.marcar(i);
     cuerpos.forEach((c, j) => { c.hidden = i !== j; });
-    if (ids[i] === TOMBA) history.replaceState(null, '', hashDeVista({ grupo: TOMBA, liga: null }));
+    if (ids[i] === TOMBA || ids[i] === TODAS) history.replaceState(null, '', hashDeVista({ grupo: ids[i], liga: null }));
     else elegirLiga[ids[i]](liga ?? ultimaLiga[ids[i]]);
   }
   mostrar(Math.max(0, ids.indexOf(vista.grupo)), vista.liga);
@@ -641,14 +684,17 @@ async function init() {
   $('partidos-torneo').textContent = competencia;
 
   // Las ligas agrupadas (Argentina, Europa, Copas). La vista abierta queda en la dirección
-  // (#tomba, #primera, #nacional…): al redibujar se conserva. #tomba es la pestaña del club
+  // (#todas, #tomba, #primera…): al redibujar se conserva. #tomba es la pestaña del club
   // (se llama así por los links de cuando el sitio era solo de Godoy Cruz).
   const grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
   const dibujar = () => {
-    const vista = elegirVista(location.hash, grupos, { porDefecto: propia ? TOMBA : ligas[0].clave, ultimaLiga });
+    // Sin nada en la dirección se abre "Todas"; #calendario (el link del inicio) abre el club.
+    const porDefecto = location.hash === '#calendario' ? TOMBA : TODAS;
+    const vista = elegirVista(location.hash, grupos, { porDefecto, ultimaLiga });
     cont.replaceChildren(...navegacion({
       grupos,
       nombreClub: club?.nombre ?? 'Tu club',
+      contenidoTodas: (irALiga) => panelTodas(ligas, irALiga),
       contenidoClub: () => panelClub(meta, fixtures, competencia, club),
       contenidoLiga: (l) => {
         const partidos = panelLiga(l.data.fixtures.league, l.clave, l.nombre);
