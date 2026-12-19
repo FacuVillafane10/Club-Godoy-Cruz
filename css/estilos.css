@@ -3276,6 +3276,12 @@ main .temporada .nav-pills .nav-link.active {
   gap: 0.5rem;
 }
 
+.liga-tabla-seccion {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #d5dce7;
+}
+
 .liga-modos,
 .liga-buscar,
 .liga-navegacion,
