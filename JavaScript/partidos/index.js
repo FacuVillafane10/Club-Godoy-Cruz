@@ -1,6 +1,6 @@
 // Página de Partidos: fixture, campaña y calendario del club elegido, y las ligas completas.
 import { CONFIG } from '../home/config.js';
-import { loadLigas } from '../home/dataService.js';
+import { loadJson, loadLigas } from '../home/dataService.js';
 import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
@@ -19,6 +19,9 @@ import {
   partidosEnVivo, proximoPartido,
 } from '../lib/partidos-dia.js';
 import { TODAS, agruparPorLiga, partidosDeLigas } from '../lib/todas-ligas.js';
+import {
+  cuotaVisible, formatoCuota, guardarVerCuotas, verCuotasGuardado,
+} from '../lib/cuotas.js';
 
 const JUGADOS = ['finalizado', 'en-juego'];
 const $ = (id) => document.getElementById(id);
@@ -29,6 +32,20 @@ const semanaFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'long', time
 const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone });
 
 const ETIQUETAS = { g: 'Ganado', e: 'Empatado', p: 'Perdido' };
+
+// Cuotas de data/cuotas.json (null si no hay). Se dibujan siempre en los partidos por jugar y
+// solo se ven con el interruptor "Ver cuotas" (clase ver-cuotas en la página).
+let cuotas = null;
+
+function filaCuotas(m, cls) {
+  const c = cuotaVisible(cuotas, m);
+  if (!c) return null;
+  const [l, e, v] = [c.l, c.e, c.v].map(formatoCuota);
+  const celda = (marca, valor) => el('span', { class: 'cuota' }, el('span', { class: 'cuota-marca' }, marca), valor);
+  return el('span', {
+    class: `cuotas ${cls}`, role: 'note', 'aria-label': `Cuotas: gana ${m.home.name} ${l}, empate ${e}, gana ${m.away.name} ${v}`,
+  }, celda('1', l), celda('X', e), celda('2', v));
+}
 
 // Ganado/empatado/perdido solo tiene sentido en partidos del club elegido.
 function resultado(m) {
@@ -80,6 +97,7 @@ function partido(m, competencia) {
         jugado && m.goals?.length ? el('span', { class: 'fixture-goles fixture-goles--local' }, golesDeLado(m.goals, 'home')) : null,
         jugado && m.goals?.length ? el('span', { class: 'fixture-goles fixture-goles--visitante' }, golesDeLado(m.goals, 'away')) : null),
       m.venue ? el('p', { class: 'fixture-cancha' }, m.venue) : null,
+      filaCuotas(m, 'fixture-cuotas'),
       res ? el('span', { class: 'visually-hidden' }, res.label) : null),
     boton);
 }
@@ -268,7 +286,8 @@ function filaLiga(m) {
     lado(m.away, 'liga-visitante'),
     m.goals?.length ? el('span', { class: 'liga-goles liga-goles--local' }, golesDeLado(m.goals, 'home')) : null,
     m.goals?.length ? el('span', { class: 'liga-goles liga-goles--visitante' }, golesDeLado(m.goals, 'away')) : null,
-    m.detail ? el('span', { class: 'liga-detalle' }, m.detail) : null);
+    m.detail ? el('span', { class: 'liga-detalle' }, m.detail) : null,
+    filaCuotas(m, 'liga-cuotas'));
 }
 
 function partidosDeEtapa(etapa) {
@@ -730,10 +749,41 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
   return [selector.nodo, ...cuerpos];
 }
 
+// Interruptor "Ver cuotas", arriba de los partidos: apagado salvo que el visitante lo prenda (queda
+// guardado). Al prenderlo aparecen las cuotas y el aviso de que son solo informativas.
+const horaCuotasFmt = new Intl.DateTimeFormat(CONFIG.locale, {
+  day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone,
+});
+
+function interruptorCuotas(root) {
+  const boton = el('button', { type: 'button', class: 'cuotas-interruptor', role: 'switch', 'aria-checked': 'false' },
+    el('span', { class: 'cuotas-interruptor-pista', 'aria-hidden': 'true' }, el('span', { class: 'cuotas-interruptor-bola' })),
+    'Ver cuotas');
+  const actualizado = cuotas.actualizado ? ` · Actualizadas ${horaCuotasFmt.format(new Date(cuotas.actualizado))}` : '';
+  const aviso = el('p', { class: 'cuotas-aviso', id: 'cuotas-aviso' },
+    `Solo informativo · +18 · Jugá responsablemente${actualizado}`);
+  boton.setAttribute('aria-describedby', aviso.id);
+  const poner = (valor) => {
+    boton.setAttribute('aria-checked', String(valor));
+    root.classList.toggle('ver-cuotas', valor);
+  };
+  boton.addEventListener('click', () => {
+    const valor = boton.getAttribute('aria-checked') !== 'true';
+    guardarVerCuotas(valor);
+    poner(valor);
+  });
+  poner(verCuotasGuardado());
+  return el('div', { class: 'cuotas-control' }, boton, aviso);
+}
+
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
-  const [cargadas] = await Promise.all([loadLigas(), clubListo]);
+  const [cargadas, cuotasCargadas] = await Promise.all([loadLigas(), loadJson('cuotas.json').catch(() => null), clubListo]);
+  if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
+    cuotas = cuotasCargadas;
+    cont.before(interruptorCuotas(root));
+  }
   const crudas = cargadas.filter((l) => l.data.meta && l.data.fixtures);
   root.setAttribute('aria-busy', 'false');
   cont.replaceChildren();
