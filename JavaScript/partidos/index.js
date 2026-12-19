@@ -1,7 +1,7 @@
 // Página de Partidos: fixture, campaña y calendario del club elegido, y las ligas completas.
 import { CONFIG } from '../home/config.js';
 import { loadLigas } from '../home/dataService.js';
-import { el, escudo, esClub, message } from '../home/dom.js';
+import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
@@ -660,7 +660,71 @@ const ultimaLiga = {};
 // grupo elegido en una fila que se desliza de costado. La vista queda en la dirección
 // (#todas, #tomba, #primera, #nacional…) para poder compartir el link. Antes de todo va "Todas",
 // con los partidos de todas las ligas juntas.
-function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub }, vista) {
+// Qué ver (Todas, el club, Argentina, Europa…): un botón con la opción elegida y una flechita que
+// despliega la lista, cada una con su nombre y su logo. Entran todas las que haya sin ocupar más
+// lugar en el celular. Escape o un clic afuera la cierran.
+let listenerVista = null;
+
+function selectorVista(items, onElegir) {
+  const iconoActual = el('span', { class: 'vista-icono', 'aria-hidden': 'true' });
+  const textoActual = el('span', { class: 'vista-selector-texto' });
+  const boton = el('button', {
+    type: 'button', class: 'vista-selector', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'vista-menu',
+  }, el('span', { class: 'vista-selector-etiqueta' }, 'Ver'), iconoActual, textoActual, el('span', { class: 'vista-selector-flecha', 'aria-hidden': 'true' }));
+  const opciones = items.map((it, i) => {
+    // El nombre primero y los logos a la derecha, así los nombres quedan alineados.
+    const b = el('button', { type: 'button', class: 'vista-opcion', 'aria-current': 'false' },
+      el('span', { class: 'vista-opcion-nombre' }, it.nombre), el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, it.icono()));
+    b.addEventListener('click', () => { onElegir(i); cerrar(true); });
+    return b;
+  });
+  const menu = el('div', { id: 'vista-menu', class: 'vista-menu', hidden: true, role: 'group', 'aria-label': 'Qué partidos ver' }, opciones);
+  let actual = 0;
+
+  const abierto = () => !menu.hidden;
+  function cerrar(volverFoco = false) {
+    menu.hidden = true;
+    boton.setAttribute('aria-expanded', 'false');
+    if (volverFoco) boton.focus();
+  }
+  function abrir() {
+    menu.hidden = false;
+    boton.setAttribute('aria-expanded', 'true');
+    opciones[actual]?.focus();
+  }
+  boton.addEventListener('click', () => (abierto() ? cerrar() : abrir()));
+  boton.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && !abierto()) { e.preventDefault(); abrir(); }
+  });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { cerrar(true); return; }
+    const i = opciones.indexOf(document.activeElement);
+    const j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opciones.length - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    opciones[(j + opciones.length) % opciones.length].focus();
+  });
+  listenerVista?.abort();
+  listenerVista = new AbortController();
+  document.addEventListener('click', (e) => {
+    if (abierto() && !menu.contains(e.target) && !boton.contains(e.target)) cerrar();
+  }, { signal: listenerVista.signal });
+
+  function marcar(i) {
+    actual = i;
+    iconoActual.replaceChildren(items[i].icono());
+    textoActual.textContent = items[i].nombre;
+    opciones.forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
+  }
+  return { nodo: el('div', { class: 'vista' }, boton, menu), boton, marcar };
+}
+
+// Logos de cada opción del selector.
+const iconoTodas = () => icono('futbol');
+const iconoClub = (club) => () => escudo(club) ?? icono('shield-halved');
+const logosGrupo = (g) => () => el('span', { class: 'vista-logos' }, g.ligas.slice(0, 3).map(escudoLiga));
+
+function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub, club }, vista) {
   pestaniasDia.clear();
   const elegirLiga = {};
 
@@ -689,27 +753,30 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
   const irALiga = (clave) => {
     const v = elegirVista(`#${clave}`, grupos);
     mostrar(Math.max(0, ids.indexOf(v.grupo)), v.liga);
-    fila.botones[ids.indexOf(v.grupo)]?.scrollIntoView({ block: 'nearest' });
+    selector.nodo.scrollIntoView({ block: 'nearest' });
   };
 
   const ids = [TODAS, TOMBA, ...grupos.map((g) => g.clave)];
-  const cuerpos = [
-    panel(TODAS, ...contenidoTodas(irALiga)),
-    panel(TOMBA, ...contenidoClub()),
-    ...grupos.map((g) => panel(`grupo-${g.clave}`, ...panelGrupo(g))),
+  const items = [
+    { nombre: 'Todas', icono: iconoTodas },
+    { nombre: nombreClub, icono: iconoClub(club) },
+    ...grupos.map((g) => ({ nombre: g.nombre, icono: logosGrupo(g) })),
   ];
-  const fila = filaDePestanias(
-    [{ id: TODAS, contenido: 'Todas' }, { id: TOMBA, contenido: nombreClub }, ...grupos.map((g) => ({ id: `grupo-${g.clave}`, contenido: g.nombre }))],
-    { etiqueta: 'Partidos', clase: 'partidos-tabs', claseBoton: 'partidos-tab', onElegir: (i) => mostrar(i) },
-  );
+  const seccion = (id, nombre, ...contenido) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre }, ...contenido);
+  const cuerpos = [
+    seccion(TODAS, 'Todas las ligas', ...contenidoTodas(irALiga)),
+    seccion(TOMBA, nombreClub, ...contenidoClub()),
+    ...grupos.map((g) => seccion(`grupo-${g.clave}`, g.nombre, ...panelGrupo(g))),
+  ];
+  const selector = selectorVista(items, (i) => mostrar(i));
   function mostrar(i, liga = null) {
-    fila.marcar(i);
+    selector.marcar(i);
     cuerpos.forEach((c, j) => { c.hidden = i !== j; });
     if (ids[i] === TOMBA || ids[i] === TODAS) history.replaceState(null, '', hashDeVista({ grupo: ids[i], liga: null }));
     else elegirLiga[ids[i]](liga ?? ultimaLiga[ids[i]]);
   }
   mostrar(Math.max(0, ids.indexOf(vista.grupo)), vista.liga);
-  return [fila.fila, ...cuerpos];
+  return [selector.nodo, ...cuerpos];
 }
 
 async function init() {
@@ -745,6 +812,7 @@ async function init() {
     cont.replaceChildren(...navegacion({
       grupos,
       nombreClub: club?.nombre ?? 'Tu club',
+      club,
       contenidoTodas: (irALiga) => panelTodas(ligas, irALiga),
       contenidoClub: () => panelClub(meta, fixtures, competencia, club),
       contenidoLiga: (l) => {
@@ -772,7 +840,7 @@ async function init() {
       fixtures: f,
       onCambio: ({ cambios }) => {
         pendiente ||= cambios;
-        const menuAbierto = [...cont.querySelectorAll('.liga-menu')].some((m) => !m.hidden);
+        const menuAbierto = [...cont.querySelectorAll('.liga-menu, .vista-menu')].some((m) => !m.hidden);
         // Tampoco mientras se está buscando un día (el calendario del campo se cerraría).
         const buscando = document.activeElement?.matches?.('.liga-buscar-campo') ?? false;
         if (pendiente && !menuAbierto && !buscando) {
