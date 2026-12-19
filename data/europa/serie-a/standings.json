@@ -48,14 +48,14 @@
             "shortName": "MIL",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png"
           },
-          "played": 15,
+          "played": 16,
           "won": 10,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 1,
-          "goalsFor": 31,
-          "goalsAgainst": 15,
+          "goalsFor": 32,
+          "goalsAgainst": 16,
           "goalDiff": 16,
-          "points": 34
+          "points": 35
         },
         {
           "position": 4,
@@ -82,14 +82,14 @@
             "shortName": "COMO",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png"
           },
-          "played": 15,
+          "played": 16,
           "won": 10,
-          "drawn": 2,
+          "drawn": 3,
           "lost": 3,
-          "goalsFor": 25,
-          "goalsAgainst": 13,
+          "goalsFor": 26,
+          "goalsAgainst": 14,
           "goalDiff": 12,
-          "points": 32
+          "points": 33
         },
         {
           "position": 6,
@@ -247,6 +247,23 @@
         {
           "position": 15,
           "team": {
+            "id": "sassuolo",
+            "name": "Sassuolo",
+            "shortName": "SAS",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+          },
+          "played": 16,
+          "won": 4,
+          "drawn": 3,
+          "lost": 9,
+          "goalsFor": 22,
+          "goalsAgainst": 34,
+          "goalDiff": -12,
+          "points": 15
+        },
+        {
+          "position": 16,
+          "team": {
             "id": "lecce",
             "name": "Lecce",
             "shortName": "LEC",
@@ -262,7 +279,7 @@
           "points": 13
         },
         {
-          "position": 16,
+          "position": 17,
           "team": {
             "id": "fiorentina",
             "name": "Fiorentina",
@@ -279,41 +296,7 @@
           "points": 12
         },
         {
-          "position": 17,
-          "team": {
-            "id": "sassuolo",
-            "name": "Sassuolo",
-            "shortName": "SAS",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
-          },
-          "played": 15,
-          "won": 3,
-          "drawn": 3,
-          "lost": 9,
-          "goalsFor": 18,
-          "goalsAgainst": 33,
-          "goalDiff": -15,
-          "points": 12
-        },
-        {
           "position": 18,
-          "team": {
-            "id": "parma",
-            "name": "Parma",
-            "shortName": "PAR",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
-          },
-          "played": 15,
-          "won": 3,
-          "drawn": 2,
-          "lost": 10,
-          "goalsFor": 11,
-          "goalsAgainst": 26,
-          "goalDiff": -15,
-          "points": 11
-        },
-        {
-          "position": 19,
           "team": {
             "id": "venezia",
             "name": "Venezia",
@@ -327,6 +310,23 @@
           "goalsFor": 10,
           "goalsAgainst": 26,
           "goalDiff": -16,
+          "points": 11
+        },
+        {
+          "position": 19,
+          "team": {
+            "id": "parma",
+            "name": "Parma",
+            "shortName": "PAR",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
+          },
+          "played": 16,
+          "won": 3,
+          "drawn": 2,
+          "lost": 11,
+          "goalsFor": 12,
+          "goalsAgainst": 30,
+          "goalDiff": -18,
           "points": 11
         },
         {

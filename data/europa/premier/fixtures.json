@@ -6030,7 +6030,7 @@
         "id": "401879203",
         "round": "Fecha 16",
         "date": "2026-12-19T09:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "brentford",
           "name": "Brentford",
@@ -6081,7 +6081,7 @@
         "id": "401878740",
         "round": "Fecha 16",
         "date": "2026-12-19T12:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "afc-bournemouth",
           "name": "AFC Bournemouth",
@@ -6094,15 +6094,30 @@
           "shortName": "COV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "Vitality Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Silva",
+            "minute": "45'+1'"
+          },
+          {
+            "team": "away",
+            "player": "T. Sakamoto",
+            "minute": "89'"
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401879201",
         "round": "Fecha 16",
         "date": "2026-12-19T12:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "leeds-united",
           "name": "Leeds United",
@@ -6115,15 +6130,35 @@
           "shortName": "FUL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png"
         },
-        "score": null,
+        "score": {
+          "home": 3,
+          "away": 0
+        },
         "venue": "Elland Road",
+        "goals": [
+          {
+            "team": "home",
+            "player": "D. Calvert-Lewin",
+            "minute": "78'"
+          },
+          {
+            "team": "home",
+            "player": "D. James",
+            "minute": "86'"
+          },
+          {
+            "team": "home",
+            "player": "D. Calvert-Lewin",
+            "minute": "90'+2'"
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401879199",
         "round": "Fecha 16",
         "date": "2026-12-19T12:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "manchester-city",
           "name": "Manchester City",
@@ -6136,15 +6171,35 @@
           "shortName": "HUL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 1
+        },
         "venue": "Etihad Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "E. Haaland",
+            "minute": "42'"
+          },
+          {
+            "team": "home",
+            "player": "E. Haaland",
+            "minute": "76'"
+          },
+          {
+            "team": "away",
+            "player": "I. Ansah",
+            "minute": "86'"
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401879200",
         "round": "Fecha 16",
         "date": "2026-12-19T14:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "liverpool",
           "name": "Liverpool",
@@ -6157,8 +6212,28 @@
           "shortName": "TOT",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 1
+        },
         "venue": "Anfield",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Gakpo",
+            "minute": "37'"
+          },
+          {
+            "team": "away",
+            "player": "J. Maddison",
+            "minute": "55'"
+          },
+          {
+            "team": "home",
+            "player": "C. Gakpo",
+            "minute": "83'"
+          }
+        ],
         "matchday": 16
       },
       {
