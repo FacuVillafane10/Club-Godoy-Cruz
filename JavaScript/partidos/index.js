@@ -684,7 +684,14 @@ function selectorVista(items, onElegir) {
 }
 
 // Logos de cada opción del selector.
-const iconoTodas = () => icono('futbol');
+// "Todas": el logo de FIFA (fotos/ligas/todas-fifa.png); si no carga, la pelota.
+const iconoTodas = () => {
+  const img = el('img', {
+    class: 'vista-logo-todas', src: new URL('fotos/ligas/todas-fifa.png', CONFIG.siteRoot).href, alt: '', width: 66, height: 22, decoding: 'async',
+  });
+  img.addEventListener('error', () => img.replaceWith(icono('futbol')), { once: true });
+  return img;
+};
 const iconoClub = (club) => () => escudo(club) ?? icono('shield-halved');
 
 function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub, club }, vista) {
