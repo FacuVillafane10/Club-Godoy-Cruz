@@ -386,6 +386,8 @@ const porRonda = (partidos) => agruparPorRonda(partidos).map(({ ronda, partidos:
 // Filtro "En vivo": vale para Todas y para cada liga, y queda elegido al cambiar de pestaña o al
 // redibujar por el marcador en vivo.
 let soloEnVivo = false;
+// Todas las pestañas ya están dibujadas (ocultas): al cambiar el filtro se redibujan todas.
+const pestaniasDia = new Set();
 
 // `contenido(partidos)`: cómo dibujar los partidos del día elegido; por defecto, por ronda.
 // "Todas" los separa por liga.
@@ -425,7 +427,7 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
   });
   const cambiarVivo = (valor) => {
     soloEnVivo = valor;
-    mostrar();
+    for (const otra of pestaniasDia) if (otra.isConnected()) otra.mostrar();
   };
   vivo.addEventListener('click', () => cambiarVivo(!soloEnVivo));
 
@@ -494,6 +496,7 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     );
   }
   mostrar();
+  pestaniasDia.add({ mostrar, isConnected: () => cuerpo.isConnected });
 
   return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
 }
@@ -657,6 +660,7 @@ const ultimaLiga = {};
 // (#todas, #tomba, #primera, #nacional…) para poder compartir el link. Antes de todo va "Todas",
 // con los partidos de todas las ligas juntas.
 function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nombreClub }, vista) {
+  pestaniasDia.clear();
   const elegirLiga = {};
 
   function panelGrupo(g) {
