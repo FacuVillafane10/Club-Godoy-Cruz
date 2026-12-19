@@ -119,18 +119,24 @@ export function cruzarCuotas(eventos, partidos) {
   return { cuotas, sinCruzar };
 }
 
-// Junta las cuotas nuevas con las que ya estaban publicadas: quedan solo las de partidos que
-// todavía no empezaron, y las nuevas reemplazan a las viejas. `partidos`: todos los de ESPN.
-export function combinarCuotas(anteriores, nuevas, partidos, ahora = new Date()) {
+// Junta las cuotas nuevas con las que ya estaban publicadas. Las de un partido que ya empezó
+// (o terminó) quedan como estaban: son las de antes del inicio, y la página las sigue mostrando.
+// Las nuevas solo pisan a las viejas en partidos por empezar. Se descartan las de partidos que ya
+// no están en los datos de ESPN o de hace más de `diasGuardados` días. `partidos`: todos los de ESPN.
+export function combinarCuotas(anteriores, nuevas, partidos, ahora = new Date(), diasGuardados = 60) {
   const porId = new Map(partidos.map((m) => [m.id, m]));
-  const vigente = (id) => {
-    const m = porId.get(id);
-    return m && m.status === 'programado' && Date.parse(m.date) > ahora.getTime();
-  };
+  const limite = ahora.getTime() - diasGuardados * 24 * HORAS;
+  const porEmpezar = (m) => m.status === 'programado' && Date.parse(m.date) > ahora.getTime();
   const out = {};
-  for (const [id, c] of Object.entries(anteriores ?? {})) if (vigente(id)) out[id] = c;
-  for (const [id, c] of Object.entries(nuevas)) if (vigente(id)) out[id] = { ...c, at: ahora.toISOString() };
-  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+  for (const [id, c] of Object.entries(anteriores ?? {})) {
+    const m = porId.get(id);
+    if (m && Date.parse(m.date) > limite) out[id] = c;
+  }
+  for (const [id, c] of Object.entries(nuevas)) {
+    const m = porId.get(id);
+    if (m && porEmpezar(m)) out[id] = { ...c, at: ahora.toISOString() };
+  }
+  return Object.fromEntries(Object.entries(out).sort(([x], [y]) => x.localeCompare(y)));
 }
 
 // ¿La liga tiene partidos por empezar en los próximos `dias` días? (para no gastar consultas).

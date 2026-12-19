@@ -1,13 +1,14 @@
 // Cuotas 1 X 2 de los partidos por jugar (data/cuotas.json, lo genera el workflow "Cuotas").
 // Solo informativas: apagadas salvo que el visitante elija verlas, sin casas de apuestas ni links.
+// En los partidos que ya empezaron quedan las de antes del inicio (el workflow no las pisa).
 
 const CLAVE = 'ver-cuotas';
 
-// La cuota de un partido, solo si todavía no empezó: una vez que arranca, la del archivo ya no
-// sirve (se actualiza cada unas horas).
-export function cuotaVisible(cuotas, m, ahora = new Date()) {
+// La cuota de un partido: la última antes del inicio, también si ya empezó o terminó.
+// Un partido postergado o suspendido no muestra (se juega otro día, con otras cuotas).
+export function cuotaVisible(cuotas, m) {
   const c = cuotas?.partidos?.[m.id];
-  if (!c || m.status !== 'programado' || Date.parse(m.date) <= ahora.getTime()) return null;
+  if (!c || ['postergado', 'suspendido'].includes(m.status)) return null;
   return c;
 }
 
