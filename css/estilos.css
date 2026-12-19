@@ -2786,49 +2786,145 @@ main .temporada .nav-pills .nav-link.active {
   color: var(--club-primario, #2b3a55);
 }
 
-.partidos-tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 2px solid var(--club-primario, #2b3a55);
+.vista {
+  position: relative;
+  margin-bottom: 1.5rem;
 }
-@media (max-width: 575.98px) {
-  .partidos-tabs {
-    gap: 0.35rem;
+@media (min-width: 768px) {
+  .vista {
+    max-width: 26rem;
   }
 }
 
-.partidos-tab {
-  flex: 1 1 0;
-  min-height: 48px;
-  padding: 0.5rem 1rem;
+.vista-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 1rem;
   border: 2px solid var(--club-primario, #2b3a55);
-  border-bottom: 0;
-  background: #fff;
-  color: var(--club-primario, #2b3a55);
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
-  font-weight: 700;
-  font-size: 1.15rem;
-  transition: background-color 0.15s, color 0.15s;
-}
-.partidos-tab[aria-selected=true] {
+  border-radius: 6px;
   background: var(--club-primario, #2b3a55);
   color: #fff;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: left;
 }
-.partidos-tab:not([aria-selected=true]):hover {
+.vista-selector:hover {
+  filter: brightness(1.1);
+}
+.vista-selector:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 2px;
+}
+.vista-selector[aria-expanded=true] .vista-selector-flecha {
+  transform: rotate(180deg);
+}
+
+.vista-selector-etiqueta {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.vista-selector-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.vista-selector-flecha {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid currentColor;
+  transition: transform 0.15s;
+}
+
+.vista-icono {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+}
+.vista-icono .icono {
+  font-size: 1.15rem;
+}
+.vista-icono .escudo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.vista-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.vista-logos .liga-chip-escudo,
+.vista-logos .liga-chip-sigla {
+  width: 24px;
+  height: 24px;
+}
+.vista-logos .liga-chip-sigla {
+  font-size: 0.5rem;
+}
+
+.vista-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: aparecer 0.15s ease-out;
+}
+.vista-menu[hidden] {
+  display: none;
+}
+
+.vista-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #12223b;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: left;
+}
+.vista-opcion:hover {
   background: var(--club-claro, #e8eaee);
 }
-@media (max-width: 575.98px) {
-  .partidos-tab {
-    padding: 0.4rem 0.2rem;
-    font-size: clamp(0.9rem, 3.8vw, 1.15rem);
-  }
+.vista-opcion:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: -3px;
 }
-@media (min-width: 768px) {
-  .partidos-tab {
-    flex: 0 0 auto;
-    min-width: 12rem;
-  }
+.vista-opcion[aria-current=true] {
+  background: var(--club-primario, #2b3a55);
+  color: #fff;
 }
 
 .partidos-panel[hidden] {
