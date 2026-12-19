@@ -2865,23 +2865,20 @@ main .temporada .nav-pills .nav-link.active {
   height: 26px;
   object-fit: contain;
 }
-
-.vista-logos {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
+.vista-icono .liga-chip-escudo,
+.vista-icono .liga-chip-sigla {
+  width: 26px;
+  height: 26px;
 }
-.vista-logos .liga-chip-escudo,
-.vista-logos .liga-chip-sigla {
-  width: 24px;
-  height: 24px;
-}
-.vista-logos .liga-chip-sigla {
-  font-size: 0.5rem;
+.vista-icono .liga-chip-sigla {
+  font-size: 0.55rem;
 }
 
 .vista-menu {
   position: absolute;
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   top: calc(100% + 4px);
   left: 0;
   right: 0;
@@ -2932,62 +2929,21 @@ main .temporada .nav-pills .nav-link.active {
   min-width: 0;
 }
 
+.vista-menu-titulo {
+  margin: 0.5rem 0.75rem 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #56627a;
+}
+
 .partidos-panel[hidden] {
   display: none;
 }
 
 .partidos-panel {
   animation: aparecer 0.2s ease-out;
-}
-
-.ligas-chips {
-  position: relative;
-  display: flex;
-  gap: 0.5rem;
-  margin: -0.75rem 0 1.25rem;
-  padding: 0.25rem 2rem 0.5rem 0.1rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
-}
-.ligas-chips::-webkit-scrollbar {
-  display: none;
-}
-@media (min-width: 768px) {
-  .ligas-chips {
-    flex-wrap: wrap;
-    padding-right: 0.1rem;
-    overflow-x: visible;
-    mask-image: none;
-  }
-}
-
-.liga-chip {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.3rem 1rem 0.3rem 0.35rem;
-  border: 2px solid #d5dce7;
-  border-radius: 999px;
-  background: #fff;
-  color: #12223b;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
-  font-weight: 700;
-  font-size: 1rem;
-  white-space: nowrap;
-  scroll-snap-align: start;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-.liga-chip:hover {
-  border-color: var(--club-primario, #2b3a55);
-}
-.liga-chip[aria-selected=true] {
-  background: var(--club-primario, #2b3a55);
-  border-color: var(--club-primario, #2b3a55);
-  color: #fff;
 }
 
 .liga-chip-sigla,
@@ -3006,9 +2962,6 @@ main .temporada .nav-pills .nav-link.active {
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-}
-.liga-chip[aria-selected=true] .liga-chip-sigla {
-  background: #fff;
 }
 
 .liga-chip-escudo {
