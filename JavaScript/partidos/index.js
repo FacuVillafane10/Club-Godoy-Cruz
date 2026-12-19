@@ -1,7 +1,7 @@
 // Página de Partidos: fixture, campaña y calendario del club elegido, y las ligas completas.
 import { CONFIG } from '../home/config.js';
 import { loadLigas } from '../home/dataService.js';
-import { el, escudo, esClub, message } from '../home/dom.js';
+import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
