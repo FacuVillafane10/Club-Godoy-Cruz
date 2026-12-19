@@ -672,8 +672,9 @@ function selectorVista(items, onElegir) {
     type: 'button', class: 'vista-selector', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'vista-menu',
   }, el('span', { class: 'vista-selector-etiqueta' }, 'Ver'), iconoActual, textoActual, el('span', { class: 'vista-selector-flecha', 'aria-hidden': 'true' }));
   const opciones = items.map((it, i) => {
+    // El nombre primero y los logos a la derecha, así los nombres quedan alineados.
     const b = el('button', { type: 'button', class: 'vista-opcion', 'aria-current': 'false' },
-      el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, it.icono()), el('span', {}, it.nombre));
+      el('span', { class: 'vista-opcion-nombre' }, it.nombre), el('span', { class: 'vista-icono', 'aria-hidden': 'true' }, it.icono()));
     b.addEventListener('click', () => { onElegir(i); cerrar(true); });
     return b;
   });

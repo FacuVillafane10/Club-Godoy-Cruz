@@ -538,6 +538,8 @@
   &[aria-current='true'] { background: $azul; color: #fff; }
 }
 
+.vista-opcion-nombre { flex: 1; min-width: 0; }
+
 .partidos-panel[hidden] { display: none; }
 .partidos-panel { animation: aparecer 0.2s ease-out; }
 

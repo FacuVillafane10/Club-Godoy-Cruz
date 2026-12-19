@@ -2927,6 +2927,11 @@ main .temporada .nav-pills .nav-link.active {
   color: #fff;
 }
 
+.vista-opcion-nombre {
+  flex: 1;
+  min-width: 0;
+}
+
 .partidos-panel[hidden] {
   display: none;
 }
