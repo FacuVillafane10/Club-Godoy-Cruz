@@ -31,13 +31,13 @@
             "shortName": "DOR",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
           },
-          "played": 13,
+          "played": 14,
           "won": 9,
           "drawn": 3,
-          "lost": 1,
+          "lost": 2,
           "goalsFor": 23,
-          "goalsAgainst": 11,
-          "goalDiff": 12,
+          "goalsAgainst": 13,
+          "goalDiff": 10,
           "points": 30
         },
         {
@@ -82,14 +82,14 @@
             "shortName": "RBL",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
           },
-          "played": 13,
-          "won": 7,
+          "played": 14,
+          "won": 8,
           "drawn": 1,
           "lost": 5,
-          "goalsFor": 36,
+          "goalsFor": 38,
           "goalsAgainst": 23,
-          "goalDiff": 13,
-          "points": 22
+          "goalDiff": 15,
+          "points": 25
         },
         {
           "position": 6,

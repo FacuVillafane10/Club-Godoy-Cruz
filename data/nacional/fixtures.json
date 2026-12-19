@@ -25227,7 +25227,7 @@
         "id": "401938815",
         "round": "Reducido · Final",
         "date": "2026-12-19T17:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "deportivo-madryn",
           "name": "Deportivo Madryn",
@@ -25240,8 +25240,39 @@
           "shortName": "COL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
         },
-        "score": null,
-        "venue": "Coliseo del Golfo"
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "venue": "Coliseo del Golfo",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Solis",
+            "minute": "1'"
+          },
+          {
+            "team": "away",
+            "player": "A. Bonansea",
+            "minute": "35'"
+          },
+          {
+            "team": "home",
+            "player": "N. Thaller",
+            "minute": "52'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "L. Silba",
+            "minute": "61'"
+          },
+          {
+            "team": "away",
+            "player": "J. Marcioni",
+            "minute": "73'"
+          }
+        ]
       }
     ]
   }

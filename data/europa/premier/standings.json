@@ -43,6 +43,23 @@
         {
           "position": 3,
           "team": {
+            "id": "liverpool",
+            "name": "Liverpool",
+            "shortName": "LIV",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+          },
+          "played": 16,
+          "won": 8,
+          "drawn": 5,
+          "lost": 3,
+          "goalsFor": 23,
+          "goalsAgainst": 16,
+          "goalDiff": 7,
+          "points": 29
+        },
+        {
+          "position": 4,
+          "team": {
             "id": "brighton-hove-albion",
             "name": "Brighton & Hove Albion",
             "shortName": "BHA",
@@ -58,7 +75,7 @@
           "points": 27
         },
         {
-          "position": 4,
+          "position": 5,
           "team": {
             "id": "leeds-united",
             "name": "Leeds United",
@@ -73,23 +90,6 @@
           "goalsAgainst": 12,
           "goalDiff": 10,
           "points": 27
-        },
-        {
-          "position": 5,
-          "team": {
-            "id": "liverpool",
-            "name": "Liverpool",
-            "shortName": "LIV",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
-          },
-          "played": 15,
-          "won": 7,
-          "drawn": 5,
-          "lost": 3,
-          "goalsFor": 21,
-          "goalsAgainst": 15,
-          "goalDiff": 6,
-          "points": 26
         },
         {
           "position": 6,
@@ -201,13 +201,13 @@
             "shortName": "TOT",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
           },
-          "played": 15,
+          "played": 16,
           "won": 5,
           "drawn": 5,
-          "lost": 5,
-          "goalsFor": 16,
-          "goalsAgainst": 15,
-          "goalDiff": 1,
+          "lost": 6,
+          "goalsFor": 17,
+          "goalsAgainst": 17,
+          "goalDiff": 0,
           "points": 20
         },
         {

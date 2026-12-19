@@ -14,14 +14,14 @@
             "shortName": "BAR",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
           },
-          "played": 17,
-          "won": 16,
+          "played": 18,
+          "won": 17,
           "drawn": 0,
           "lost": 1,
-          "goalsFor": 68,
+          "goalsFor": 71,
           "goalsAgainst": 18,
-          "goalDiff": 50,
-          "points": 48
+          "goalDiff": 53,
+          "points": 51
         },
         {
           "position": 2,
@@ -94,22 +94,39 @@
         {
           "position": 6,
           "team": {
+            "id": "villarreal",
+            "name": "Villarreal",
+            "shortName": "VIL",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
+          },
+          "played": 17,
+          "won": 8,
+          "drawn": 3,
+          "lost": 6,
+          "goalsFor": 29,
+          "goalsAgainst": 21,
+          "goalDiff": 8,
+          "points": 27
+        },
+        {
+          "position": 7,
+          "team": {
             "id": "real-sociedad",
             "name": "Real Sociedad",
             "shortName": "RSO",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png"
           },
-          "played": 17,
+          "played": 18,
           "won": 8,
           "drawn": 1,
-          "lost": 8,
+          "lost": 9,
           "goalsFor": 28,
-          "goalsAgainst": 34,
-          "goalDiff": -6,
+          "goalsAgainst": 37,
+          "goalDiff": -9,
           "points": 25
         },
         {
-          "position": 7,
+          "position": 8,
           "team": {
             "id": "athletic-club",
             "name": "Athletic Club",
@@ -123,23 +140,6 @@
           "goalsFor": 26,
           "goalsAgainst": 17,
           "goalDiff": 9,
-          "points": 24
-        },
-        {
-          "position": 8,
-          "team": {
-            "id": "villarreal",
-            "name": "Villarreal",
-            "shortName": "VIL",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
-          },
-          "played": 16,
-          "won": 7,
-          "drawn": 3,
-          "lost": 6,
-          "goalsFor": 26,
-          "goalsAgainst": 20,
-          "goalDiff": 6,
           "points": 24
         },
         {
@@ -218,13 +218,13 @@
             "shortName": "OSA",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 5,
           "drawn": 4,
-          "lost": 7,
-          "goalsFor": 16,
-          "goalsAgainst": 29,
-          "goalDiff": -13,
+          "lost": 8,
+          "goalsFor": 17,
+          "goalsAgainst": 32,
+          "goalDiff": -15,
           "points": 19
         },
         {

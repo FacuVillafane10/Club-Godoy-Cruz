@@ -5335,7 +5335,7 @@
         "id": "401884699",
         "round": "Fecha 14",
         "date": "2026-12-19T14:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "rb-leipzig",
           "name": "RB Leipzig",
@@ -5349,7 +5349,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
         },
         "score": {
-          "home": 1,
+          "home": 2,
           "away": 0
         },
         "venue": "Red Bull Arena",
@@ -5358,6 +5358,11 @@
             "team": "home",
             "player": "C. Nkunku",
             "minute": "10'"
+          },
+          {
+            "team": "home",
+            "player": "C. Nkunku",
+            "minute": "81'"
           }
         ],
         "matchday": 14
