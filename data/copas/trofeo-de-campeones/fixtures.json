@@ -8,8 +8,8 @@
       {
         "id": "ejcbefb",
         "round": "Final",
-        "date": "2026-12-19T18:30:00-03:00",
-        "status": "programado",
+        "date": "2026-12-19T17:30:00-03:00",
+        "status": "finalizado",
         "home": {
           "id": "river-plate",
           "name": "River Plate",
@@ -22,7 +22,10 @@
           "shortName": "BEL",
           "logo": "fotos/escudos/BEL.png"
         },
-        "score": null,
+        "score": {
+          "home": 4,
+          "away": 0
+        },
         "venue": null
       }
     ]
