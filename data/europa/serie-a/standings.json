@@ -133,14 +133,14 @@
             "shortName": "BOL",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png"
           },
-          "played": 15,
-          "won": 6,
+          "played": 16,
+          "won": 7,
           "drawn": 4,
           "lost": 5,
-          "goalsFor": 19,
-          "goalsAgainst": 17,
-          "goalDiff": 2,
-          "points": 22
+          "goalsFor": 22,
+          "goalsAgainst": 18,
+          "goalDiff": 4,
+          "points": 25
         },
         {
           "position": 9,
@@ -286,13 +286,13 @@
             "shortName": "FIO",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
           },
-          "played": 15,
+          "played": 16,
           "won": 3,
           "drawn": 3,
-          "lost": 9,
-          "goalsFor": 20,
-          "goalsAgainst": 31,
-          "goalDiff": -11,
+          "lost": 10,
+          "goalsFor": 21,
+          "goalsAgainst": 34,
+          "goalDiff": -13,
           "points": 12
         },
         {

@@ -6493,7 +6493,7 @@
         "id": "401874836",
         "round": "Fecha 16",
         "date": "2026-12-20T08:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "fiorentina",
           "name": "Fiorentina",
@@ -6506,8 +6506,34 @@
           "shortName": "BOL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 3
+        },
         "venue": "Stadio Artemio Franchi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Pellegrino",
+            "minute": "12'"
+          },
+          {
+            "team": "away",
+            "player": "M. Darmian",
+            "minute": "51'"
+          },
+          {
+            "team": "away",
+            "player": "R. Piccoli",
+            "minute": "66'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "J. Odgaard",
+            "minute": "87'"
+          }
+        ],
         "matchday": 16
       },
       {
