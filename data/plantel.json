@@ -275,16 +275,6 @@
       "foto": null
     },
     {
-      "id": "fabricio-oviedo",
-      "nombre": "Fabricio Oviedo",
-      "nacionalidad": "Argentina",
-      "posicion": "delantero",
-      "puesto": "Centro Delantero",
-      "nacimiento": "2004-02-19",
-      "altura": 1.75,
-      "foto": null
-    },
-    {
       "id": "martin-pino",
       "nombre": "Martín Pino",
       "nacionalidad": "Argentina",
@@ -292,6 +282,16 @@
       "puesto": "Centro Delantero",
       "nacimiento": "1998-03-16",
       "altura": 1.85,
+      "foto": null
+    },
+    {
+      "id": "fabricio-oviedo",
+      "nombre": "Fabricio Oviedo",
+      "nacionalidad": "Argentina",
+      "posicion": "delantero",
+      "puesto": "Centro Delantero",
+      "nacimiento": "2004-02-19",
+      "altura": 1.75,
       "foto": null
     },
     {
@@ -336,5 +336,5 @@
     }
   ],
   "fuente": "promiedos",
-  "actualizado": "2026-12-19T15:09:43.492Z"
+  "actualizado": "2026-12-20T15:26:40.714Z"
 }
