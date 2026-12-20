@@ -31,8 +31,8 @@
         "shortName": "DMA",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18260.png"
       },
-      "goals": 18,
-      "penalties": null,
+      "goals": 19,
+      "penalties": 1,
       "played": null
     },
     {
@@ -140,6 +140,23 @@
     {
       "rank": 9,
       "player": {
+        "id": "alan-bonansea",
+        "name": "Alan Bonansea",
+        "photo": null
+      },
+      "team": {
+        "id": "colon",
+        "name": "Colón",
+        "shortName": "COL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
+      },
+      "goals": 10,
+      "penalties": 1,
+      "played": null
+    },
+    {
+      "rank": 9,
+      "player": {
         "id": "juan-sanchez-sotelo",
         "name": "Juan Sánchez Sotelo",
         "photo": null
@@ -155,7 +172,7 @@
       "played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "player": {
         "id": "gabriel-hauche",
         "name": "Gabriel Hauche",
@@ -172,7 +189,7 @@
       "played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "player": {
         "id": "juan-cruz-vega",
         "name": "Juan Cruz Vega",
@@ -189,24 +206,7 @@
       "played": null
     },
     {
-      "rank": 10,
-      "player": {
-        "id": "alan-bonansea",
-        "name": "Alan Bonansea",
-        "photo": null
-      },
-      "team": {
-        "id": "colon",
-        "name": "Colón",
-        "shortName": "COL",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
-      },
-      "goals": 9,
-      "penalties": null,
-      "played": null
-    },
-    {
-      "rank": 10,
+      "rank": 11,
       "player": {
         "id": "mauricio-asenjo",
         "name": "Mauricio Asenjo",
@@ -223,7 +223,7 @@
       "played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "player": {
         "id": "aaron-spetale",
         "name": "Aarón Spetale",
@@ -240,7 +240,7 @@
       "played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "player": {
         "id": "lautaro-parisi",
         "name": "Lautaro Parisi",
@@ -257,7 +257,7 @@
       "played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "player": {
         "id": "matias-romero",
         "name": "Matías Romero",
@@ -274,7 +274,24 @@
       "played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
+      "player": {
+        "id": "nazareno-solis",
+        "name": "Nazareno Solís",
+        "photo": null
+      },
+      "team": {
+        "id": "deportivo-madryn",
+        "name": "Deportivo Madryn",
+        "shortName": "DMA",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18260.png"
+      },
+      "goals": 9,
+      "penalties": 2,
+      "played": null
+    },
+    {
+      "rank": 11,
       "player": {
         "id": "agustin-lavezzi",
         "name": "Agustín Lavezzi",
@@ -291,7 +308,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "axel-rodriguez",
         "name": "Axel Rodríguez",
@@ -308,7 +325,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "ezequiel-bulacio",
         "name": "Ezequiel Bulacio",
@@ -325,7 +342,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "facundo-ardiles",
         "name": "Facundo Ardiles",
@@ -342,7 +359,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "octavio-bianchi",
         "name": "Octavio Bianchi",
@@ -359,7 +376,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "rodrigo-monserrat",
         "name": "Rodrigo Monserrat",
@@ -376,7 +393,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "guillermo-sanchez",
         "name": "Guillermo Sánchez",
@@ -393,7 +410,7 @@
       "played": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "player": {
         "id": "enzo-gonzalez",
         "name": "Enzo Gonzalez",
@@ -404,23 +421,6 @@
         "name": "Defensores de Belgrano",
         "shortName": "DEF",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10151.png"
-      },
-      "goals": 8,
-      "penalties": 2,
-      "played": null
-    },
-    {
-      "rank": 18,
-      "player": {
-        "id": "franco-toloza",
-        "name": "Franco Toloza",
-        "photo": null
-      },
-      "team": {
-        "id": "deportivo-moron",
-        "name": "Deportivo Morón",
-        "shortName": "MOR",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png"
       },
       "goals": 8,
       "penalties": 2,
