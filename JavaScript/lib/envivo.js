@@ -1,13 +1,16 @@
 // Marcador en vivo. data/ se actualiza una vez por hora (workflow "Datos desde ESPN"); mientras
-// hay un partido en juego o por empezar, la página le pide el marcador directo a ESPN cada
+// hay un partido en juego o por empezar, la página le pide el marcador directo a ESPN (o a Promiedos, en
+// las copas que ESPN no tiene) cada
 // 30 segundos y actualiza en memoria el estado, el resultado, los goles y el minuto de esos
 // partidos. No escribe nada: al recargar, la página vuelve a partir de data/.
 //
 // Si ESPN no responde, la página sigue con lo que tenía y lo vuelve a intentar.
 
 import { estadoPartido } from './espn-partido.js';
+import { estadoJuego } from './promiedos-partido.js';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
+const PROMIEDOS = 'https://api.promiedos.com.ar'; // acepta pedidos desde el navegador (CORS abierto)
 const INTERVALO = 30 * 1000; // con un partido en la ventana
 const REINTENTO = 60 * 1000; // después de un error de ESPN
 const ESPERA_MAX = 60 * 60 * 1000; // sin partidos cerca: se vuelve a mirar como mucho a la hora
@@ -20,6 +23,13 @@ const sinHora = (iso) => /T00:00:00/.test(iso); // "hora a confirmar": no se sab
 export function ligaDe(meta) {
   if (meta?.source !== 'espn') return null;
   const m = /^espn-(.+)$/.exec(meta?.competition?.id ?? '');
+  return m ? m[1] : null;
+}
+
+// "promiedos-hcif" → "hcif": las copas que no están en ESPN (Trofeo de Campeones). null si no es una.
+export function copaDe(meta) {
+  if (meta?.source !== 'promiedos') return null;
+  const m = /^promiedos-(.+)$/.exec(meta?.competition?.id ?? '');
   return m ? m[1] : null;
 }
 
@@ -77,6 +87,29 @@ export function aplicarMarcador(body, porId) {
   return { cambios, reloj };
 }
 
+// Lo mismo con la respuesta de Promiedos (league/games/{id}/latest). No trae goles: los que
+// ya tenga el partido quedan como están.
+export function aplicarMarcadorPromiedos(body, porId) {
+  let cambios = false;
+  let reloj = false;
+  for (const g of body?.games ?? []) {
+    for (const m of porId.get(String(g.id)) ?? []) {
+      const nuevo = estadoJuego(g, m.home, m.away);
+      const antes = lo(m);
+      const relojAntes = m.clock ?? null;
+      m.status = nuevo.status;
+      m.score = nuevo.score;
+      if (nuevo.detail) m.detail = nuevo.detail;
+      else delete m.detail;
+      if (nuevo.clock) m.clock = nuevo.clock;
+      else delete m.clock;
+      if (lo(m) !== antes) cambios = true;
+      else if ((m.clock ?? null) !== relojAntes) reloj = true;
+    }
+  }
+  return { cambios, reloj };
+}
+
 // Texto del estado de un partido en juego: "En juego · 67'" o, corto, "67'".
 export function textoEnJuego(m, corto = false) {
   if (!m.clock) return 'En juego';
@@ -97,7 +130,8 @@ export function pintarRelojes(root, matches) {
 // se llama cuando algo cambió. Devuelve una función para detenerlo.
 export function seguirEnVivo({ meta, fixtures, onCambio, fetchImpl = fetch, ahora = () => new Date() }) {
   const liga = ligaDe(meta);
-  if (!liga || !fixtures) return () => {};
+  const copa = copaDe(meta);
+  if ((!liga && !copa) || !fixtures) return () => {};
 
   const todos = [...(fixtures.matches ?? []), ...(fixtures.league?.matches ?? [])];
   // Un partido del Tomba está en las dos listas (objetos distintos): se actualizan los dos.
@@ -121,18 +155,20 @@ export function seguirEnVivo({ meta, fixtures, onCambio, fetchImpl = fetch, ahor
       programar(esperaHastaProximo(todos, ahora()));
       return;
     }
-    // Un pedido por día de partido (la fecha de data/ ya está en hora argentina).
+    // ESPN: un pedido por día de partido (la fecha de data/ ya está en hora argentina).
+    // Promiedos: un solo pedido con los partidos actuales de la copa.
     const dias = [...new Set(enVentana.map((m) => m.date.slice(0, 10).replace(/-/g, '')))];
+    const urls = copa ? [`${PROMIEDOS}/league/games/${copa}/latest`] : dias.map((d) => `${SITE}/${liga}/scoreboard?dates=${d}`);
     try {
-      const bodies = await Promise.all(dias.map(async (d) => {
-        const res = await fetchImpl(`${SITE}/${liga}/scoreboard?dates=${d}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`ESPN: HTTP ${res.status}`);
+      const bodies = await Promise.all(urls.map(async (url) => {
+        const res = await fetchImpl(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`${copa ? 'Promiedos' : 'ESPN'}: HTTP ${res.status}`);
         return res.json();
       }));
       let cambios = false;
       let reloj = false;
       for (const b of bodies) {
-        const r = aplicarMarcador(b, porId);
+        const r = (copa ? aplicarMarcadorPromiedos : aplicarMarcador)(b, porId);
         cambios ||= r.cambios;
         reloj ||= r.reloj;
       }

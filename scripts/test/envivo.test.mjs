@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  aplicarMarcador, esperaHastaProximo, ligaDe, partidosEnVentana, seguirEnVivo, textoEnJuego,
+  aplicarMarcador, aplicarMarcadorPromiedos, copaDe, esperaHastaProximo, ligaDe, partidosEnVentana, seguirEnVivo, textoEnJuego,
 } from '../../JavaScript/lib/envivo.js';
 
 const equipo = (id, name) => ({ id, name, shortName: name.slice(0, 3).toUpperCase(), logo: null });
@@ -137,4 +137,22 @@ test('seguirEnVivo: con carga manual no consulta nada', () => {
   });
   detener();
   assert.equal(llamadas, 0);
+});
+
+test('copaDe: solo las copas de Promiedos', () => {
+  assert.equal(copaDe({ source: 'promiedos', competition: { id: 'promiedos-hcif' } }), 'hcif');
+  assert.equal(copaDe({ source: 'espn', competition: { id: 'espn-arg.1' } }), null);
+  assert.equal(ligaDe({ source: 'promiedos', competition: { id: 'promiedos-hcif' } }), null);
+});
+
+test('aplicarMarcadorPromiedos: de programado a terminado, con resultado', () => {
+  const m = partido('ejcbefb', '2026-12-19T19:30:00-03:00', 'programado');
+  const porId = new Map([['ejcbefb', [m]]]);
+  const juego = (status, scores) => ({ games: [{ id: 'ejcbefb', status, scores, game_time_to_display: "67'" }] });
+  let r = aplicarMarcadorPromiedos(juego({ enum: 2, name: '2T' }, [1, 0]), porId);
+  assert.deepEqual([m.status, m.score, m.clock, r.cambios], ['en-juego', { home: 1, away: 0 }, "67'", true]);
+  r = aplicarMarcadorPromiedos(juego({ enum: 3, name: 'Finalizado' }, [4, 0]), porId);
+  assert.deepEqual([m.status, m.score, m.clock, r.cambios], ['finalizado', { home: 4, away: 0 }, undefined, true]);
+  r = aplicarMarcadorPromiedos(juego({ enum: 3, name: 'Finalizado' }, [4, 0]), porId);
+  assert.equal(r.cambios, false);
 });

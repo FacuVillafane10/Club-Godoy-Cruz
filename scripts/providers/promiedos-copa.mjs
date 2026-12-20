@@ -11,6 +11,9 @@
 import { EQUIPOS_ESPN, fechaLocal, slug } from './espn.mjs';
 import { EQUIPOS_PROMIEDOS, horaDeServidor } from './promiedos.mjs';
 import { seasonStatus } from '../lib/output.mjs';
+import { estadoDe, estadoJuego } from '../../JavaScript/lib/promiedos-partido.js';
+
+export { estadoDe };
 
 // Código del sitio → nombre.
 const NOMBRE_POR_CODIGO = new Map(Object.values(EQUIPOS_ESPN));
@@ -31,49 +34,17 @@ export function makeMapperPromiedos(logos = new Set()) {
   };
 }
 
-// Estado del partido según Promiedos: status.enum 1 = programado, 3 = terminado (incluye
-// "Por penales" y "En Tiempo Extra"), el resto = en juego. Un partido aplazado o suspendido lo
-// dice el nombre. Supuesto: el 2 es "en juego" (no hay un partido en vivo de muestra).
-export function estadoDe(status) {
-  const nombre = String(status?.name ?? '');
-  if (/aplaz|posterg/i.test(nombre)) return 'postergado';
-  if (/suspend|abandon/i.test(nombre)) return 'suspendido';
-  if (status?.enum === 1) return 'programado';
-  if (status?.enum === 3) return 'finalizado';
-  return 'en-juego';
-}
-
-const entero = (n) => (Number.isFinite(Number(n)) ? Math.trunc(Number(n)) : null);
-
 // Un partido de la API (o del bracket de la página) → partido de data/.
 export function juegoAPartido(g, mapTeam, ronda = '') {
   const [local, visitante] = g.teams ?? [];
   if (!local || !visitante || !g.id) throw new Error(`partido ${g.id ?? '?'} sin equipos`);
   const ms = horaDeServidor(g.start_time);
   if (Number.isNaN(ms)) throw new Error(`partido ${g.id}: hora ilegible (${g.start_time})`);
-  const estado = estadoDe(g.status);
   const home = mapTeam(local);
   const away = mapTeam(visitante);
-  const [gl, gv] = [entero(g.scores?.[0]), entero(g.scores?.[1])];
-  const m = {
-    id: String(g.id),
-    round: ronda,
-    date: fechaLocal(new Date(ms).toISOString()),
-    status: estado,
-    home,
-    away,
-    score: (estado === 'finalizado' || estado === 'en-juego') && gl !== null && gv !== null ? { home: gl, away: gv } : null,
-    venue: null,
-  };
-  // Definido por penales: mismo texto que ESPN (el tablero lee "X ganó 4-2 en los penales").
-  const [pl, pv] = [entero(g.penalties?.[0]), entero(g.penalties?.[1])];
-  if (estado === 'finalizado' && pl !== null && pv !== null && pl !== pv) {
-    const gana = pl > pv ? home : away;
-    m.detail = `${gana.name} ganó ${Math.max(pl, pv)}-${Math.min(pl, pv)} en los penales`;
-  } else if (estado === 'finalizado' && /tiempo extra/i.test(g.status?.name ?? '')) {
-    m.detail = 'Alargue';
-  }
-  return m;
+  // El minuto de juego solo lo usa el marcador en vivo: no va a data/.
+  const { clock: _clock, ...estado } = estadoJuego(g, home, away);
+  return { id: String(g.id), round: ronda, date: fechaLocal(new Date(ms).toISOString()), home, away, venue: null, ...estado };
 }
 
 const byDate = (a, b) => new Date(a.date) - new Date(b.date);
