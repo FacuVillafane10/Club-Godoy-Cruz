@@ -31,14 +31,14 @@
             "shortName": "RMA",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
           },
-          "played": 17,
-          "won": 13,
+          "played": 18,
+          "won": 14,
           "drawn": 1,
           "lost": 3,
-          "goalsFor": 44,
+          "goalsFor": 47,
           "goalsAgainst": 14,
-          "goalDiff": 30,
-          "points": 40
+          "goalDiff": 33,
+          "points": 43
         },
         {
           "position": 3,
@@ -145,6 +145,23 @@
         {
           "position": 9,
           "team": {
+            "id": "alaves",
+            "name": "Alavés",
+            "shortName": "ALA",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+          },
+          "played": 17,
+          "won": 6,
+          "drawn": 6,
+          "lost": 5,
+          "goalsFor": 27,
+          "goalsAgainst": 24,
+          "goalDiff": 3,
+          "points": 24
+        },
+        {
+          "position": 10,
+          "team": {
             "id": "espanyol",
             "name": "Espanyol",
             "shortName": "ESP",
@@ -157,23 +174,6 @@
           "goalsFor": 19,
           "goalsAgainst": 17,
           "goalDiff": 2,
-          "points": 21
-        },
-        {
-          "position": 10,
-          "team": {
-            "id": "alaves",
-            "name": "Alavés",
-            "shortName": "ALA",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
-          },
-          "played": 16,
-          "won": 5,
-          "drawn": 6,
-          "lost": 5,
-          "goalsFor": 25,
-          "goalsAgainst": 24,
-          "goalDiff": 1,
           "points": 21
         },
         {
@@ -218,13 +218,13 @@
             "shortName": "DEP",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 4,
           "drawn": 7,
-          "lost": 5,
+          "lost": 6,
           "goalsFor": 20,
-          "goalsAgainst": 24,
-          "goalDiff": -4,
+          "goalsAgainst": 27,
+          "goalDiff": -7,
           "points": 19
         },
         {
@@ -264,6 +264,23 @@
         {
           "position": 16,
           "team": {
+            "id": "getafe",
+            "name": "Getafe",
+            "shortName": "GET",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+          },
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goalsFor": 9,
+          "goalsAgainst": 26,
+          "goalDiff": -17,
+          "points": 16
+        },
+        {
+          "position": 17,
+          "team": {
             "id": "celta-vigo",
             "name": "Celta Vigo",
             "shortName": "CEL",
@@ -279,37 +296,20 @@
           "points": 14
         },
         {
-          "position": 17,
+          "position": 18,
           "team": {
             "id": "levante",
             "name": "Levante",
             "shortName": "LEV",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 2,
           "drawn": 7,
-          "lost": 7,
+          "lost": 8,
           "goalsFor": 22,
-          "goalsAgainst": 30,
-          "goalDiff": -8,
-          "points": 13
-        },
-        {
-          "position": 18,
-          "team": {
-            "id": "getafe",
-            "name": "Getafe",
-            "shortName": "GET",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
-          },
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goalsFor": 8,
-          "goalsAgainst": 26,
-          "goalDiff": -18,
+          "goalsAgainst": 31,
+          "goalDiff": -9,
           "points": 13
         },
         {
@@ -320,13 +320,13 @@
             "shortName": "ELC",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 2,
           "drawn": 6,
-          "lost": 8,
+          "lost": 9,
           "goalsFor": 17,
-          "goalsAgainst": 26,
-          "goalDiff": -9,
+          "goalsAgainst": 28,
+          "goalDiff": -11,
           "points": 12
         },
         {

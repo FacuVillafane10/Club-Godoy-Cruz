@@ -269,14 +269,14 @@
             "shortName": "S04",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png"
           },
-          "played": 13,
-          "won": 2,
+          "played": 14,
+          "won": 3,
           "drawn": 4,
           "lost": 7,
-          "goalsFor": 9,
-          "goalsAgainst": 21,
-          "goalDiff": -12,
-          "points": 10
+          "goalsFor": 11,
+          "goalsAgainst": 22,
+          "goalDiff": -11,
+          "points": 13
         },
         {
           "position": 17,
@@ -303,13 +303,13 @@
             "shortName": "BMG",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
           },
-          "played": 13,
+          "played": 14,
           "won": 1,
           "drawn": 3,
-          "lost": 9,
-          "goalsFor": 18,
-          "goalsAgainst": 34,
-          "goalDiff": -16,
+          "lost": 10,
+          "goalsFor": 19,
+          "goalsAgainst": 36,
+          "goalDiff": -17,
           "points": 6
         }
       ],

@@ -6613,7 +6613,7 @@
         "id": "401875045",
         "round": "Fecha 16",
         "date": "2026-12-20T14:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "genoa",
           "name": "Genoa",
@@ -6649,7 +6649,7 @@
         "id": "401874777",
         "round": "Fecha 16",
         "date": "2026-12-20T16:45:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "atalanta",
           "name": "Atalanta",
@@ -6662,8 +6662,34 @@
           "shortName": "NAP",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 2
+        },
         "venue": "New Balance Arena",
+        "goals": [
+          {
+            "team": "away",
+            "player": "R. Højlund",
+            "minute": "15'"
+          },
+          {
+            "team": "home",
+            "player": "F. Kessié",
+            "minute": "40'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "S. McTominay",
+            "minute": "45'+1'"
+          },
+          {
+            "team": "home",
+            "player": "N. Krstovic",
+            "minute": "65'"
+          }
+        ],
         "matchday": 16
       },
       {

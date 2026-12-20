@@ -150,14 +150,14 @@
             "shortName": "ATA",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
           },
-          "played": 15,
+          "played": 16,
           "won": 6,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 5,
-          "goalsFor": 28,
-          "goalsAgainst": 27,
+          "goalsFor": 30,
+          "goalsAgainst": 29,
           "goalDiff": 1,
-          "points": 22
+          "points": 23
         },
         {
           "position": 10,
@@ -167,14 +167,14 @@
             "shortName": "NAP",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png"
           },
-          "played": 15,
+          "played": 16,
           "won": 5,
-          "drawn": 5,
+          "drawn": 6,
           "lost": 5,
-          "goalsFor": 20,
-          "goalsAgainst": 16,
+          "goalsFor": 22,
+          "goalsAgainst": 18,
           "goalDiff": 4,
-          "points": 20
+          "points": 21
         },
         {
           "position": 11,
@@ -213,23 +213,6 @@
         {
           "position": 13,
           "team": {
-            "id": "genoa",
-            "name": "Genoa",
-            "shortName": "GEN",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
-          },
-          "played": 15,
-          "won": 5,
-          "drawn": 2,
-          "lost": 8,
-          "goalsFor": 15,
-          "goalsAgainst": 25,
-          "goalDiff": -10,
-          "points": 17
-        },
-        {
-          "position": 14,
-          "team": {
             "id": "cagliari",
             "name": "Cagliari",
             "shortName": "CAG",
@@ -242,6 +225,23 @@
           "goalsFor": 11,
           "goalsAgainst": 22,
           "goalDiff": -11,
+          "points": 17
+        },
+        {
+          "position": 14,
+          "team": {
+            "id": "genoa",
+            "name": "Genoa",
+            "shortName": "GEN",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
+          },
+          "played": 16,
+          "won": 5,
+          "drawn": 2,
+          "lost": 9,
+          "goalsFor": 15,
+          "goalsAgainst": 27,
+          "goalDiff": -12,
           "points": 17
         },
         {
@@ -298,6 +298,23 @@
         {
           "position": 18,
           "team": {
+            "id": "udinese",
+            "name": "Udinese",
+            "shortName": "UDI",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png"
+          },
+          "played": 16,
+          "won": 3,
+          "drawn": 3,
+          "lost": 10,
+          "goalsFor": 18,
+          "goalsAgainst": 33,
+          "goalDiff": -15,
+          "points": 12
+        },
+        {
+          "position": 19,
+          "team": {
             "id": "venezia",
             "name": "Venezia",
             "shortName": "VEN",
@@ -313,7 +330,7 @@
           "points": 11
         },
         {
-          "position": 19,
+          "position": 20,
           "team": {
             "id": "parma",
             "name": "Parma",
@@ -328,23 +345,6 @@
           "goalsAgainst": 30,
           "goalDiff": -18,
           "points": 11
-        },
-        {
-          "position": 20,
-          "team": {
-            "id": "udinese",
-            "name": "Udinese",
-            "shortName": "UDI",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png"
-          },
-          "played": 15,
-          "won": 2,
-          "drawn": 3,
-          "lost": 10,
-          "goalsFor": 16,
-          "goalsAgainst": 33,
-          "goalDiff": -17,
-          "points": 9
         }
       ],
       "zones": []

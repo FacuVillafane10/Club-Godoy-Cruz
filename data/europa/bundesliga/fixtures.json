@@ -5468,7 +5468,7 @@
         "id": "401884693",
         "round": "Fecha 14",
         "date": "2026-12-20T15:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "schalke-04",
           "name": "Schalke 04",
@@ -5482,10 +5482,27 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
         },
         "score": {
-          "home": 0,
-          "away": 0
+          "home": 2,
+          "away": 1
         },
         "venue": "Veltins Arena",
+        "goals": [
+          {
+            "team": "home",
+            "player": "H. Hee-Chan",
+            "minute": "30'"
+          },
+          {
+            "team": "away",
+            "player": "T. Kleindienst",
+            "minute": "50'"
+          },
+          {
+            "team": "home",
+            "player": "M. Ayhan",
+            "minute": "90'+4'"
+          }
+        ],
         "matchday": 14
       },
       {
