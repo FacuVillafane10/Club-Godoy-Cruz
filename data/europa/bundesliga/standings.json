@@ -26,6 +26,23 @@
         {
           "position": 2,
           "team": {
+            "id": "sc-freiburg",
+            "name": "SC Freiburg",
+            "shortName": "SCF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+          },
+          "played": 14,
+          "won": 9,
+          "drawn": 3,
+          "lost": 2,
+          "goalsFor": 30,
+          "goalsAgainst": 15,
+          "goalDiff": 15,
+          "points": 30
+        },
+        {
+          "position": 3,
+          "team": {
             "id": "borussia-dortmund",
             "name": "Borussia Dortmund",
             "shortName": "DOR",
@@ -41,7 +58,7 @@
           "points": 30
         },
         {
-          "position": 3,
+          "position": 4,
           "team": {
             "id": "bayern-munich",
             "name": "Bayern Munich",
@@ -56,23 +73,6 @@
           "goalsAgainst": 13,
           "goalDiff": 21,
           "points": 29
-        },
-        {
-          "position": 4,
-          "team": {
-            "id": "sc-freiburg",
-            "name": "SC Freiburg",
-            "shortName": "SCF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
-          },
-          "played": 13,
-          "won": 8,
-          "drawn": 3,
-          "lost": 2,
-          "goalsFor": 28,
-          "goalsAgainst": 14,
-          "goalDiff": 14,
-          "points": 27
         },
         {
           "position": 5,
@@ -145,6 +145,23 @@
         {
           "position": 9,
           "team": {
+            "id": "tsg-hoffenheim",
+            "name": "TSG Hoffenheim",
+            "shortName": "TSG",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
+          },
+          "played": 14,
+          "won": 6,
+          "drawn": 1,
+          "lost": 7,
+          "goalsFor": 25,
+          "goalsAgainst": 25,
+          "goalDiff": 0,
+          "points": 19
+        },
+        {
+          "position": 10,
+          "team": {
             "id": "werder-bremen",
             "name": "Werder Bremen",
             "shortName": "SVW",
@@ -160,7 +177,7 @@
           "points": 19
         },
         {
-          "position": 10,
+          "position": 11,
           "team": {
             "id": "fc-cologne",
             "name": "FC Cologne",
@@ -174,23 +191,6 @@
           "goalsFor": 22,
           "goalsAgainst": 20,
           "goalDiff": 2,
-          "points": 17
-        },
-        {
-          "position": 11,
-          "team": {
-            "id": "vfb-stuttgart",
-            "name": "VfB Stuttgart",
-            "shortName": "VFB",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
-          },
-          "played": 13,
-          "won": 5,
-          "drawn": 2,
-          "lost": 6,
-          "goalsFor": 21,
-          "goalsAgainst": 23,
-          "goalDiff": -2,
           "points": 17
         },
         {
@@ -213,6 +213,23 @@
         {
           "position": 13,
           "team": {
+            "id": "vfb-stuttgart",
+            "name": "VfB Stuttgart",
+            "shortName": "VFB",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+          },
+          "played": 14,
+          "won": 5,
+          "drawn": 2,
+          "lost": 7,
+          "goalsFor": 22,
+          "goalsAgainst": 25,
+          "goalDiff": -3,
+          "points": 17
+        },
+        {
+          "position": 14,
+          "team": {
             "id": "hamburg-sv",
             "name": "Hamburg SV",
             "shortName": "HSV",
@@ -226,23 +243,6 @@
           "goalsAgainst": 29,
           "goalDiff": -15,
           "points": 17
-        },
-        {
-          "position": 14,
-          "team": {
-            "id": "tsg-hoffenheim",
-            "name": "TSG Hoffenheim",
-            "shortName": "TSG",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
-          },
-          "played": 13,
-          "won": 5,
-          "drawn": 1,
-          "lost": 7,
-          "goalsFor": 20,
-          "goalsAgainst": 24,
-          "goalDiff": -4,
-          "points": 16
         },
         {
           "position": 15,
@@ -286,13 +286,13 @@
             "shortName": "FCU",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png"
           },
-          "played": 13,
+          "played": 14,
           "won": 1,
           "drawn": 4,
-          "lost": 8,
-          "goalsFor": 11,
-          "goalsAgainst": 32,
-          "goalDiff": -21,
+          "lost": 9,
+          "goalsFor": 12,
+          "goalsAgainst": 37,
+          "goalDiff": -25,
           "points": 7
         },
         {

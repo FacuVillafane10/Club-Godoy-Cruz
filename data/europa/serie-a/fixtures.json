@@ -6540,7 +6540,7 @@
         "id": "401874785",
         "round": "Fecha 16",
         "date": "2026-12-20T11:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "torino",
           "name": "Torino",
@@ -6553,15 +6553,26 @@
           "shortName": "CAG",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 0
+        },
         "venue": "Stadio Olimpico Grande Torino",
+        "goals": [
+          {
+            "team": "home",
+            "player": "R. Mandragora",
+            "minute": "31'",
+            "penalty": true
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401875118",
         "round": "Fecha 16",
         "date": "2026-12-20T11:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "venezia",
           "name": "Venezia",
@@ -6574,15 +6585,35 @@
           "shortName": "MON",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 2
+        },
         "venue": "Stadio Pier Luigi Penzo",
+        "goals": [
+          {
+            "team": "home",
+            "player": "A. Adams",
+            "minute": "21'"
+          },
+          {
+            "team": "away",
+            "player": "E. Akinsanmiro",
+            "minute": "28'"
+          },
+          {
+            "team": "away",
+            "player": "G. Varela",
+            "minute": "63'"
+          }
+        ],
         "matchday": 16
       },
       {
         "id": "401875045",
         "round": "Fecha 16",
         "date": "2026-12-20T14:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "genoa",
           "name": "Genoa",
@@ -6595,8 +6626,23 @@
           "shortName": "UDI",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 2
+        },
         "venue": "Stadio Luigi Ferraris",
+        "goals": [
+          {
+            "team": "away",
+            "player": "O. Zarraga",
+            "minute": "68'"
+          },
+          {
+            "team": "away",
+            "player": "I. Gueye",
+            "minute": "77'"
+          }
+        ],
         "matchday": 16
       },
       {

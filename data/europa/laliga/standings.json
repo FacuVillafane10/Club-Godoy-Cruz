@@ -48,14 +48,14 @@
             "shortName": "ATM",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
           },
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 2,
           "lost": 4,
-          "goalsFor": 37,
+          "goalsFor": 39,
           "goalsAgainst": 22,
-          "goalDiff": 15,
-          "points": 35
+          "goalDiff": 17,
+          "points": 38
         },
         {
           "position": 4,
@@ -179,6 +179,23 @@
         {
           "position": 11,
           "team": {
+            "id": "rayo-vallecano",
+            "name": "Rayo Vallecano",
+            "shortName": "RAY",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png"
+          },
+          "played": 17,
+          "won": 6,
+          "drawn": 3,
+          "lost": 8,
+          "goalsFor": 21,
+          "goalsAgainst": 32,
+          "goalDiff": -11,
+          "points": 21
+        },
+        {
+          "position": 12,
+          "team": {
             "id": "racing-santander",
             "name": "Racing Santander",
             "shortName": "RAC",
@@ -194,7 +211,7 @@
           "points": 21
         },
         {
-          "position": 12,
+          "position": 13,
           "team": {
             "id": "deportivo",
             "name": "Deportivo",
@@ -211,7 +228,7 @@
           "points": 19
         },
         {
-          "position": 13,
+          "position": 14,
           "team": {
             "id": "osasuna",
             "name": "Osasuna",
@@ -226,23 +243,6 @@
           "goalsAgainst": 32,
           "goalDiff": -15,
           "points": 19
-        },
-        {
-          "position": 14,
-          "team": {
-            "id": "rayo-vallecano",
-            "name": "Rayo Vallecano",
-            "shortName": "RAY",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png"
-          },
-          "played": 16,
-          "won": 5,
-          "drawn": 3,
-          "lost": 8,
-          "goalsFor": 18,
-          "goalsAgainst": 30,
-          "goalDiff": -12,
-          "points": 18
         },
         {
           "position": 15,
@@ -269,13 +269,13 @@
             "shortName": "CEL",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 2,
           "drawn": 8,
-          "lost": 6,
+          "lost": 7,
           "goalsFor": 14,
-          "goalsAgainst": 19,
-          "goalDiff": -5,
+          "goalsAgainst": 21,
+          "goalDiff": -7,
           "points": 14
         },
         {
@@ -337,13 +337,13 @@
             "shortName": "MCF",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 0,
           "drawn": 5,
-          "lost": 11,
-          "goalsFor": 13,
-          "goalsAgainst": 40,
-          "goalDiff": -27,
+          "lost": 12,
+          "goalsFor": 15,
+          "goalsAgainst": 43,
+          "goalDiff": -28,
           "points": 5
         }
       ],

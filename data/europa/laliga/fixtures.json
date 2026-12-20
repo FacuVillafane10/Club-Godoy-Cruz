@@ -6899,7 +6899,7 @@
         "id": "401882759",
         "round": "Fecha 17",
         "date": "2026-12-20T10:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "rayo-vallecano",
           "name": "Rayo Vallecano",
@@ -6913,8 +6913,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
         },
         "score": {
-          "home": 1,
-          "away": 1
+          "home": 3,
+          "away": 2
         },
         "venue": "Estadio de Vallecas",
         "goals": [
@@ -6928,6 +6928,21 @@
             "player": "A. Herrero",
             "minute": "23'",
             "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "A. Pedrosa",
+            "minute": "50'"
+          },
+          {
+            "team": "home",
+            "player": "J. de Frutos",
+            "minute": "52'"
+          },
+          {
+            "team": "away",
+            "player": "A. Niño",
+            "minute": "82'"
           }
         ],
         "matchday": 17
@@ -6936,7 +6951,7 @@
         "id": "401882764",
         "round": "Fecha 19",
         "date": "2026-12-20T12:15:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "celta-vigo",
           "name": "Celta Vigo",
@@ -6949,15 +6964,30 @@
           "shortName": "ATM",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 2
+        },
         "venue": "Balaidos",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Llorente",
+            "minute": "45'+2'"
+          },
+          {
+            "team": "away",
+            "player": "D. Hancko",
+            "minute": "84'"
+          }
+        ],
         "matchday": 19
       },
       {
         "id": "401882766",
         "round": "Fecha 13",
         "date": "2026-12-20T14:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "alaves",
           "name": "Alavés",
@@ -6970,7 +7000,10 @@
           "shortName": "ELC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "Mendizorrotza",
         "matchday": 13
       },
@@ -6978,7 +7011,7 @@
         "id": "401882761",
         "round": "Fecha 19",
         "date": "2026-12-20T14:30:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "getafe",
           "name": "Getafe",
@@ -6991,7 +7024,10 @@
           "shortName": "LEV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "Estadio Coliseum",
         "matchday": 19
       },
