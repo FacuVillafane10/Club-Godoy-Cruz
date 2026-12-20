@@ -110,10 +110,16 @@ export function aplicarMarcadorPromiedos(body, porId) {
   return { cambios, reloj };
 }
 
+// Guion opcional (soft hyphen): solo se ve si la palabra no entra y se corta ahí.
+const CORTE = '\u00AD';
+
 // Texto del estado de un partido en juego: "En juego · 67'" o, corto, "67'".
+// En la versión corta (la columna angosta de Partidos en el celular) "Entretiempo" se puede
+// cortar en dos renglones, "Entre-" y "tiempo", en vez de pisar el nombre del local.
 export function textoEnJuego(m, corto = false) {
   if (!m.clock) return 'En juego';
-  return corto ? m.clock : `En juego · ${m.clock}`;
+  if (!corto) return `En juego · ${m.clock}`;
+  return m.clock === 'Entretiempo' ? `Entre${CORTE}tiempo` : m.clock;
 }
 
 // Pone el minuto en los elementos marcados con data-reloj="{id del partido}"

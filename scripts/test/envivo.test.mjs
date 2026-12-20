@@ -105,6 +105,9 @@ test('textoEnJuego', () => {
   assert.equal(textoEnJuego({ clock: "67'" }), "En juego · 67'");
   assert.equal(textoEnJuego({ clock: "67'" }, true), "67'");
   assert.equal(textoEnJuego({}), 'En juego');
+  // Corto, el entretiempo lleva un guion opcional para cortarse en dos renglones en el celular.
+  assert.equal(textoEnJuego({ clock: 'Entretiempo' }, true), 'Entre\u00ADtiempo');
+  assert.equal(textoEnJuego({ clock: 'Entretiempo' }), 'En juego · Entretiempo');
 });
 
 test('seguirEnVivo: consulta el día del partido en la liga de meta y avisa el cambio', async () => {
