@@ -12,14 +12,14 @@
 //     mitad     mitad y mitad, como Newell's
 //     liso      un solo color
 // - codigo: el del escudo en fotos/escudos/{codigo}.png (null = sin escudo propio: se usa el de ESPN).
-// - liga: 'primera' (si no se pone) o 'nacional'. Es solo el respaldo para armar el selector sin
+// - liga: 'primera' (si no se pone) o 'nacional' (los de la temporada 2027). Es solo el respaldo para armar el selector sin
 //   datos: cuando se pueden leer, manda la tabla de posiciones de cada liga (JavaScript/lib/club.js).
 //
 // Son aproximaciones de los colores de cada camiseta: revisarlas si un club se ve raro.
 // scripts/test/clubes.test.mjs controla el contraste de todos.
 
 export const CLUBES = {
-  'aldosivi': { nombre: 'Aldosivi', codigo: 'ALD', primario: '#00663a', camiseta: ['#00843d', '#ffd200'], patron: 'bastones' },
+  'aldosivi': { nombre: 'Aldosivi', codigo: 'ALD', primario: '#00663a', camiseta: ['#00843d', '#ffd200'], patron: 'bastones', liga: 'nacional' },
   'argentinos-juniors': { nombre: 'Argentinos Juniors', codigo: 'ARG', primario: '#c8102e', camiseta: ['#e1251b', '#ffffff'], patron: 'liso' },
   'atletico-tucuman': { nombre: 'Atlético Tucumán', codigo: 'ATU', primario: '#1d5f99', camiseta: ['#6cace4', '#ffffff'], patron: 'bastones' },
   'banfield': { nombre: 'Banfield', codigo: 'BAN', primario: '#00693e', camiseta: ['#00843d', '#ffffff'], patron: 'bastones' },
@@ -29,13 +29,13 @@ export const CLUBES = {
   'central-cordoba': { nombre: 'Central Córdoba', codigo: 'CCO', primario: '#1f1f1f', camiseta: ['#1f1f1f', '#ffffff'], patron: 'bastones' },
   'colon': { nombre: 'Colón', codigo: 'COL', primario: '#b5121b', camiseta: ['#d0021b', '#151515'], patron: 'mitad', liga: 'nacional' },
   'defensa-y-justicia': { nombre: 'Defensa y Justicia', codigo: 'DYJ', primario: '#00693e', camiseta: ['#ffd200', '#00843d'], patron: 'franja' },
-  'deportivo-madryn': { nombre: 'Deportivo Madryn', codigo: 'DMA', primario: '#1f1f1f', camiseta: ['#151515', '#f2c300'], patron: 'franja', liga: 'nacional' },
+  'deportivo-madryn': { nombre: 'Deportivo Madryn', codigo: 'DMA', primario: '#1f1f1f', camiseta: ['#151515', '#f2c300'], patron: 'franja' },
   'deportivo-riestra': { nombre: 'Deportivo Riestra', codigo: 'RIE', primario: '#1f1f1f', camiseta: ['#151515', '#ffffff'], patron: 'liso' },
   'estudiantes-lp': { nombre: 'Estudiantes (LP)', codigo: 'EST', primario: '#c8102e', camiseta: ['#d50032', '#ffffff'], patron: 'bastones' },
-  'estudiantes-rc': { nombre: 'Estudiantes (RC)', codigo: 'ERC', primario: '#1d5f99', camiseta: ['#6cace4', '#ffffff'], patron: 'bastones' },
+  'estudiantes-rc': { nombre: 'Estudiantes (RC)', codigo: 'ERC', primario: '#1d5f99', camiseta: ['#6cace4', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'gimnasia-y-esgrima-lp': { nombre: 'Gimnasia y Esgrima (LP)', codigo: 'GLP', primario: '#1c2c5b', camiseta: ['#ffffff', '#1c2c5b'], patron: 'franja' },
   'gimnasia-y-esgrima-mendoza': { nombre: 'Gimnasia y Esgrima (Mendoza)', codigo: 'GMZ', primario: '#1f1f1f', camiseta: ['#ffffff', '#151515'], patron: 'franja' },
-  'godoy-cruz': { nombre: 'Godoy Cruz', codigo: 'GOD', primario: '#0a4d9e', camiseta: ['#0a4d9e', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'godoy-cruz': { nombre: 'Godoy Cruz', codigo: 'GOD', primario: '#0a4d9e', camiseta: ['#0a4d9e', '#ffffff'], patron: 'bastones' },
   'huracan': { nombre: 'Huracán', codigo: 'HUR', primario: '#c4161c', camiseta: ['#ffffff', '#e30613'], patron: 'franja' },
   'independiente': { nombre: 'Independiente', codigo: 'IND', primario: '#b3001b', camiseta: ['#d0021b', '#ffffff'], patron: 'liso' },
   'independiente-rivadavia': { nombre: 'Independiente Rivadavia', codigo: 'IRV', primario: '#0d2a7a', camiseta: ['#0d2a7a', '#ffffff'], patron: 'liso' },
