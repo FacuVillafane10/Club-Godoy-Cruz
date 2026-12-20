@@ -37,7 +37,7 @@ test('clubes: todos los equipos de ESPN tienen tema y escudo', () => {
   const nacional = JSON.parse(readFileSync('data/nacional/standings.json', 'utf8'));
   for (const t of nacional.tables) for (const r of t.rows) assert.ok(CLUBES[r.team.id], `${r.team.id} (Nacional) sin tema`);
   for (const c of Object.values(CLUBES)) {
-    if (c.codigo && !['COL', 'DMA'].includes(c.codigo)) assert.ok(existsSync(`fotos/escudos/${c.codigo}.png`), `falta el escudo ${c.codigo}`);
+    if (c.codigo && !['COL'].includes(c.codigo)) assert.ok(existsSync(`fotos/escudos/${c.codigo}.png`), `falta el escudo ${c.codigo}`);
   }
 });
 
