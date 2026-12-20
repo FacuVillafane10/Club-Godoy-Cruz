@@ -8,7 +8,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-v16';
+const VERSION = 'primera-v17';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
@@ -48,6 +48,7 @@ const BASE = [
   'JavaScript/lib/clubes.js',
   'JavaScript/lib/cuotas.js',
   'JavaScript/lib/envivo.js',
+  'JavaScript/lib/promiedos-partido.js',
   'JavaScript/lib/espn-partido.js',
   'JavaScript/lib/grupos-ligas.js',
   'JavaScript/lib/ics.js',
