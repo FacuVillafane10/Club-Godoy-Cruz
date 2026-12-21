@@ -6,7 +6,7 @@ import {
   armarTabla, bloqueado, claveApodo, golesValidos, idDeGrupo, limpiarApodo, limpiarNombre, puntos,
   pronosticosVisibles, resultadoFinal,
 } from '../../JavaScript/lib/prode.js';
-import { crearApi } from '../../netlify/lib/prode-api.mjs';
+import { crearApi, storeDelProde } from '../../netlify/lib/prode-api.mjs';
 
 const partido = (id, date, status = 'programado', score = null) => ({
   id, date, status, score, home: { id: 'a', name: 'A' }, away: { id: 'b', name: 'B' },
@@ -267,4 +267,21 @@ test('API: un grupo guardado sin creador lo toma del primer jugador', async () =
   assert.equal((await pedir('GET', `grupos/${g}`)).body.grupo.creador, facu.jugador.id);
   assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, juan.clave)).status, 403);
   assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, facu.clave)).status, 200);
+});
+
+// Store por contexto: los deploys de vista previa y de rama no tocan los grupos de producción.
+test('storeDelProde: producción (o contexto desconocido) usa el store del sitio; previews y ramas, uno propio del deploy', () => {
+  const llamadas = [];
+  const blobs = {
+    getStore: (o) => { llamadas.push(['sitio', o]); return 'sitio'; },
+    getDeployStore: (o) => { llamadas.push(['deploy', o]); return 'deploy'; },
+  };
+  const opciones = { name: 'prode', consistency: 'strong' };
+  assert.equal(storeDelProde({ deploy: { context: 'production' } }, blobs), 'sitio');
+  assert.equal(storeDelProde(undefined, blobs), 'sitio');
+  assert.equal(storeDelProde({}, blobs), 'sitio');
+  assert.equal(storeDelProde({ deploy: { context: 'deploy-preview' } }, blobs), 'deploy');
+  assert.equal(storeDelProde({ deploy: { context: 'branch-deploy' } }, blobs), 'deploy');
+  assert.equal(storeDelProde({ deploy: { context: 'dev' } }, blobs), 'deploy');
+  assert.deepEqual(llamadas.map(([, o]) => o), Array(6).fill(opciones));
 });
