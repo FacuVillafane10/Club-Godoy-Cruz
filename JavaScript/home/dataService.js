@@ -29,9 +29,9 @@ export async function loadLiga(liga, opciones = {}) {
 
 // Las ligas de CONFIG.ligas: [{ clave, nombre, dir, data }]. Una liga sin meta.json (todavía no
 // se publicó) queda afuera. `grupo` limita a las de ese grupo (el Inicio pide solo 'argentina':
-// no baja los archivos de Europa).
-export async function loadLigas({ grupo = null } = {}) {
-  const pedidas = CONFIG.ligas.filter((l) => !grupo || l.grupo === grupo);
+// no baja los archivos de Europa). `lista`: las ligas a pedir (Partidos carga en dos tandas).
+export async function loadLigas({ grupo = null, lista = null } = {}) {
+  const pedidas = lista ?? CONFIG.ligas.filter((l) => !grupo || l.grupo === grupo);
   const ligas = await Promise.all(pedidas.map(async (l) => ({ ...l, data: await loadAll(l.dir, l) })));
   return ligas.filter((l, i) => i === 0 || l.data.meta);
 }

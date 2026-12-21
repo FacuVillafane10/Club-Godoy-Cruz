@@ -28,6 +28,21 @@ export function agruparLigas(grupos, ligas) {
   return lista.filter((g) => g.ligas.length);
 }
 
+// Carga en dos tandas (página de Partidos): primero el grupo `primero` (Argentina) y la liga o el
+// grupo que nombre la dirección (#premier, #europa: así un link compartido abre lo que pide);
+// el resto (Europa, copas) se baja después de dibujar. Devuelve { inicial, resto } en el orden de `ligas`.
+export function dividirCarga(ligas, hash, { primero = 'argentina' } = {}) {
+  const pedida = String(hash ?? '').replace(/^#/, '');
+  const ya = (l) => l.grupo === primero || (pedida !== '' && (l.clave === pedida || l.grupo === pedida));
+  return { inicial: ligas.filter(ya), resto: ligas.filter((l) => !ya(l)) };
+}
+
+// Junta ligas cargadas en tandas, en el orden de `orden` (CONFIG.ligas) y sin repetir.
+export function unirLigas(orden, ...tandas) {
+  const porClave = new Map(tandas.flat().map((l) => [l.clave, l]));
+  return orden.map((l) => porClave.get(l.clave)).filter(Boolean);
+}
+
 // Qué abrir según la dirección (#tomba, #argentina, #primera…) y lo que se eligió antes.
 // - '#todas' abre la pestaña con todas las ligas juntas.
 // - '#tomba' abre la pestaña del club elegido.

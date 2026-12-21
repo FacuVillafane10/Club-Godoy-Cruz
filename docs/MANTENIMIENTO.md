@@ -103,6 +103,8 @@ npm run validate:data  # valida data/
 
 El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal o la red tarda más de 4 segundos (`ESPERA_RED`), se usa la última copia guardada (la red la actualiza igual al llegar). Una página sin copia y sin señal muestra `offline.html`, no la 404; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
 
+**Carga de Partidos en dos tandas.** `html/partidos.html` dibuja primero con las ligas de Argentina (y la liga o el grupo que nombre la dirección, como `#premier` o `#europa`, así un link compartido abre lo que pide) y baja Europa y las copas cuando el navegador queda libre; al llegar se suman al selector y a "Todas" sin perder la vista elegida. La división está en `dividirCarga` / `unirLigas` (`JavaScript/lib/grupos-ligas.js`).
+
 Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene el sitio instalado reciba lo nuevo.
 
 ### Celular y animaciones
