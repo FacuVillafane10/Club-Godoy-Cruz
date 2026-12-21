@@ -7097,7 +7097,7 @@
         "id": "401882765",
         "round": "Fecha 14",
         "date": "2026-12-21T17:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "athletic-club",
           "name": "Athletic Club",
@@ -7110,8 +7110,18 @@
           "shortName": "BET",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 1
+        },
         "venue": "San Mamés",
+        "goals": [
+          {
+            "team": "away",
+            "player": "N. Deossa",
+            "minute": "10'"
+          }
+        ],
         "matchday": 14
       },
       {
