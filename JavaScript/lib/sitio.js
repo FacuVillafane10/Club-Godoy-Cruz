@@ -20,11 +20,13 @@ export function pintarClub(club = clubActual()) {
     if (img.classList.contains('portada-escudo')) img.alt = club ? `Escudo de ${club.nombre}` : '';
   }
   for (const n of document.querySelectorAll('.marca-nombre, .sitio-footer-nombre')) n.textContent = nombre;
+  // Con el espacio después de "Primera": en escritorio las dos partes van en la misma línea
+  // y sin él se leía (y se veía) "PrimeraLiga Profesional".
   const titulo = document.getElementById('portada-titulo');
   if (titulo) {
     titulo.replaceChildren(club
       ? club.nombre
-      : el('span', {}, 'Primera', el('span', { class: 'portada-titulo-sub' }, 'Liga Profesional')));
+      : el('span', {}, 'Primera ', el('span', { class: 'portada-titulo-sub' }, 'Liga Profesional')));
   }
   const bajada = document.querySelector('.portada-bajada');
   if (bajada) {
