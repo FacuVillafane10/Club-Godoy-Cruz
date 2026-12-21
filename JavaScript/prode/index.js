@@ -30,7 +30,8 @@ const estado = {
 };
 
 function pintar(...hijos) {
-  raiz.replaceChildren(...hijos);
+  // replaceChildren escribe "null" si le llega un null (a diferencia de el()): se filtran.
+  raiz.replaceChildren(...hijos.filter((h) => h !== null && h !== undefined && h !== false));
   main.setAttribute('aria-busy', 'false');
 }
 
