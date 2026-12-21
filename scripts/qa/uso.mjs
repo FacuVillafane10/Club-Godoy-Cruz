@@ -61,7 +61,8 @@ async function sesion({ storage = CLUB, datos = null, ruta = null, sw = 'block' 
   const pagina = await contexto.newPage();
   const donde = () => { try { return new URL(pagina.url()).pathname; } catch { return '?'; } };
   pagina.on('pageerror', (e) => problemas.push(`${donde()}: error de JavaScript: ${e.message}`));
-  pagina.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) problemas.push(`console.error: ${m.text().slice(0, 200)}`); });
+  pagina.on('console', (m) => { // Los estilos de terceros se contestan vacíos (sin internet), así que su SRI falla: es lo esperado.
+    if (m.type() === 'error' && !/Failed to load resource|valid digest|integrity/i.test(m.text())) problemas.push(`console.error: ${m.text().slice(0, 200)}`); });
   pagina.on('dialog', (d) => { problemas.push(`diálogo del navegador (${d.type()}): ${d.message()}`); d.dismiss(); });
   pagina.on('response', (r) => {
     if (r.url().startsWith(BASE) && r.status() >= 400 && !/favicon/.test(r.url())) problemas.push(`HTTP ${r.status()} ${r.url().replace(BASE, '')}`);

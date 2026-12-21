@@ -335,3 +335,14 @@ test('_headers: todas las rutas llevan nosniff, anti-iframe y referrer; ninguna 
   assert.match(t, /Referrer-Policy: /);
   assert.ok(!/unsafe-eval/.test(t));
 });
+
+test('páginas: todo script o estilo de jsdelivr/unpkg lleva integrity (SRI) y crossorigin', () => {
+  const faltan = [];
+  for (const f of archivos(RAIZ, ['.html']).filter((x) => !rel(x).startsWith('club/'))) {
+    const t = readFileSync(f, 'utf8');
+    for (const [etiqueta] of t.matchAll(/<(?:script|link)\b[^>]*(?:src|href)\s*=\s*["']https?:\/\/(?:cdn\.jsdelivr\.net|unpkg\.com)[^>]*>/gi)) {
+      if (!/\bintegrity\s*=\s*["']sha(256|384|512)-/.test(etiqueta) || !/\bcrossorigin/.test(etiqueta)) faltan.push(`${rel(f)}: ${etiqueta.replace(/\s+/g, ' ').slice(0, 110)}`);
+    }
+  }
+  assert.deepEqual(faltan, []);
+});

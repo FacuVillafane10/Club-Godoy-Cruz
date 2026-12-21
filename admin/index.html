@@ -9,7 +9,12 @@
   </head>
   <body>
     <!-- Panel de carga (Sveltia CMS): edita data/manual/ en GitHub. Configuración en config.yml.
-         Versión fija para que una actualización del panel no cambie nada sin aviso. -->
-    <script src="https://unpkg.com/@sveltia/cms@5.7.1/dist/sveltia-cms.js"></script>
+         Versión fija y con hash (SRI): el navegador no lo ejecuta si unpkg sirve algo distinto, porque
+         este panel maneja un token de GitHub con permiso de escritura. Al subir de versión hay que
+         recalcular el hash: npm pack @sveltia/cms@X.Y.Z, y
+         openssl dgst -sha384 -binary package/dist/sveltia-cms.js | openssl base64 -A -->
+    <script src="https://unpkg.com/@sveltia/cms@5.7.1/dist/sveltia-cms.js"
+      integrity="sha384-gG1SW+8KsW6vzmgTVERkAnM+JQAtp4d73O4BYyJMLi1N//aLLWZgypd6LacnVDsf"
+      crossorigin="anonymous"></script>
   </body>
 </html>
