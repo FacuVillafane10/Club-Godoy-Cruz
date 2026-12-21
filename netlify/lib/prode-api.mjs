@@ -1,5 +1,6 @@
 // API del prode (html/prode.html), sin dependencias: netlify/functions/prode.mjs le pasa el store
-// de Netlify Blobs y los tests uno en memoria (scripts/test/prode.test.mjs).
+// de Netlify Blobs (storeDelProde: el del sitio en producción, uno por deploy en las vistas previas)
+// y los tests uno en memoria (scripts/test/prode.test.mjs).
 //
 // Sin login: cada jugador tiene una clave secreta que guarda su navegador; acá se guarda solo su hash.
 //
@@ -116,6 +117,17 @@ const ERROR_APODO = 'Tu apodo tiene que tener entre 2 y 20 caracteres.';
 // `store()`: un store de Netlify Blobs (o uno en memoria en los tests).
 // `partidos(req)`: los partidos de Primera (fixtures.json → league.matches).
 // `ahora()`: la hora en ms, para probar el bloqueo.
+// Store de Netlify Blobs según el contexto del deploy (context.deploy.context de la función):
+// producción usa el store del sitio; cualquier otro deploy (deploy-preview, branch-deploy,
+// preview-server, dev o una rama con contexto propio como staging) usa uno propio, así un
+// fixtures.json de prueba no escribe resultados ni grupos de producción.
+// Sin contexto conocido se queda en el del sitio, como siempre.
+export function storeDelProde(context, { getStore, getDeployStore }) {
+  const opciones = { name: 'prode', consistency: 'strong' };
+  const contexto = context?.deploy?.context;
+  return contexto && contexto !== 'production' ? getDeployStore(opciones) : getStore(opciones);
+}
+
 export function crearApi({ store, partidos = partidosPublicados, ahora = Date.now }) {
   async function crearGrupo(req) {
     const cuerpo = await leerCuerpo(req);

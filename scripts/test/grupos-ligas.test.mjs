@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import {
-  TOMBA, agruparLigas, elegirVista, hashDeVista, moverIndice,
+  TOMBA, agruparLigas, dividirCarga, elegirVista, hashDeVista, moverIndice, unirLigas,
 } from '../../JavaScript/lib/grupos-ligas.js';
 import { CONFIG } from '../../JavaScript/home/config.js';
 
@@ -164,4 +164,39 @@ test('config: todas las ligas tienen escudo liviano, guardado para verse sin se�
     assert.ok(bytes < 20 * 1024, `${clave}: el escudo pesa ${bytes} bytes (máximo 20 KB, se muestra a 30 px)`);
     assert.ok(sw.includes(`'${l.escudo}'`), `${clave}: falta ${l.escudo} en el service worker`);
   }
+});
+
+// Carga en dos tandas de la página de Partidos: primero lo que se ve, después el resto.
+const clavesDe = (ligas) => ligas.map((l) => l.clave);
+
+test('dividirCarga: sin nada en la dirección, primero Argentina y Europa después', () => {
+  const { inicial, resto } = dividirCarga(CONFIG.ligas, '');
+  assert.deepEqual(clavesDe(inicial), clavesDe(CONFIG.ligas.filter((l) => l.grupo === 'argentina')));
+  assert.deepEqual(clavesDe(resto), clavesDe(CONFIG.ligas.filter((l) => l.grupo !== 'argentina')));
+  assert.ok(clavesDe(inicial).includes('primera') && clavesDe(inicial).includes('nacional'));
+  assert.ok(clavesDe(resto).includes('premier'));
+});
+
+test('dividirCarga: una liga o un grupo de la dirección (#premier, #europa) entra en la primera tanda', () => {
+  const premier = dividirCarga(CONFIG.ligas, '#premier');
+  assert.ok(clavesDe(premier.inicial).includes('premier'));
+  assert.ok(!clavesDe(premier.resto).includes('premier'));
+  assert.ok(clavesDe(premier.resto).includes('laliga'));
+  const europa = dividirCarga(CONFIG.ligas, '#europa');
+  assert.deepEqual(europa.resto, []);
+  assert.equal(europa.inicial.length, CONFIG.ligas.length);
+});
+
+test('dividirCarga: #todas, #tomba, #calendario o algo desconocido no adelantan nada', () => {
+  for (const hash of ['#todas', '#tomba', '#calendario', '#cualquiera', undefined]) {
+    assert.deepEqual(clavesDe(dividirCarga(CONFIG.ligas, hash).inicial), clavesDe(dividirCarga(CONFIG.ligas, '').inicial), String(hash));
+  }
+});
+
+test('unirLigas: junta las dos tandas en el orden de la configuración, sin repetir', () => {
+  const { inicial, resto } = dividirCarga(CONFIG.ligas, '#premier');
+  assert.deepEqual(clavesDe(unirLigas(CONFIG.ligas, resto, inicial)), clavesDe(CONFIG.ligas));
+  assert.deepEqual(clavesDe(unirLigas(CONFIG.ligas, inicial, inicial)), clavesDe(inicial));
+  // Una liga que no se cargó (sin datos) simplemente no está.
+  assert.deepEqual(clavesDe(unirLigas(CONFIG.ligas, inicial.slice(1), [])), clavesDe(inicial.slice(1)));
 });

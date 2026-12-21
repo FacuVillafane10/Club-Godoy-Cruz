@@ -101,7 +101,9 @@ npm run validate:data  # valida data/
 
 ### Instalable y sin señal
 
-El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal, se usa la última copia guardada; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
+El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal o la red tarda más de 4 segundos (`ESPERA_RED`), se usa la última copia guardada (la red la actualiza igual al llegar). Una página sin copia y sin señal muestra `offline.html`, no la 404; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
+
+**Carga de Partidos en dos tandas.** `html/partidos.html` dibuja primero con las ligas de Argentina (y la liga o el grupo que nombre la dirección, como `#premier` o `#europa`, así un link compartido abre lo que pide) y baja Europa y las copas cuando el navegador queda libre; al llegar se suman al selector y a "Todas" sin perder la vista elegida. La división está en `dividirCarga` / `unirLigas` (`JavaScript/lib/grupos-ligas.js`).
 
 Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene el sitio instalado reciba lo nuevo.
 
@@ -158,7 +160,7 @@ scripts/
 ## Prode
 
 - **Dónde está:** página `html/prode.html` + `JavaScript/prode/`; API `netlify/functions/prode.mjs` → `netlify/lib/prode-api.mjs`; reglas (puntaje, bloqueo, tabla) en `JavaScript/lib/prode.js`. Tests: `scripts/test/prode.test.mjs` (la API se prueba con un store en memoria, sin Netlify).
-- **Datos (Netlify → Blobs → store `prode`):** `grupos/<id>` (nombre y jugadores con el hash de su clave), `pron/<grupo>/<jugador>` (pronósticos) y `resultados` (archivo de partidos terminados). Quien creó el grupo lo borra desde la página (*Borrar grupo*: se van el grupo y todos los `pron/<id>/…`); el resto puede *Salir del grupo* (se borran el jugador y sus pronósticos). A mano, desde el panel: borrar `grupos/<id>` y las claves `pron/<id>/…`.
+- **Datos (Netlify → Blobs → store `prode`):** `grupos/<id>` (nombre y jugadores con el hash de su clave), `pron/<grupo>/<jugador>` (pronósticos) y `resultados` (archivo de partidos terminados). Solo producción usa ese store; cualquier otro deploy (vistas previas de PR, deploys de rama, Preview Server, `netlify dev`) usa uno propio de su deploy (`storeDelProde`), así no escriben grupos ni resultados de producción. Quien creó el grupo lo borra desde la página (*Borrar grupo*: se van el grupo y todos los `pron/<id>/…`); el resto puede *Salir del grupo* (se borran el jugador y sus pronósticos). A mano, desde el panel: borrar `grupos/<id>` y las claves `pron/<id>/…`.
 - **Bloqueo:** el servidor lee `/data/fixtures.json` del mismo deploy (lo cachea 1 minuto). Un partido se cierra a su hora de inicio o si su estado deja de ser `programado`/`postergado`; los de hora a confirmar (00:00) se cierran al empezar ese día.
 - **Límites del plan gratis de Netlify:** 125.000 invocaciones de funciones por mes. Cada visita al grupo es 1 invocación; guardar es otra. No hay freno contra abuso más allá de los tamaños (30 jugadores por grupo, apodo de 2 a 20 caracteres).
 - **Probar local:** `npx netlify-cli dev` (sirve el sitio y las funciones con Blobs local).

@@ -12,7 +12,7 @@ import {
   FILTROS, conteosFiltro, filtrarPartidos, normalizarFiltro, resultadoDe, resumenCampania,
 } from '../lib/campania.js';
 import {
-  TOMBA, agruparLigas, elegirVista,
+  TOMBA, agruparLigas, dividirCarga, elegirVista, unirLigas,
 } from '../lib/grupos-ligas.js';
 import {
   agruparPorRonda, claveDia, diaInicial, diaVecino, diasConPartidos, esDiaValido, partidosDelDia,
@@ -780,7 +780,9 @@ function interruptorCuotas(root) {
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
-  const [cargadas, cuotasCargadas] = await Promise.all([loadLigas(), loadJson('cuotas.json').catch(() => null), clubListo]);
+  // Primero Argentina (y lo que pida la dirección); Europa y las copas se bajan después de dibujar.
+  const { inicial, resto } = dividirCarga(CONFIG.ligas, location.hash);
+  const [cargadas, cuotasCargadas] = await Promise.all([loadLigas({ lista: inicial }), loadJson('cuotas.json').catch(() => null), clubListo]);
   if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
     cuotas = cuotasCargadas;
     cont.before(interruptorCuotas(root));
@@ -797,7 +799,8 @@ async function init() {
   pintarClub(club);
   // Cada liga se filtra por el club elegido; la pestaña del club sale de la liga en la que juega
   // (o, si no juega ninguna, de la primera, que muestra su aviso).
-  const ligas = crudas.map((l) => (l.porClub === false ? l : { ...l, data: vistaDelClub(l.data, club) }));
+  const conClub = (l) => (l.porClub === false ? l : { ...l, data: vistaDelClub(l.data, club) });
+  let ligas = crudas.map(conClub);
   const propia = ligas.find((l) => l.data.meta.team) ?? null;
   const { meta, fixtures } = (propia ?? ligas[0]).data;
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
@@ -806,7 +809,7 @@ async function init() {
   // Las ligas agrupadas (Argentina, Europa, Copas). La vista abierta queda en la dirección
   // (#todas, #tomba, #primera…): al redibujar se conserva. #tomba es la pestaña del club
   // (se llama así por los links de cuando el sitio era solo de Godoy Cruz).
-  const grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
+  let grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
   const dibujar = () => {
     // Sin nada en la dirección se abre "Todas"; #calendario (el link del inicio) abre el club.
     const porDefecto = location.hash === '#calendario' ? TOMBA : TODAS;
@@ -836,24 +839,46 @@ async function init() {
   // Mientras se juega un partido, el marcador se actualiza sin esperar a data/. Si se está
   // eligiendo una fecha (menú abierto), el redibujo espera a la próxima consulta.
   let pendiente = false;
-  for (const liga of ligas) {
-    const { fixtures: f } = liga.data;
-    seguirEnVivo({
-      meta: liga.data.meta,
-      fixtures: f,
-      onCambio: ({ cambios }) => {
-        pendiente ||= cambios;
-        const menuAbierto = [...cont.querySelectorAll('.liga-menu, .vista-menu')].some((m) => !m.hidden);
-        // Tampoco mientras se está buscando un día (el calendario del campo se cerraría).
-        const buscando = document.activeElement?.matches?.('.liga-buscar-campo') ?? false;
-        if (pendiente && !menuAbierto && !buscando) {
-          dibujar();
-          pendiente = false;
-        }
-        pintarRelojes(cont, [...f.matches, ...(f.league?.matches ?? [])]);
-      },
-    });
-  }
+  const redibujar = () => {
+    const menuAbierto = [...cont.querySelectorAll('.liga-menu, .vista-menu')].some((m) => !m.hidden);
+    // Tampoco mientras se está buscando un día (el calendario del campo se cerraría).
+    const buscando = document.activeElement?.matches?.('.liga-buscar-campo') ?? false;
+    if (pendiente && !menuAbierto && !buscando) {
+      dibujar();
+      pendiente = false;
+    }
+  };
+  const seguir = (lista) => {
+    for (const liga of lista) {
+      const { fixtures: f } = liga.data;
+      seguirEnVivo({
+        meta: liga.data.meta,
+        fixtures: f,
+        onCambio: ({ cambios }) => {
+          pendiente ||= cambios;
+          redibujar();
+          pintarRelojes(cont, [...f.matches, ...(f.league?.matches ?? [])]);
+        },
+      });
+    }
+  };
+  seguir(ligas);
+
+  // Segunda tanda: cuando el navegador está libre. Se suman al selector y a "Todas" al llegar;
+  // si hay un menú abierto o se está buscando un día, se redibuja apenas se cierre.
+  if (!resto.length) return;
+  const cargarResto = async () => {
+    const nuevas = (await loadLigas({ lista: resto }).catch(() => []))
+      .filter((l) => l.data.meta && l.data.fixtures).map(conClub);
+    if (!nuevas.length) return;
+    ligas = unirLigas(CONFIG.ligas, ligas, nuevas);
+    grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
+    pendiente = true;
+    const intentar = () => { redibujar(); if (pendiente) setTimeout(intentar, 1000); };
+    intentar();
+    seguir(nuevas);
+  };
+  (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1)))(cargarResto, { timeout: 2000 });
 }
 
 init();
