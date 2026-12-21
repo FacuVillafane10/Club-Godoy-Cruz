@@ -429,7 +429,6 @@
   position: relative;
   margin-bottom: 1.5rem;
 
-  @media (min-width: 768px) { max-width: 26rem; }
 }
 
 // Etiqueta chica arriba del campo, como en un formulario.
@@ -1013,7 +1012,9 @@
 .liga-buscar,
 .liga-navegacion,
 .liga-menu,
-.liga-cuerpo {
+.liga-cuerpo,
+.vista,
+.cuotas-control {
   max-width: 46rem;
   margin-inline: auto;
 }
