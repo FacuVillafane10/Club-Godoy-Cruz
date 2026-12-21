@@ -346,3 +346,28 @@ test('páginas: todo script o estilo de jsdelivr/unpkg lleva integrity (SRI) y c
   }
   assert.deepEqual(faltan, []);
 });
+
+// ---------------------------------------------------------------------------
+// Formulario de sugerencias (Netlify Forms): lo que sí se puede controlar desde el repositorio
+// ---------------------------------------------------------------------------
+
+test('sugerencias: el formulario conserva la trampa anti-bots, los límites y el envío a su propio sitio', () => {
+  const html = readFileSync(join(RAIZ, 'html', 'sugerencias.html'), 'utf8');
+  const form = /<form\b[^>]*name="sugerencias"[^>]*>[\s\S]*?<\/form>/.exec(html)?.[0] ?? '';
+  assert.ok(form, 'falta el formulario "sugerencias"');
+  assert.match(form, /data-netlify="true"/, 'Netlify lo detecta por data-netlify');
+  assert.match(form, /method="POST"/i);
+  assert.match(form, /action="\.\/sugerencias\.html"/, 'envía a su propia página (form-action \'self\' de la CSP)');
+  assert.match(form, /name="form-name"\s+value="sugerencias"/);
+  const trampa = /netlify-honeypot="([^"]+)"/.exec(form)?.[1];
+  assert.ok(trampa, 'falta netlify-honeypot');
+  assert.match(form, new RegExp(`<input[^>]*name="${trampa}"[^>]*tabindex="-1"`), 'el campo trampa debe existir y no recibir foco con Tab');
+  assert.match(form, /<textarea[^>]*required[^>]*maxlength="2000"/);
+  assert.match(form, /<input[^>]*type="email"[^>]*maxlength="200"/);
+  assert.ok(!/<form[^>]*\saction="https?:/i.test(form), 'no debe enviar a otro dominio');
+});
+
+test('sugerencias: el campo trampa sigue fuera de pantalla en el CSS', () => {
+  const css = readFileSync(join(RAIZ, 'css', 'estilos.css'), 'utf8');
+  assert.match(/\.sugerencias-trampa\s*\{[^}]*\}/.exec(css)?.[0] ?? '', /left:\s*-\d{4,}px/);
+});
