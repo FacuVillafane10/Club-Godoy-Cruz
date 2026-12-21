@@ -1,0 +1,27 @@
+# Cabeceras de seguridad (Netlify las aplica a las rutas que coinciden; si varias reglas
+# ponen la misma cabecera, se suman). scripts/test/seguridad.test.mjs controla que los scripts
+# en línea de las páginas estén autorizados acá: si se edita uno, hay que actualizar su hash
+# (el test dice cuál).
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Páginas del sitio: solo corre JavaScript propio y los 3 scripts en línea de los hashes.
+# Conexiones: los datos propios y el marcador en vivo (ESPN y Promiedos). Escudos: https de cualquier
+# origen (los de ESPN). /admin/ no lleva esta política: Sveltia CMS carga código de unpkg y usa la API de GitHub.
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-QruwMuGxycbmBPN5wqx4O2B4AZU42Lc9lEYm9lDGuK8=' 'sha256-u4Z2711awQe9DX57H6+adSL5yGB/LBf9abgEc8w0PXI=' 'sha256-/ooZm7AqbIarHS/P3mVLUsSYcmiw/YTZnTW9AFuGi60='; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https: data:; connect-src 'self' https://site.api.espn.com https://api.promiedos.com.ar; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-QruwMuGxycbmBPN5wqx4O2B4AZU42Lc9lEYm9lDGuK8=' 'sha256-u4Z2711awQe9DX57H6+adSL5yGB/LBf9abgEc8w0PXI=' 'sha256-/ooZm7AqbIarHS/P3mVLUsSYcmiw/YTZnTW9AFuGi60='; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https: data:; connect-src 'self' https://site.api.espn.com https://api.promiedos.com.ar; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+/404.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-QruwMuGxycbmBPN5wqx4O2B4AZU42Lc9lEYm9lDGuK8=' 'sha256-u4Z2711awQe9DX57H6+adSL5yGB/LBf9abgEc8w0PXI=' 'sha256-/ooZm7AqbIarHS/P3mVLUsSYcmiw/YTZnTW9AFuGi60='; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https: data:; connect-src 'self' https://site.api.espn.com https://api.promiedos.com.ar; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+/html/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-QruwMuGxycbmBPN5wqx4O2B4AZU42Lc9lEYm9lDGuK8=' 'sha256-u4Z2711awQe9DX57H6+adSL5yGB/LBf9abgEc8w0PXI=' 'sha256-/ooZm7AqbIarHS/P3mVLUsSYcmiw/YTZnTW9AFuGi60='; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https: data:; connect-src 'self' https://site.api.espn.com https://api.promiedos.com.ar; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+
+# Vistas previas por club (club/<id>/): cada una tiene su propio script en línea (lo genera
+# scripts/build-compartir.mjs), así que no se fija por hash. Quedan sin datos ni conexiones.
+/club/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'

@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { datosClub, pedidoDeLaDireccion, tema } from '../../JavaScript/lib/club.js';
 import { NEUTRO } from '../../JavaScript/lib/clubes.js';
@@ -304,4 +305,33 @@ test('repositorio: no hay claves ni tokens escritos en archivos versionados', ()
     for (const [re, nombre] of patrones) if (re.test(t)) hallazgos.push(`${rel(f)}: ${nombre}`);
   }
   assert.deepEqual(hallazgos, []);
+});
+
+// ---------------------------------------------------------------------------
+// Cabeceras (_headers): la CSP de las páginas fija los scripts en línea por hash
+// ---------------------------------------------------------------------------
+
+test('_headers: cada script en línea de las páginas tiene su hash en la CSP (si se edita uno, cambia el hash)', () => {
+  const cabeceras = readFileSync(join(RAIZ, '_headers'), 'utf8');
+  const csp = cabeceras.split('\n').filter((l) => l.includes('Content-Security-Policy') && l.includes('sha256-'));
+  assert.ok(csp.length >= 4, 'las páginas principales deben llevar CSP con hashes');
+  const faltan = [];
+  const paginas = archivos(RAIZ, ['.html']).filter((f) => !rel(f).startsWith('club/') && !rel(f).startsWith('archivo/') && !rel(f).startsWith('admin/'));
+  for (const f of paginas) {
+    for (const [, atributos, cuerpo] of readFileSync(f, 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (/\bsrc=/.test(atributos)) continue;
+      const hash = `sha256-${createHash('sha256').update(cuerpo).digest('base64')}`;
+      if (!csp.every((l) => l.includes(`'${hash}'`))) faltan.push(`${rel(f)}: agregar '${hash}' a la CSP de _headers`);
+    }
+  }
+  assert.deepEqual(faltan, []);
+  for (const l of csp) assert.ok(!/script-src[^;]*unsafe-inline/.test(l), 'las páginas principales no deben permitir unsafe-inline en script-src');
+});
+
+test('_headers: todas las rutas llevan nosniff, anti-iframe y referrer; ninguna CSP permite eval', () => {
+  const t = readFileSync(join(RAIZ, '_headers'), 'utf8');
+  assert.match(t, /^\/\*\n(\s+.*\n)*?\s+X-Content-Type-Options: nosniff/m);
+  assert.match(t, /X-Frame-Options: DENY/);
+  assert.match(t, /Referrer-Policy: /);
+  assert.ok(!/unsafe-eval/.test(t));
 });

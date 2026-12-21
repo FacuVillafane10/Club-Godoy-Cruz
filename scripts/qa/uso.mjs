@@ -20,6 +20,18 @@ const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.ics': 'text/calendar', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 // Servidor estático mínimo. Rechaza salir de la carpeta del sitio (también se prueba).
+// Cabeceras de _headers, como las aplica Netlify: por cada regla cuya ruta coincide, se suman.
+const reglas = [];
+for (const linea of (await readFile(join(RAIZ, '_headers'), 'utf8').catch(() => '')).split('\n')) {
+  if (!linea.trim() || linea.trim().startsWith('#')) continue;
+  if (!/^\s/.test(linea)) reglas.push({ ruta: new RegExp(`^${linea.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`), cab: {} });
+  else { const [k, ...v] = linea.trim().split(':'); const r = reglas.at(-1); r.cab[k] = r.cab[k] ? `${r.cab[k]}, ${v.join(':').trim()}` : v.join(':').trim(); }
+}
+const cabecerasDe = (ruta) => reglas.filter((r) => r.ruta.test(ruta)).reduce((a, r) => {
+  for (const [k, v] of Object.entries(r.cab)) a[k] = a[k] ? `${a[k]}, ${v}` : v;
+  return a;
+}, {});
+
 const servidor = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   let ruta = normalize(decodeURIComponent(url.pathname));
@@ -28,10 +40,10 @@ const servidor = createServer(async (req, res) => {
   if (!archivo.startsWith(RAIZ)) { res.writeHead(403).end(); return; }
   try {
     const cuerpo = await readFile(archivo);
-    res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream' }).end(cuerpo);
+    res.writeHead(200, { ...cabecerasDe(url.pathname), 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream' }).end(cuerpo);
   } catch {
     const noEncontrada = await readFile(join(RAIZ, '404.html')).catch(() => 'no encontrado');
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(noEncontrada);
+    res.writeHead(404, { ...cabecerasDe('/404.html'), 'Content-Type': 'text/html; charset=utf-8' }).end(noEncontrada);
   }
 });
 await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
@@ -178,7 +190,8 @@ const ESCENARIOS = {
       const s = await sesion({ storage });
       for (const p of ['/', '/html/partidos.html']) await s.ir(p);
       hay((await s.pagina.evaluate(() => window.__xss)) === undefined, 'XSS: se ejecutó código guardado', s.problemas);
-      todos.push(...s.problemas.map((x) => `${nombre} → ${x}`));
+      // Que la CSP bloquee la imagen hostil es lo esperado: es la defensa funcionando.
+      todos.push(...s.problemas.filter((x) => !/violates the following Content Security Policy/.test(x)).map((x) => `${nombre} → ${x}`));
       await s.cerrar();
     }
     return todos;
@@ -212,7 +225,7 @@ const ESCENARIOS = {
         hay(creadas === 0, `${p}: los datos crearon etiquetas <img onerror>/<script> en el DOM`, s.problemas);
         hay(/<img src=x onerror/.test(await s.pagina.locator('body').innerText()) || p === '/html/jugadores.html', `${p}: el texto con HTML no se ve como texto (¿se perdió?)`, s.problemas);
       }
-      todos.push(...s.problemas.map((x) => `${club} → ${x}`));
+      todos.push(...s.problemas.filter((x) => !/violates the following Content Security Policy/.test(x)).map((x) => `${club} → ${x}`));
       await s.cerrar();
     }
     return todos;
