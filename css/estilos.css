@@ -2347,6 +2347,9 @@ main .temporada .nav-pills .nav-link.active {
   font-size: 0.9rem;
   margin: 0 0 2rem;
 }
+.partidos-pagina .pagina-cabecera {
+  text-align: center;
+}
 
 .partidos-subtitulo {
   font-family: "Barlow", "Merriweather Sans", sans-serif;
