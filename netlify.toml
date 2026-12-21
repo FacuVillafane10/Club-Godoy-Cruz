@@ -1,0 +1,10 @@
+# El sitio es estático (sin build, se publica la raíz como hasta ahora). Solo se suman las
+# funciones del prode (netlify/functions/), que guardan grupos y pronósticos en Netlify Blobs.
+# Ver docs/MANTENIMIENTO.md, "Prode".
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# @netlify/blobs 11 pide Node 22.12 o más.
+[build.environment]
+  NODE_VERSION = "22"

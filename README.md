@@ -10,6 +10,7 @@ Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de 
 
 - **Inicio**: portada con el escudo y los colores del club elegido, accesos rápidos, próximo partido del club (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados del club, tabla de posiciones, goleadores del torneo y del club, con el club destacado). Sin club, se ve la liga sola.
 - **Partidos**: pestaña del club (fixture de la temporada, campaña y suscripción al calendario) y pestaña *Primera* (todos los partidos del torneo actual, por fecha, con goleadores).
+- **Prode**: grupos de amigos que pronostican los partidos de Primera (exacto 3 pts, ganador/empate 1 pt) y comparten una tabla. Aparte de los datos reales. Ver *Prode* más abajo.
 - **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).
 
 ## Club elegido
@@ -55,6 +56,13 @@ La página lee `data/*.json` (Primera) y `data/nacional/*.json` (Primera Naciona
 - **En vivo**: mientras se juega un partido de cualquiera de las ligas, el navegador consulta el marcador cada 30 segundos.
 - **Plantel**: solo para Godoy Cruz (los datos son de Promiedos). Historia, estadio y contacto del Tomba están archivados en `archivo/tomba/`.
 - **Cuotas** (solo informativas): en Partidos, el interruptor "Ver cuotas" (apagado por defecto) muestra 1 X 2 de los partidos de Primera y Europa (en los ya empezados o jugados, las de antes del inicio). Las baja el workflow *Cuotas* cada 3 horas de [The Odds API](https://the-odds-api.com/) (plan gratis, secreto `ODDS_API_KEY`) y guarda la mediana entre casas en `data/cuotas.json`, sin nombrar casas ni poner links (`scripts/fetch-cuotas.mjs`).
+
+## Prode
+
+- Es la única parte con servidor: una función de Netlify (`netlify/functions/prode.mjs`, lógica en `netlify/lib/prode-api.mjs`) que guarda grupos y pronósticos en **Netlify Blobs** (store `prode`). Sin login ni claves externas.
+- Quien crea un grupo recibe un link (`/html/prode.html?g=<código>`) para mandar por WhatsApp; cada amigo entra con un apodo. Su navegador guarda una clave secreta (en el servidor queda solo el hash) y la página le muestra un código para entrar desde otro celular.
+- Solo Primera (`data/fixtures.json`). El servidor no acepta pronósticos de partidos empezados y recién ahí muestra los de todos. Los resultados terminados se archivan para no perder puntos cuando el fixture pasa al torneo siguiente.
+- Reglas compartidas por la página, la función y los tests: `JavaScript/lib/prode.js`.
 
 Cómo funciona cada fuente, cómo cargar la temporada a mano desde `/admin/` y cómo está organizado el código: [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md).
 

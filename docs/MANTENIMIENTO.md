@@ -154,3 +154,12 @@ scripts/
   lib/                      validación y escritura compartidas
   test/                     tests (sin red ni API key)
 ```
+
+## Prode
+
+- **Dónde está:** página `html/prode.html` + `JavaScript/prode/`; API `netlify/functions/prode.mjs` → `netlify/lib/prode-api.mjs`; reglas (puntaje, bloqueo, tabla) en `JavaScript/lib/prode.js`. Tests: `scripts/test/prode.test.mjs` (la API se prueba con un store en memoria, sin Netlify).
+- **Datos (Netlify → Blobs → store `prode`):** `grupos/<id>` (nombre y jugadores con el hash de su clave), `pron/<grupo>/<jugador>` (pronósticos) y `resultados` (archivo de partidos terminados). Para borrar un grupo: borrar `grupos/<id>` y las claves `pron/<id>/…`.
+- **Bloqueo:** el servidor lee `/data/fixtures.json` del mismo deploy (lo cachea 1 minuto). Un partido se cierra a su hora de inicio o si su estado deja de ser `programado`/`postergado`; los de hora a confirmar (00:00) se cierran al empezar ese día.
+- **Límites del plan gratis de Netlify:** 125.000 invocaciones de funciones por mes. Cada visita al grupo es 1 invocación; guardar es otra. No hay freno contra abuso más allá de los tamaños (30 jugadores por grupo, apodo de 2 a 20 caracteres).
+- **Probar local:** `npx netlify-cli dev` (sirve el sitio y las funciones con Blobs local).
+- `@netlify/blobs` 11 pide Node 22.12+ (`netlify.toml`, `NODE_VERSION = "22"`). El sitio sigue sin build.
