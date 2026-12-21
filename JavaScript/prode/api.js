@@ -36,6 +36,8 @@ export const crearGrupo = (nombre, apodo) => pedir('POST', 'grupos', { cuerpo: {
 export const verGrupo = (id, clave) => pedir('GET', `grupos/${id}`, { clave });
 export const unirse = (id, apodo) => pedir('POST', `grupos/${id}/unirse`, { cuerpo: { apodo } });
 export const recuperar = (id, clave) => pedir('POST', `grupos/${id}/recuperar`, { cuerpo: { clave } });
+export const salirDelGrupo = (id, clave) => pedir('POST', `grupos/${id}/salir`, { clave });
+export const borrarGrupo = (id, clave) => pedir('DELETE', `grupos/${id}`, { clave });
 export const guardarPronosticos = (id, clave, pronosticos) => pedir('PUT', `grupos/${id}/pronosticos`, { cuerpo: pronosticos, clave });
 
 // Grupos de este navegador: [{ id, nombre, jugador: { id, apodo }, clave }].

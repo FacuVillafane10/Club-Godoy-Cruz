@@ -111,6 +111,12 @@ function storeEnMemoria() {
       datos.set(key, { data: structuredClone(data), etag: `e${n}` });
       return { modified: true, etag: `e${n}` };
     },
+    async delete(key) {
+      datos.delete(key);
+    },
+    async list({ prefix = '' } = {}) {
+      return { blobs: [...datos.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key, etag: datos.get(key).etag })), directories: [] };
+    },
   };
 }
 
@@ -220,4 +226,45 @@ test('API: dos que se suman a la vez no se pisan', async () => {
   assert.equal((await pedir('POST', `grupos/${g}/unirse`, { apodo: 'Juan' })).status, 201);
   const ver = await pedir('GET', `grupos/${g}`);
   assert.deepEqual(ver.body.miembros.map((m) => m.apodo), ['Facu', 'Otro', 'Juan']);
+});
+
+test('API: salir y borrar el grupo', async () => {
+  const { s, pedir } = entorno();
+  const facu = (await pedir('POST', 'grupos', { nombre: 'G', apodo: 'Facu' })).body;
+  const g = facu.grupo.id;
+  assert.equal(facu.grupo.creador, facu.jugador.id);
+  const juan = (await pedir('POST', `grupos/${g}/unirse`, { apodo: 'Juan' })).body;
+  const ana = (await pedir('POST', `grupos/${g}/unirse`, { apodo: 'Ana' })).body;
+  await pedir('PUT', `grupos/${g}/pronosticos`, { m2: { l: 1, v: 0 } }, juan.clave);
+  await pedir('PUT', `grupos/${g}/pronosticos`, { m2: { l: 2, v: 0 } }, ana.clave);
+
+  // Solo el creador borra; el creador no sale; sin clave, nada.
+  assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, juan.clave)).status, 403);
+  assert.equal((await pedir('POST', `grupos/${g}/salir`, undefined, facu.clave)).status, 409);
+  assert.equal((await pedir('POST', `grupos/${g}/salir`)).status, 401);
+
+  // Juan sale: se van él y sus pronósticos.
+  assert.equal((await pedir('POST', `grupos/${g}/salir`, undefined, juan.clave)).status, 200);
+  assert.equal(s.datos.has(`pron/${g}/${juan.jugador.id}`), false);
+  const ver = await pedir('GET', `grupos/${g}`, undefined, juan.clave);
+  assert.deepEqual(ver.body.miembros.map((m) => m.apodo), ['Facu', 'Ana']);
+  assert.equal(ver.body.yo, null);
+
+  // Facu borra: no queda nada del grupo.
+  assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, facu.clave)).status, 200);
+  assert.deepEqual([...s.datos.keys()].filter((k) => k.includes(g)), []);
+  assert.equal((await pedir('GET', `grupos/${g}`)).status, 404);
+});
+
+test('API: un grupo guardado sin creador lo toma del primer jugador', async () => {
+  const { s, pedir } = entorno();
+  const facu = (await pedir('POST', 'grupos', { nombre: 'Prueba', apodo: 'Facu' })).body;
+  const g = facu.grupo.id;
+  const juan = (await pedir('POST', `grupos/${g}/unirse`, { apodo: 'Juan' })).body;
+  const viejo = await s.get(`grupos/${g}`);
+  delete viejo.creador;
+  await s.setJSON(`grupos/${g}`, viejo);
+  assert.equal((await pedir('GET', `grupos/${g}`)).body.grupo.creador, facu.jugador.id);
+  assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, juan.clave)).status, 403);
+  assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, facu.clave)).status, 200);
 });

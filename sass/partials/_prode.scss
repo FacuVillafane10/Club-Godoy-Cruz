@@ -410,3 +410,18 @@
 
   th { font-weight: 800; }
 }
+
+// Salir o borrar el grupo: discreto, al pie de la cabecera.
+.prode-irse { margin: 0.25rem 0 0; }
+
+.prode-peligro {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $perdido;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+
+  &[disabled] { opacity: 0.6; cursor: wait; }
+}
