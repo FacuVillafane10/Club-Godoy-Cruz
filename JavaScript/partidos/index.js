@@ -578,10 +578,11 @@ function panelTodas(ligas, irALiga) {
     solo.addEventListener('click', () => irALiga(liga.clave));
     return el('section', { class: 'liga-bloque', 'aria-label': liga.nombre },
       el('div', { class: 'liga-bloque-cabecera' },
-        el('h3', { class: 'liga-bloque-titulo' }, escudoLiga(liga), el('span', {}, liga.nombre)),
+        // h2: en "Todas" no hay otro título entre el h1 de la página y cada liga.
+        el('h2', { class: 'liga-bloque-titulo' }, escudoLiga(liga), el('span', {}, liga.nombre)),
         solo),
       rondas.map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
-        el('h4', { class: 'liga-dia-titulo' }, ronda),
+        el('h3', { class: 'liga-dia-titulo' }, ronda),
         el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
   };
   return panelDia({ matches }, TODAS, 'ninguna liga', {

@@ -1,5 +1,7 @@
 {
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1",
     "sass": "^1.77.0"
   },
   "scripts": {
@@ -13,7 +15,8 @@
     "data:logos": "node scripts/fetch-logos.mjs",
     "data:plantel": "node scripts/fetch-plantel.mjs",
     "compartir": "node scripts/build-compartir.mjs",
-    "compartir:check": "node scripts/build-compartir.mjs --check"
+    "compartir:check": "node scripts/build-compartir.mjs --check",
+    "test:a11y": "node --test --test-concurrency=1 scripts/a11y/*.test.mjs"
   },
   "type": "module",
   "dependencies": {
