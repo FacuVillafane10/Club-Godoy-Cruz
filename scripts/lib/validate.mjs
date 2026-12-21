@@ -35,7 +35,7 @@ export function validateData({ meta, standings, fixtures, scorers }) {
     check(t && typeof t.name === 'string' && t.name !== '', `${where}: team.name vacío`);
     // Escudo: null, una imagen del repo (fotos/escudos/) o una URL https.
     check(!t || t.logo === null || t.logo === undefined
-      || (typeof t.logo === 'string' && /^(https:\/\/|fotos\/escudos\/)[\w./%-]+$/.test(t.logo)),
+      || (typeof t.logo === 'string' && /^(https:\/\/|fotos\/escudos\/)[\w./%-]+$/.test(t.logo) && !t.logo.includes('..')),
     `${where}: team.logo inválido`);
   };
   const checkVersion = (doc, name) =>
@@ -103,8 +103,8 @@ export function validateData({ meta, standings, fixtures, scorers }) {
         'fixtures.json: league.tournament debe ser texto');
     }
     const todos = [
-      ...(fixtures.matches ?? []).map((m, i) => [m, `fixtures.json matches[${i}]`]),
-      ...(fixtures.league?.matches ?? []).map((m, i) => [m, `fixtures.json league.matches[${i}]`]),
+      ...(Array.isArray(fixtures.matches) ? fixtures.matches : []).map((m, i) => [m ?? {}, `fixtures.json matches[${i}]`]),
+      ...(Array.isArray(fixtures.league?.matches) ? fixtures.league.matches : []).map((m, i) => [m ?? {}, `fixtures.json league.matches[${i}]`]),
     ];
     for (const [m, w] of todos) {
       check(typeof m.id === 'string', `${w}: falta id`);

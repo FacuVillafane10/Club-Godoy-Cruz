@@ -16,8 +16,8 @@ const utc = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getU
 const fecha = (iso) => iso.slice(0, 10).replace(/-/g, '');
 
 // Escapa texto según RFC 5545 (barra, coma, punto y coma, saltos de línea).
-export const escapar = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;')
-  .replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+export const escapar = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;')
+  .replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
 
 // Corta líneas de más de 75 bytes (RFC 5545 §3.1) sin partir caracteres UTF-8.
 function plegar(linea) {

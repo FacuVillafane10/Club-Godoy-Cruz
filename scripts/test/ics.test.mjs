@@ -36,7 +36,7 @@ test('evento: estados postergado y suspendido', () => {
 });
 
 test('escapar y calendario: CRLF, comas escapadas, líneas plegadas', () => {
-  assert.equal(escapar('Estadio, Mendoza; AR'), 'Estadio\\, Mendoza\; AR');
+  assert.equal(escapar('Estadio, Mendoza; AR'), 'Estadio\\, Mendoza\\; AR');
   const largo = partido({ venue: 'Estadio Feliciano Gambarte de Godoy Cruz, Mendoza, Argentina, tribuna Popular Sur' });
   const ics = calendario([largo], { nombre: 'Godoy Cruz' });
   assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n'));

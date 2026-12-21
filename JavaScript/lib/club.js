@@ -41,7 +41,8 @@ export function contraste(a, b) {
 }
 
 // Datos de un club conocido, o el tema neutro.
-export const datosClub = (id) => (id && CLUBES[id]) || NEUTRO;
+// hasOwn: un id como 'constructor' o '__proto__' (llega por ?equipo=) no es un club.
+export const datosClub = (id) => (id && Object.prototype.hasOwnProperty.call(CLUBES, id) ? CLUBES[id] : NEUTRO);
 
 // Variables CSS del tema. Las mismas que usa sass/partials/_variables.scss.
 export function tema(id) {

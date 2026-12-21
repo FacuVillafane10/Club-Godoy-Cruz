@@ -61,7 +61,8 @@ const lo = (m) => JSON.stringify([m.status, m.score, m.goals ?? null, m.detail ?
 export function aplicarMarcador(body, porId) {
   let cambios = false;
   let reloj = false;
-  for (const e of body?.events ?? []) {
+  for (const e of Array.isArray(body?.events) ? body.events : []) {
+    if (!e || typeof e !== 'object') continue;
     const propios = porId.get(String(e.id));
     if (!propios) continue;
     const comp = e.competitions?.[0] ?? {};
@@ -92,7 +93,8 @@ export function aplicarMarcador(body, porId) {
 export function aplicarMarcadorPromiedos(body, porId) {
   let cambios = false;
   let reloj = false;
-  for (const g of body?.games ?? []) {
+  for (const g of Array.isArray(body?.games) ? body.games : []) {
+    if (!g || typeof g !== 'object') continue;
     for (const m of porId.get(String(g.id)) ?? []) {
       const nuevo = estadoJuego(g, m.home, m.away);
       const antes = lo(m);

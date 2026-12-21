@@ -95,6 +95,11 @@ npm test               # tests de la carga manual y del adaptador de la API (sin
 npm run validate:data  # valida data/
 ```
 
+### Pruebas de seguridad y de uso
+
+- `npm test` incluye `scripts/test/seguridad.test.mjs`: ids de club hostiles (`?equipo=constructor`), inyección en el `.ics`, validación de `data/` con datos hostiles, respuestas rotas de ESPN/Promiedos, y que el código no use `innerHTML`/`eval` ni interpole datos externos en un `run:` de los workflows.
+- `node scripts/qa/uso.mjs` abre el sitio en Chromium (Playwright, no es dependencia del sitio) y lo usa: todas las páginas, elegir y cambiar de club, buscador, formulario de sugerencias, modo sin conexión, clicks y tipeo al azar, y datos/direcciones/`localStorage` hostiles o rotos. No sale a internet. Se puede filtrar: `node scripts/qa/uso.mjs datos mono`.
+
 ### Partidos y calendario
 
 `html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
