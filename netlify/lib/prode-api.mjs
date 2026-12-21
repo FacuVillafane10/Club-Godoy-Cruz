@@ -18,9 +18,14 @@
 //   pron/<grupo>/<jug>   { [matchId]: { l, v, t } }
 //   resultados           { [matchId]: { home, away } }  archivo de terminados: fixtures.json trae solo
 //                        el torneo actual y la tabla no puede perder puntos al cambiar de torneo.
+//   cierres              { [matchId]: iso }  primera vez que el servidor vio cada partido bloqueado:
+//                        desde ahí queda cerrado y visible aunque ESPN lo reprograme. Si falta (stores
+//                        anteriores) se arranca vacío.
+//   limites/<día>/<hash> { grupos }  grupos creados ese día (Argentina) desde una IP; el hash es
+//                        SHA-256 de día + IP: la IP no se guarda.
 import {
-  MAX_MIEMBROS, armarTabla, bloqueado, claveApodo, golesValidos, ID_GRUPO, limpiarApodo,
-  limpiarNombre, pronosticosVisibles, resultadoFinal,
+  MAX_GRUPOS_POR_DIA, MAX_MIEMBROS, armarTabla, bloqueado, cerrado, claveApodo, golesValidos, ID_GRUPO,
+  limpiarApodo, limpiarNombre, pronosticosVisibles, resultadoFinal,
 } from '../../JavaScript/lib/prode.js';
 
 const json = (status, body) => new Response(JSON.stringify(body), {
@@ -112,11 +117,51 @@ async function resultados(s, partidos) {
   return archivo;
 }
 
+// Registra el cierre de los partidos que hoy están bloqueados y devuelve todos los cierres. Con
+// etag como unirse: dos pedidos a la vez no se borran cierres entre sí.
+async function registrarCierres(s, partidos, t) {
+  let cierres = {};
+  for (let intento = 0; intento < 5; intento += 1) {
+    const r = await s.getWithMetadata('cierres', { type: 'json' });
+    cierres = r?.data ?? {};
+    const nuevos = partidos.filter((p) => p?.id && !cierres[p.id] && bloqueado(p, t));
+    if (!nuevos.length) return cierres;
+    const iso = new Date(t).toISOString();
+    for (const p of nuevos) cierres[p.id] = iso;
+    const { modified } = await s.setJSON('cierres', cierres, r ? { onlyIfMatch: r.etag } : { onlyIfNew: true });
+    if (modified) return cierres;
+  }
+  // Mucha concurrencia: este pedido igual respeta los cierres; el próximo los vuelve a registrar.
+  return cierres;
+}
+
+// Día de Argentina (AAAA-MM-DD) para el tope de grupos.
+const diaFmt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Argentina/Mendoza', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+// Suma un grupo al contador de la IP para hoy. true: hay cupo (o la IP es desconocida);
+// false: llegó al tope; null: no se pudo escribir el contador (mucha concurrencia).
+async function reservarCupo(s, ip, t) {
+  if (typeof ip !== 'string' || !ip) return true;
+  const dia = diaFmt.format(new Date(t));
+  const clave = `limites/${dia}/${await sha256(`${dia}|${ip}`)}`;
+  for (let intento = 0; intento < 5; intento += 1) {
+    const r = await s.getWithMetadata(clave, { type: 'json' });
+    const usados = Number.isInteger(r?.data?.grupos) ? r.data.grupos : 0;
+    if (usados >= MAX_GRUPOS_POR_DIA) return false;
+    const { modified } = await s.setJSON(clave, { grupos: usados + 1 }, r ? { onlyIfMatch: r.etag } : { onlyIfNew: true });
+    if (modified) return true;
+  }
+  return null;
+}
+
 const ERROR_APODO = 'Tu apodo tiene que tener entre 2 y 20 caracteres.';
 
 // `store()`: un store de Netlify Blobs (o uno en memoria en los tests).
 // `partidos(req)`: los partidos de Primera (fixtures.json → league.matches).
 // `ahora()`: la hora en ms, para probar el bloqueo.
+// `ip(req)`: la IP del cliente (context.ip en Netlify) para el tope de grupos por día; sin IP no se frena.
 // Store de Netlify Blobs según el contexto del deploy (context.deploy.context de la función):
 // producción usa el store del sitio; cualquier otro deploy (deploy-preview, branch-deploy,
 // preview-server, dev o una rama con contexto propio como staging) usa uno propio, así un
@@ -128,7 +173,7 @@ export function storeDelProde(context, { getStore, getDeployStore }) {
   return contexto && contexto !== 'production' ? getDeployStore(opciones) : getStore(opciones);
 }
 
-export function crearApi({ store, partidos = partidosPublicados, ahora = Date.now }) {
+export function crearApi({ store, partidos = partidosPublicados, ahora = Date.now, ip = () => null }) {
   async function crearGrupo(req) {
     const cuerpo = await leerCuerpo(req);
     const nombre = limpiarNombre(cuerpo?.nombre);
@@ -136,6 +181,11 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
     if (!nombre) return error(400, 'El nombre del grupo tiene que tener entre 1 y 40 caracteres.');
     if (!apodo) return error(400, ERROR_APODO);
     const s = store();
+    const cupo = await reservarCupo(s, ip(req), ahora());
+    if (cupo === false) {
+      return error(429, `Ya se crearon ${MAX_GRUPOS_POR_DIA} grupos desde esta conexión hoy. Probá de nuevo mañana.`);
+    }
+    if (cupo === null) return error(503, 'No se pudo crear el grupo. Probá de nuevo.');
     // onlyIfNew: si el id ya existe (casi imposible) no se pisa; se prueba con otro.
     for (let intento = 0; intento < 5; intento += 1) {
       const grupo = { id: nuevoIdGrupo(), nombre, creado: new Date(ahora()).toISOString(), miembros: [] };
@@ -150,8 +200,10 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
 
   async function verGrupo(req, s, grupo) {
     const lista = await partidos(req);
-    const [archivo, pares] = await Promise.all([
+    const t = ahora();
+    const [archivo, cierres, pares] = await Promise.all([
       resultados(s, lista),
+      registrarCierres(s, lista, t),
       Promise.all(grupo.miembros.map(async (m) => [m.id, (await s.get(`pron/${grupo.id}/${m.id}`, { type: 'json' })) ?? {}])),
     ]);
     const porJugador = Object.fromEntries(pares);
@@ -162,7 +214,8 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
       miembros: miembrosPublicos(grupo),
       tabla: armarTabla(grupo.miembros, porJugador, archivo),
       resultados: archivo,
-      visibles: pronosticosVisibles(porJugador, lista, ahora()),
+      visibles: pronosticosVisibles(porJugador, lista, t, cierres),
+      cierres,
       yo: yo ? { id: yo.id, apodo: yo.apodo } : null,
       mios: yo ? limpio(porJugador[yo.id]) : null,
     });
@@ -232,17 +285,19 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
     if (!yo) return error(401, 'No estás en este grupo desde este navegador.');
     const cuerpo = await leerCuerpo(req);
     if (!cuerpo) return error(400, 'Pronósticos inválidos.');
-    const porId = new Map((await partidos(req)).map((p) => [p.id, p]));
+    const lista = await partidos(req);
+    const porId = new Map(lista.map((p) => [p.id, p]));
+    const t = ahora();
+    const cierres = await registrarCierres(s, lista, t);
     const clave = `pron/${grupo.id}/${yo.id}`;
     const mios = (await s.get(clave, { type: 'json' })) ?? {};
     const guardados = [];
     const rechazados = [];
-    const t = ahora();
     for (const [matchId, pron] of Object.entries(cuerpo)) {
       const partido = porId.get(matchId);
       const l = golesValidos(pron?.l);
       const v = golesValidos(pron?.v);
-      if (!partido || bloqueado(partido, t) || l === null || v === null) {
+      if (!partido || cerrado(partido, t, cierres) || l === null || v === null) {
         rechazados.push(matchId);
         continue;
       }

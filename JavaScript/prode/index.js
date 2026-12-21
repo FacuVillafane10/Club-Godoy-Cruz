@@ -7,7 +7,7 @@ import { el, escudo, icono } from '../home/dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
 import {
-  APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, bloqueado, idDeGrupo, puntos, resultadoFinal,
+  APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, cerrado, idDeGrupo, puntos, resultadoFinal,
 } from '../lib/prode.js';
 import {
   ErrorApi, borrarGrupo, crearGrupo, grupoActual, gruposGuardados, guardarGrupo, guardarPronosticos, linkDeGrupo,
@@ -37,6 +37,8 @@ function pintar(...hijos) {
 
 const aviso = (texto, error = false) => el('p', { class: `prode-aviso${error ? ' prode-aviso--error' : ''}`, role: error ? 'alert' : 'status' }, texto);
 const textoError = (e) => (e instanceof ErrorApi ? e.message : 'Algo falló. Probá de nuevo en un rato.');
+// Cerrado por hora/estado o porque el servidor ya lo registró cerrado (no se reabre si lo reprograman).
+const estaCerrado = (p, ahora = Date.now()) => cerrado(p, ahora, estado.datos?.cierres);
 
 function campo(id, etiqueta, attrs) {
   return el('div', { class: 'prode-campo' },
@@ -122,7 +124,7 @@ function reglas() {
     el('ul', {},
       el('li', {}, 'Pronosticás el resultado de cada partido de la Primera.'),
       el('li', {}, el('strong', {}, '3 puntos'), ' si acertás el resultado exacto, ', el('strong', {}, '1 punto'), ' si acertás quién gana (o el empate).'),
-      el('li', {}, 'Podés cambiarlo hasta que empieza el partido. Ahí se cierra y se ven los pronósticos de todos.'),
+      el('li', {}, 'Podés cambiarlo hasta que empieza el partido. Ahí se cierra y se ven los pronósticos de todos. Si después lo reprograman, queda cerrado.'),
       el('li', {}, 'Si hay empate en puntos, va primero el que tiene más exactos.'),
       el('li', {}, 'No hay usuarios: tu lugar en el grupo queda en este navegador. Guardá tu código para entrar desde otro celular.')));
 }
@@ -194,7 +196,7 @@ async function vistaGrupo(guardado) {
 
 function rondaInicial(partidos) {
   const rondas = agruparPorRonda(partidos);
-  const abierta = rondas.find((r) => r.partidos.some((p) => !bloqueado(p)));
+  const abierta = rondas.find((r) => r.partidos.some((p) => !estaCerrado(p)));
   return (abierta ?? rondas.at(-1))?.ronda ?? null;
 }
 
@@ -306,7 +308,7 @@ function vistaPronosticos() {
   const ahora = Date.now();
   const mios = estado.datos.mios ?? {};
   const filas = partidos.map((p) => filaPartido(p, mios[p.id], ahora));
-  const abiertos = partidos.filter((p) => !bloqueado(p, ahora));
+  const abiertos = partidos.filter((p) => !estaCerrado(p, ahora));
   const estadoLinea = el('p', { class: 'prode-estado', role: 'status', 'aria-live': 'polite' });
   const guardar = abiertos.length
     ? el('button', { type: 'submit', class: 'prode-boton' }, 'Guardar pronósticos')
@@ -387,7 +389,7 @@ function cuandoEs(p) {
 const PUNTOS_TEXTO = { 3: 'Exacto +3', 1: 'Acierto +1', 0: '0' };
 
 function filaPartido(p, mio, ahora) {
-  const cerrado = bloqueado(p, ahora);
+  const cerrado = estaCerrado(p, ahora);
   const final = resultadoFinal(p);
   const info = el('span', { class: 'prode-partido-info' }, cuandoEs(p),
     p.status === 'en-juego' ? el('span', { class: 'prode-vivo' }, ' · En juego') : null,

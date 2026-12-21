@@ -5,6 +5,9 @@ const BASE = new URL('api/prode/', CONFIG.siteRoot);
 const CLAVE_GRUPOS = 'prode-grupos';
 const CLAVE_ACTUAL = 'prode-actual';
 
+// 429 sin mensaje de la API: lo corta el rate limit de Netlify (netlify/functions/prode.mjs).
+export const DEMASIADOS_PEDIDOS = 'Demasiados pedidos seguidos. Esperá un minuto y probá de nuevo.';
+
 export class ErrorApi extends Error {
   constructor(mensaje, status) {
     super(mensaje);
@@ -28,7 +31,10 @@ async function pedir(metodo, ruta, { cuerpo, clave } = {}) {
     throw new ErrorApi('Sin conexión. Probá de nuevo en un rato.', 0);
   }
   const datos = await res.json().catch(() => null);
-  if (!res.ok) throw new ErrorApi(datos?.error ?? `Algo falló (HTTP ${res.status}).`, res.status);
+  if (!res.ok) {
+    const generico = res.status === 429 ? DEMASIADOS_PEDIDOS : `Algo falló (HTTP ${res.status}).`;
+    throw new ErrorApi(typeof datos?.error === 'string' ? datos.error : generico, res.status);
+  }
   return datos;
 }
 
