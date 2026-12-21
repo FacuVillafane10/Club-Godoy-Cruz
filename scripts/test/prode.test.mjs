@@ -270,7 +270,7 @@ test('API: un grupo guardado sin creador lo toma del primer jugador', async () =
 });
 
 // Store por contexto: los deploys de vista previa y de rama no tocan los grupos de producción.
-test('storeDelProde: producción (o contexto desconocido) usa el store del sitio; previews y ramas, uno propio del deploy', () => {
+test('storeDelProde: producción (o contexto desconocido) usa el store del sitio; cualquier otro deploy, uno propio', () => {
   const llamadas = [];
   const blobs = {
     getStore: (o) => { llamadas.push(['sitio', o]); return 'sitio'; },
@@ -283,5 +283,8 @@ test('storeDelProde: producción (o contexto desconocido) usa el store del sitio
   assert.equal(storeDelProde({ deploy: { context: 'deploy-preview' } }, blobs), 'deploy');
   assert.equal(storeDelProde({ deploy: { context: 'branch-deploy' } }, blobs), 'deploy');
   assert.equal(storeDelProde({ deploy: { context: 'dev' } }, blobs), 'deploy');
-  assert.deepEqual(llamadas.map(([, o]) => o), Array(6).fill(opciones));
+  // Los otros contextos de Netlify: Preview Server y ramas con contexto propio (por ejemplo staging).
+  assert.equal(storeDelProde({ deploy: { context: 'preview-server' } }, blobs), 'deploy');
+  assert.equal(storeDelProde({ deploy: { context: 'staging' } }, blobs), 'deploy');
+  assert.deepEqual(llamadas.map(([, o]) => o), Array(8).fill(opciones));
 });

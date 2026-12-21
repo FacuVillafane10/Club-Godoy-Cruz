@@ -118,13 +118,14 @@ const ERROR_APODO = 'Tu apodo tiene que tener entre 2 y 20 caracteres.';
 // `partidos(req)`: los partidos de Primera (fixtures.json → league.matches).
 // `ahora()`: la hora en ms, para probar el bloqueo.
 // Store de Netlify Blobs según el contexto del deploy (context.deploy.context de la función):
-// producción usa el store del sitio; las vistas previas de PR, los deploys de rama y netlify dev usan
-// uno propio de su deploy, así un fixtures.json de prueba no escribe resultados ni grupos de producción.
+// producción usa el store del sitio; cualquier otro deploy (deploy-preview, branch-deploy,
+// preview-server, dev o una rama con contexto propio como staging) usa uno propio, así un
+// fixtures.json de prueba no escribe resultados ni grupos de producción.
 // Sin contexto conocido se queda en el del sitio, como siempre.
-const CONTEXTOS_AISLADOS = new Set(['deploy-preview', 'branch-deploy', 'dev']);
 export function storeDelProde(context, { getStore, getDeployStore }) {
   const opciones = { name: 'prode', consistency: 'strong' };
-  return CONTEXTOS_AISLADOS.has(context?.deploy?.context) ? getDeployStore(opciones) : getStore(opciones);
+  const contexto = context?.deploy?.context;
+  return contexto && contexto !== 'production' ? getDeployStore(opciones) : getStore(opciones);
 }
 
 export function crearApi({ store, partidos = partidosPublicados, ahora = Date.now }) {
