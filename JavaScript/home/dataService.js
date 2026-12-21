@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { normalizar } from '../lib/normalizar.js';
 
 // Lee un JSON de data/. Agrega un parámetro con la hora para que el navegador
 // no muestre una copia vieja después de cada actualización del workflow.
@@ -7,7 +8,8 @@ export async function loadJson(name, { prioridad } = {}) {
   const bust = Math.floor(Date.now() / (5 * 60 * 1000)); // cambia cada 5 minutos
   const res = await fetch(new URL(`${name}?v=${bust}`, CONFIG.dataPath), prioridad ? { priority: prioridad } : undefined);
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-  return res.json();
+  // Con una forma inesperada se descartan las entradas rotas (o se lanza, si el archivo no sirve).
+  return normalizar(name, await res.json());
 }
 
 // Carga todos los archivos de una liga (dir: '' o 'nacional/') en paralelo; si uno falla,
