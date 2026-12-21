@@ -2,10 +2,12 @@
 // store en memoria que imita Netlify Blobs (get, getWithMetadata, setJSON con onlyIfNew/onlyIfMatch).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import {
   armarTabla, bloqueado, claveApodo, golesValidos, idDeGrupo, limpiarApodo, limpiarNombre, puntos,
   pronosticosVisibles, resultadoFinal,
 } from '../../JavaScript/lib/prode.js';
+import { ErrorApi, crearGrupo as crearGrupoCliente } from '../../JavaScript/prode/api.js';
 import { crearApi, storeDelProde } from '../../netlify/lib/prode-api.mjs';
 
 const partido = (id, date, status = 'programado', score = null) => ({
@@ -71,6 +73,9 @@ test('pronosticosVisibles: solo de partidos cerrados', () => {
   const partidos = [partido('m1', '2027-01-25T21:00:00-03:00'), partido('m2', '2027-01-26T21:00:00-03:00')];
   const pron = { x: { m1: { l: 1, v: 0, t: 'algo' }, m2: { l: 2, v: 2 } }, y: { m1: { l: 0, v: 0 } } };
   assert.deepEqual(pronosticosVisibles(pron, partidos, ahora), { m1: { x: { l: 1, v: 0 }, y: { l: 0, v: 0 } } });
+  // Un partido con cierre registrado sigue visible aunque el fixture lo muestre abierto.
+  assert.deepEqual(pronosticosVisibles(pron, partidos, ahora, { m2: '2027-01-24T19:00:00.000Z' }),
+    { m1: { x: { l: 1, v: 0 }, y: { l: 0, v: 0 } }, m2: { x: { l: 2, v: 2 } } });
 });
 
 test('validaciones de goles, apodo, nombre e id de grupo', () => {
@@ -123,13 +128,16 @@ function storeEnMemoria() {
 function entorno() {
   const s = storeEnMemoria();
   const estado = {
+    ip: undefined,
     ahora: Date.parse('2027-01-24T12:00:00-03:00'),
     partidos: [
       partido('m1', '2027-01-24T19:00:00-03:00'),
       partido('m2', '2027-01-25T21:00:00-03:00'),
     ],
   };
-  const api = crearApi({ store: () => s, partidos: async () => estado.partidos, ahora: () => estado.ahora });
+  const api = crearApi({
+    store: () => s, partidos: async () => estado.partidos, ahora: () => estado.ahora, ip: () => estado.ip,
+  });
   const pedir = async (method, ruta, cuerpo, clave) => {
     const res = await api(new Request(`https://sitio.test/api/prode/${ruta}`, {
       method,
@@ -267,6 +275,180 @@ test('API: un grupo guardado sin creador lo toma del primer jugador', async () =
   assert.equal((await pedir('GET', `grupos/${g}`)).body.grupo.creador, facu.jugador.id);
   assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, juan.clave)).status, 403);
   assert.equal((await pedir('DELETE', `grupos/${g}`, undefined, facu.clave)).status, 200);
+});
+
+// Copia de todo el store, para comprobar que un pedido rechazado no cambió nada.
+const foto = (s) => JSON.stringify([...s.datos.entries()].sort(([a], [b]) => a.localeCompare(b)));
+const ERROR_TOPE = 'Ya se crearon 5 grupos desde esta conexión hoy. Probá de nuevo mañana.';
+
+test('API: tope de 5 grupos por IP por día (día de Argentina), sin guardar la IP', async () => {
+  const { s, estado, pedir } = entorno();
+  estado.ip = '203.0.113.7';
+  // 20:00 en Argentina = 23:00 UTC del mismo día.
+  estado.ahora = Date.parse('2027-01-24T20:00:00-03:00');
+  for (let i = 0; i < 5; i += 1) {
+    assert.equal((await pedir('POST', 'grupos', { nombre: `G${i}`, apodo: 'Facu' })).status, 201);
+  }
+  // 22:00 en Argentina ya es el 25 en UTC, pero sigue siendo el 24 acá: el sexto se rechaza.
+  estado.ahora = Date.parse('2027-01-24T22:00:00-03:00');
+  const antes = foto(s);
+  const sexto = await pedir('POST', 'grupos', { nombre: 'G6', apodo: 'Facu' });
+  assert.equal(sexto.status, 429);
+  assert.deepEqual(sexto.body, { error: ERROR_TOPE });
+  assert.equal(foto(s), antes);
+  assert.equal([...s.datos.keys()].filter((k) => k.startsWith('grupos/')).length, 5);
+  // Un pedido inválido no gasta cupo ni cambia el error de validación.
+  assert.equal((await pedir('POST', 'grupos', { nombre: '', apodo: 'Facu' })).status, 400);
+
+  // Otra IP no comparte el cupo.
+  estado.ip = '198.51.100.9';
+  assert.equal((await pedir('POST', 'grupos', { nombre: 'Otro', apodo: 'Ana' })).status, 201);
+  // Al día siguiente (Argentina) la primera vuelve a tener cupo.
+  estado.ip = '203.0.113.7';
+  estado.ahora = Date.parse('2027-01-25T00:00:01-03:00');
+  assert.equal((await pedir('POST', 'grupos', { nombre: 'G7', apodo: 'Facu' })).status, 201);
+
+  // La IP nunca se guarda en claro (ni en las claves ni en los datos).
+  const todo = JSON.stringify([...s.datos.entries()]);
+  assert.equal(todo.includes('203.0.113.7'), false);
+  assert.equal(todo.includes('198.51.100.9'), false);
+});
+
+test('API: sin IP conocida no se frena la creación de grupos', async () => {
+  const { s, pedir } = entorno();
+  for (let i = 0; i < 7; i += 1) {
+    assert.equal((await pedir('POST', 'grupos', { nombre: `G${i}`, apodo: 'Facu' })).status, 201);
+  }
+  assert.equal([...s.datos.keys()].filter((k) => k.startsWith('grupos/')).length, 7);
+});
+
+test('API: el contador de grupos no se pisa con dos pedidos a la vez', async () => {
+  const { s, estado, pedir } = entorno();
+  estado.ip = '203.0.113.7';
+  for (let i = 0; i < 4; i += 1) await pedir('POST', 'grupos', { nombre: `G${i}`, apodo: 'Facu' });
+  // Otro pedido de la misma IP crea el quinto entre la lectura y la escritura del contador.
+  const original = s.setJSON.bind(s);
+  let primera = true;
+  s.setJSON = async (key, data, op) => {
+    if (primera && !key.startsWith('grupos/') && (op?.onlyIfMatch || op?.onlyIfNew)) {
+      primera = false;
+      s.setJSON = original;
+      assert.equal((await pedir('POST', 'grupos', { nombre: 'G4', apodo: 'Ana' })).status, 201);
+    }
+    return original(key, data, op);
+  };
+  const r = await pedir('POST', 'grupos', { nombre: 'G5', apodo: 'Facu' });
+  assert.equal(r.status, 429);
+  assert.deepEqual(r.body, { error: ERROR_TOPE });
+  assert.equal(primera, false);
+  assert.equal([...s.datos.keys()].filter((k) => k.startsWith('grupos/')).length, 5);
+});
+
+test('API: un partido cerrado no se reabre aunque el fixture lo reprograme', async () => {
+  const { s, estado, pedir } = entorno();
+  const facu = (await pedir('POST', 'grupos', { nombre: 'G', apodo: 'Facu' })).body;
+  const g = facu.grupo.id;
+  await pedir('PUT', `grupos/${g}/pronosticos`, { m1: { l: 2, v: 1 }, m2: { l: 0, v: 0 } }, facu.clave);
+
+  // Empieza m1: el servidor lo ve cerrado una vez (al mostrar el grupo) y lo registra.
+  estado.ahora = Date.parse('2027-01-24T19:05:00-03:00');
+  let ver = await pedir('GET', `grupos/${g}`, undefined, facu.clave);
+  assert.deepEqual(ver.body.visibles, { m1: { [facu.jugador.id]: { l: 2, v: 1 } } });
+  assert.deepEqual(ver.body.cierres, { m1: new Date(estado.ahora).toISOString() });
+
+  // ESPN lo pasa a postergado con fecha nueva: sigue cerrado y visible; m2 (nunca cerrado) sigue abierto.
+  estado.partidos = [partido('m1', '2027-02-10T21:00:00-03:00', 'postergado'), estado.partidos[1]];
+  const pron = `pron/${g}/${facu.jugador.id}`;
+  const antes = JSON.stringify(s.datos.get(pron));
+  const r = await pedir('PUT', `grupos/${g}/pronosticos`, { m1: { l: 0, v: 3 } }, facu.clave);
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body, { guardados: [], rechazados: ['m1'] });
+  assert.equal(JSON.stringify(s.datos.get(pron)), antes);
+  ver = await pedir('GET', `grupos/${g}`, undefined, facu.clave);
+  assert.deepEqual(ver.body.visibles, { m1: { [facu.jugador.id]: { l: 2, v: 1 } } });
+  assert.deepEqual(ver.body.mios, { m1: { l: 2, v: 1 }, m2: { l: 0, v: 0 } });
+
+  // Lo mismo si vuelve a 'programado' con fecha futura; el cierre registrado no cambia de hora.
+  estado.partidos = [partido('m1', '2027-02-10T21:00:00-03:00'), estado.partidos[1]];
+  estado.ahora = Date.parse('2027-01-24T20:00:00-03:00');
+  const r2 = await pedir('PUT', `grupos/${g}/pronosticos`, { m1: { l: 0, v: 3 }, m2: { l: 1, v: 1 } }, facu.clave);
+  assert.deepEqual(r2.body, { guardados: ['m2'], rechazados: ['m1'] });
+  ver = await pedir('GET', `grupos/${g}`, undefined, facu.clave);
+  assert.deepEqual(ver.body.visibles, { m1: { [facu.jugador.id]: { l: 2, v: 1 } } });
+  assert.deepEqual(ver.body.mios, { m1: { l: 2, v: 1 }, m2: { l: 1, v: 1 } });
+  assert.deepEqual(ver.body.cierres, { m1: new Date(Date.parse('2027-01-24T19:05:00-03:00')).toISOString() });
+});
+
+test('API: el cierre se registra también al guardar, sin que nadie haya mirado el grupo', async () => {
+  const { estado, pedir } = entorno();
+  const facu = (await pedir('POST', 'grupos', { nombre: 'G', apodo: 'Facu' })).body;
+  const g = facu.grupo.id;
+  estado.ahora = Date.parse('2027-01-24T19:00:00-03:00');
+  assert.deepEqual((await pedir('PUT', `grupos/${g}/pronosticos`, { m1: { l: 1, v: 1 } }, facu.clave)).body,
+    { guardados: [], rechazados: ['m1'] });
+  estado.partidos = [partido('m1', '2027-02-10T21:00:00-03:00'), estado.partidos[1]];
+  assert.deepEqual((await pedir('PUT', `grupos/${g}/pronosticos`, { m1: { l: 1, v: 1 } }, facu.clave)).body,
+    { guardados: [], rechazados: ['m1'] });
+});
+
+test('API: un store anterior (sin cierres ni contadores) sigue funcionando', async () => {
+  const { s, estado, pedir } = entorno();
+  estado.ip = '203.0.113.7';
+  // Datos como los de producción antes del cambio: grupo, pronósticos y resultados.
+  const hash = 'f'.repeat(64);
+  await s.setJSON('grupos/abcd2345', { id: 'abcd2345', nombre: 'Viejo', creado: '2026-01-01T00:00:00.000Z', miembros: [{ id: 'aaaaaa', apodo: 'Facu', hash, desde: '2026-01-01T00:00:00.000Z' }] });
+  await s.setJSON('pron/abcd2345/aaaaaa', { m0: { l: 1, v: 0, t: '2026-01-01T00:00:00.000Z' } });
+  await s.setJSON('resultados', { m0: { home: 1, away: 0 } });
+  const ver = await pedir('GET', 'grupos/abcd2345');
+  assert.equal(ver.status, 200);
+  assert.deepEqual(ver.body.tabla.map((f) => [f.apodo, f.pts]), [['Facu', 3]]);
+  assert.deepEqual(ver.body.cierres, {});
+  assert.equal((await pedir('POST', 'grupos/abcd2345/unirse', { apodo: 'Juan' })).status, 201);
+  const juan = (await pedir('POST', 'grupos/abcd2345/unirse', { apodo: 'Ana' })).body;
+  assert.deepEqual((await pedir('PUT', 'grupos/abcd2345/pronosticos', { m2: { l: 1, v: 0 } }, juan.clave)).body,
+    { guardados: ['m2'], rechazados: [] });
+  assert.equal((await pedir('POST', 'grupos', { nombre: 'Nuevo', apodo: 'Facu' })).status, 201);
+});
+
+// Rate limit de Netlify: se lee del archivo porque la función importa @netlify/blobs (no está en
+// los tests) y Netlify exige que `config` sea literal.
+test('función de Netlify: rate limit por IP y dominio, ventana de hasta 180 s', async () => {
+  const fuente = await readFile(new URL('../../netlify/functions/prode.mjs', import.meta.url), 'utf8');
+  const bloque = /rateLimit:\s*\{([^}]*)\}/.exec(fuente)?.[1] ?? '';
+  assert.match(bloque, /aggregateBy:\s*\[\s*'ip',\s*'domain'\s*\]/);
+  const tamano = Number(/windowSize:\s*(\d+)/.exec(bloque)?.[1]);
+  const limite = Number(/windowLimit:\s*(\d+)/.exec(bloque)?.[1]);
+  assert.ok(tamano > 0 && tamano <= 180, `windowSize ${tamano}`);
+  assert.ok(limite >= 60, `windowLimit ${limite}`);
+  assert.match(fuente, /ip:\s*\(\)\s*=>\s*context\?\.ip/);
+});
+
+test('cliente: un 429 muestra un aviso claro en castellano', async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const fallo = async (pedido) => {
+    try {
+      await pedido;
+    } catch (e) {
+      return e;
+    }
+    return null;
+  };
+  // El rate limit de Netlify responde 429 sin el JSON de la API.
+  globalThis.fetch = async () => new Response('Too Many Requests', { status: 429 });
+  let e = await fallo(crearGrupoCliente('G', 'Facu'));
+  assert.ok(e instanceof ErrorApi);
+  assert.equal(e.status, 429);
+  assert.equal(e.message, 'Demasiados pedidos seguidos. Esperá un minuto y probá de nuevo.');
+  // El tope diario trae su propio mensaje: se muestra ese.
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: ERROR_TOPE }), { status: 429 });
+  e = await fallo(crearGrupoCliente('G', 'Facu'));
+  assert.equal(e.message, ERROR_TOPE);
+  // Otros errores sin mensaje siguen como antes.
+  globalThis.fetch = async () => new Response('x', { status: 502 });
+  e = await fallo(crearGrupoCliente('G', 'Facu'));
+  assert.equal(e.message, 'Algo falló (HTTP 502).');
+  assert.equal(e.status, 502);
 });
 
 // Store por contexto: los deploys de vista previa y de rama no tocan los grupos de producción.

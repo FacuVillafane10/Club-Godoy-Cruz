@@ -9,6 +9,8 @@ export const MAX_MIEMBROS = 30;
 export const APODO_MIN = 2;
 export const APODO_MAX = 20;
 export const NOMBRE_MAX = 40;
+// Grupos que se pueden crear por día (de Argentina) desde una misma IP.
+export const MAX_GRUPOS_POR_DIA = 5;
 
 // Estados en los que todavía se puede pronosticar (si no llegó la hora). Un postergado vuelve a
 // 'programado' cuando ESPN le pone fecha nueva.
@@ -23,6 +25,12 @@ export function bloqueado(partido, ahora = Date.now()) {
   const inicio = Date.parse(partido.date);
   if (Number.isNaN(inicio)) return true;
   return ahora >= inicio;
+}
+
+// Cerrado para siempre: el servidor registra la primera vez que ve un partido bloqueado
+// (`cierres`: { [matchId]: iso }) y desde ahí no se reabre aunque ESPN lo reprograme.
+export function cerrado(partido, ahora = Date.now(), cierres = {}) {
+  return Boolean(partido && cierres?.[partido.id]) || bloqueado(partido, ahora);
 }
 
 const signo = (a, b) => Math.sign(a - b);
@@ -70,9 +78,13 @@ export function armarTabla(miembros, pronosticos, resultados) {
 }
 
 // Pronósticos de partidos ya cerrados, que se pueden mostrar a todo el grupo:
-// { [matchId]: { [jugadorId]: { l, v } } }.
-export function pronosticosVisibles(pronosticos, partidos, ahora = Date.now()) {
-  const cerrados = new Set(partidos.filter((p) => bloqueado(p, ahora)).map((p) => p.id));
+// { [matchId]: { [jugadorId]: { l, v } } }. `cierres`: los cierres registrados (ver `cerrado`),
+// también los de partidos que ya no están en el fixture.
+export function pronosticosVisibles(pronosticos, partidos, ahora = Date.now(), cierres = {}) {
+  const cerrados = new Set([
+    ...partidos.filter((p) => bloqueado(p, ahora)).map((p) => p.id),
+    ...Object.keys(cierres ?? {}),
+  ]);
   const out = {};
   for (const [jugador, suyos] of Object.entries(pronosticos)) {
     for (const [matchId, pron] of Object.entries(suyos ?? {})) {
