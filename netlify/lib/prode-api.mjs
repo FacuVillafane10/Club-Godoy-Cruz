@@ -8,10 +8,12 @@
 //   POST /api/prode/grupos/:id/unirse         { apodo }           suma un jugador
 //   POST /api/prode/grupos/:id/recuperar      { clave }           vuelve a entrar con el código
 //   PUT  /api/prode/grupos/:id/pronosticos    { [matchId]: { l, v } }  con "Authorization: Bearer <clave>"
+//   POST /api/prode/grupos/:id/salir          (clave)             se va un jugador (no el creador) con sus pronósticos
+//   DELETE /api/prode/grupos/:id              (clave del creador) borra el grupo y todos los pronósticos
 //
 // El bloqueo (no se pronostica un partido empezado) se controla acá con data/fixtures.json
 // publicado; el navegador solo lo refleja. Datos en el store "prode":
-//   grupos/<id>          { id, nombre, creado, miembros: [{ id, apodo, hash, desde }] }
+//   grupos/<id>          { id, nombre, creado, creador, miembros: [{ id, apodo, hash, desde }] }
 //   pron/<grupo>/<jug>   { [matchId]: { l, v, t } }
 //   resultados           { [matchId]: { home, away } }  archivo de terminados: fixtures.json trae solo
 //                        el torneo actual y la tabla no puede perder puntos al cambiar de torneo.
@@ -78,7 +80,9 @@ async function leerGrupo(s, id) {
   return { grupo: r?.data ?? null, etag: r?.etag };
 }
 
-const publico = (grupo) => ({ id: grupo.id, nombre: grupo.nombre, creado: grupo.creado });
+// Los grupos creados antes de guardar `creador` lo toman del primer jugador (siempre es quien lo creó).
+const creadorDe = (grupo) => grupo.creador ?? grupo.miembros[0]?.id ?? null;
+const publico = (grupo) => ({ id: grupo.id, nombre: grupo.nombre, creado: grupo.creado, creador: creadorDe(grupo) });
 const miembrosPublicos = (grupo) => grupo.miembros.map((m) => ({ id: m.id, apodo: m.apodo }));
 
 async function nuevoMiembro(grupo, apodo) {
@@ -125,6 +129,7 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
       const grupo = { id: nuevoIdGrupo(), nombre, creado: new Date(ahora()).toISOString(), miembros: [] };
       const { miembro, clave } = await nuevoMiembro(grupo, apodo);
       grupo.miembros.push(miembro);
+      grupo.creador = miembro.id;
       const { modified } = await s.setJSON(`grupos/${grupo.id}`, grupo, { onlyIfNew: true });
       if (modified) return json(201, { grupo: publico(grupo), jugador: { id: miembro.id, apodo }, clave });
     }
@@ -179,6 +184,37 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
     return json(200, { grupo: publico(grupo), jugador: { id: yo.id, apodo: yo.apodo }, clave });
   }
 
+  // El creador no sale: borra el grupo. Mismo cuidado que unirse con dos cambios a la vez.
+  async function salir(req, s, grupo, etag) {
+    const yo = await jugadorConClave(grupo, claveDe(req));
+    if (!yo) return error(401, 'No estás en este grupo desde este navegador.');
+    if (yo.id === creadorDe(grupo)) return error(409, 'Creaste el grupo: para irte, borralo.');
+    for (let intento = 0; intento < 5 && grupo; intento += 1) {
+      if (!grupo.miembros.some((m) => m.id === yo.id)) break;
+      const nuevo = { ...grupo, creador: creadorDe(grupo), miembros: grupo.miembros.filter((m) => m.id !== yo.id) };
+      const { modified } = await s.setJSON(`grupos/${grupo.id}`, nuevo, { onlyIfMatch: etag });
+      if (modified) {
+        await s.delete(`pron/${grupo.id}/${yo.id}`);
+        return json(200, { ok: true });
+      }
+      ({ grupo, etag } = await leerGrupo(s, grupo.id));
+    }
+    if (!grupo || !grupo.miembros.some((m) => m.id === yo.id)) return json(200, { ok: true });
+    return error(503, 'No se pudo salir. Probá de nuevo.');
+  }
+
+  // Primero los pronósticos (todos los del prefijo, también los de quienes ya salieron) y al final el
+  // grupo: si algo falla a mitad, el grupo sigue y se puede volver a borrar.
+  async function borrarGrupo(req, s, grupo) {
+    const yo = await jugadorConClave(grupo, claveDe(req));
+    if (!yo) return error(401, 'No estás en este grupo desde este navegador.');
+    if (yo.id !== creadorDe(grupo)) return error(403, 'Solo quien creó el grupo lo puede borrar.');
+    const { blobs } = await s.list({ prefix: `pron/${grupo.id}/` });
+    await Promise.all(blobs.map((b) => s.delete(b.key)));
+    await s.delete(`grupos/${grupo.id}`);
+    return json(200, { ok: true });
+  }
+
   async function guardarPronosticos(req, s, grupo) {
     const yo = await jugadorConClave(grupo, claveDe(req));
     if (!yo) return error(401, 'No estás en este grupo desde este navegador.');
@@ -223,6 +259,8 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
         case 'POST unirse': return await unirse(req, s, grupo, etag);
         case 'POST recuperar': return await recuperar(req, grupo);
         case 'PUT pronosticos': return await guardarPronosticos(req, s, grupo);
+        case 'POST salir': return await salir(req, s, grupo, etag);
+        case 'DELETE ': return await borrarGrupo(req, s, grupo);
         default: return error(404, 'No existe.');
       }
     } catch (e) {

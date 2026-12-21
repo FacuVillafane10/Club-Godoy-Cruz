@@ -4174,4 +4174,22 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 800;
 }
 
+.prode-irse {
+  margin: 0.25rem 0 0;
+}
+
+.prode-peligro {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c8102e;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.prode-peligro[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /*# sourceMappingURL=estilos.css.map */

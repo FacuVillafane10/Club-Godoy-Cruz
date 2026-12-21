@@ -10,8 +10,8 @@ import {
   APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, bloqueado, idDeGrupo, puntos, resultadoFinal,
 } from '../lib/prode.js';
 import {
-  ErrorApi, crearGrupo, grupoActual, gruposGuardados, guardarGrupo, guardarPronosticos, linkDeGrupo,
-  marcarActual, olvidarGrupo, recuperar, unirse, verGrupo,
+  ErrorApi, borrarGrupo, crearGrupo, grupoActual, gruposGuardados, guardarGrupo, guardarPronosticos, linkDeGrupo,
+  marcarActual, olvidarGrupo, recuperar, salirDelGrupo, unirse, verGrupo,
 } from './api.js';
 
 const raiz = document.getElementById('prode-contenido');
@@ -252,7 +252,36 @@ function cabeceraGrupo(grupo, datos) {
       el('code', { class: 'prode-codigo-valor' }, grupo.clave)),
     el('p', { class: 'prode-otros' },
       otros.length ? [`Otros grupos: `, ...otros.flatMap((g, i) => [i ? ' · ' : '', el('a', { href: linkDeGrupo(g.id), class: 'prode-link' }, g.nombre)]), ' · '] : null,
-      el('a', { href: './prode.html?nuevo', class: 'prode-link' }, 'Crear o entrar a otro grupo')));
+      el('a', { href: './prode.html?nuevo', class: 'prode-link' }, 'Crear o entrar a otro grupo')),
+    botonIrse(grupo, datos));
+}
+
+// Quien creó el grupo lo borra (con todos los pronósticos); el resto sale (se borran los suyos).
+function botonIrse(grupo, datos) {
+  const esCreador = datos.yo.id === datos.grupo.creador;
+  const texto = esCreador ? 'Borrar grupo' : 'Salir del grupo';
+  const pregunta = esCreador
+    ? `¿Borrar "${datos.grupo.nombre}"? Se borran el grupo, la tabla y los pronósticos de todos. No se puede deshacer.`
+    : `¿Salir de "${datos.grupo.nombre}"? Se borran tus pronósticos y dejás de aparecer en la tabla. No se puede deshacer.`;
+  const boton = el('button', { type: 'button', class: 'prode-peligro' }, texto);
+  const linea = el('span', { class: 'prode-estado prode-estado--error', role: 'status', 'aria-live': 'polite' });
+  boton.addEventListener('click', async () => {
+    if (!confirm(pregunta)) return;
+    boton.disabled = true;
+    linea.textContent = '';
+    try {
+      await (esCreador ? borrarGrupo : salirDelGrupo)(grupo.id, grupo.clave);
+      olvidarGrupo(grupo.id);
+      const u = new URL(location.href);
+      u.search = '';
+      history.replaceState(null, '', u);
+      iniciar();
+    } catch (e) {
+      linea.textContent = textoError(e);
+      boton.disabled = false;
+    }
+  });
+  return el('p', { class: 'prode-irse' }, boton, ' ', linea);
 }
 
 // --- Pronósticos ----------------------------------------------------------------------------------
