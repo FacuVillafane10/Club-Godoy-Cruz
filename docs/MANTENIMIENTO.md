@@ -95,6 +95,16 @@ npm test               # tests de la carga manual y del adaptador de la API (sin
 npm run validate:data  # valida data/
 ```
 
+### Accesibilidad
+
+En cada PR, el trabajo `accesibilidad` de `.github/workflows/ci.yml` abre Inicio, Partidos y Prode en Chromium (celular y escritorio; sin club, con Godoy Cruz y en la primera visita con el selector de club abierto) y las revisa con [axe-core](https://github.com/dequelabs/axe-core). Falla con cualquier problema de WCAG 2.x nivel A o AA (contraste, botones o links sin nombre, ARIA, etc.); lo que axe marca solo como buena práctica (orden de títulos, regiones) aparece como aviso en el PR. También controla que el título de la portada diga "Primera Liga Profesional". Para correrlo en la compu:
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:a11y      # scripts/a11y/, levanta un servidor local; necesita red para fuentes y Bootstrap
+```
+
 ### Partidos y calendario
 
 `html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
