@@ -1,0 +1,14 @@
+# Headers de Netlify (https://docs.netlify.com/manage/routing/headers/).
+
+# Todo el sitio: el navegador no adivina tipos de archivo, no se manda la dirección completa a
+# otros sitios y ninguna página se puede meter en un iframe de otro dominio.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Panel de carga (Sveltia CMS): guarda un token de GitHub que escribe en el repo, así que solo
+# puede correr el script fijo de unpkg (con integrity en admin/index.html) y hablar con GitHub.
+# Base: el generador de CSP de https://sveltiacms.app/en/docs/security + dominios de GitHub.
+/admin/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com https://*.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://cdn.jsdelivr.net https://api.github.com https://www.githubstatus.com; manifest-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'none'

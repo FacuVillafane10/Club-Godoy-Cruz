@@ -42,7 +42,7 @@ Con `source: 'manual'`, todos los datos salen de un archivo por temporada, por e
 
 **Desde el panel de carga (pensado para el celular):** <https://hinchadeprimera.netlify.app/admin/>
 
-Es [Sveltia CMS](https://sveltiacms.app/), gratis: un formulario que edita `data/manual/` y guarda con un commit en `main`. Configuración en `admin/config.yml`.
+Es [Sveltia CMS](https://sveltiacms.app/), gratis: un formulario que edita `data/manual/` y guarda con un commit en `main`. Configuración en `admin/config.yml`. Como el panel guarda un token que escribe en el repo, está protegido: `admin/index.html` carga una versión fija con `integrity` (si unpkg sirve otro archivo, el navegador no lo ejecuta) y `_headers` le pone una CSP que solo deja correr ese script y hablar con GitHub (además, todo el sitio lleva `nosniff`, `Referrer-Policy` y `X-Frame-Options`). **Para actualizar Sveltia:** cambiar la versión en la URL y recalcular el hash con `curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A`; si una versión nueva necesita otro dominio, sumarlo a la CSP de `/admin/*` en `_headers` (lo prueba `scripts/test/headers.test.mjs`).
 
 1. *Primera vez:* crear un token en GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*. En *Repository access* elegir solo `Club-Godoy-Cruz`; en *Permissions* → *Contents*: *Read and write*. Ponerle vencimiento (por ejemplo un año). El token no se comparte con nadie ni se pega en ningún chat: va solo en el panel.
 2. Abrir el panel, tocar *Sign In Using Access Token* y pegar el token. Queda guardado en ese navegador. Para verlo en español: menú de la cuenta (arriba a la derecha) → *Settings* → *Language* → *Español*.
