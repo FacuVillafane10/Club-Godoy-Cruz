@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import {
   createClient, fetchAll, makeTeamMapper, normalizeStandings, normalizeFixtures,
   matchStatus, roundName, phaseName, tableName,
@@ -129,7 +130,7 @@ test('el validador detecta datos incoherentes', () => {
 });
 
 test('los datos de ejemplo de data/ son válidos', () => {
-  const { data, errors } = loadDir(new URL('../../data/', import.meta.url).pathname);
+  const { data, errors } = loadDir(fileURLToPath(new URL('../../data/', import.meta.url)));
   assert.deepEqual([...errors, ...validateData(data)], []);
 });
 

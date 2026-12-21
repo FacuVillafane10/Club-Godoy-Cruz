@@ -1,0 +1,12 @@
+# Saltos de línea LF en el repo y en cada clon (también en Windows con core.autocrlf=true):
+# los chequeos comparan los archivos generados byte a byte.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.whl binary
+# Los calendarios llevan CRLF por norma (RFC 5545): se guardan tal cual.
+*.ics -text
