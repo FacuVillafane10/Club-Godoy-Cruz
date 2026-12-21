@@ -3689,4 +3689,489 @@ main .temporada .nav-pills .nav-link.active {
   opacity: 0.85;
 }
 
+.prode-pagina {
+  padding-bottom: 2rem;
+}
+
+.prode-intro {
+  max-width: 44rem;
+  font-size: 1.05rem;
+}
+
+.prode-aviso {
+  margin: 1rem 0;
+  color: #56627a;
+}
+.prode-aviso--error {
+  color: #c8102e;
+  font-weight: 700;
+}
+
+.prode-link {
+  color: var(--club-primario, #2b3a55);
+  font-weight: 700;
+}
+
+.prode-columnas {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.prode-tarjeta {
+  margin: 1.5rem 0;
+  padding-top: 1rem;
+  border-top: 6px solid var(--club-primario, #2b3a55);
+}
+.prode-columnas .prode-tarjeta {
+  margin: 0;
+}
+
+.prode-subtitulo {
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.prode-lista-grupos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.prode-grupo-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  background: #eef2f7;
+  border-left: 5px solid var(--club-primario, #2b3a55);
+  color: #12223b;
+  text-decoration: none;
+}
+.prode-grupo-link span {
+  color: #56627a;
+}
+.prode-grupo-link:hover {
+  background: var(--club-claro, #e8eaee);
+  color: #12223b;
+}
+
+.prode-form {
+  max-width: 28rem;
+}
+
+.prode-campo {
+  margin-bottom: 1rem;
+}
+.prode-campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+.prode-campo input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #56627a;
+  border-radius: 4px;
+  font: inherit;
+}
+.prode-campo input:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 1px;
+}
+
+.prode-boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  background: var(--club-primario, #2b3a55);
+  color: #fff;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.prode-boton:hover {
+  background: var(--club-oscuro, #18202f);
+}
+.prode-boton[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+.prode-boton--chico {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.prode-estado {
+  min-height: 1.5rem;
+  margin: 0.6rem 0 0;
+  font-weight: 700;
+  color: var(--club-primario, #2b3a55);
+}
+.prode-estado--error {
+  color: #c8102e;
+}
+
+.prode-estado-inline {
+  font-size: 0.85rem;
+  color: #56627a;
+}
+
+.prode-reglas,
+.prode-ya-estoy,
+.prode-codigo {
+  margin: 1rem 0;
+}
+.prode-reglas summary,
+.prode-ya-estoy summary,
+.prode-codigo summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--club-primario, #2b3a55);
+}
+.prode-reglas ul,
+.prode-ya-estoy ul,
+.prode-codigo ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+.prode-reglas li + li,
+.prode-ya-estoy li + li,
+.prode-codigo li + li {
+  margin-top: 0.25rem;
+}
+.prode-reglas form,
+.prode-ya-estoy form,
+.prode-codigo form {
+  margin-top: 0.75rem;
+}
+
+.prode-invitacion-texto {
+  margin: 0;
+  color: #56627a;
+}
+
+.prode-grupo-nombre {
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.prode-miembros {
+  margin: 0.25rem 0 1rem;
+  color: #56627a;
+}
+
+.prode-cabecera {
+  margin-top: 1.5rem;
+}
+
+.prode-cabecera-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.prode-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+@media (max-width: 575.98px) {
+  .prode-acciones {
+    align-items: flex-start;
+  }
+}
+
+.prode-codigo {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.prode-codigo p {
+  margin: 0.35rem 0;
+  color: #56627a;
+}
+
+.prode-codigo-valor {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  background: #eef2f7;
+  color: #12223b;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+  user-select: all;
+}
+
+.prode-otros {
+  font-size: 0.9rem;
+  color: #56627a;
+}
+
+.prode-pestanas {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.prode-panel {
+  animation: aparecer 0.2s ease-out;
+}
+
+.prode-ronda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.prode-ronda-titulo {
+  margin: 0;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.prode-flecha {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 2px solid var(--club-primario, #2b3a55);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-primario, #2b3a55);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.prode-flecha:hover:not([disabled]) {
+  background: var(--club-claro, #e8eaee);
+}
+.prode-flecha[disabled] {
+  opacity: 0.3;
+}
+
+.prode-partidos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid var(--club-primario, #2b3a55);
+}
+
+.prode-partido {
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid #d5dce7;
+}
+.prode-partido--cerrado {
+  background: linear-gradient(90deg, #eef2f7, transparent);
+}
+
+.prode-partido-info {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  color: #56627a;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.prode-vivo {
+  color: #c8102e;
+  font-weight: 700;
+}
+
+.prode-partido-fila {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prode-equipo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  font-weight: 700;
+}
+.prode-equipo abbr {
+  text-decoration: none;
+}
+.prode-equipo--local {
+  justify-content: flex-end;
+  text-align: right;
+}
+.prode-equipo--visitante {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.prode-marcador {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+}
+
+.prode-gol {
+  width: 3rem;
+  height: 44px;
+  border: 2px solid #c5ccd8;
+  border-radius: 4px;
+  text-align: center;
+  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  -moz-appearance: textfield;
+}
+.prode-gol::-webkit-outer-spin-button, .prode-gol::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.prode-gol:focus-visible {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: 1px;
+  border-color: var(--club-primario, #2b3a55);
+}
+
+.prode-mio {
+  min-width: 4.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 2px dashed #c5ccd8;
+  text-align: center;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prode-partido-pie {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.prode-real {
+  color: #12223b;
+  font-weight: 700;
+}
+
+.prode-pts {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.prode-pts--3 {
+  background: #2e8b57;
+}
+.prode-pts--1 {
+  background: #c76a00;
+}
+.prode-pts--0 {
+  background: #6b7891;
+}
+
+.prode-del-grupo {
+  margin: 0.5rem auto 0;
+  max-width: 24rem;
+  font-size: 0.85rem;
+}
+.prode-del-grupo summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--club-primario, #2b3a55);
+  font-weight: 700;
+}
+.prode-del-grupo ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+}
+.prode-del-grupo li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0.5rem;
+  border-left: 4px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.prode-del-grupo--3 {
+  border-left-color: #2e8b57 !important;
+}
+.prode-del-grupo--1 {
+  border-left-color: #c76a00 !important;
+}
+
+.prode-guardar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.75rem 0;
+  background: #fff;
+  border-top: 1px solid #d5dce7;
+}
+@media (max-width: 767.98px) {
+  .prode-guardar {
+    bottom: calc(3.6rem + env(safe-area-inset-bottom));
+  }
+}
+.prode-guardar .prode-estado {
+  font-size: 0.9rem;
+}
+
+.prode-tabla {
+  width: 100%;
+  max-width: 36rem;
+  border-collapse: collapse;
+  border-top: 2px solid var(--club-primario, #2b3a55);
+  font-variant-numeric: tabular-nums;
+}
+.prode-tabla th,
+.prode-tabla td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #e3e7ee;
+  text-align: center;
+}
+.prode-tabla thead th {
+  font-size: 0.85rem;
+  color: #56627a;
+}
+.prode-tabla abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
+.prode-tabla-nombre {
+  text-align: left !important;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.prode-tabla-pts {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.prode-tabla-yo {
+  background: var(--club-claro, #e8eaee);
+}
+.prode-tabla-yo th {
+  font-weight: 800;
+}
+
 /*# sourceMappingURL=estilos.css.map */

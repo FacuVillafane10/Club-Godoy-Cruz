@@ -214,7 +214,9 @@ async function iniciar() {
   if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
   for (const b of document.querySelectorAll('[data-elegir-club]')) b.addEventListener('click', abrirSelector);
   pintarClub();
-  if (!yaEligio()) abrirSelector();
+  // <body data-sin-selector>: la página no lo abre sola (el prode: quien llega con una invitación
+  // va directo a sumarse; el club se elige igual desde el menú).
+  if (!yaEligio() && !('sinSelector' in document.body.dataset)) abrirSelector();
 }
 
 iniciar();

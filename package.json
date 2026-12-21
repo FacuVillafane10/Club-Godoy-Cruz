@@ -15,5 +15,8 @@
     "compartir": "node scripts/build-compartir.mjs",
     "compartir:check": "node scripts/build-compartir.mjs --check"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
 }

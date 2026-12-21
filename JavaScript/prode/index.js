@@ -1,0 +1,453 @@
+// Página del prode (html/prode.html): grupos de amigos que pronostican los partidos de Primera.
+// Aparte de los datos reales: solo lee data/fixtures.json. Grupos y pronósticos están en la API
+// (netlify/lib/prode-api.mjs); en este navegador queda la clave de cada grupo (JavaScript/prode/api.js).
+import { CONFIG } from '../home/config.js';
+import { loadJson } from '../home/dataService.js';
+import { el, escudo, icono } from '../home/dom.js';
+import { horaAConfirmar } from '../lib/ics.js';
+import { agruparPorRonda } from '../lib/partidos-dia.js';
+import {
+  APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, bloqueado, idDeGrupo, puntos, resultadoFinal,
+} from '../lib/prode.js';
+import {
+  ErrorApi, crearGrupo, grupoActual, gruposGuardados, guardarGrupo, guardarPronosticos, linkDeGrupo,
+  marcarActual, olvidarGrupo, recuperar, unirse, verGrupo,
+} from './api.js';
+
+const raiz = document.getElementById('prode-contenido');
+const main = document.getElementById('contenido');
+
+const fechaFmt = new Intl.DateTimeFormat(CONFIG.locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: CONFIG.timeZone });
+const horaFmt = new Intl.DateTimeFormat(CONFIG.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone });
+
+// Estado de la vista del grupo.
+const estado = {
+  grupo: null, // el guardado: { id, nombre, jugador, clave }
+  datos: null, // respuesta de verGrupo
+  partidos: [],
+  ronda: null,
+  pestana: 'pronosticos',
+};
+
+function pintar(...hijos) {
+  raiz.replaceChildren(...hijos);
+  main.setAttribute('aria-busy', 'false');
+}
+
+const aviso = (texto, error = false) => el('p', { class: `prode-aviso${error ? ' prode-aviso--error' : ''}`, role: error ? 'alert' : 'status' }, texto);
+const textoError = (e) => (e instanceof ErrorApi ? e.message : 'Algo falló. Probá de nuevo en un rato.');
+
+function campo(id, etiqueta, attrs) {
+  return el('div', { class: 'prode-campo' },
+    el('label', { for: id }, etiqueta),
+    el('input', { id, ...attrs }));
+}
+
+// Formulario con botón y línea de estado. `enviar(form)` devuelve una promesa; si falla, el error
+// se muestra debajo y el botón vuelve a estar disponible.
+function formulario(clase, campos, textoBoton, enviar) {
+  const estadoLinea = el('p', { class: 'prode-estado', role: 'status', 'aria-live': 'polite' });
+  const boton = el('button', { type: 'submit', class: 'prode-boton' }, textoBoton);
+  const form = el('form', { class: `prode-form ${clase}`, novalidate: true }, ...campos, boton, estadoLinea);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    boton.disabled = true;
+    estadoLinea.textContent = 'Un momento…';
+    estadoLinea.classList.remove('prode-estado--error');
+    try {
+      await enviar(form);
+    } catch (err) {
+      estadoLinea.textContent = textoError(err);
+      estadoLinea.classList.add('prode-estado--error');
+      boton.disabled = false;
+    }
+  });
+  return form;
+}
+
+const apodoAttrs = { name: 'apodo', required: true, minlength: APODO_MIN, maxlength: APODO_MAX, autocomplete: 'nickname' };
+
+function irAlGrupo(id) {
+  const u = new URL(location.href);
+  u.search = '';
+  u.searchParams.set('g', id);
+  history.replaceState(null, '', u);
+  iniciar();
+}
+
+// --- Sin grupo: crear o entrar ------------------------------------------------------------------
+
+function vistaInicio() {
+  const guardados = gruposGuardados();
+  const tuyos = guardados.length
+    ? el('section', { class: 'prode-tarjeta' },
+      el('h2', { class: 'prode-subtitulo' }, 'Tus grupos'),
+      el('ul', { class: 'prode-lista-grupos' }, guardados.map((g) => el('li', {},
+        el('a', { href: linkDeGrupo(g.id), class: 'prode-grupo-link' },
+          el('strong', {}, g.nombre), el('span', {}, ` · como ${g.jugador.apodo}`))))))
+    : null;
+
+  const crear = formulario('prode-crear', [
+    campo('prode-nombre', 'Nombre del grupo', { name: 'nombre', required: true, maxlength: NOMBRE_MAX, placeholder: 'Los del asado' }),
+    campo('prode-apodo', 'Tu apodo', { ...apodoAttrs, placeholder: 'Como te conocen' }),
+  ], 'Crear grupo', async (form) => {
+    const r = await crearGrupo(form.nombre.value, form.apodo.value);
+    guardarGrupo(r);
+    irAlGrupo(r.grupo.id);
+  });
+
+  const entrar = formulario('prode-entrar', [
+    campo('prode-link', 'Link o código del grupo', { name: 'link', required: true, placeholder: 'Pegá el link que te mandaron', autocomplete: 'off' }),
+  ], 'Entrar', async (form) => {
+    const id = idDeGrupo(form.link.value);
+    if (!id) throw new ErrorApi('Ese link o código no parece de un grupo.', 400);
+    irAlGrupo(id);
+  });
+
+  pintar(
+    el('p', { class: 'prode-intro' }, 'Armá un grupo con amigos, pronosticá los resultados de la Primera y fijate quién acierta más. Es un juego aparte: no cambia nada de lo que muestra el sitio.'),
+    reglas(),
+    tuyos,
+    el('div', { class: 'prode-columnas' },
+      el('section', { class: 'prode-tarjeta' }, el('h2', { class: 'prode-subtitulo' }, 'Crear un grupo'), crear),
+      el('section', { class: 'prode-tarjeta' }, el('h2', { class: 'prode-subtitulo' }, 'Me invitaron'), entrar)),
+  );
+}
+
+function reglas() {
+  return el('details', { class: 'prode-reglas' },
+    el('summary', {}, 'Cómo se juega'),
+    el('ul', {},
+      el('li', {}, 'Pronosticás el resultado de cada partido de la Primera.'),
+      el('li', {}, el('strong', {}, '3 puntos'), ' si acertás el resultado exacto, ', el('strong', {}, '1 punto'), ' si acertás quién gana (o el empate).'),
+      el('li', {}, 'Podés cambiarlo hasta que empieza el partido. Ahí se cierra y se ven los pronósticos de todos.'),
+      el('li', {}, 'Si hay empate en puntos, va primero el que tiene más exactos.'),
+      el('li', {}, 'No hay usuarios: tu lugar en el grupo queda en este navegador. Guardá tu código para entrar desde otro celular.')));
+}
+
+// --- Invitación: unirse o volver a entrar ---------------------------------------------------------
+
+async function vistaInvitacion(id) {
+  let datos;
+  try {
+    datos = await verGrupo(id);
+  } catch (e) {
+    pintar(aviso(e.status === 404 ? 'Ese grupo no existe. Revisá el link que te mandaron.' : textoError(e), true),
+      el('p', {}, el('a', { href: './prode.html', class: 'prode-link' }, 'Ir al prode')));
+    return;
+  }
+  const unirseForm = formulario('prode-unirse', [campo('prode-apodo', 'Tu apodo', apodoAttrs)], 'Sumarme al grupo', async (form) => {
+    guardarGrupo(await unirse(id, form.apodo.value));
+    iniciar();
+  });
+  const volverForm = formulario('prode-recuperar', [
+    campo('prode-codigo', 'Tu código', { name: 'codigo', required: true, minlength: 24, maxlength: 24, autocomplete: 'off', spellcheck: 'false' }),
+  ], 'Entrar', async (form) => {
+    guardarGrupo(await recuperar(id, form.codigo.value.trim()));
+    iniciar();
+  });
+
+  pintar(
+    el('section', { class: 'prode-tarjeta prode-invitacion' },
+      el('p', { class: 'prode-invitacion-texto' }, 'Te invitaron al grupo'),
+      el('h2', { class: 'prode-grupo-nombre' }, datos.grupo.nombre),
+      el('p', { class: 'prode-miembros' }, `${datos.miembros.length} ${datos.miembros.length === 1 ? 'jugador' : 'jugadores'}: ${datos.miembros.map((m) => m.apodo).join(', ')}`),
+      unirseForm,
+      el('details', { class: 'prode-ya-estoy' },
+        el('summary', {}, 'Ya estoy en el grupo (otro celular o navegador)'),
+        volverForm)),
+    reglas(),
+  );
+}
+
+// --- Grupo --------------------------------------------------------------------------------------
+
+async function vistaGrupo(guardado) {
+  estado.grupo = guardado;
+  marcarActual(guardado.id);
+  let datos;
+  let fixtures;
+  try {
+    [datos, fixtures] = await Promise.all([verGrupo(guardado.id, guardado.clave), loadJson('fixtures.json')]);
+  } catch (e) {
+    if (e.status === 404) {
+      olvidarGrupo(guardado.id);
+      pintar(aviso('Ese grupo ya no existe.', true), el('p', {}, el('a', { href: './prode.html', class: 'prode-link' }, 'Ir al prode')));
+      return;
+    }
+    pintar(aviso(textoError(e), true));
+    return;
+  }
+  if (!datos.yo) {
+    // La clave guardada ya no sirve: se pide entrar de nuevo.
+    olvidarGrupo(guardado.id);
+    vistaInvitacion(guardado.id);
+    return;
+  }
+  estado.datos = datos;
+  estado.partidos = [...(fixtures?.league?.matches ?? [])].sort((a, b) => new Date(a.date) - new Date(b.date));
+  estado.ronda = rondaInicial(estado.partidos);
+  pintarGrupo();
+}
+
+function rondaInicial(partidos) {
+  const rondas = agruparPorRonda(partidos);
+  const abierta = rondas.find((r) => r.partidos.some((p) => !bloqueado(p)));
+  return (abierta ?? rondas.at(-1))?.ronda ?? null;
+}
+
+function pintarGrupo() {
+  const { grupo, datos } = estado;
+  const pestanas = el('div', { class: 'prode-pestanas', role: 'group', 'aria-label': 'Secciones del grupo' },
+    [['pronosticos', 'Pronósticos'], ['tabla', 'Tabla']].map(([clave, texto]) => {
+      const b = el('button', { type: 'button', class: 'filtro', 'aria-pressed': String(estado.pestana === clave) }, texto);
+      b.addEventListener('click', () => {
+        estado.pestana = clave;
+        pintarGrupo();
+      });
+      return b;
+    }));
+
+  pintar(
+    cabeceraGrupo(grupo, datos),
+    pestanas,
+    estado.pestana === 'tabla' ? vistaTabla() : vistaPronosticos(),
+  );
+}
+
+function cabeceraGrupo(grupo, datos) {
+  const invitar = el('button', { type: 'button', class: 'prode-boton prode-boton--chico' }, icono('arrow-up-from-bracket', 'me-1'), 'Invitar');
+  const estadoInvitar = el('span', { class: 'prode-estado-inline', role: 'status', 'aria-live': 'polite' });
+  invitar.addEventListener('click', async () => {
+    const url = linkDeGrupo(grupo.id);
+    const texto = `Sumate a "${datos.grupo.nombre}" en el prode de la Primera:`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Prode', text: texto, url });
+        return;
+      }
+    } catch (e) {
+      if (e?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${texto} ${url}`);
+      estadoInvitar.textContent = 'Link copiado. Pegalo en el grupo de WhatsApp.';
+    } catch {
+      estadoInvitar.textContent = url;
+    }
+  });
+
+  const otros = gruposGuardados().filter((g) => g.id !== grupo.id);
+  return el('section', { class: 'prode-cabecera' },
+    el('div', { class: 'prode-cabecera-fila' },
+      el('div', {},
+        el('h2', { class: 'prode-grupo-nombre' }, datos.grupo.nombre),
+        el('p', { class: 'prode-miembros' }, `Jugás como `, el('strong', {}, datos.yo.apodo), ` · ${datos.miembros.length} ${datos.miembros.length === 1 ? 'jugador' : 'jugadores'}`)),
+      el('div', { class: 'prode-acciones' }, invitar, estadoInvitar)),
+    el('details', { class: 'prode-codigo' },
+      el('summary', {}, 'Tu código para entrar desde otro celular'),
+      el('p', {}, 'Guardalo y no lo compartas: con él cualquiera juega por vos.'),
+      el('code', { class: 'prode-codigo-valor' }, grupo.clave)),
+    el('p', { class: 'prode-otros' },
+      otros.length ? [`Otros grupos: `, ...otros.flatMap((g, i) => [i ? ' · ' : '', el('a', { href: linkDeGrupo(g.id), class: 'prode-link' }, g.nombre)]), ' · '] : null,
+      el('a', { href: './prode.html?nuevo', class: 'prode-link' }, 'Crear o entrar a otro grupo')));
+}
+
+// --- Pronósticos ----------------------------------------------------------------------------------
+
+function vistaPronosticos() {
+  const rondas = agruparPorRonda(estado.partidos);
+  if (!rondas.length) {
+    return el('div', { class: 'prode-panel' }, aviso('El fixture todavía no está publicado. Cuando salga, los partidos aparecen acá.'));
+  }
+  const i = Math.max(0, rondas.findIndex((r) => r.ronda === estado.ronda));
+  const { ronda, partidos } = rondas[i];
+  const flecha = (dir, nombre, etiqueta) => {
+    const destino = rondas[i + dir];
+    const b = el('button', { type: 'button', class: 'prode-flecha', 'aria-label': etiqueta, disabled: !destino }, dir < 0 ? '‹' : '›');
+    b.addEventListener('click', () => {
+      estado.ronda = destino.ronda;
+      pintarGrupo();
+    });
+    return b;
+  };
+
+  const ahora = Date.now();
+  const mios = estado.datos.mios ?? {};
+  const filas = partidos.map((p) => filaPartido(p, mios[p.id], ahora));
+  const abiertos = partidos.filter((p) => !bloqueado(p, ahora));
+  const estadoLinea = el('p', { class: 'prode-estado', role: 'status', 'aria-live': 'polite' });
+  const guardar = abiertos.length
+    ? el('button', { type: 'submit', class: 'prode-boton' }, 'Guardar pronósticos')
+    : null;
+
+  const form = el('form', { class: 'prode-panel', novalidate: true },
+    el('div', { class: 'prode-ronda' },
+      flecha(-1, 'anterior', 'Fecha anterior'),
+      el('h3', { class: 'prode-ronda-titulo' }, ronda),
+      flecha(1, 'siguiente', 'Fecha siguiente')),
+    el('ul', { class: 'prode-partidos' }, filas),
+    guardar ? el('div', { class: 'prode-guardar' }, guardar, estadoLinea) : null);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cambios = {};
+    let incompletos = 0;
+    for (const p of abiertos) {
+      const l = form.elements[`l-${p.id}`]?.value;
+      const v = form.elements[`v-${p.id}`]?.value;
+      if (l === '' && v === '') continue;
+      const nl = Number(l);
+      const nv = Number(v);
+      if (l === '' || v === '' || !Number.isInteger(nl) || !Number.isInteger(nv) || nl < 0 || nv < 0 || nl > MAX_GOLES || nv > MAX_GOLES) {
+        incompletos += 1;
+        continue;
+      }
+      if (mios[p.id]?.l === nl && mios[p.id]?.v === nv) continue;
+      cambios[p.id] = { l: nl, v: nv };
+    }
+    estadoLinea.classList.remove('prode-estado--error');
+    if (!Object.keys(cambios).length) {
+      estadoLinea.textContent = incompletos ? `Completá los dos goles (0 a ${MAX_GOLES}) en cada partido.` : 'No hay cambios para guardar.';
+      estadoLinea.classList.toggle('prode-estado--error', incompletos > 0);
+      return;
+    }
+    guardar.disabled = true;
+    estadoLinea.textContent = 'Guardando…';
+    try {
+      const r = await guardarPronosticos(estado.grupo.id, estado.grupo.clave, cambios);
+      for (const id of r.guardados) mios[id] = cambios[id];
+      estado.datos.mios = mios;
+      const partes = [`Guardado${r.guardados.length === 1 ? '' : 's'}: ${r.guardados.length}.`];
+      if (r.rechazados.length) partes.push(`${r.rechazados.length} no se guardaron porque el partido ya empezó.`);
+      if (incompletos) partes.push(`${incompletos} quedaron incompletos.`);
+      estadoLinea.textContent = partes.join(' ');
+      if (r.rechazados.length) setTimeout(() => vistaGrupo(estado.grupo), 1500);
+    } catch (err) {
+      estadoLinea.textContent = textoError(err);
+      estadoLinea.classList.add('prode-estado--error');
+    } finally {
+      guardar.disabled = false;
+    }
+  });
+  return form;
+}
+
+function equipo(team, lado) {
+  return el('span', { class: `prode-equipo prode-equipo--${lado}` },
+    escudo(team),
+    el('span', { class: 'd-none d-sm-inline' }, team.name),
+    el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
+}
+
+function entradaGoles(nombre, valor, etiqueta) {
+  return el('input', {
+    class: 'prode-gol', name: nombre, type: 'number', inputmode: 'numeric', min: 0, max: MAX_GOLES, step: 1,
+    value: valor ?? '', 'aria-label': etiqueta, autocomplete: 'off',
+  });
+}
+
+function cuandoEs(p) {
+  const d = new Date(p.date);
+  const dia = fechaFmt.format(d);
+  return horaAConfirmar(p.date) ? `${dia} · a conf.` : `${dia} · ${horaFmt.format(d)}`;
+}
+
+const PUNTOS_TEXTO = { 3: 'Exacto +3', 1: 'Acierto +1', 0: '0' };
+
+function filaPartido(p, mio, ahora) {
+  const cerrado = bloqueado(p, ahora);
+  const final = resultadoFinal(p);
+  const info = el('span', { class: 'prode-partido-info' }, cuandoEs(p),
+    p.status === 'en-juego' ? el('span', { class: 'prode-vivo' }, ' · En juego') : null,
+    p.status === 'postergado' ? ' · Postergado' : null,
+    p.status === 'suspendido' ? ' · Suspendido' : null);
+
+  let centro;
+  if (!cerrado) {
+    centro = el('span', { class: 'prode-marcador' },
+      entradaGoles(`l-${p.id}`, mio?.l, `Goles de ${p.home.name}`),
+      el('span', { 'aria-hidden': 'true' }, '-'),
+      entradaGoles(`v-${p.id}`, mio?.v, `Goles de ${p.away.name}`));
+  } else {
+    centro = el('span', { class: 'prode-marcador prode-marcador--cerrado' },
+      el('span', { class: 'prode-mio', 'aria-label': mio ? `Tu pronóstico: ${mio.l} a ${mio.v}` : 'Sin pronóstico' }, mio ? `${mio.l} - ${mio.v}` : '–'));
+  }
+
+  const pts = puntos(mio, final);
+  const real = p.score && ['finalizado', 'en-juego'].includes(p.status)
+    ? el('span', { class: 'prode-real' }, `Resultado: ${p.score.home} - ${p.score.away}`)
+    : null;
+  const chip = pts !== null ? el('span', { class: `prode-pts prode-pts--${pts}` }, PUNTOS_TEXTO[pts]) : null;
+
+  return el('li', { class: `prode-partido${cerrado ? ' prode-partido--cerrado' : ''}` },
+    info,
+    el('div', { class: 'prode-partido-fila' }, equipo(p.home, 'local'), centro, equipo(p.away, 'visitante')),
+    real || chip ? el('div', { class: 'prode-partido-pie' }, real, chip) : null,
+    cerrado ? delGrupo(p, final) : null);
+}
+
+// Pronósticos de todos en un partido cerrado.
+function delGrupo(p, final) {
+  const visibles = estado.datos.visibles?.[p.id];
+  if (!visibles) return null;
+  const apodos = new Map(estado.datos.miembros.map((m) => [m.id, m.apodo]));
+  const filas = Object.entries(visibles)
+    .map(([id, pron]) => ({ apodo: apodos.get(id) ?? '?', pron, pts: puntos(pron, final) }))
+    .sort((a, b) => (b.pts ?? -1) - (a.pts ?? -1) || a.apodo.localeCompare(b.apodo, 'es'));
+  return el('details', { class: 'prode-del-grupo' },
+    el('summary', {}, `Pronósticos del grupo (${filas.length})`),
+    el('ul', {}, filas.map((f) => el('li', { class: f.pts !== null ? `prode-del-grupo--${f.pts}` : '' },
+      el('span', {}, f.apodo), el('span', {}, `${f.pron.l} - ${f.pron.v}${f.pts !== null ? ` · ${f.pts} pts` : ''}`)))));
+}
+
+// --- Tabla ----------------------------------------------------------------------------------------
+
+function vistaTabla() {
+  const { tabla, yo } = estado.datos;
+  const algunoJugado = tabla.some((f) => f.jugados > 0);
+  return el('div', { class: 'prode-panel' },
+    algunoJugado ? null : aviso('Todavía no terminó ningún partido pronosticado. La tabla se llena a medida que se juegan.'),
+    el('div', { class: 'table-responsive' },
+      el('table', { class: 'prode-tabla' },
+        el('caption', { class: 'visually-hidden' }, `Tabla del grupo ${estado.datos.grupo.nombre}`),
+        el('thead', {}, el('tr', {},
+          el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
+          el('th', { scope: 'col', class: 'prode-tabla-nombre' }, 'Jugador'),
+          el('th', { scope: 'col' }, el('abbr', { title: 'Puntos' }, 'Pts')),
+          el('th', { scope: 'col' }, el('abbr', { title: 'Resultados exactos (3 pts)' }, 'Ex')),
+          el('th', { scope: 'col' }, el('abbr', { title: 'Aciertos de ganador o empate (1 pt)' }, 'Ac')),
+          el('th', { scope: 'col' }, el('abbr', { title: 'Partidos pronosticados ya jugados' }, 'PJ')))),
+        el('tbody', {}, tabla.map((f) => el('tr', { class: f.id === yo.id ? 'prode-tabla-yo' : '' },
+          el('td', {}, f.pos),
+          el('th', { scope: 'row', class: 'prode-tabla-nombre' }, f.apodo, f.id === yo.id ? el('span', { class: 'visually-hidden' }, ' (vos)') : null),
+          el('td', { class: 'prode-tabla-pts' }, f.pts),
+          el('td', {}, f.exactos),
+          el('td', {}, f.aciertos),
+          el('td', {}, f.jugados))))),
+    ));
+}
+
+// --- Arranque -------------------------------------------------------------------------------------
+
+function iniciar() {
+  main.setAttribute('aria-busy', 'true');
+  const params = new URLSearchParams(location.search);
+  if (params.has('nuevo')) {
+    vistaInicio();
+    return;
+  }
+  const id = idDeGrupo(params.get('g') ?? '');
+  if (id) {
+    const guardado = gruposGuardados().find((g) => g.id === id);
+    if (guardado) vistaGrupo(guardado);
+    else vistaInvitacion(id);
+    return;
+  }
+  const actual = grupoActual();
+  if (actual) vistaGrupo(actual);
+  else vistaInicio();
+}
+
+iniciar();

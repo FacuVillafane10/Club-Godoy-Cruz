@@ -8,7 +8,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-v18';
+const VERSION = 'primera-v19';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
@@ -17,6 +17,7 @@ const BASE = [
   'index.html',
   '404.html',
   'html/partidos.html',
+  'html/prode.html',
   'html/jugadores.html',
   'html/apoyar.html',
   'html/sugerencias.html',
@@ -57,6 +58,9 @@ const BASE = [
   'JavaScript/lib/instalar.js',
   'JavaScript/lib/registrar-sw.js',
   'JavaScript/lib/sitio.js',
+  'JavaScript/lib/prode.js',
+  'JavaScript/prode/index.js',
+  'JavaScript/prode/api.js',
   'JavaScript/partidos/index.js',
   'JavaScript/jugadores.js',
   'data/meta.json',
@@ -131,6 +135,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (url.origin === self.location.origin) {
+    // API del prode: siempre a la red, nunca de la caché (grupos y pronósticos cambian).
+    if (url.pathname.startsWith('/api/')) return;
     if (request.destination === 'image' || request.destination === 'font') {
       event.respondWith(cachePrimero(request));
     } else {

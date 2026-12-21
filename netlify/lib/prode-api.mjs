@@ -1,0 +1,233 @@
+// API del prode (html/prode.html), sin dependencias: netlify/functions/prode.mjs le pasa el store
+// de Netlify Blobs y los tests uno en memoria (scripts/test/prode.test.mjs).
+//
+// Sin login: cada jugador tiene una clave secreta que guarda su navegador; acá se guarda solo su hash.
+//
+//   POST /api/prode/grupos                    { nombre, apodo }   crea el grupo y su primer jugador
+//   GET  /api/prode/grupos/:id                (clave opcional)    grupo, tabla, pronósticos visibles y los propios
+//   POST /api/prode/grupos/:id/unirse         { apodo }           suma un jugador
+//   POST /api/prode/grupos/:id/recuperar      { clave }           vuelve a entrar con el código
+//   PUT  /api/prode/grupos/:id/pronosticos    { [matchId]: { l, v } }  con "Authorization: Bearer <clave>"
+//
+// El bloqueo (no se pronostica un partido empezado) se controla acá con data/fixtures.json
+// publicado; el navegador solo lo refleja. Datos en el store "prode":
+//   grupos/<id>          { id, nombre, creado, miembros: [{ id, apodo, hash, desde }] }
+//   pron/<grupo>/<jug>   { [matchId]: { l, v, t } }
+//   resultados           { [matchId]: { home, away } }  archivo de terminados: fixtures.json trae solo
+//                        el torneo actual y la tabla no puede perder puntos al cambiar de torneo.
+import {
+  MAX_MIEMBROS, armarTabla, bloqueado, claveApodo, golesValidos, ID_GRUPO, limpiarApodo,
+  limpiarNombre, pronosticosVisibles, resultadoFinal,
+} from '../../JavaScript/lib/prode.js';
+
+const json = (status, body) => new Response(JSON.stringify(body), {
+  status,
+  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+});
+const error = (status, mensaje) => json(status, { error: mensaje });
+
+const ALFABETO = 'abcdefghijkmnpqrstuvwxyz23456789'; // sin 0/o ni 1/l: se dictan sin confundir
+function aleatorio(largo) {
+  const bytes = crypto.getRandomValues(new Uint8Array(largo));
+  return Array.from(bytes, (b) => ALFABETO[b % ALFABETO.length]).join('');
+}
+// Ids de grupo: 8 caracteres (cumplen ID_GRUPO). Claves: 24 (~120 bits).
+const nuevoIdGrupo = () => aleatorio(8);
+const nuevoIdJugador = () => aleatorio(6);
+const nuevaClave = () => aleatorio(24);
+const CLAVE = /^[a-z0-9]{24}$/;
+
+async function sha256(texto) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function leerCuerpo(req) {
+  try {
+    const texto = await req.text();
+    if (texto.length > 20_000) return null;
+    const cuerpo = JSON.parse(texto);
+    return cuerpo && typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : null;
+  } catch {
+    return null;
+  }
+}
+
+// Partidos de Primera publicados (data/fixtures.json del mismo deploy). Un minuto en memoria.
+let fixturesCache = { hasta: 0, partidos: null };
+export async function partidosPublicados(req) {
+  if (fixturesCache.partidos && Date.now() < fixturesCache.hasta) return fixturesCache.partidos;
+  const res = await fetch(new URL('/data/fixtures.json', req.url), { headers: { 'Cache-Control': 'no-cache' } });
+  if (!res.ok) throw new Error(`fixtures.json: HTTP ${res.status}`);
+  const data = await res.json();
+  const partidos = data?.league?.matches ?? [];
+  fixturesCache = { hasta: Date.now() + 60_000, partidos };
+  return partidos;
+}
+
+const claveDe = (req) => /^Bearer\s+([a-z0-9]{24})$/i.exec(req.headers.get('authorization') ?? '')?.[1]?.toLowerCase() ?? null;
+
+async function jugadorConClave(grupo, clave) {
+  if (!clave) return null;
+  const hash = await sha256(clave);
+  return grupo.miembros.find((m) => m.hash === hash) ?? null;
+}
+
+async function leerGrupo(s, id) {
+  const r = await s.getWithMetadata(`grupos/${id}`, { type: 'json' });
+  return { grupo: r?.data ?? null, etag: r?.etag };
+}
+
+const publico = (grupo) => ({ id: grupo.id, nombre: grupo.nombre, creado: grupo.creado });
+const miembrosPublicos = (grupo) => grupo.miembros.map((m) => ({ id: m.id, apodo: m.apodo }));
+
+async function nuevoMiembro(grupo, apodo) {
+  const clave = nuevaClave();
+  let id = nuevoIdJugador();
+  while (grupo.miembros.some((m) => m.id === id)) id = nuevoIdJugador();
+  const miembro = { id, apodo, hash: await sha256(clave), desde: new Date().toISOString() };
+  return { miembro, clave };
+}
+
+// Suma al archivo los terminados del fixture actual y devuelve el archivo completo. Dos escrituras
+// a la vez pueden perder un resultado, pero el siguiente pedido lo vuelve a sumar (sigue en el fixture).
+async function resultados(s, partidos) {
+  const archivo = (await s.get('resultados', { type: 'json' })) ?? {};
+  let cambio = false;
+  for (const p of partidos) {
+    const r = resultadoFinal(p);
+    if (!r) continue;
+    const viejo = archivo[p.id];
+    if (!viejo || viejo.home !== r.home || viejo.away !== r.away) {
+      archivo[p.id] = r;
+      cambio = true;
+    }
+  }
+  if (cambio) await s.setJSON('resultados', archivo);
+  return archivo;
+}
+
+const ERROR_APODO = 'Tu apodo tiene que tener entre 2 y 20 caracteres.';
+
+// `store()`: un store de Netlify Blobs (o uno en memoria en los tests).
+// `partidos(req)`: los partidos de Primera (fixtures.json → league.matches).
+// `ahora()`: la hora en ms, para probar el bloqueo.
+export function crearApi({ store, partidos = partidosPublicados, ahora = Date.now }) {
+  async function crearGrupo(req) {
+    const cuerpo = await leerCuerpo(req);
+    const nombre = limpiarNombre(cuerpo?.nombre);
+    const apodo = limpiarApodo(cuerpo?.apodo);
+    if (!nombre) return error(400, 'El nombre del grupo tiene que tener entre 1 y 40 caracteres.');
+    if (!apodo) return error(400, ERROR_APODO);
+    const s = store();
+    // onlyIfNew: si el id ya existe (casi imposible) no se pisa; se prueba con otro.
+    for (let intento = 0; intento < 5; intento += 1) {
+      const grupo = { id: nuevoIdGrupo(), nombre, creado: new Date(ahora()).toISOString(), miembros: [] };
+      const { miembro, clave } = await nuevoMiembro(grupo, apodo);
+      grupo.miembros.push(miembro);
+      const { modified } = await s.setJSON(`grupos/${grupo.id}`, grupo, { onlyIfNew: true });
+      if (modified) return json(201, { grupo: publico(grupo), jugador: { id: miembro.id, apodo }, clave });
+    }
+    return error(503, 'No se pudo crear el grupo. Probá de nuevo.');
+  }
+
+  async function verGrupo(req, s, grupo) {
+    const lista = await partidos(req);
+    const [archivo, pares] = await Promise.all([
+      resultados(s, lista),
+      Promise.all(grupo.miembros.map(async (m) => [m.id, (await s.get(`pron/${grupo.id}/${m.id}`, { type: 'json' })) ?? {}])),
+    ]);
+    const porJugador = Object.fromEntries(pares);
+    const yo = await jugadorConClave(grupo, claveDe(req));
+    const limpio = (suyos) => Object.fromEntries(Object.entries(suyos).map(([k, p]) => [k, { l: p.l, v: p.v }]));
+    return json(200, {
+      grupo: publico(grupo),
+      miembros: miembrosPublicos(grupo),
+      tabla: armarTabla(grupo.miembros, porJugador, archivo),
+      resultados: archivo,
+      visibles: pronosticosVisibles(porJugador, lista, ahora()),
+      yo: yo ? { id: yo.id, apodo: yo.apodo } : null,
+      mios: yo ? limpio(porJugador[yo.id]) : null,
+    });
+  }
+
+  // Dos que se suman a la vez: onlyIfMatch con el etag leído; si otro escribió antes, se relee el
+  // grupo y se vuelve a probar (nadie pisa al otro ni se repite un apodo).
+  async function unirse(req, s, grupo, etag) {
+    const cuerpo = await leerCuerpo(req);
+    const apodo = limpiarApodo(cuerpo?.apodo);
+    if (!apodo) return error(400, ERROR_APODO);
+    for (let intento = 0; intento < 5 && grupo; intento += 1) {
+      if (grupo.miembros.length >= MAX_MIEMBROS) return error(409, `El grupo ya tiene ${MAX_MIEMBROS} jugadores.`);
+      if (grupo.miembros.some((m) => claveApodo(m.apodo) === claveApodo(apodo))) {
+        return error(409, 'Ese apodo ya está en el grupo. Si sos vos, entrá con tu código.');
+      }
+      const { miembro, clave } = await nuevoMiembro(grupo, apodo);
+      const nuevo = { ...grupo, miembros: [...grupo.miembros, miembro] };
+      const { modified } = await s.setJSON(`grupos/${grupo.id}`, nuevo, { onlyIfMatch: etag });
+      if (modified) return json(201, { grupo: publico(nuevo), jugador: { id: miembro.id, apodo }, clave });
+      ({ grupo, etag } = await leerGrupo(s, grupo.id));
+    }
+    return error(503, 'Mucha gente sumándose a la vez. Probá de nuevo.');
+  }
+
+  async function recuperar(req, grupo) {
+    const cuerpo = await leerCuerpo(req);
+    const clave = typeof cuerpo?.clave === 'string' ? cuerpo.clave.trim().toLowerCase() : '';
+    const yo = CLAVE.test(clave) ? await jugadorConClave(grupo, clave) : null;
+    if (!yo) return error(404, 'Ese código no es de este grupo.');
+    return json(200, { grupo: publico(grupo), jugador: { id: yo.id, apodo: yo.apodo }, clave });
+  }
+
+  async function guardarPronosticos(req, s, grupo) {
+    const yo = await jugadorConClave(grupo, claveDe(req));
+    if (!yo) return error(401, 'No estás en este grupo desde este navegador.');
+    const cuerpo = await leerCuerpo(req);
+    if (!cuerpo) return error(400, 'Pronósticos inválidos.');
+    const porId = new Map((await partidos(req)).map((p) => [p.id, p]));
+    const clave = `pron/${grupo.id}/${yo.id}`;
+    const mios = (await s.get(clave, { type: 'json' })) ?? {};
+    const guardados = [];
+    const rechazados = [];
+    const t = ahora();
+    for (const [matchId, pron] of Object.entries(cuerpo)) {
+      const partido = porId.get(matchId);
+      const l = golesValidos(pron?.l);
+      const v = golesValidos(pron?.v);
+      if (!partido || bloqueado(partido, t) || l === null || v === null) {
+        rechazados.push(matchId);
+        continue;
+      }
+      mios[matchId] = { l, v, t: new Date(t).toISOString() };
+      guardados.push(matchId);
+    }
+    if (guardados.length) await s.setJSON(clave, mios);
+    return json(200, { guardados, rechazados });
+  }
+
+  return async (req) => {
+    const url = new URL(req.url);
+    const partes = url.pathname.replace(/^\/api\/prode\/?/, '').split('/').filter(Boolean);
+    try {
+      if (partes[0] !== 'grupos') return error(404, 'No existe.');
+      if (partes.length === 1) {
+        return req.method === 'POST' ? await crearGrupo(req) : error(405, 'Método no permitido.');
+      }
+      const id = partes[1];
+      if (!ID_GRUPO.test(id) || partes.length > 3) return error(404, 'No existe ese grupo.');
+      const s = store();
+      const { grupo, etag } = await leerGrupo(s, id);
+      if (!grupo) return error(404, 'No existe ese grupo.');
+      switch (`${req.method} ${partes[2] ?? ''}`) {
+        case 'GET ': return await verGrupo(req, s, grupo);
+        case 'POST unirse': return await unirse(req, s, grupo, etag);
+        case 'POST recuperar': return await recuperar(req, grupo);
+        case 'PUT pronosticos': return await guardarPronosticos(req, s, grupo);
+        default: return error(404, 'No existe.');
+      }
+    } catch (e) {
+      console.error(e);
+      return error(500, 'Algo falló. Probá de nuevo en un rato.');
+    }
+  };
+}
