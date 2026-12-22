@@ -66,10 +66,10 @@ export function validateData({ meta, standings, fixtures, scorers }) {
           check(r.position === ri + 1, `${wr}: position fuera de orden`);
           check(Array.isArray(r.seasonPoints) && r.seasonPoints.length === (table.seasons ?? []).length
             && r.seasonPoints.every(Number.isInteger), `${wr}: seasonPoints no coincide con seasons`);
-          check(Number.isInteger(r.played) && r.played > 0, `${wr}: played debe ser entero > 0`);
+          check(isInt(r.played), `${wr}: played debe ser entero >= 0`);
           check(Array.isArray(r.seasonPoints) && r.seasonPoints.reduce((a, b) => a + b, 0) === r.points,
             `${wr}: la suma de seasonPoints no coincide con points`);
-          check(typeof r.average === 'number' && Math.abs(r.average - r.points / r.played) <= 0.0005 + 1e-9,
+          check(typeof r.average === 'number' && Math.abs(r.average - (r.played ? r.points / r.played : 0)) <= 0.0005 + 1e-9,
             `${wr}: average no coincide con points / played`);
         }
         continue;

@@ -137,7 +137,7 @@ function goleador(r, team) {
 
 // Goleadores del torneo (página de la liga) y, si se pasa, del Tomba (página del equipo, con
 // todos sus goleadores: la de la liga trae solo los 100 primeros).
-export function normalizarGoleadores(liga, equipo, mapTeam, { limit = 25, nombreLiga = null } = {}) {
+export function normalizarGoleadores(liga, equipo, mapTeam, { limit = 25, nombreLiga = null, year = null } = {}) {
   const equipos = equiposDeLiga(liga);
   if (!equipos.size) throw new Error('Promiedos: la página de la liga no tiene equipos en las tablas (¿cambió la página?)');
   const filas = tablaDeGoles(liga.players_statistics?.tables, 'la página de la liga');
@@ -154,7 +154,10 @@ export function normalizarGoleadores(liga, equipo, mapTeam, { limit = 25, nombre
     const filtro = filtros.find((f) => nombreLiga && f.name === nombreLiga) ?? filtros.find((f) => f.selected);
     if (!filtro) throw new Error('Promiedos: la página del equipo no tiene estadísticas (¿cambió la página?)');
     const t = equipoDelSitio(equipo.competitor, mapTeam);
-    team = tablaDeGoles(filtro.tables, `la página del equipo (${filtro.name})`).map((r) => goleador(r, t)).filter((s) => s.goals > 0);
+    // "Primera Nacional - 2026": hasta que hay goles del torneo nuevo, la página trae elegido el anterior.
+    const anio = Number(/ - (\d{4})$/.exec(filtro.name ?? '')?.[1]);
+    const esOtro = Boolean(year && anio && anio !== year);
+    team = esOtro ? [] : tablaDeGoles(filtro.tables, `la página del equipo (${filtro.name})`).map((r) => goleador(r, t)).filter((s) => s.goals > 0);
   }
   return { schemaVersion: 1, league: withRanks(league), team: withRanks(team) };
 }
@@ -242,7 +245,7 @@ export function tablaPromedios(liga, mapTeam) {
       // El promedio que publica Promiedos (redondea 0,8125 a 0,812, como la carga manual),
       // controlado contra puntos / partidos.
       const average = Number.parseFloat(valor(r, 'Pct') ?? '');
-      if (!Number.isFinite(average) || Math.abs(average - points / played) > 0.0005 + 1e-9) {
+      if (!Number.isFinite(average) || Math.abs(average - (played ? points / played : 0)) > 0.0005 + 1e-9) {
         throw new Error(`Promiedos: promedios: el promedio de ${r.entity?.object?.name} no coincide con puntos / partidos`);
       }
       return {
@@ -330,13 +333,16 @@ export function agregarPenales(scorers, matches) {
 // Descarga: 1 página (liga) o 2 (liga y equipo, si el Tomba juega el torneo).
 // Goleadores (con penales) y tablas extra (anual y promedios, las que haya).
 // matches: partidos de ESPN con goles, para los penales.
-export async function fetchPromiedos(client, config, mapTeam, { participa, matches = [] }) {
+export async function fetchPromiedos(client, config, mapTeam, { participa, matches = [], year = null }) {
   const { liga, equipo } = config.promiedos;
   const ligaData = await client.page(liga);
-  const equipoData = participa ? await client.page(equipo) : null;
-  const scorers = normalizarGoleadores(ligaData, equipoData, mapTeam, {
+  // Fixture publicado y nada jugado: todavía no hay goleadores (la página no trae la tabla).
+  const sinJugar = matches.length > 0 && matches.every((m) => m.status === 'programado' || m.status === 'postergado');
+  const equipoData = participa && !sinJugar ? await client.page(equipo) : null;
+  const scorers = sinJugar ? { schemaVersion: 1, league: [], team: [] } : normalizarGoleadores(ligaData, equipoData, mapTeam, {
     limit: config.espn.scorersLimit ?? 25,
     nombreLiga: ligaData.league?.name ?? null,
+    year,
   });
   const tablas = [tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean);
   return { scorers: agregarPenales(scorers, matches), tablas };

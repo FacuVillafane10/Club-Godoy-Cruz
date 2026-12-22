@@ -98,6 +98,26 @@ test('fetchPromiedos: pide la página del equipo solo si el Tomba juega el torne
   assert.equal(con.team.length, 3);
 });
 
+test('antes de la primera fecha: sin goleadores, y no se toman los del torneo anterior', async () => {
+  const sinGoles = { ...LIGA };
+  delete sinGoles.players_statistics;
+  const client = createClient({ fetchImpl: async () => ({ ok: true, text: async () => pagina(sinGoles) }), log: () => {} });
+  const config = { espn: {}, promiedos: { liga: 'l', equipo: 'e' } };
+  const { scorers } = await fetchPromiedos(client, config, mapTeam, { participa: true, matches: [{ id: '1', status: 'programado' }], year: 2027 });
+  assert.deepEqual(scorers, { schemaVersion: 1, league: [], team: [] });
+  assert.equal(client.stats().calls, 1);
+  const viejo = { ...EQUIPO, stats: { filters: EQUIPO.stats.filters.map((f) => ({ ...f, name: `${f.name} - 2026` })) } };
+  assert.deepEqual(normalizarGoleadores(LIGA, viejo, mapTeam, { year: 2027 }).team, []);
+});
+
+test('promedios: un ascendido sin partidos tiene promedio 0', () => {
+  const liga = JSON.parse(JSON.stringify(LIGA_TABLAS));
+  for (const v of liga.tables_groups[1].tables[0].table.rows[1].values) v.value = '0';
+  const t = tablaPromedios(liga, mapTeam);
+  assert.deepEqual([t.rows[1].played, t.rows[1].average], [0, 0]);
+  assert.deepEqual(validateData({ standings: { schemaVersion: 1, tables: [t] } }), []);
+});
+
 test('createClient: un error HTTP corta con la dirección', async () => {
   const client = createClient({ fetchImpl: async () => ({ ok: false, status: 503 }), log: () => {} });
   await assert.rejects(client.page('league/x/y'), /promiedos\.com\.ar\/league\/x\/y: HTTP 503/);

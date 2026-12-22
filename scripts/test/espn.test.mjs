@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   asignarFechas, createClient, fechaLocal, fetchData, fetchLeagueMatches, makeTeamMapper, matchStatus, normalizeFixtures,
-  normalizeScorers, normalizeStandings, roundName, torneo, typeNameFromSlug,
+  normalizeScorers, normalizeStandings, roundName, torneo, typeNameFromSlug, temporadaSiguiente,
 } from '../providers/espn.mjs';
 import { validateData } from '../lib/validate.mjs';
 
@@ -451,4 +451,55 @@ test('liga sin teamId: no pide fixture de equipo ni goleadores; todo es fase reg
   assert.deepEqual(data.fixtures.league.matches.map((m) => [m.id, m.round, m.matchday]), [['e1', 'Fecha 1', 1], ['e2', 'Fecha 2', 2]]);
   assert.deepEqual(data.scorers, { schemaVersion: 1, league: [], team: [] });
   assert.ok(!pedidos.some((u) => /\/teams\/|\/statistics/.test(u)));
+});
+
+// --- Temporada siguiente: ESPN publica el fixture nuevo antes de cambiar su marcador ---
+
+const PROXIMO = { id: '1', name: 'STATUS_SCHEDULED', state: 'pre', completed: false };
+const evento27 = {
+  ...sbEvent('n1', '2027-01-24T20:00Z', 'torneo-apertura', BOCA, TOMBA, [0, 0], PROXIMO),
+  season: { year: 2027, slug: 'torneo-apertura' },
+};
+const marcador27 = {
+  leagues: [{ season: { year: 2027, type: { name: 'Torneo Apertura' } }, calendar: ['2027-01-24T08:00Z'] }],
+  events: [evento27],
+};
+const clienteSiguiente = (pedidos, siguiente) => createClient({
+  log: () => {},
+  fetchImpl: async (url) => {
+    pedidos.push(url);
+    const json = url.includes('/standings') ? { ...standingsBody, season: { year: 2027 }, children: standingsBody.children.slice(0, 1) }
+      : url.includes('dates=2027') ? siguiente
+        : url.includes('/scoreboard') ? ligaScoreboard
+          : url.includes('/statistics') ? { ...statsBody, season: { year: 2026 } } : { events: [] };
+    return { ok: true, json: async () => json };
+  },
+});
+
+test('temporada siguiente: con la actual terminada se publica el fixture nuevo', async () => {
+  const pedidos = [];
+  const cfg = { espn: { ...config.espn, nombreTabla: 'Tabla de posiciones' } };
+  const { data } = await fetchData(clienteSiguiente(pedidos, marcador27), cfg, { now: new Date('2026-12-22T12:00:00Z') });
+  assert.deepEqual(validateData(data), []);
+  assert.equal(data.meta.season, 2027);
+  assert.equal(data.meta.status, 'pretemporada');
+  assert.equal(data.meta.competition.phase, 'Apertura 2027');
+  assert.ok(pedidos.some((u) => u.endsWith('/standings?season=2027')));
+  // El fixture por equipo viene vacío: los partidos del Tomba salen de la liga.
+  assert.deepEqual(data.meta.team, { id: 'godoy-cruz', name: 'Godoy Cruz' });
+  assert.deepEqual(data.fixtures.matches.map((m) => [m.id, m.round]), [['n1', 'Apertura · Fecha 1']]);
+  // Los goleadores que contesta ESPN son de 2026.
+  assert.deepEqual(data.scorers.league, []);
+  // Tabla única: nombre propio y franja de clasificados.
+  assert.deepEqual(data.standings.tables.map((t) => [t.name, t.type, t.zones.length]), [['Tabla de posiciones', 'general', 1]]);
+});
+
+test('temporada siguiente: no se busca antes de terminar, y sin fixture queda la actual', async () => {
+  const pedidos = [];
+  assert.equal(await temporadaSiguiente(clienteSiguiente(pedidos, marcador27), 'arg.1', ligaScoreboard, new Date('2026-12-13T12:00:00Z')), null);
+  assert.equal(pedidos.length, 0);
+  const vacio = { leagues: [{ season: { year: 2026 }, calendar: [] }], events: [] };
+  assert.equal(await temporadaSiguiente(clienteSiguiente(pedidos, vacio), 'arg.2', ligaScoreboard, new Date('2026-12-22T12:00:00Z')), null);
+  const caido = createClient({ log: () => {}, fetchImpl: async () => ({ ok: false, status: 400 }) });
+  assert.equal(await temporadaSiguiente(caido, 'arg.2', ligaScoreboard, new Date('2026-12-22T12:00:00Z')), null);
 });
