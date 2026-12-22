@@ -106,7 +106,7 @@ body > main:focus {
   display: block;
   height: 2rem;
   border-radius: 4px;
-  background: linear-gradient(90deg, #eef2f7 0 40%, #f8fafc 50%, #eef2f7 60% 100%) 0 0 / 300% 100%;
+  background: linear-gradient(90deg, #eef2f7 0 40%, #f8fafc 50%, #eef2f7 60% 100%) 0 0/300% 100%;
   animation: brillo 1.4s linear infinite;
 }
 
@@ -181,7 +181,7 @@ body > main:focus {
 
 .marca-nombre {
   white-space: nowrap;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.5rem;
   line-height: 1;
@@ -280,7 +280,7 @@ body > main:focus {
 }
 
 .sitio-footer-nombre {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.25rem;
 }
@@ -323,7 +323,7 @@ body > main:focus {
 }
 
 .pagina-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: clamp(2.25rem, 6vw, 3.75rem);
@@ -453,7 +453,7 @@ body > main:focus {
 
 .club-dialogo-titulo {
   margin: 0;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 1.75rem;
   color: var(--club-primario, #2b3a55);
@@ -630,7 +630,7 @@ body > main:focus {
 }
 
 .portada-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: clamp(2.4rem, 6vw, 3.8rem);
@@ -822,7 +822,7 @@ body > main:focus {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(1.05rem, 2.6vw, 1.5rem);
   line-height: 1.15;
@@ -1007,7 +1007,7 @@ body > main:focus {
 }
 
 .ascenso-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: clamp(1.9rem, 5vw, 3rem);
@@ -1051,7 +1051,7 @@ body > main:focus {
   margin: 0 0 1.5rem;
 }
 .ascenso-marcador strong {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 2.5rem;
   line-height: 1;
@@ -1099,7 +1099,7 @@ body > main:focus {
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
   align-items: baseline;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.5rem;
@@ -1142,7 +1142,7 @@ body > main:focus {
 
 .proximo-vs,
 .proximo-marcador {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(1.5rem, 4vw, 2.5rem);
   color: var(--club-primario, #2b3a55);
@@ -1170,7 +1170,7 @@ body > main:focus {
 
 .proximo-cuenta {
   text-align: center;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.25rem;
@@ -1321,7 +1321,7 @@ button.acceso {
 }
 
 .instalar-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.35rem;
@@ -1364,7 +1364,7 @@ button.acceso {
 }
 
 .efemeride-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.35rem;
@@ -1385,7 +1385,7 @@ button.acceso {
 }
 
 .efemeride-anio {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(2rem, 6vw, 2.75rem);
   line-height: 1;
@@ -1442,7 +1442,7 @@ main .temporada .temporada-cabecera {
   }
 }
 main .temporada .temporada-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: clamp(2.2rem, 6vw, 3.6rem);
@@ -1516,7 +1516,7 @@ main .temporada .lider-bastones {
   padding: 0.5rem 1rem;
 }
 main .temporada .lider-numero {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 4.5rem;
   line-height: 1;
@@ -1554,7 +1554,7 @@ main .temporada .lider-equipo {
   color: #56627a;
 }
 main .temporada .lider-goles {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.05rem;
@@ -1630,7 +1630,7 @@ main .temporada .datos-card--club {
 }
 main .temporada .datos-card-titulo,
 main .temporada .datos-subtitulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   padding: 0;
   margin-bottom: 1rem;
@@ -1729,7 +1729,7 @@ main .temporada .partido-equipo abbr {
   text-decoration: none;
 }
 main .temporada .partido-marcador {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.15em;
   font-variant-numeric: tabular-nums;
@@ -1895,7 +1895,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .estadio-vuelta-numero {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(4.5rem, 12vw, 7.5rem) !important;
   line-height: 0.9;
@@ -1904,7 +1904,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .estadio-vuelta-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: #12223b;
   font-size: clamp(1.6rem, 4vw, 2.2rem);
@@ -1926,7 +1926,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .estadio-subtitulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.6rem;
@@ -1967,7 +1967,7 @@ main .temporada .nav-pills .nav-link.active {
 
 .cronologia-anio {
   display: block;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.2;
@@ -2036,7 +2036,7 @@ main .temporada .nav-pills .nav-link.active {
   text-decoration: none;
 }
 .enlace i {
-  grid-row: 1 / span 2;
+  grid-row: 1/span 2;
   font-size: 1.75rem;
   color: var(--club-primario, #2b3a55);
   text-align: center;
@@ -2060,7 +2060,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .no-encontrada-codigo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(5rem, 18vw, 9rem);
   line-height: 1;
@@ -2172,7 +2172,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .colectivo-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: #12223b;
   font-size: 1.3rem;
@@ -2197,7 +2197,7 @@ main .temporada .nav-pills .nav-link.active {
   padding: 0.25rem 0.6rem;
   background: var(--club-primario, #2b3a55);
   color: #fff;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.25rem;
   text-align: center;
@@ -2225,7 +2225,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .apoyar-subtitulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.6rem;
@@ -2352,7 +2352,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .partidos-subtitulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: 1.6rem;
@@ -2416,7 +2416,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 .campania-dato dd {
   margin: 0;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 2.25rem;
   line-height: 1.1;
@@ -2451,7 +2451,7 @@ main .temporada .nav-pills .nav-link.active {
 .campania-condicion tbody th {
   text-align: left;
   padding-left: 0;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
 }
@@ -2499,7 +2499,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .suscripcion-titulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.4rem;
   margin: 0 0 0.25rem;
@@ -2588,7 +2588,7 @@ main .temporada .nav-pills .nav-link.active {
   border-radius: 999px;
   background: #fff;
   color: var(--club-primario, #2b3a55);
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.2;
@@ -2653,7 +2653,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .fixture-dia {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 2rem;
   color: var(--club-primario, #2b3a55);
@@ -2735,7 +2735,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .fixture-marcador {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--club-primario, #2b3a55);
@@ -2815,7 +2815,7 @@ main .temporada .nav-pills .nav-link.active {
   border-radius: 8px;
   background: #fff;
   color: #12223b;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.15rem;
   text-align: left;
@@ -2908,7 +2908,7 @@ main .temporada .nav-pills .nav-link.active {
   border-radius: 4px;
   background: transparent;
   color: #12223b;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.1rem;
   text-align: left;
@@ -3014,7 +3014,7 @@ main .temporada .nav-pills .nav-link.active {
   border-radius: 4px;
   background: transparent;
   color: #fff;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.3rem;
 }
@@ -3085,7 +3085,7 @@ main .temporada .nav-pills .nav-link.active {
   border-radius: 4px;
   background: #fff;
   color: var(--club-primario, #2b3a55);
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.1rem;
   transition: background-color 0.1s, transform 0.1s;
@@ -3186,7 +3186,7 @@ main .temporada .nav-pills .nav-link.active {
 
 .liga-marcador {
   min-width: 3.4rem;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.2rem;
   color: #12223b;
@@ -3213,7 +3213,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .liga-detalle {
-  grid-column: 2 / -1;
+  grid-column: 2/-1;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
@@ -3243,7 +3243,7 @@ main .temporada .nav-pills .nav-link.active {
   border-radius: 999px;
   background: #fff;
   color: var(--club-primario, #2b3a55);
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.2;
@@ -3260,7 +3260,7 @@ main .temporada .nav-pills .nav-link.active {
 .liga-dia-actual {
   margin: 0;
   color: #fff;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.25rem;
   text-align: center;
@@ -3424,7 +3424,7 @@ main .temporada .nav-pills .nav-link.active {
   gap: 0.6rem;
   min-width: 0;
   margin: 0;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-size: 1.35rem;
   font-weight: 700;
   color: #12223b;
@@ -3535,7 +3535,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .liga-cuotas {
-  grid-column: 2 / -1;
+  grid-column: 2/-1;
   margin-top: 0.3rem;
 }
 
@@ -3571,7 +3571,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .plantel-subtitulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   color: var(--club-primario, #2b3a55);
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
@@ -3634,7 +3634,7 @@ main .temporada .nav-pills .nav-link.active {
   padding: 0.2rem 0.6rem;
   background: var(--club-primario, #2b3a55);
   color: #fff;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1.2;
@@ -3670,7 +3670,7 @@ main .temporada .nav-pills .nav-link.active {
   justify-content: center;
   background: repeating-linear-gradient(90deg, var(--club-primario, #2b3a55) 0 2.5rem, #09468f 2.5rem 5rem);
   color: #fff;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 4.5rem;
   letter-spacing: 0.04em;
@@ -3728,7 +3728,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .prode-subtitulo {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 1.35rem;
   margin-bottom: 0.75rem;
@@ -3790,7 +3790,7 @@ main .temporada .nav-pills .nav-link.active {
   border: 0;
   background: var(--club-primario, #2b3a55);
   color: #fff;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 1.05rem;
 }
@@ -3857,7 +3857,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .prode-grupo-nombre {
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 1.75rem;
   margin: 0;
@@ -3939,7 +3939,7 @@ main .temporada .nav-pills .nav-link.active {
 
 .prode-ronda-titulo {
   margin: 0;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 1.2rem;
   text-align: center;
@@ -4022,7 +4022,7 @@ main .temporada .nav-pills .nav-link.active {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
 }
 
@@ -4032,7 +4032,7 @@ main .temporada .nav-pills .nav-link.active {
   border: 2px solid #c5ccd8;
   border-radius: 4px;
   text-align: center;
-  font-family: "Barlow", "Merriweather Sans", sans-serif;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 800;
   font-size: 1.25rem;
   -moz-appearance: textfield;
@@ -4190,6 +4190,560 @@ main .temporada .nav-pills .nav-link.active {
 .prode-peligro[disabled] {
   opacity: 0.6;
   cursor: wait;
+}
+
+@media (min-width: 768px) {
+  .duelo,
+  .fecha {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  :root {
+    --fuente-titulos: 'Archivo', 'Barlow', sans-serif;
+  }
+  .duelo:not([hidden]) ~ .portada {
+    padding: 0;
+  }
+  .duelo:not([hidden]) ~ .portada .portada-bastones,
+  .duelo:not([hidden]) ~ .portada .portada-escudo,
+  .duelo:not([hidden]) ~ .portada .portada-bajada,
+  .duelo:not([hidden]) ~ .portada .tablero-partido {
+    display: none;
+  }
+  .duelo:not([hidden]) ~ .portada .portada-titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .duelo:not([hidden]) ~ .portada .tablero {
+    margin: 0;
+    border: 0;
+  }
+  .duelo:not([hidden]) ~ .portada .racha {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border: 0;
+  }
+  .duelo:not([hidden]) ~ .accesos,
+  .duelo:not([hidden]) ~ .container .proximo {
+    display: none;
+  }
+  .duelo {
+    --corte-der: 38%;
+    --corte-izq: 58%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--fondo, var(--club-primario, #2b3a55));
+    color: var(--tinta, #fff);
+    border-bottom: 1px solid #d5dce7;
+  }
+  .duelo[hidden] {
+    display: none;
+  }
+  .duelo[data-gana=local] {
+    --corte-der: 50%;
+  }
+  .duelo[data-gana=visita] {
+    --corte-izq: 47%;
+  }
+  .duelo--con-vistas {
+    --corte-der: 43%;
+    --corte-izq: 61%;
+    min-height: 650px;
+  }
+  .duelo--con-vistas[data-gana=local] {
+    --corte-der: 52%;
+  }
+  .duelo--con-vistas[data-gana=visita] {
+    --corte-izq: 51%;
+  }
+  .duelo p {
+    margin: 0;
+  }
+  .duelo :focus-visible {
+    outline-color: currentColor;
+  }
+  .duelo-corte {
+    position: absolute;
+    inset: 0;
+    background: var(--fondo);
+    clip-path: polygon(100% var(--corte-der), 100% 100%, 0 100%, 0 var(--corte-izq));
+    animation: corte 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes corte {
+    from {
+      clip-path: polygon(100% 100%, 100% 100%, 0 100%, 0 100%);
+    }
+  }
+  .duelo-local,
+  .duelo-visita {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 1.25rem 0;
+  }
+  .duelo-visita {
+    padding: 0 1.25rem 1.25rem;
+    color: var(--tinta);
+  }
+  .duelo-visita .duelo-cabecera {
+    text-align: right;
+  }
+  .duelo-visita .duelo-fila {
+    align-items: flex-end;
+  }
+  .duelo-nombre {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: block;
+    font-size: clamp(2rem, 10.4vw, 3.2rem);
+  }
+  .duelo-nombre--medio {
+    font-size: clamp(1.5rem, 7.4vw, 2.4rem);
+  }
+  .duelo-nombre--largo {
+    font-size: clamp(1.2rem, 5.6vw, 2rem);
+    line-height: 1.1;
+  }
+  .duelo-goles {
+    margin-top: 0.4rem !important;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  .duelo-fila {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .duelo-fila .escudo {
+    flex: none;
+    width: 148px;
+    height: 148px;
+    margin: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+  }
+  .duelo-dato {
+    min-width: 0;
+  }
+  .duelo-local .duelo-dato {
+    margin-left: auto;
+    text-align: right;
+  }
+  .duelo-dato-grande {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: block;
+    font-size: 5.25rem;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .duelo-dato--texto .duelo-dato-grande {
+    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+  }
+  .duelo-dato-grande:only-child {
+    font-size: 7.5rem;
+    line-height: 0.85;
+  }
+  .duelo-dato--texto .duelo-dato-grande:only-child {
+    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+    line-height: 1;
+  }
+  .duelo-dato-chico {
+    display: block;
+    margin-top: 0.15rem;
+    font-weight: 600;
+  }
+  .duelo-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .duelo-cancha {
+    display: block;
+    font-weight: 400;
+  }
+  .duelo-boton {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .duelo-boton:active {
+    transform: scale(0.96);
+  }
+  .duelo-vistas {
+    order: -1;
+    position: relative;
+    align-self: flex-start;
+    display: flex;
+    margin: 0.25rem 1.25rem 0;
+    padding: 3px;
+    border-radius: 999px;
+    background: #fff;
+  }
+  .duelo-vistas button {
+    min-height: 40px;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #101010;
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .duelo-vistas button[aria-pressed=true] {
+    background: #101010;
+    color: #fff;
+  }
+  .duelo-vistas button:focus-visible {
+    outline-color: #101010;
+  }
+  .duelo-vistas button[aria-pressed=true]:focus-visible {
+    outline-offset: -5px;
+    outline-color: #fff;
+  }
+  .fecha {
+    padding: 1.75rem 0 0;
+  }
+  .fecha[hidden] {
+    display: none;
+  }
+  .fecha-cabecera {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem 0.75rem 1.25rem;
+  }
+  .fecha-titulo {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+    line-height: 1.1;
+    color: #12223b;
+  }
+  .fecha-flecha {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: none;
+    color: #12223b;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .fecha-flecha[disabled] {
+    opacity: 0.3;
+  }
+  .fecha-accion {
+    margin: 1.25rem 1.25rem 0;
+  }
+  .tiras {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+    padding: 3px 0;
+    list-style: none;
+    background: #d5dce7;
+  }
+  .tira {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1fr);
+    min-height: 68px;
+  }
+  .tira[data-gana=local] {
+    grid-template-columns: minmax(0, 1.5fr) 4.75rem minmax(0, 1fr);
+  }
+  .tira[data-gana=visita] {
+    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1.5fr);
+  }
+  .tira-lado {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    padding: 0 0.75rem;
+    overflow: hidden;
+    background: var(--fondo);
+    color: var(--tinta);
+  }
+  .tira-lado abbr {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+  .tira-lado .escudo {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    object-fit: contain;
+    flex: none;
+  }
+  .tira-lado--visita {
+    flex-direction: row-reverse;
+  }
+  .tira-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #12223b;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .tira-centro strong {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+  .tira-vivo {
+    color: #c8102e;
+    font-weight: 700;
+  }
+  .sitio-header {
+    background: var(--barra, var(--club-primario, #2b3a55));
+  }
+  .con-duelo .sitio-header::after {
+    display: none;
+  }
+  .marca-nombre {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: block;
+    font-size: 1.2rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .marca > span {
+    min-width: 0;
+  }
+  .marca-nota {
+    display: none;
+  }
+  .marca-escudo {
+    width: 40px;
+    height: 40px;
+  }
+  .nav-inferior {
+    inset: auto 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    padding: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: #101010;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .nav-inferior ul {
+    display: flex;
+  }
+  .nav-inferior li {
+    flex: 1;
+  }
+  .nav-inferior li:has([aria-current=page]) {
+    flex: 1.9;
+  }
+  .nav-inferior a,
+  .nav-inferior button {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 50px;
+    padding: 0;
+    border-radius: 999px;
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-size: 0.95rem;
+    color: #fff;
+  }
+  .nav-inferior a .icono,
+  .nav-inferior button .icono {
+    font-size: 1.25rem;
+  }
+  .nav-inferior a:focus-visible,
+  .nav-inferior button:focus-visible {
+    outline-color: #fff;
+    outline-offset: -4px;
+  }
+  .nav-inferior a[aria-current=page],
+  .nav-inferior button[aria-current=page] {
+    background: #fff;
+    color: #101010;
+  }
+  .nav-inferior a[aria-current=page]::before,
+  .nav-inferior button[aria-current=page]::before {
+    display: none;
+  }
+  .nav-inferior a[aria-current=page]:focus-visible,
+  .nav-inferior button[aria-current=page]:focus-visible {
+    outline-color: #101010;
+  }
+  .nav-inferior a:not([aria-current=page]) span,
+  .nav-inferior button:not([aria-current=page]) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav-escudo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+  body {
+    padding-bottom: 0;
+  }
+  .sitio-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  .prode-partidos {
+    margin-inline: -0.75rem;
+    border: 0;
+  }
+  .prode-partido {
+    padding: 0.75rem 0 0;
+    border: 0;
+    background: none;
+  }
+  .prode-partido-info {
+    font-size: 0.85rem;
+  }
+  .prode-partido-fila {
+    grid-template-columns: minmax(0, 1fr) 7.25rem minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    min-height: 92px;
+    border-block: 1px solid #d5dce7;
+    transition: grid-template-columns 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .prode-partido-fila[data-gana=local] {
+    grid-template-columns: minmax(0, 1.45fr) 7.25rem minmax(0, 1fr);
+  }
+  .prode-partido-fila[data-gana=visita] {
+    grid-template-columns: minmax(0, 1fr) 7.25rem minmax(0, 1.45fr);
+  }
+  .prode-equipo {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    overflow: hidden;
+    background: var(--fondo);
+    color: var(--tinta);
+  }
+  .prode-equipo abbr {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-size: 1.1rem;
+  }
+  .prode-equipo .escudo {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    object-fit: contain;
+  }
+  .prode-equipo:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -5px;
+  }
+  .prode-marcador {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    background: #fff;
+  }
+  .prode-guardar {
+    bottom: 0;
+    margin-inline: -0.75rem;
+    padding: 0.75rem 0.75rem calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}
+button.prode-equipo {
+  border: 0;
+  background: var(--fondo-boton, none);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+}
+@media (max-width: 767.98px) {
+  button.prode-equipo {
+    background: var(--fondo);
+    color: var(--tinta);
+  }
+}
+@media (min-width: 768px) {
+  button.prode-equipo:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 768px) {
+  .prode-empate {
+    display: none;
+  }
+}
+.prode-empate {
+  min-height: 32px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: #12223b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.prode-ayuda {
+  margin: 0 0 0.5rem;
+  color: #56627a;
+  font-size: 0.9rem;
 }
 
 /*# sourceMappingURL=estilos.css.map */

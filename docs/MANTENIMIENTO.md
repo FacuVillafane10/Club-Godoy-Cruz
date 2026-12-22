@@ -120,6 +120,8 @@ Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene
 
 ### Celular y animaciones
 
+**Duelo (portada del celular).** Debajo de 768 px el Inicio abre con el partido partido en dos, cada mitad con el color de un equipo, y sigue con la fecha en tiras de dos colores (`JavaScript/home/renderDuelo.js`, estilos en `sass/partials/_duelo.scss`). En escritorio siguen el tablero y el bloque del próximo partido. Los colores salen de `coloresDuelo` (`JavaScript/lib/duelo.js`): el local va con su `primario` de `clubes.js` y, si el del visitante se confunde, el visitante usa el color de su camiseta que más se distingue, o blanco. `scripts/test/duelo.test.mjs` controla contraste y distancia en todos los cruces. En el prode, tocar un equipo lo pone ganando y le suma goles (`tocarPronostico`); el puntaje no cambia.
+
 En pantallas de menos de 768 px aparece una barra fija abajo con Inicio, Partidos, Estadio, Plantel e Historia (`.nav-inferior`, en cada página antes del pie). Las animaciones son pocas: entrada de la portada una vez por visita, fundido al cambiar de página (View Transitions, donde el navegador lo soporta), esqueletos mientras cargan los datos y respuesta al tocar botones. Con "reducir movimiento" activado en el teléfono no se anima nada.
 
 ### Efemérides

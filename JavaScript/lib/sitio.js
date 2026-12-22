@@ -37,6 +37,13 @@ export function pintarClub(club = clubActual()) {
   for (const b of document.querySelectorAll('[data-elegir-club] .club-boton-texto')) {
     b.textContent = club ? 'Cambiar club' : 'Elegí tu club';
   }
+  // Celular: en la barra de abajo, el escudo del club en lugar del ícono.
+  const botonClub = document.querySelector('.nav-inferior [data-elegir-club]');
+  if (botonClub && club?.logo) {
+    const img = el('img', { class: 'nav-escudo', src: logo, alt: '', width: 34, height: 34 });
+    img.addEventListener('error', () => img.replaceWith(icono('shield-halved')), { once: true });
+    botonClub.querySelector('.icono, .nav-escudo')?.replaceWith(img);
+  }
   plantelSoloDelTomba(club);
 }
 

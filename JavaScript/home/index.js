@@ -7,6 +7,7 @@ import { renderFixtures } from './renderFixtures.js';
 import { renderLeader, renderScorers } from './renderScorers.js';
 import { renderProximo } from './renderProximo.js';
 import { renderTablero } from './renderTablero.js';
+import { mostrarEnDuelo, renderDuelo, renderFecha } from './renderDuelo.js';
 import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
 import { clubActual, completarClub, vistaDelClub } from '../lib/club.js';
 import { clubListo, pintarClub } from '../lib/sitio.js';
@@ -127,7 +128,11 @@ async function init() {
   // El partido en juego va en el tablero de la portada: el bloque de abajo muestra el siguiente.
   const dibujarProximo = () => {
     const aviso = conAviso();
-    if (propia) renderTablero($('tablero'), propia.data.meta, propia.data.fixtures);
+    // Celular: portada y fecha en dos colores. El prode es solo de Primera.
+    const sinPartido = propia && !quedanPartidos(propia) && aviso;
+    renderDuelo($('duelo'), principal.data.meta, sinPartido ? null : principal.data.fixtures);
+    renderFecha($('fecha'), principal.data.fixtures, { prode: principal.clave === 'primera' });
+    if (propia) renderTablero($('tablero'), propia.data.meta, propia.data.fixtures, { onElegir: mostrarEnDuelo });
     if (propia && !quedanPartidos(propia) && aviso) renderProximo($('proximo'), { ...aviso.data.meta, team: null }, aviso.data.fixtures);
     else renderProximo($('proximo'), principal.data.meta, principal.data.fixtures, { omitirEnJuego: Boolean(propia) });
   };
@@ -175,4 +180,8 @@ async function init() {
   });
 }
 
-init();
+init().catch((e) => {
+  // Sin datos no hay partido para la portada del celular: se ve la de siempre.
+  $('duelo').hidden = true;
+  throw e;
+});
