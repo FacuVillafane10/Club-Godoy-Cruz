@@ -116,15 +116,17 @@ export function renderDuelo(container, meta, fixtures) {
   container.dataset.gana = (conMarcador && vaGanando(m.score)) || 'empate';
   pintarLado(container, local);
   document.documentElement.style.setProperty('--barra', local.fondo);
+  // En el celular la barra del sistema sigue el color de la mitad de arriba.
+  if (matchMedia('(max-width: 767.98px)').matches) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', local.fondo);
   container.setAttribute('aria-busy', 'false');
   container.replaceChildren(
     el('h2', { class: 'visually-hidden', id: 'duelo-titulo' }, titulo),
     pintarLado(el('div', { class: 'duelo-corte', 'aria-hidden': 'true' }), visita),
     el('div', { class: 'duelo-local' },
       el('div', { class: 'duelo-cabecera' }, nombre(m.home), golesDe('home')),
-      el('div', { class: 'duelo-fila' }, escudo(m.home) ?? el('span'), datoLocal)),
+      el('div', { class: 'duelo-fila' }, escudo(m.home, { grande: true }) ?? el('span'), datoLocal)),
     pintarLado(el('div', { class: 'duelo-visita' },
-      el('div', { class: 'duelo-fila' }, datoVisita, escudo(m.away) ?? el('span')),
+      el('div', { class: 'duelo-fila' }, datoVisita, escudo(m.away, { grande: true }) ?? el('span')),
       el('div', { class: 'duelo-cabecera' }, nombre(m.away), golesDe('away')),
       el('div', { class: 'duelo-pie' }, pie(m), accion)), visita));
   container.classList.toggle('duelo--con-vistas', Boolean(opciones));

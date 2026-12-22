@@ -35,7 +35,8 @@ export { esClub } from '../lib/club.js';
 
 // Escudo chico junto al nombre. Decorativo (alt vacío): el nombre ya está al lado.
 // Si la imagen no carga se quita, sin dejar el ícono de imagen rota.
-export function escudo(team) {
+// `grande`: para mostrarlo a más de 72 px, el de 500 px (fotos/escudos/grandes/); si no está, el de siempre.
+export function escudo(team, { grande = false } = {}) {
   if (!team?.logo) return null;
   let src;
   try {
@@ -45,7 +46,17 @@ export function escudo(team) {
   }
   if (src.protocol !== 'https:' && src.origin !== location.origin) return null;
   const img = el('img', { class: 'escudo', src: src.href, alt: '', width: 20, height: 20, loading: 'lazy', decoding: 'async' });
-  img.addEventListener('error', () => img.remove(), { once: true });
+  const quitar = () => img.addEventListener('error', () => img.remove(), { once: true });
+  const enGrande = grande ? src.href.replace(/(\/fotos\/escudos\/)([^/]+\.png)$/, '$1grandes/$2') : src.href;
+  if (enGrande === src.href) {
+    quitar();
+    return img;
+  }
+  img.addEventListener('error', () => {
+    quitar();
+    img.src = src.href;
+  }, { once: true });
+  img.src = enGrande;
   return img;
 }
 
