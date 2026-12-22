@@ -485,6 +485,10 @@ test('temporada siguiente: con la actual terminada se publica el fixture nuevo',
   assert.equal(data.meta.status, 'pretemporada');
   assert.equal(data.meta.competition.phase, 'Apertura 2027');
   assert.ok(pedidos.some((u) => u.endsWith('/standings?season=2027')));
+  // Con el marcador todavía en 2026 (un día después de la final), la tabla también se pide de 2026.
+  const antes = [];
+  await fetchData(clienteSiguiente(antes, marcador27), cfg, { now: new Date('2026-12-13T12:00:00Z') });
+  assert.ok(antes.some((u) => u.endsWith('/standings?season=2026')));
   // El fixture por equipo viene vacío: los partidos del Tomba salen de la liga.
   assert.deepEqual(data.meta.team, { id: 'godoy-cruz', name: 'Godoy Cruz' });
   assert.deepEqual(data.fixtures.matches.map((m) => [m.id, m.round]), [['n1', 'Apertura · Fecha 1']]);

@@ -81,6 +81,12 @@ export function clubesDeLaLista() {
   return agruparClubes(de('primera'), de('nacional'));
 }
 
+// Clubes de la Nacional con código propio (los que pasaron por Primera). El selector los suma a los
+// de las tablas: entre el fixture nuevo de Primera y el de la Nacional, un recién descendido no
+// está en ninguna. Si ya está en una tabla, agruparClubes descarta el repetido.
+export const clubesDescendidos = () => clubesDeLaLista()
+  .find((g) => g.clave === 'nacional').equipos.filter((t) => CLUBES[t.id].codigo);
+
 // Buscador del selector. Compara sin tildes, diéresis ni mayúsculas ("guemes" encuentra Güemes),
 // sin apóstrofos ("newells") y con los paréntesis y guiones como espacios ("estudiantes lp").
 export const normalizar = (texto) => String(texto ?? '')

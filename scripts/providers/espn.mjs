@@ -373,7 +373,9 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   let scoreboard = await client.get(`${SITE}/${league}/scoreboard`);
   const siguiente = config.espn.season ? null : await temporadaSiguiente(client, league, scoreboard, now);
   if (siguiente) scoreboard = siguiente;
-  const season = config.espn.season ?? siguiente?.leagues[0].season.year;
+  // La tabla se pide con el año del marcador: sin año, ESPN puede contestar la de la temporada
+  // siguiente mientras el marcador sigue en la anterior, y se mezclarían las dos.
+  const season = config.espn.season ?? scoreboard?.leagues?.[0]?.season?.year;
   const standingsBody = await client.get(`${STANDINGS}/${league}/standings${season ? `?season=${season}` : ''}`);
   const year = standingsBody?.season?.year ?? season;
   if (!year) throw new Error('ESPN no informa la temporada en la tabla: revisar la respuesta.');
