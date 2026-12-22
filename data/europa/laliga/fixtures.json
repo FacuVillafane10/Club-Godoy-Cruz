@@ -7408,27 +7408,6 @@
         "matchday": 5
       },
       {
-        "id": "401882737",
-        "round": "Fecha 21",
-        "date": "2027-01-09T14:30:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "valencia",
-          "name": "Valencia",
-          "shortName": "VAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
-        },
-        "away": {
-          "id": "malaga",
-          "name": "Málaga",
-          "shortName": "MCF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
-        },
-        "score": null,
-        "venue": "Mestalla Stadium",
-        "matchday": 21
-      },
-      {
         "id": "401882739",
         "round": "Fecha 18",
         "date": "2027-01-09T17:00:00-03:00",
@@ -7490,6 +7469,27 @@
         "score": null,
         "venue": "RCDE Stadium",
         "matchday": 20
+      },
+      {
+        "id": "401882737",
+        "round": "Fecha 21",
+        "date": "2027-01-10T12:15:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "valencia",
+          "name": "Valencia",
+          "shortName": "VAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
+        },
+        "away": {
+          "id": "malaga",
+          "name": "Málaga",
+          "shortName": "MCF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
+        },
+        "score": null,
+        "venue": "Mestalla Stadium",
+        "matchday": 21
       },
       {
         "id": "401882745",
