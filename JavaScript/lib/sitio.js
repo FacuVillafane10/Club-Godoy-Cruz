@@ -4,7 +4,7 @@ import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
 import { el, icono } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
-import { agruparClubes, clubActual, clubesDeLaLista, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
+import { agruparClubes, clubActual, clubesDeLaLista, clubesDescendidos, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
 export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png' };
 
@@ -70,11 +70,12 @@ const equiposDe = (standings) => (standings?.tables ?? []).flatMap((t) => t.rows
 
 async function equiposDisponibles() {
   const [primera, nacional] = await Promise.allSettled([loadJson('standings.json'), loadJson('nacional/standings.json')]);
-  const grupos = agruparClubes(
-    equiposDe(primera.value),
-    equiposDe(nacional.value),
-  );
-  return grupos.length ? grupos : clubesDeLaLista();
+  const dePrimera = equiposDe(primera.value);
+  const deNacional = equiposDe(nacional.value);
+  if (!dePrimera.length && !deNacional.length) return clubesDeLaLista();
+  // Solo con las dos tablas se sabe quién falta.
+  const faltan = dePrimera.length && deNacional.length ? clubesDescendidos() : [];
+  return agruparClubes(dePrimera, [...deNacional, ...faltan]);
 }
 
 let dialogo = null;

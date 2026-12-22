@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { agruparClubes, clubesDeLaLista, filtrarClubes, normalizar, textoResultados } from '../../JavaScript/lib/club.js';
+import { agruparClubes, clubesDeLaLista, clubesDescendidos, filtrarClubes, normalizar, textoResultados } from '../../JavaScript/lib/club.js';
 
 const equipos = (grupos) => grupos.flatMap((g) => g.equipos.map((t) => t.name));
 const total = (grupos) => grupos.reduce((n, g) => n + g.equipos.length, 0);
@@ -10,7 +10,7 @@ const total = (grupos) => grupos.reduce((n, g) => n + g.equipos.length, 0);
 // Los dos grupos con los 66 equipos de las tablas de data/, como los arma el selector.
 const leer = (ruta) => JSON.parse(readFileSync(ruta, 'utf8'));
 const equiposDe = (standings) => standings.tables.flatMap((t) => t.rows.map((r) => r.team));
-const GRUPOS = agruparClubes(equiposDe(leer('data/standings.json')), equiposDe(leer('data/nacional/standings.json')));
+const GRUPOS = agruparClubes(equiposDe(leer('data/standings.json')), [...equiposDe(leer('data/nacional/standings.json')), ...clubesDescendidos()]);
 
 test('normalizar: sin tildes, diéresis, mayúsculas ni apóstrofos', () => {
   assert.equal(normalizar('Güemes'), 'guemes');

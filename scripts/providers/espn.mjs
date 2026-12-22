@@ -153,7 +153,7 @@ export function normalizeStandings(body, mapTeam, zonas = []) {
           points: toInt(stat(e, 'points')),
         };
       }),
-      zones: zona ? zonas.map((z) => ({ ...z })) : [],
+      zones: zonas.map((z) => ({ ...z })),
     };
   });
   return { schemaVersion: 1, tables };
@@ -339,6 +339,30 @@ export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, {
 }
 
 // ---------------------------------------------------------------------------
+// Temporada siguiente. Entre un torneo y el otro ESPN ya publica el fixture del año que viene,
+// pero su marcador sigue unas semanas en la temporada terminada. Cuando pasó el último día del
+// calendario se le pregunta por el año siguiente: si ya tiene partidos, se usa ese marcador.
+// Devuelve null si la temporada actual no terminó o la próxima todavía no está.
+// ---------------------------------------------------------------------------
+
+export async function temporadaSiguiente(client, league, scoreboard, now = new Date()) {
+  const liga = scoreboard?.leagues?.[0];
+  const year = liga?.season?.year;
+  const dias = (liga?.calendar ?? []).map((x) => ymd(typeof x === 'string' ? x : x?.startDate ?? '')).filter((d) => /^\d{8}$/.test(d)).sort();
+  // Dos días de margen: el último partido puede terminar (o corregirse) al día siguiente.
+  if (!year || !dias.length || sumarDias(dias.at(-1), 2) >= hoyAr(now)) return null;
+  let body;
+  try {
+    body = await client.get(`${SITE}/${league}/scoreboard?dates=${year + 1}`);
+  } catch {
+    return null; // sin el año siguiente se sigue con la temporada actual
+  }
+  const sig = body?.leagues?.[0];
+  const hay = sig?.season?.year === year + 1 && sig.calendar?.length > 0 && body.events?.some((e) => e.season?.year === year + 1);
+  return hay ? body : null;
+}
+
+// ---------------------------------------------------------------------------
 // Descarga completa: 4 consultas más los días de la liga que falten en el caché.
 // ---------------------------------------------------------------------------
 
@@ -346,26 +370,31 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const { league, teamId, zonas = [], avisos = {}, scorersLimit = 25 } = config.espn;
   const mapTeam = makeTeamMapper(logos);
 
-  const standingsBody = await client.get(`${STANDINGS}/${league}/standings${config.espn.season ? `?season=${config.espn.season}` : ''}`);
-  const year = standingsBody?.season?.year ?? config.espn.season;
+  let scoreboard = await client.get(`${SITE}/${league}/scoreboard`);
+  const siguiente = config.espn.season ? null : await temporadaSiguiente(client, league, scoreboard, now);
+  if (siguiente) scoreboard = siguiente;
+  // La tabla se pide con el año del marcador: sin año, ESPN puede contestar la de la temporada
+  // siguiente mientras el marcador sigue en la anterior, y se mezclarían las dos.
+  const season = config.espn.season ?? scoreboard?.leagues?.[0]?.season?.year;
+  const standingsBody = await client.get(`${STANDINGS}/${league}/standings${season ? `?season=${season}` : ''}`);
+  const year = standingsBody?.season?.year ?? season;
   if (!year) throw new Error('ESPN no informa la temporada en la tabla: revisar la respuesta.');
-  const scoreboard = await client.get(`${SITE}/${league}/scoreboard`);
   // Sin teamId (ligas de otros países: solo tabla y partidos) no se piden el fixture de un
   // equipo ni los goleadores.
   const scheduleBody = teamId ? await client.get(`${SITE}/${league}/teams/${teamId}/schedule?season=${year}`) : null;
-  const statsBody = teamId ? await client.get(`${SITE}/${league}/statistics?season=${year}`) : null;
+  let statsBody = teamId ? await client.get(`${SITE}/${league}/statistics?season=${year}`) : null;
+  // Antes de la primera fecha ESPN contesta con los goleadores de la temporada anterior.
+  if (statsBody?.season?.year && statsBody.season.year !== year) statsBody = null;
 
   const standings = normalizeStandings(standingsBody, mapTeam, zonas);
   // Liga de una sola tabla: ESPN la nombra en inglés ("2026-27 English Premier League").
+  // o "Group A" (torneo sin zonas).
   if (config.espn.nombreTabla && standings.tables.length === 1) standings.tables[0].name = config.espn.nombreTabla;
-  const matches = normalizeFixtures(scheduleBody, mapTeam);
-  const participa = matches.length > 0;
-  const scorers = normalizeScorers(statsBody, mapTeam, participa ? teamId : null, scorersLimit);
+  let matches = normalizeFixtures(scheduleBody, mapTeam);
   const tomba = mapTeam({ id: teamId });
-  if (!teamId) scorers.league = [];
 
   // Sin tabla ni partidos (pretemporada sin datos todavía): no se pisan los datos actuales.
-  if (!standings.tables.length && !participa) return { empty: true, year };
+  if (!standings.tables.length && !matches.length && !siguiente) return { empty: true, year };
 
   // Fase actual según la liga ("Clausura - Semifinals" → "Clausura"). Un torneo anual se
   // nombra solo por el año ("Primera Nacional 2026"), aunque se esté jugando el reducido.
@@ -379,6 +408,13 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, {
     cache, now, anual: Boolean(config.espn.anual), nombreAnual: config.espn.competitionName ?? '', fechasDe, sinFases: Boolean(config.espn.sinFases),
   });
+  // El fixture por equipo de ESPN tarda más que el de la liga: mientras tanto, salen de la liga.
+  if (teamId && !matches.length) {
+    matches = liga.matches.filter((m) => m.home.id === tomba.id || m.away.id === tomba.id).map((m) => ({ ...m }));
+  }
+  const participa = matches.length > 0;
+  const scorers = normalizeScorers(statsBody, mapTeam, participa ? teamId : null, scorersLimit);
+  if (!teamId) scorers.league = [];
   // Los partidos del Tomba toman de la liga los goles (el fixture de un equipo no los trae)
   // y, en la fase regular, el número de fecha.
   const deLiga = new Map(liga.matches.map((m) => [m.id, m]));

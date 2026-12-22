@@ -43,8 +43,9 @@ export const DATA_CONFIG = {
       espn: {
         league: 'arg.1',
         competitionName: 'Liga Profesional',
-        // Formato 2026: los 8 primeros de cada grupo a octavos.
-        zonas: [{ from: 1, to: 8, type: 'clasifica', label: 'Octavos de final' }],
+        // Formato 2027: sin zonas, todos contra todos (15 fechas); los 16 primeros a octavos.
+        nombreTabla: 'Tabla de posiciones',
+        zonas: [{ from: 1, to: 16, type: 'clasifica', label: 'Octavos de final' }],
         // Aviso arriba de la temporada, por año.
         avisos: {
           2026: 'Godoy Cruz no jugó la Liga Profesional 2026: vuelve a Primera en 2027.',

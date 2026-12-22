@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { CLUBES, NEUTRO, PATRONES } from '../../JavaScript/lib/clubes.js';
-import { agruparClubes, clubesDeLaLista, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
+import { agruparClubes, clubesDeLaLista, clubesDescendidos, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
 import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
 
 const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
@@ -52,6 +52,12 @@ test('selector: Primera arriba, Nacional abajo, sin repetidos ni grupos vacíos'
   assert.deepEqual(g[1].equipos.map((x) => x.id), ['almagro', 'quilmes']);
   assert.deepEqual(agruparClubes([], [t('quilmes', 'Quilmes')]).map((x) => x.clave), ['nacional']);
   assert.deepEqual(agruparClubes([], []), []);
+});
+
+test('selector: un recién descendido que no está en ninguna tabla no desaparece', () => {
+  const t = (id, name) => ({ id, name, logo: null });
+  const g = agruparClubes([t('boca-juniors', 'Boca Juniors')], [t('colon', 'Colón'), ...clubesDescendidos()]);
+  assert.deepEqual(g[1].equipos.map((x) => x.id), ['aldosivi', 'colon', 'estudiantes-rc']);
 });
 
 test('selector sin datos: la lista de temas se reparte por liga', () => {

@@ -122,7 +122,7 @@ async function downloadEspn(config, liga) {
   }
   if (conf.espn.goleadores === 'promiedos') {
     const partidos = [...data.fixtures.matches, ...(data.fixtures.league?.matches ?? [])];
-    const extra = await datosDePromiedos(conf, participa, equiposDe(data), partidos, liga.dir, correcciones);
+    const extra = await datosDePromiedos(conf, participa, equiposDe(data), partidos, liga.dir, correcciones, result.year);
     data.scorers = extra.scorers;
     data.standings.tables.push(...extra.tablas);
   }
@@ -153,7 +153,7 @@ const TABLAS_PROMIEDOS = ['tabla-anual', 'promedios'];
 // no se frena la actualización de la tabla y los partidos de ESPN: quedan los goleadores y
 // las tablas de Promiedos ya publicados, y el workflow muestra un aviso. Con --dry-run
 // (prueba de los PR) el error sí hace fallar la corrida.
-async function datosDePromiedos(config, participa, equipos, partidos, dir, correcciones = []) {
+async function datosDePromiedos(config, participa, equipos, partidos, dir, correcciones = [], year = null) {
   const client = promiedos.createClient();
   const mapTeam = espn.makeTeamMapper(localLogos());
   // El mismo equipo que en la tabla y los partidos (con el escudo de ESPN si no hay uno propio).
@@ -162,7 +162,7 @@ async function datosDePromiedos(config, participa, equipos, partidos, dir, corre
     return equipos.get(m.id) ?? m;
   };
   try {
-    const bajados = await promiedos.fetchPromiedos(client, config, mapear, { participa, matches: partidos });
+    const bajados = await promiedos.fetchPromiedos(client, config, mapear, { participa, matches: partidos, year });
     const { tablas } = bajados;
     // Solo sobre lo recién bajado: lo ya publicado (si Promiedos falla) ya viene corregido.
     const corregidos = corregirGoleadores(bajados.scorers, correcciones, { limit: config.espn.scorersLimit ?? 25 });
@@ -179,7 +179,9 @@ async function datosDePromiedos(config, participa, equipos, partidos, dir, corre
     return { scorers, tablas };
   } catch (e) {
     if (args.has('--dry-run')) throw e;
-    const anterior = readData(dir);
+    // Solo si lo publicado es de la misma temporada: los de otro año no sirven.
+    const publicado = readData(dir);
+    const anterior = publicado.meta?.season === year ? publicado : {};
     console.log(`::warning title=Promiedos::${e.message}. Quedan los goleadores, la tabla anual y los promedios ya publicados.`);
     return {
       scorers: anterior.scorers ?? { schemaVersion: 1, league: [], team: [] },
