@@ -134,7 +134,8 @@ function anunciar(matches) {
   requestAnimationFrame(() => { region.textContent = textos.join(' '); });
 }
 
-export function renderTablero(container, meta, fixtures) {
+// onElegir(partido): avisa qué ficha de la racha se tocó (la portada del celular muestra ese partido).
+export function renderTablero(container, meta, fixtures, { onElegir } = {}) {
   // Si el foco estaba en una ficha de la racha, vuelve a la misma ficha después de redibujar.
   const fichaConFoco = container.contains(document.activeElement) ? document.activeElement.dataset?.id ?? null : null;
   container.replaceChildren();
@@ -184,6 +185,7 @@ export function renderTablero(container, meta, fixtures) {
     b.addEventListener('click', () => {
       elegidoId = m.id;
       mostrar(m, { animar: actual !== m });
+      onElegir?.(m);
     });
     return b;
   });

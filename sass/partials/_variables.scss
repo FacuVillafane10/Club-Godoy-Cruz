@@ -36,7 +36,8 @@ $radio: 6px;
 // Compatibilidad con los parciales que usan el nombre anterior.
 $Tomba: $azul;
 
-$titulos: 'Barlow', 'Merriweather Sans', sans-serif;
+// En el celular los títulos van en Archivo (sass/partials/_duelo.scss define la variable).
+$titulos: var(--fuente-titulos, 'Barlow', 'Merriweather Sans', sans-serif);
 $texto: 'Merriweather Sans', system-ui, sans-serif;
 
 // Franjas de la camiseta del club (decorativas, sin texto encima). El dibujo depende del

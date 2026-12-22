@@ -6,6 +6,7 @@ import { loadJson } from '../home/dataService.js';
 import { el, escudo, icono } from '../home/dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
+import { coloresDuelo, tocarPronostico, vaGanando } from '../lib/duelo.js';
 import {
   APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, cerrado, idDeGrupo, puntos, resultadoFinal,
 } from '../lib/prode.js';
@@ -319,6 +320,7 @@ function vistaPronosticos() {
       flecha(-1, 'anterior', 'Fecha anterior'),
       el('h3', { class: 'prode-ronda-titulo' }, ronda),
       flecha(1, 'siguiente', 'Fecha siguiente')),
+    abiertos.length ? el('p', { class: 'prode-ayuda' }, 'Tocá el equipo que gana: cada toque le suma un gol. También podés escribir el resultado.') : null,
     el('ul', { class: 'prode-partidos' }, filas),
     guardar ? el('div', { class: 'prode-guardar' }, guardar, estadoLinea) : null);
 
@@ -366,11 +368,19 @@ function vistaPronosticos() {
   return form;
 }
 
-function equipo(team, lado) {
-  return el('span', { class: `prode-equipo prode-equipo--${lado}` },
+// Con `alTocar`, el equipo es un botón que lo pone ganando (tocarPronostico).
+function equipo(team, lado, colores, alTocar = null) {
+  const nodo = el(alTocar ? 'button' : 'span', {
+    class: `prode-equipo prode-equipo--${lado}`,
+    ...(alTocar ? { type: 'button', 'aria-label': `Gana ${team.name}: sumar un gol` } : {}),
+  },
     escudo(team),
     el('span', { class: 'd-none d-sm-inline' }, team.name),
     el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
+  nodo.style.setProperty('--fondo', colores.fondo);
+  nodo.style.setProperty('--tinta', colores.tinta);
+  if (alTocar) nodo.addEventListener('click', alTocar);
+  return nodo;
 }
 
 function entradaGoles(nombre, valor, etiqueta) {
@@ -396,16 +406,37 @@ function filaPartido(p, mio, ahora) {
     p.status === 'postergado' ? ' · Postergado' : null,
     p.status === 'suspendido' ? ' · Suspendido' : null);
 
+  const fila = el('div', { class: 'prode-partido-fila' });
   let centro;
+  let tocar = () => null;
   if (!cerrado) {
-    centro = el('span', { class: 'prode-marcador' },
+    const goles = [
       entradaGoles(`l-${p.id}`, mio?.l, `Goles de ${p.home.name}`),
-      el('span', { 'aria-hidden': 'true' }, '-'),
-      entradaGoles(`v-${p.id}`, mio?.v, `Goles de ${p.away.name}`));
+      entradaGoles(`v-${p.id}`, mio?.v, `Goles de ${p.away.name}`),
+    ];
+    const leer = (i) => (i.value === '' ? null : Number(i.value));
+    // El lado que gana se agranda (celular).
+    const marcar = () => { fila.dataset.gana = vaGanando({ home: leer(goles[0]), away: leer(goles[1]) }) ?? ''; };
+    tocar = (lado) => () => {
+      const r = tocarPronostico({ l: leer(goles[0]), v: leer(goles[1]) }, lado);
+      goles[0].value = r.l;
+      goles[1].value = r.v;
+      marcar();
+    };
+    for (const i of goles) i.addEventListener('input', marcar);
+    marcar();
+    const empate = el('button', { type: 'button', class: 'prode-empate', 'aria-label': `Empate entre ${p.home.name} y ${p.away.name}` }, 'Empate');
+    empate.addEventListener('click', tocar('x'));
+    centro = el('span', { class: 'prode-marcador' },
+      goles[0], el('span', { 'aria-hidden': 'true' }, '-'), goles[1], empate);
   } else {
+    if (mio) fila.dataset.gana = vaGanando({ home: mio.l, away: mio.v });
     centro = el('span', { class: 'prode-marcador prode-marcador--cerrado' },
       el('span', { class: 'prode-mio', 'aria-label': mio ? `Tu pronóstico: ${mio.l} a ${mio.v}` : 'Sin pronóstico' }, mio ? `${mio.l} - ${mio.v}` : '–'));
   }
+
+  const colores = coloresDuelo(p.home.id, p.away.id);
+  fila.append(equipo(p.home, 'local', colores.local, tocar('l')), centro, equipo(p.away, 'visitante', colores.visita, tocar('v')));
 
   const pts = puntos(mio, final);
   const real = p.score && ['finalizado', 'en-juego'].includes(p.status)
@@ -415,7 +446,7 @@ function filaPartido(p, mio, ahora) {
 
   return el('li', { class: `prode-partido${cerrado ? ' prode-partido--cerrado' : ''}` },
     info,
-    el('div', { class: 'prode-partido-fila' }, equipo(p.home, 'local'), centro, equipo(p.away, 'visitante')),
+    fila,
     real || chip ? el('div', { class: 'prode-partido-pie' }, real, chip) : null,
     cerrado ? delGrupo(p, final) : null);
 }
