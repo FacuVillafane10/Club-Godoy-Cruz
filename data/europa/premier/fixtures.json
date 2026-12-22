@@ -6425,7 +6425,7 @@
         "id": "401879202",
         "round": "Fecha 16",
         "date": "2026-12-21T17:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "chelsea",
           "name": "Chelsea",
@@ -6440,7 +6440,7 @@
         },
         "score": {
           "home": 0,
-          "away": 1
+          "away": 2
         },
         "venue": "Stamford Bridge",
         "goals": [
@@ -6448,6 +6448,11 @@
             "team": "away",
             "player": "Alysson",
             "minute": "9'"
+          },
+          {
+            "team": "away",
+            "player": "Alysson",
+            "minute": "37'"
           }
         ],
         "matchday": 16
