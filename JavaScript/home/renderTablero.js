@@ -197,7 +197,8 @@ export function renderTablero(container, meta, fixtures, { onElegir } = {}) {
       el('p', { class: 'racha-ayuda' }, 'Tocá una ficha para ver ese partido.'))
     : null;
 
-  container.append(partido, rachaBloque);
+  // append(null) escribiría "null" en la página (con un solo partido jugado no hay racha).
+  container.append(...[partido, rachaBloque].filter(Boolean));
   mostrar(inicial);
   container.hidden = false;
   if (fichaConFoco) fichas.find((b) => b.dataset.id === fichaConFoco)?.focus({ preventScroll: true });

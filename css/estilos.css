@@ -4238,7 +4238,7 @@ main .temporada .nav-pills .nav-link.active {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 600px;
+    min-height: 440px;
     overflow: hidden;
     background: var(--fondo, var(--club-primario, #2b3a55));
     color: var(--tinta, #fff);
@@ -4259,7 +4259,7 @@ main .temporada .nav-pills .nav-link.active {
   .duelo--con-vistas {
     --corte-der: 43%;
     --corte-izq: 61%;
-    min-height: 650px;
+    min-height: 490px;
   }
   .duelo--con-vistas:has(.duelo-dato--cuenta) {
     --corte-izq: 54%;
@@ -4313,13 +4313,13 @@ main .temporada .nav-pills .nav-link.active {
     letter-spacing: -0.02em;
     line-height: 1;
     display: block;
-    font-size: clamp(1.4rem, 6.9vw, 2.1rem);
+    font-size: clamp(1.25rem, 5.9vw, 1.8rem);
   }
   .duelo-nombre--medio {
-    font-size: clamp(1.2rem, 5.7vw, 1.8rem);
+    font-size: clamp(1.1rem, 5.1vw, 1.6rem);
   }
   .duelo-nombre--largo {
-    font-size: clamp(1.05rem, 4.7vw, 1.55rem);
+    font-size: clamp(1rem, 4.4vw, 1.4rem);
     line-height: 1.1;
   }
   .duelo-goles {
@@ -4335,11 +4335,11 @@ main .temporada .nav-pills .nav-link.active {
   }
   .duelo-fila .escudo {
     flex: none;
-    width: 148px;
-    height: 148px;
+    width: 104px;
+    height: 104px;
     margin: 0;
     object-fit: contain;
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.25));
   }
   .duelo-dato {
     min-width: 0;
@@ -4355,24 +4355,25 @@ main .temporada .nav-pills .nav-link.active {
     letter-spacing: -0.02em;
     line-height: 1;
     display: block;
-    font-size: 5.25rem;
+    font-size: 3.5rem;
     line-height: 0.95;
     font-variant-numeric: tabular-nums;
   }
   .duelo-dato--texto .duelo-dato-grande {
-    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+    font-size: clamp(1.4rem, 6.6vw, 1.9rem);
   }
   .duelo-dato-grande:only-child {
-    font-size: 7.5rem;
+    font-size: 5rem;
     line-height: 0.85;
   }
   .duelo-dato--texto .duelo-dato-grande:only-child {
-    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+    font-size: clamp(1.4rem, 6.6vw, 1.9rem);
     line-height: 1;
   }
   .duelo-dato-chico {
     display: block;
-    margin-top: 0.15rem;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
     font-weight: 600;
   }
   .duelo-pie {
@@ -4393,8 +4394,8 @@ main .temporada .nav-pills .nav-link.active {
     flex: none;
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0 1.1rem;
+    min-height: 44px;
+    padding: 0 1rem;
     border: 0;
     border-radius: 999px;
     background: var(--tinta);
