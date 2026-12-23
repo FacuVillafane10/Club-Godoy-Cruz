@@ -32,6 +32,11 @@ const goles = (m, cual) => (m.goals ?? []).filter((g) => g.team === cual)
 const dato = (grande, chico, clase = '') => el('p', { class: `duelo-dato${clase}` },
   el('span', { class: 'duelo-dato-grande' }, String(grande)), chico ? el('span', { class: 'duelo-dato-chico' }, chico) : null);
 
+// "Faltan 33 días", con el número en grande.
+const cuenta = (dias) => el('p', { class: 'duelo-dato duelo-dato--cuenta' },
+  el('span', { class: 'duelo-dato-chico' }, 'Faltan'), el('span', { class: 'duelo-dato-grande' }, String(dias)),
+  el('span', { class: 'duelo-dato-chico' }, 'días'));
+
 // Antes del partido: la fecha arriba y cuánto falta abajo.
 function datosPrevia(m) {
   const d = new Date(m.date);
@@ -39,7 +44,7 @@ function datosPrevia(m) {
   const faltan = diasHasta(m.date, new Date(), CONFIG.timeZone);
   return [
     dato(diaFmt.format(d), `de ${mesFmt.format(d)}`),
-    faltan > 1 ? dato(faltan, 'días faltan') : dato(faltan ? 'Mañana' : 'Hoy', hora, ' duelo-dato--texto'),
+    faltan > 1 ? cuenta(faltan) : dato(faltan ? 'Mañana' : 'Hoy', hora, ' duelo-dato--texto'),
   ];
 }
 

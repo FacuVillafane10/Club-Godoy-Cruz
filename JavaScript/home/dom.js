@@ -33,6 +33,10 @@ export function icono(nombre, clase = '') {
 // true si el equipo es el club elegido (JavaScript/lib/club.js).
 export { esClub } from '../lib/club.js';
 
+// Dirección del escudo en 500 px (fotos/escudos/grandes/) a partir de la del de 150 px. Las que no
+// son de fotos/escudos/ (ESPN, ícono del sitio) quedan igual.
+export const escudoGrande = (href) => href.replace(/(\/fotos\/escudos\/)([^/]+\.png)$/, '$1grandes/$2');
+
 // Escudo chico junto al nombre. Decorativo (alt vacío): el nombre ya está al lado.
 // Si la imagen no carga se quita, sin dejar el ícono de imagen rota.
 // `grande`: para mostrarlo a más de 72 px, el de 500 px (fotos/escudos/grandes/); si no está, el de siempre.
@@ -47,7 +51,7 @@ export function escudo(team, { grande = false } = {}) {
   if (src.protocol !== 'https:' && src.origin !== location.origin) return null;
   const img = el('img', { class: 'escudo', src: src.href, alt: '', width: 20, height: 20, loading: 'lazy', decoding: 'async' });
   const quitar = () => img.addEventListener('error', () => img.remove(), { once: true });
-  const enGrande = grande ? src.href.replace(/(\/fotos\/escudos\/)([^/]+\.png)$/, '$1grandes/$2') : src.href;
+  const enGrande = grande ? escudoGrande(src.href) : src.href;
   if (enGrande === src.href) {
     quitar();
     return img;

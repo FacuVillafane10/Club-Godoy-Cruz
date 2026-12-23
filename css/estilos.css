@@ -4253,10 +4253,16 @@ main .temporada .nav-pills .nav-link.active {
   .duelo[data-gana=visita] {
     --corte-izq: 47%;
   }
+  .duelo:has(.duelo-dato--cuenta) {
+    --corte-izq: 50%;
+  }
   .duelo--con-vistas {
     --corte-der: 43%;
     --corte-izq: 61%;
     min-height: 650px;
+  }
+  .duelo--con-vistas:has(.duelo-dato--cuenta) {
+    --corte-izq: 54%;
   }
   .duelo--con-vistas[data-gana=local] {
     --corte-der: 52%;
@@ -4375,7 +4381,7 @@ main .temporada .nav-pills .nav-link.active {
     justify-content: space-between;
     gap: 0.75rem;
     margin-top: 0.25rem;
-    font-size: 0.9rem;
+    font-size: clamp(0.75rem, 3.4vw, 0.9rem);
     font-weight: 600;
     line-height: 1.35;
   }
@@ -4388,14 +4394,14 @@ main .temporada .nav-pills .nav-link.active {
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0 1.4rem;
+    padding: 0 1.1rem;
     border: 0;
     border-radius: 999px;
     background: var(--tinta);
     color: var(--fondo);
     font-family: "Archivo", "Barlow", sans-serif;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.9rem;
     text-decoration: none;
   }
   .duelo-boton:active {

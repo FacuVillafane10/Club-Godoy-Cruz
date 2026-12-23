@@ -9,7 +9,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-v25';
+const VERSION = 'primera-v26';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // Lo mínimo para que el sitio abra sin señal. Rutas relativas a este archivo.
