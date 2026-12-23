@@ -3,6 +3,8 @@
 # 20-72 px. Pasados a paleta de 256 colores con transparencia quedan en ~5 KB sin
 # diferencia visible. El nombre y la extensión no cambian: data/*.json sigue igual.
 #
+# También los de 500×500 de fotos/escudos/grandes/ (npm run data:escudos-grandes).
+#
 # Uso: python3 scripts/optimizar-escudos.py   (requiere Pillow: pip install pillow)
 # Se puede correr siempre: los que ya están en paleta se saltean.
 
@@ -15,7 +17,7 @@ from PIL import Image
 DIR = 'fotos/escudos'
 
 antes = despues = cambiados = 0
-for ruta in sorted(glob.glob(os.path.join(DIR, '*.png'))):
+for ruta in sorted(glob.glob(os.path.join(DIR, '**', '*.png'), recursive=True)):
     tam = os.path.getsize(ruta)
     with Image.open(ruta) as im:
         if im.mode == 'P':  # ya optimizado

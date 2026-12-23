@@ -31,6 +31,8 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: npm run data:logos -- ${{ inputs.todos && '--todos' || '' }}
+      - name: Bajar escudos en grande (portada del celular)
+        run: npm run data:escudos-grandes
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
