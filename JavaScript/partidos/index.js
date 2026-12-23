@@ -472,7 +472,10 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     }
     const proximo = proximoPartido(league.matches, new Date(), horaAConfirmar);
     const verHoy = el('button', { type: 'button', class: 'liga-saltar' }, 'Ver todos los partidos');
-    verHoy.addEventListener('click', () => { cambiarVivo(false); vivo.focus(); });
+    verHoy.addEventListener('click', () => {
+      cambiarVivo(false);
+      (!vivo.hidden ? vivo : anterior.disabled ? siguiente : anterior).focus();
+    });
     const diaProximo = proximo ? claveDia(proximo.date, tz) : null;
     const cuando = proximo
       ? `El próximo empieza ${diaProximo === hoy ? 'hoy' : `el ${diaLargo(diaProximo, hoy)}`} a las ${horaFmt.format(new Date(proximo.date))}: ${proximo.home.name} - ${proximo.away.name}${proximo.liga ? ` (${proximo.liga.nombre})` : ''}.`
@@ -485,6 +488,8 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
 
   function mostrar() {
     vivo.setAttribute('aria-pressed', String(soloEnVivo));
+    // Sin partidos en juego el botón no se muestra, salvo con el filtro puesto (para poder sacarlo).
+    vivo.hidden = !enVivo.length && !soloEnVivo;
     if (soloEnVivo) {
       mostrarEnVivo();
       return;

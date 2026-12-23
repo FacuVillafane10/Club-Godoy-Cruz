@@ -3319,6 +3319,9 @@ main .temporada .nav-pills .nav-link.active {
   color: #c8102e;
   font-weight: 700;
 }
+.liga-vivo[hidden] {
+  display: none;
+}
 .liga-vivo:hover {
   background: rgba(200, 16, 46, 0.08);
 }
