@@ -132,10 +132,10 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   .duelo-nombre {
     @include ancha;
     display: block;
-    font-size: clamp(2rem, 10.4vw, 3.2rem);
+    font-size: clamp(1.6rem, 8.2vw, 2.5rem);
 
-    &--medio { font-size: clamp(1.5rem, 7.4vw, 2.4rem); }
-    &--largo { font-size: clamp(1.2rem, 5.6vw, 2rem); line-height: 1.1; }
+    &--medio { font-size: clamp(1.3rem, 6.4vw, 2rem); }
+    &--largo { font-size: clamp(1.1rem, 5.1vw, 1.7rem); line-height: 1.1; }
   }
 
   .duelo-goles {
