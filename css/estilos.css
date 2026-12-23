@@ -4313,13 +4313,13 @@ main .temporada .nav-pills .nav-link.active {
     letter-spacing: -0.02em;
     line-height: 1;
     display: block;
-    font-size: clamp(2rem, 10.4vw, 3.2rem);
+    font-size: clamp(1.4rem, 6.9vw, 2.1rem);
   }
   .duelo-nombre--medio {
-    font-size: clamp(1.5rem, 7.4vw, 2.4rem);
+    font-size: clamp(1.2rem, 5.7vw, 1.8rem);
   }
   .duelo-nombre--largo {
-    font-size: clamp(1.2rem, 5.6vw, 2rem);
+    font-size: clamp(1.05rem, 4.7vw, 1.55rem);
     line-height: 1.1;
   }
   .duelo-goles {
