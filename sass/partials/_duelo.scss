@@ -15,6 +15,15 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   line-height: 1;
 }
 
+// Lo que va debajo de la portada: más chico y liviano, para que no compita con ella.
+@mixin serena($peso: 680) {
+  font-family: $ancha;
+  font-stretch: 110%;
+  font-weight: $peso;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
 @media (min-width: 768px) {
   .duelo,
   .fecha { display: none; }
@@ -230,7 +239,8 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   // --- La fecha ------------------------------------------------------------------------------
 
   .fecha {
-    padding: 1.75rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid $borde-suave;
 
     &[hidden] { display: none; }
   }
@@ -238,50 +248,47 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   .fecha-cabecera {
     display: flex;
     align-items: center;
-    padding: 0 0.5rem 0.75rem 1.25rem;
+    padding: 0 0.5rem 0.25rem 1.25rem;
   }
 
   .fecha-titulo {
-    @include ancha;
+    @include serena;
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: clamp(1.25rem, 6vw, 1.75rem);
-    line-height: 1.1;
+    font-size: 1.2rem;
     color: $tinta;
   }
 
   .fecha-flecha {
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 0;
     background: none;
     color: $tinta;
-    font-size: 2.2rem;
+    font-size: 1.6rem;
     line-height: 1;
 
     &[disabled] { opacity: 0.3; }
   }
 
-  .fecha-accion { margin: 1.25rem 1.25rem 0; }
-
   .tiras {
-    display: grid;
-    gap: 3px;
     margin: 0;
-    padding: 3px 0;
+    padding: 0 1.25rem;
     list-style: none;
-    background: $borde;
+
+    &:not(.tiras--todas) .tira:nth-child(n + 6) { display: none; }
   }
 
+  // Un partido por renglón; el color de cada equipo queda en un filete en la punta.
   .tira {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1fr);
-    min-height: 68px;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
 
-    &[data-gana='local'] { grid-template-columns: minmax(0, 1.5fr) 4.75rem minmax(0, 1fr); }
-    &[data-gana='visita'] { grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1.5fr); }
+    & + .tira { border-top: 1px solid $borde-suave; }
   }
 
   .tira-lado {
@@ -289,37 +296,145 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
-    padding: 0 0.75rem;
-    overflow: hidden;
-    background: var(--fondo);
-    color: var(--tinta);
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 3px;
+      height: 26px;
+      border-radius: 2px;
+      background: var(--fondo);
+      box-shadow: 0 0 0 1px rgb(18 34 59 / 0.12);
+    }
 
     abbr {
-      @include ancha;
-      font-size: 1.2rem;
+      @include serena(600);
+      font-size: 0.95rem;
       text-decoration: none;
     }
 
-    .escudo { width: 42px; height: 42px; margin: 0; object-fit: contain; flex: none; }
+    .escudo { width: 28px; height: 28px; margin: 0; object-fit: contain; flex: none; }
 
     &--visita { flex-direction: row-reverse; }
   }
+
+  // Con resultado, el que perdió queda en segundo plano.
+  .tira[data-gana='local'] .tira-lado--visita abbr,
+  .tira[data-gana='visita'] .tira-lado--local abbr { color: $gris; font-weight: 450; }
 
   .tira-centro {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: $tinta;
-    font-size: 0.82rem;
-    line-height: 1.3;
+    color: $gris;
+    font-size: 0.75rem;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
 
-    strong { font-family: $ancha; font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+    strong { font-family: $ancha; font-weight: 600; font-size: 0.95rem; color: $tinta; white-space: nowrap; }
   }
 
   .tira-vivo { color: $perdido; font-weight: 700; }
+
+  .fecha-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.35rem 1.25rem 0;
+
+    a,
+    button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: $azul;
+      font-family: $ancha;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  // --- Temporada (Inicio): sin cajas ni bastones, solo títulos y aire ----------------------------
+
+  .con-duelo main .temporada {
+    padding: 2.25rem 1.25rem 0;
+
+    .temporada-cabecera { gap: 1rem; margin-bottom: 1.75rem; }
+    .temporada-titulo { @include serena; font-size: 1.5rem; letter-spacing: -0.015em; color: $tinta; }
+    .datos-torneo { font-size: 0.95rem; }
+    .datos-meta p { margin-bottom: 0.15rem; }
+
+    // Lo explica el botón marcado; sigue para el lector de pantalla (aria-describedby).
+    .ligas-ayuda {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    // La fecha de inicio ya está en la portada.
+    .datos-pretemporada { display: none; }
+
+    .temporada-grilla { gap: 2.25rem; }
+
+    // Una tarjeta que solo diría "todavía no hay…" no ocupa lugar (un error sí se muestra).
+    .temporada-grilla > div:has(.datos-mensaje:not(.datos-mensaje--error)) { display: none; }
+
+    .datos-card {
+      padding: 0;
+      border: 0;
+      background: none;
+
+      &::before { display: none; }
+    }
+
+    .datos-card-titulo { @include serena; font-size: 1.2rem; letter-spacing: -0.015em; color: $tinta; margin-bottom: 0.75rem; }
+
+    .nav-pills .nav-link {
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+
+      &.active { background-color: $tinta; border-color: $tinta; }
+    }
+
+    .partido { padding-inline: 0.75rem 0; background: none; }
+
+    .table {
+      thead th { border-bottom: 1px solid $borde; font-weight: 400; }
+      tbody tr:nth-child(even) > * { --bs-table-bg-type: transparent; }
+      > :not(caption) > * > * { padding-block: 0.55rem; }
+
+      tr.es-club > * {
+        --bs-table-bg-type: #{$azul-claro};
+        --bs-table-bg-state: #{$azul-claro};
+        --bs-table-color-type: #{$tinta};
+        --bs-table-color-state: #{$tinta};
+        color: $tinta;
+      }
+
+      tr.es-club .tabla-pos,
+      tr.es-club .text-body-secondary { color: $tinta !important; }
+    }
+
+    tr[class*='zona--'] .tabla-pos,
+    .tabla-leyenda li { border-left-width: 3px; }
+
+    .tabla-mas { border: 1px solid $borde-control; border-radius: 999px; color: $tinta; font-family: $ancha; font-weight: 600; font-size: 0.9rem; }
+
+    .lider { border: 1px solid $borde; border-radius: 12px; overflow: hidden; }
+    .lider-bastones { min-width: 5.5rem; }
+    .lider-numero { font-size: 2.75rem; }
+    .lider-nombre { font-size: 1.05rem; }
+  }
 
   // --- Encabezado y barra de secciones ---------------------------------------------------------
 

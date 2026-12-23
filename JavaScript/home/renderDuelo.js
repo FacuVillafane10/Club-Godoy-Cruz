@@ -146,10 +146,13 @@ export function mostrarEnDuelo(m) {
 }
 
 // ---------------------------------------------------------------------------
-// La fecha: una tira de dos colores por partido
+// La fecha: un renglón por partido, con el color de cada equipo en la punta
 // ---------------------------------------------------------------------------
 
 let ronda = null;
+let todas = false;
+// Partidos a la vista antes de "Ver los N partidos" (también en .tiras, _duelo.scss).
+const A_LA_VISTA = 5;
 
 function centro(m) {
   if (m.status === 'en-juego') {
@@ -164,7 +167,8 @@ function centro(m) {
 }
 
 function tira(m) {
-  const c = coloresDuelo(m.home.id, m.away.id);
+  // Cada uno con su color principal (acá no se tocan: no hace falta el alternativo del visitante).
+  const c = { local: coloresDuelo(m.home.id, m.away.id).local, visita: coloresDuelo(m.away.id, m.home.id).local };
   const lado = (t, cual) => pintarLado(el('span', { class: `tira-lado tira-lado--${cual}` },
     escudo(t), el('abbr', { title: t.name }, t.shortName ?? t.name)), c[cual]);
   return el('li', { class: 'tira', 'data-gana': m.score ? vaGanando(m.score) : null },
@@ -199,6 +203,20 @@ export function renderFecha(container, fixtures, { prode = false } = {}) {
       el('h2', { class: 'fecha-titulo', id: 'fecha-titulo', 'aria-live': 'polite' }, rondas[i].ronda),
       flecha(-1, 'Fecha anterior'), flecha(1, 'Fecha siguiente')),
     el('ul', { class: 'tiras', 'aria-labelledby': 'fecha-titulo' }, partidos.map(tira)));
-  if (prode) container.append(el('p', { class: 'fecha-accion' }, el('a', { class: 'proximo-boton proximo-boton--lleno', href: './html/prode.html' }, 'Pronosticar en el Prode')));
+  const lista = container.querySelector('.tiras');
+  const acciones = [];
+  if (partidos.length > A_LA_VISTA) {
+    const b = el('button', { type: 'button', 'data-paso': 'todas' });
+    const pintar = () => {
+      lista.classList.toggle('tiras--todas', todas);
+      b.setAttribute('aria-expanded', String(todas));
+      b.textContent = todas ? 'Ver menos' : `Ver los ${partidos.length} partidos`;
+    };
+    b.addEventListener('click', () => { todas = !todas; pintar(); });
+    pintar();
+    acciones.push(b);
+  }
+  if (prode) acciones.push(el('a', { href: './html/prode.html' }, 'Pronosticar en el Prode'));
+  if (acciones.length) container.append(el('div', { class: 'fecha-acciones' }, acciones));
   if (conFoco) container.querySelector(`[data-paso="${conFoco}"]`)?.focus({ preventScroll: true });
 }

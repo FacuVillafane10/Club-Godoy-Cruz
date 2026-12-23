@@ -4434,7 +4434,8 @@ main .temporada .nav-pills .nav-link.active {
     outline-color: #fff;
   }
   .fecha {
-    padding: 1.75rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid #e3e7ee;
   }
   .fecha[hidden] {
     display: none;
@@ -4442,78 +4443,77 @@ main .temporada .nav-pills .nav-link.active {
   .fecha-cabecera {
     display: flex;
     align-items: center;
-    padding: 0 0.5rem 0.75rem 1.25rem;
+    padding: 0 0.5rem 0.25rem 1.25rem;
   }
   .fecha-titulo {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: clamp(1.25rem, 6vw, 1.75rem);
-    line-height: 1.1;
+    font-size: 1.2rem;
     color: #12223b;
   }
   .fecha-flecha {
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 0;
     background: none;
     color: #12223b;
-    font-size: 2.2rem;
+    font-size: 1.6rem;
     line-height: 1;
   }
   .fecha-flecha[disabled] {
     opacity: 0.3;
   }
-  .fecha-accion {
-    margin: 1.25rem 1.25rem 0;
-  }
   .tiras {
-    display: grid;
-    gap: 3px;
     margin: 0;
-    padding: 3px 0;
+    padding: 0 1.25rem;
     list-style: none;
-    background: #d5dce7;
+  }
+  .tiras:not(.tiras--todas) .tira:nth-child(n+6) {
+    display: none;
   }
   .tira {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1fr);
-    min-height: 68px;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
   }
-  .tira[data-gana=local] {
-    grid-template-columns: minmax(0, 1.5fr) 4.75rem minmax(0, 1fr);
-  }
-  .tira[data-gana=visita] {
-    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1.5fr);
+  .tira + .tira {
+    border-top: 1px solid #e3e7ee;
   }
   .tira-lado {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
-    padding: 0 0.75rem;
-    overflow: hidden;
+  }
+  .tira-lado::before {
+    content: "";
+    flex: none;
+    width: 3px;
+    height: 26px;
+    border-radius: 2px;
     background: var(--fondo);
-    color: var(--tinta);
+    box-shadow: 0 0 0 1px rgba(18, 34, 59, 0.12);
   }
   .tira-lado abbr {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    font-size: 1.2rem;
+    font-stretch: 110%;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 0.95rem;
     text-decoration: none;
   }
   .tira-lado .escudo {
-    width: 42px;
-    height: 42px;
+    width: 28px;
+    height: 28px;
     margin: 0;
     object-fit: contain;
     flex: none;
@@ -4521,26 +4521,171 @@ main .temporada .nav-pills .nav-link.active {
   .tira-lado--visita {
     flex-direction: row-reverse;
   }
+  .tira[data-gana=local] .tira-lado--visita abbr,
+  .tira[data-gana=visita] .tira-lado--local abbr {
+    color: #56627a;
+    font-weight: 450;
+  }
   .tira-centro {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: #12223b;
-    font-size: 0.82rem;
-    line-height: 1.3;
+    color: #56627a;
+    font-size: 0.75rem;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
   .tira-centro strong {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-weight: 800;
-    font-size: 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #12223b;
     white-space: nowrap;
   }
   .tira-vivo {
     color: #c8102e;
     font-weight: 700;
+  }
+  .fecha-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.35rem 1.25rem 0;
+  }
+  .fecha-acciones a,
+  .fecha-acciones button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--club-primario, #2b3a55);
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .con-duelo main .temporada {
+    padding: 2.25rem 1.25rem 0;
+  }
+  .con-duelo main .temporada .temporada-cabecera {
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .con-duelo main .temporada .temporada-titulo {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+    color: #12223b;
+  }
+  .con-duelo main .temporada .datos-torneo {
+    font-size: 0.95rem;
+  }
+  .con-duelo main .temporada .datos-meta p {
+    margin-bottom: 0.15rem;
+  }
+  .con-duelo main .temporada .ligas-ayuda {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .con-duelo main .temporada .datos-pretemporada {
+    display: none;
+  }
+  .con-duelo main .temporada .temporada-grilla {
+    gap: 2.25rem;
+  }
+  .con-duelo main .temporada .temporada-grilla > div:has(.datos-mensaje:not(.datos-mensaje--error)) {
+    display: none;
+  }
+  .con-duelo main .temporada .datos-card {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .con-duelo main .temporada .datos-card::before {
+    display: none;
+  }
+  .con-duelo main .temporada .datos-card-titulo {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+    color: #12223b;
+    margin-bottom: 0.75rem;
+  }
+  .con-duelo main .temporada .nav-pills .nav-link {
+    min-height: 36px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .con-duelo main .temporada .nav-pills .nav-link.active {
+    background-color: #12223b;
+    border-color: #12223b;
+  }
+  .con-duelo main .temporada .partido {
+    padding-inline: 0.75rem 0;
+    background: none;
+  }
+  .con-duelo main .temporada .table thead th {
+    border-bottom: 1px solid #d5dce7;
+    font-weight: 400;
+  }
+  .con-duelo main .temporada .table tbody tr:nth-child(even) > * {
+    --bs-table-bg-type: transparent;
+  }
+  .con-duelo main .temporada .table > :not(caption) > * > * {
+    padding-block: 0.55rem;
+  }
+  .con-duelo main .temporada .table tr.es-club > * {
+    --bs-table-bg-type: var(--club-claro, #e8eaee);
+    --bs-table-bg-state: var(--club-claro, #e8eaee);
+    --bs-table-color-type: #12223b;
+    --bs-table-color-state: #12223b;
+    color: #12223b;
+  }
+  .con-duelo main .temporada .table tr.es-club .tabla-pos,
+  .con-duelo main .temporada .table tr.es-club .text-body-secondary {
+    color: #12223b !important;
+  }
+  .con-duelo main .temporada tr[class*=zona--] .tabla-pos,
+  .con-duelo main .temporada .tabla-leyenda li {
+    border-left-width: 3px;
+  }
+  .con-duelo main .temporada .tabla-mas {
+    border: 1px solid #c5ccd8;
+    border-radius: 999px;
+    color: #12223b;
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .con-duelo main .temporada .lider {
+    border: 1px solid #d5dce7;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .con-duelo main .temporada .lider-bastones {
+    min-width: 5.5rem;
+  }
+  .con-duelo main .temporada .lider-numero {
+    font-size: 2.75rem;
+  }
+  .con-duelo main .temporada .lider-nombre {
+    font-size: 1.05rem;
   }
   .sitio-header {
     background: var(--barra, var(--club-primario, #2b3a55));

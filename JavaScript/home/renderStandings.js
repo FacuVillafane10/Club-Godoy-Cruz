@@ -61,8 +61,11 @@ function renderTable(table) {
   return wrapTable(table, head, body);
 }
 
+// En el celular se ven como mucho las primeras 8 (y el club elegido): el resto, con el botón.
+const visibles = (table) => Math.min(corteDe(table), 8);
+
 function standardRows(table) {
-  const corte = corteDe(table);
+  const corte = visibles(table);
   const head = el('tr', {},
     el('th', { scope: 'col' }, el('abbr', { title: 'Posición' }, '#')),
     el('th', { scope: 'col' }, 'Equipo'),
@@ -73,7 +76,7 @@ function standardRows(table) {
   const body = table.rows.map((r) => {
     const zone = zoneFor(table, r.position);
     const propio = esClub(r.team);
-    // En el celular se muestran los que clasifican (y el club elegido); el resto con "Ver tabla completa".
+    // En el celular se muestran los primeros (y el club elegido); el resto con "Ver tabla completa".
     const extra = !propio && r.position > corte;
     return el('tr', { class: [propio ? 'es-club' : '', zone ? `zona--${zone.type}` : '', extra ? 'fila-extra' : ''].join(' ').trim() || null,
       'aria-current': propio ? 'true' : null },
@@ -91,7 +94,7 @@ function wrapTable(table, head, body) {
   const legend = (table.zones ?? []).map((z) =>
     el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
 
-  const recortada = table.type !== 'promedios' && table.rows.some((r) => !esClub(r.team) && r.position > corteDe(table));
+  const recortada = table.type !== 'promedios' && table.rows.some((r) => !esClub(r.team) && r.position > visibles(table));
   return el('div', { class: `tabla-posiciones${recortada ? ' recortada' : ''}` },
     el('div', { class: 'table-responsive' },
       el('table', { class: 'table table-sm table-hover align-middle mb-2' },
