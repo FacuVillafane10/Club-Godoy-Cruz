@@ -2,7 +2,7 @@
 // selector de club (botones con data-elegir-club). Se carga en cada página como módulo.
 import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
-import { el, icono } from '../home/dom.js';
+import { el, escudoGrande, icono } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
 import { agruparClubes, clubActual, clubesDeLaLista, clubesDescendidos, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
@@ -15,7 +15,11 @@ export function pintarClub(club = clubActual()) {
   const nombre = club?.nombre ?? SITIO.nombre;
   const logo = url(club?.logo ?? SITIO.icono);
   for (const img of document.querySelectorAll('.marca-escudo, .sitio-footer-escudo, .portada-escudo')) {
-    img.src = logo;
+    // En el pie y la portada pasa los 150 px reales del escudo común (se veía pixelado): va el de
+    // 500 px y, si ese no está, el común.
+    const src = img.classList.contains('marca-escudo') ? logo : escudoGrande(logo);
+    img.onerror = src === logo ? null : () => { img.onerror = null; img.src = logo; };
+    img.src = src;
     // La portada lo nombra; en el encabezado y el pie el nombre está al lado.
     if (img.classList.contains('portada-escudo')) img.alt = club ? `Escudo de ${club.nombre}` : '';
   }

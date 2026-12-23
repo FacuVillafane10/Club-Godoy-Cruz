@@ -80,11 +80,16 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     &[data-gana='local'] { --corte-der: 50%; }
     &[data-gana='visita'] { --corte-izq: 47%; }
 
+    // "Faltan 33 días" ocupa un renglón más: el corte sube de ese lado para no pisarlo.
+    &:has(.duelo-dato--cuenta) { --corte-izq: 50%; }
+
     // Con los botones En vivo / Próximo la mitad de arriba necesita más lugar.
     &--con-vistas {
       --corte-der: 43%;
       --corte-izq: 61%;
       min-height: 650px;
+
+      &:has(.duelo-dato--cuenta) { --corte-izq: 54%; }
 
       &[data-gana='local'] { --corte-der: 52%; }
       &[data-gana='visita'] { --corte-izq: 51%; }
@@ -155,9 +160,10 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     }
   }
 
-  .duelo-dato { min-width: 0; }
+  // El texto va centrado con el número; el bloque sigue contra el margen.
+  .duelo-dato { min-width: 0; text-align: center; }
 
-  .duelo-local .duelo-dato { margin-left: auto; text-align: right; }
+  .duelo-local .duelo-dato { margin-left: auto; }
 
   .duelo-dato-grande {
     @include ancha;
@@ -184,7 +190,8 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     justify-content: space-between;
     gap: 0.75rem;
     margin-top: 0.25rem;
-    font-size: 0.9rem;
+    // Entra en un renglón "Apertura · Fecha 1, hora a confirmar" desde 360 px de ancho.
+    font-size: clamp(0.75rem, 3.4vw, 0.9rem);
     font-weight: 600;
     line-height: 1.35;
   }
@@ -196,14 +203,14 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0 1.4rem;
+    padding: 0 1.1rem;
     border: 0;
     border-radius: 999px;
     background: var(--tinta);
     color: var(--fondo);
     font-family: $ancha;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.9rem;
     text-decoration: none;
 
     &:active { transform: scale(0.96); }
