@@ -308,7 +308,7 @@ function vistaPronosticos() {
 
   const ahora = Date.now();
   const mios = estado.datos.mios ?? {};
-  const filas = partidos.map((p) => filaPartido(p, mios[p.id], ahora));
+  const filas = partidos.map((p, n) => filaPartido(p, mios[p.id], ahora, n > 0 && mismoHorario(p, partidos[n - 1])));
   const abiertos = partidos.filter((p) => !estaCerrado(p, ahora));
   const estadoLinea = el('p', { class: 'prode-estado', role: 'status', 'aria-live': 'polite' });
   const guardar = abiertos.length
@@ -369,7 +369,7 @@ function vistaPronosticos() {
 }
 
 // Con `alTocar`, el equipo es un botón que lo pone ganando (tocarPronostico).
-function equipo(team, lado, colores, alTocar = null) {
+function equipo(team, lado, color, alTocar = null) {
   const nodo = el(alTocar ? 'button' : 'span', {
     class: `prode-equipo prode-equipo--${lado}`,
     ...(alTocar ? { type: 'button', 'aria-label': `Gana ${team.name}: sumar un gol` } : {}),
@@ -377,8 +377,7 @@ function equipo(team, lado, colores, alTocar = null) {
     escudo(team),
     el('span', { class: 'd-none d-sm-inline' }, team.name),
     el('abbr', { class: 'd-sm-none', title: team.name }, team.shortName ?? team.name));
-  nodo.style.setProperty('--fondo', colores.fondo);
-  nodo.style.setProperty('--tinta', colores.tinta);
+  nodo.style.setProperty('--color-club', color);
   if (alTocar) nodo.addEventListener('click', alTocar);
   return nodo;
 }
@@ -396,12 +395,16 @@ function cuandoEs(p) {
   return horaAConfirmar(p.date) ? `${dia} · a conf.` : `${dia} · ${horaFmt.format(d)}`;
 }
 
+// Partidos seguidos con el mismo día y hora: en el celular la fecha se ve una sola vez.
+const mismoHorario = (p, anterior) => cuandoEs(p) === cuandoEs(anterior)
+  && !['en-juego', 'postergado', 'suspendido'].includes(p.status);
+
 const PUNTOS_TEXTO = { 3: 'Exacto +3', 1: 'Acierto +1', 0: '0' };
 
-function filaPartido(p, mio, ahora) {
+function filaPartido(p, mio, ahora, repetida = false) {
   const cerrado = estaCerrado(p, ahora);
   const final = resultadoFinal(p);
-  const info = el('span', { class: 'prode-partido-info' }, cuandoEs(p),
+  const info = el('span', { class: `prode-partido-info${repetida ? ' prode-partido-info--repetida' : ''}` }, cuandoEs(p),
     p.status === 'en-juego' ? el('span', { class: 'prode-vivo' }, ' · En juego') : null,
     p.status === 'postergado' ? ' · Postergado' : null,
     p.status === 'suspendido' ? ' · Suspendido' : null);
@@ -435,8 +438,9 @@ function filaPartido(p, mio, ahora) {
       el('span', { class: 'prode-mio', 'aria-label': mio ? `Tu pronóstico: ${mio.l} a ${mio.v}` : 'Sin pronóstico' }, mio ? `${mio.l} - ${mio.v}` : '–'));
   }
 
-  const colores = coloresDuelo(p.home.id, p.away.id);
-  fila.append(equipo(p.home, 'local', colores.local, tocar('l')), centro, equipo(p.away, 'visitante', colores.visita, tocar('v')));
+  // Cada uno con su color principal, como en la fecha del Inicio.
+  const color = (t, otro) => coloresDuelo(t.id, otro.id).local.fondo;
+  fila.append(equipo(p.home, 'local', color(p.home, p.away), tocar('l')), centro, equipo(p.away, 'visitante', color(p.away, p.home), tocar('v')));
 
   const pts = puntos(mio, final);
   const real = p.score && ['finalizado', 'en-juego'].includes(p.status)
