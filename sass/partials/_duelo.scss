@@ -1,18 +1,19 @@
 @use './variables' as *;
 
-// Rediseño del celular ("Duelo"): cada partido, partido en dos con los colores de los equipos.
+// Rediseño del celular ("Duelo"): la portada es el partido, partido en dos con los colores de los
+// equipos. Es lo único fuerte; el resto va en blanco, con filetes finos y aire.
 // Todo va debajo de 768 px: el escritorio no cambia. Los colores (--fondo, --tinta) los pone
 // JavaScript/home/renderDuelo.js con coloresDuelo() (JavaScript/lib/duelo.js), que elige una
 // tinta legible para cada fondo.
 
 $ancha: 'Archivo', 'Barlow', sans-serif;
 
-@mixin ancha($peso: 850) {
+@mixin ancha($peso: 680) {
   font-family: $ancha;
-  font-stretch: 125%;
+  font-stretch: 110%;
   font-weight: $peso;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 @media (min-width: 768px) {
@@ -45,8 +46,27 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
         clip-path: inset(50%);
       }
 
-      .tablero { margin: 0; border: 0; }
-      .racha { padding: 1.1rem 1.25rem 1.25rem; border: 0; }
+      // La racha, sobre blanco: una línea y las fichas redondas.
+      .tablero { margin: 0; border: 0; background: none; }
+      .racha { padding: 0 1.25rem 1.25rem; border: 0; }
+      .racha-titulo { color: $gris; font-size: 0.85rem; font-weight: 400; }
+      .racha-lista { gap: 0.4rem; }
+      .racha-lista li { flex: 0 1 1.9rem; }
+
+      .racha-ficha {
+        height: auto;
+        aspect-ratio: 1;
+        border: 0;
+        border-radius: 50%;
+        font-family: $ancha;
+        font-weight: 700;
+        font-size: 0.85rem;
+
+        &[aria-pressed='true'] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px $tinta; }
+        &:focus-visible { outline-color: $tinta; }
+      }
+
+      .racha-ayuda { display: none; }
     }
 
     ~ .accesos,
@@ -54,183 +74,167 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   }
 
   .duelo {
-    // Alturas del corte en cada borde. Cuando un equipo gana, su color avanza sobre el otro.
-    --corte-der: 38%;
-    --corte-izq: 58%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 600px;
-    overflow: hidden;
-    background: var(--fondo, #{$azul});
-    color: var(--tinta, #fff);
-    border-bottom: 1px solid $borde;
+    background: #fff;
+    color: $tinta;
+
+    // Reserva el alto mientras carga, para que lo de abajo no salte.
+    &[aria-busy='true'] { min-height: 260px; }
 
     &[hidden] { display: none; }
-    &[data-gana='local'] { --corte-der: 50%; }
-    &[data-gana='visita'] { --corte-izq: 47%; }
-
-    // Con los botones En vivo / Próximo la mitad de arriba necesita más lugar.
-    &--con-vistas {
-      --corte-der: 43%;
-      --corte-izq: 61%;
-      min-height: 650px;
-
-      &[data-gana='local'] { --corte-der: 52%; }
-      &[data-gana='visita'] { --corte-izq: 51%; }
-    }
 
     p { margin: 0; }
+  }
 
-    :focus-visible { outline-color: currentColor; }
+  // La franja: los dos equipos lado a lado y el corte en diagonal entre ellos. Cuando uno gana,
+  // su color avanza sobre el otro.
+  .duelo-franja {
+    --corte-arriba: 57%;
+    --corte-abajo: 43%;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 1.25rem 1.4rem;
+    overflow: hidden;
+    background: var(--fondo);
+
+    &[data-gana='local'] { --corte-arriba: 63%; --corte-abajo: 49%; }
+    &[data-gana='visita'] { --corte-arriba: 51%; --corte-abajo: 37%; }
   }
 
   .duelo-corte {
     position: absolute;
     inset: 0;
     background: var(--fondo);
-    clip-path: polygon(100% var(--corte-der), 100% 100%, 0 100%, 0 var(--corte-izq));
+    clip-path: polygon(var(--corte-arriba) 0, 100% 0, 100% 100%, var(--corte-abajo) 100%);
     animation: corte 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   @keyframes corte {
-    from { clip-path: polygon(100% 100%, 100% 100%, 0 100%, 0 100%); }
+    from { clip-path: polygon(114% 0, 100% 0, 100% 100%, 100% 100%); }
   }
 
-  .duelo-local,
-  .duelo-visita {
+  .duelo-lado {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.5rem 1.25rem 0;
-  }
-
-  .duelo-visita {
-    padding: 0 1.25rem 1.25rem;
+    justify-content: space-between;
+    gap: 0.9rem;
+    width: 36%;
     color: var(--tinta);
 
-    .duelo-cabecera { text-align: right; }
-    .duelo-fila { align-items: flex-end; }
-  }
-
-  .duelo-nombre {
-    @include ancha;
-    display: block;
-    font-size: clamp(2rem, 10.4vw, 3.2rem);
-
-    &--medio { font-size: clamp(1.5rem, 7.4vw, 2.4rem); }
-    &--largo { font-size: clamp(1.2rem, 5.6vw, 2rem); line-height: 1.1; }
-  }
-
-  .duelo-goles {
-    margin-top: 0.4rem !important;
-    font-size: 0.85rem;
-    line-height: 1.35;
+    &--visita { align-items: flex-end; text-align: right; }
   }
 
   .duelo-fila {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.9rem;
+
+    .duelo-lado--visita & { flex-direction: row-reverse; }
 
     .escudo {
       flex: none;
-      width: 148px;
-      height: 148px;
+      width: 68px;
+      height: 68px;
       margin: 0;
       object-fit: contain;
-      filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.3));
     }
   }
 
-  .duelo-dato { min-width: 0; }
-
-  .duelo-local .duelo-dato { margin-left: auto; text-align: right; }
-
-  .duelo-dato-grande {
-    @include ancha;
-    display: block;
-    font-size: 5.25rem;
-    line-height: 0.95;
+  .duelo-numero {
+    @include ancha(700);
+    font-size: 3rem;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
-
-    .duelo-dato--texto & { font-size: clamp(1.7rem, 8.6vw, 2.4rem); }
-    // Solo el número (goles): más grande.
-    &:only-child { font-size: 7.5rem; line-height: 0.85; }
-    .duelo-dato--texto &:only-child { font-size: clamp(1.7rem, 8.6vw, 2.4rem); line-height: 1; }
   }
 
-  .duelo-dato-chico {
-    display: block;
-    margin-top: 0.15rem;
-    font-weight: 600;
+  .duelo-nombre {
+    @include ancha;
+    font-size: 1.05rem;
+    text-wrap: balance;
+  }
+
+  // Un blanco sobre el blanco de la página: el filete cierra la franja.
+  .duelo-franja { border-bottom: 1px solid $borde-suave; }
+
+  .duelo-goles {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.85rem 1.25rem 0;
+    color: $gris;
+    font-size: 0.82rem;
+    line-height: 1.45;
+
+    p:last-child { text-align: right; }
   }
 
   .duelo-pie {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.35;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    color: $gris;
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
 
-  .duelo-cancha { display: block; font-weight: 400; }
+  .duelo-cuando {
+    @include ancha;
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 1.05rem;
+    color: $tinta;
+
+    &--vivo { color: $perdido; }
+  }
+
+  .duelo-linea { display: block; }
 
   .duelo-boton {
     flex: none;
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0 1.4rem;
+    min-height: 44px;
+    padding: 0 1.15rem;
     border: 0;
     border-radius: 999px;
-    background: var(--tinta);
-    color: var(--fondo);
+    background: $tinta;
+    color: #fff;
     font-family: $ancha;
-    font-weight: 800;
-    font-size: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-decoration: none;
 
     &:active { transform: scale(0.96); }
   }
 
   .duelo-vistas {
-    order: -1;
-    position: relative;
-    align-self: flex-start;
     display: flex;
-    margin: 0.25rem 1.25rem 0;
-    padding: 3px;
-    border-radius: 999px;
-    background: #fff;
+    gap: 1.5rem;
+    padding: 0 1.25rem;
 
     button {
-      min-height: 40px;
-      padding: 0 1.1rem;
+      min-height: 44px;
+      padding: 0;
       border: 0;
-      border-radius: 999px;
+      border-bottom: 2px solid transparent;
       background: none;
-      color: #101010;
+      color: $gris;
       font-family: $ancha;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 600;
+      font-size: 0.9rem;
 
-      &[aria-pressed='true'] { background: #101010; color: #fff; }
-      &:focus-visible { outline-color: #101010; }
-      &[aria-pressed='true']:focus-visible { outline-offset: -5px; outline-color: #fff; }
+      &[aria-pressed='true'] { border-bottom-color: $tinta; color: $tinta; }
     }
   }
 
   // --- La fecha ------------------------------------------------------------------------------
 
   .fecha {
-    padding: 1.75rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid $borde-suave;
 
     &[hidden] { display: none; }
   }
@@ -238,7 +242,7 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   .fecha-cabecera {
     display: flex;
     align-items: center;
-    padding: 0 0.5rem 0.75rem 1.25rem;
+    padding: 0 0.5rem 0.25rem 1.25rem;
   }
 
   .fecha-titulo {
@@ -246,42 +250,39 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: clamp(1.25rem, 6vw, 1.75rem);
-    line-height: 1.1;
+    font-size: 1.2rem;
     color: $tinta;
   }
 
   .fecha-flecha {
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 0;
     background: none;
     color: $tinta;
-    font-size: 2.2rem;
+    font-size: 1.6rem;
     line-height: 1;
 
     &[disabled] { opacity: 0.3; }
   }
 
-  .fecha-accion { margin: 1.25rem 1.25rem 0; }
-
   .tiras {
-    display: grid;
-    gap: 3px;
     margin: 0;
-    padding: 3px 0;
+    padding: 0 1.25rem;
     list-style: none;
-    background: $borde;
+
+    &:not(.tiras--todas) .tira:nth-child(n + 6) { display: none; }
   }
 
+  // Un partido por renglón; el color de cada equipo queda en un filete en la punta.
   .tira {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1fr);
-    min-height: 68px;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
 
-    &[data-gana='local'] { grid-template-columns: minmax(0, 1.5fr) 4.75rem minmax(0, 1fr); }
-    &[data-gana='visita'] { grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1.5fr); }
+    & + .tira { border-top: 1px solid $borde-suave; }
   }
 
   .tira-lado {
@@ -289,66 +290,182 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
-    padding: 0 0.75rem;
-    overflow: hidden;
-    background: var(--fondo);
-    color: var(--tinta);
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 3px;
+      height: 26px;
+      border-radius: 2px;
+      background: var(--fondo);
+      box-shadow: 0 0 0 1px rgb(18 34 59 / 0.12);
+    }
 
     abbr {
-      @include ancha;
-      font-size: 1.2rem;
+      @include ancha(600);
+      font-size: 0.95rem;
       text-decoration: none;
     }
 
-    .escudo { width: 42px; height: 42px; margin: 0; object-fit: contain; flex: none; }
+    .escudo { width: 28px; height: 28px; margin: 0; object-fit: contain; flex: none; }
 
     &--visita { flex-direction: row-reverse; }
   }
+
+  // Con resultado, el que perdió queda en segundo plano.
+  .tira[data-gana='local'] .tira-lado--visita abbr,
+  .tira[data-gana='visita'] .tira-lado--local abbr { color: $gris; font-weight: 450; }
 
   .tira-centro {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: $tinta;
-    font-size: 0.82rem;
-    line-height: 1.3;
+    color: $gris;
+    font-size: 0.75rem;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
 
-    strong { font-family: $ancha; font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+    strong { font-family: $ancha; font-weight: 600; font-size: 0.95rem; color: $tinta; white-space: nowrap; }
   }
 
   .tira-vivo { color: $perdido; font-weight: 700; }
 
+  .fecha-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.35rem 1.25rem 0;
+
+    a,
+    button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: $azul;
+      font-family: $ancha;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  // --- Temporada (Inicio): sin cajas ni bastones, solo títulos y aire ----------------------------
+
+  .con-duelo main .temporada {
+    padding: 2.25rem 1.25rem 0;
+
+    .temporada-cabecera { gap: 1rem; margin-bottom: 1.75rem; }
+    .temporada-titulo { @include ancha; font-size: 1.5rem; letter-spacing: -0.015em; color: $tinta; }
+    .datos-torneo { font-size: 0.95rem; }
+    .datos-meta p { margin-bottom: 0.15rem; }
+
+    // Lo explica el botón marcado; sigue para el lector de pantalla (aria-describedby).
+    .ligas-ayuda {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    // La fecha de inicio ya está en la portada.
+    .datos-pretemporada { display: none; }
+
+    .temporada-grilla { gap: 2.25rem; }
+
+    // Una tarjeta que solo diría "todavía no hay…" no ocupa lugar (un error sí se muestra).
+    .temporada-grilla > div:has(.datos-mensaje:not(.datos-mensaje--error)) { display: none; }
+
+    .datos-card {
+      padding: 0;
+      border: 0;
+      background: none;
+
+      &::before { display: none; }
+    }
+
+    .datos-card-titulo { @include ancha; font-size: 1.2rem; letter-spacing: -0.015em; color: $tinta; margin-bottom: 0.75rem; }
+
+    .nav-pills .nav-link {
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+
+      &.active { background-color: $tinta; border-color: $tinta; }
+    }
+
+    .partido { padding-inline: 0.75rem 0; background: none; }
+
+    .table {
+      thead th { border-bottom: 1px solid $borde; font-weight: 400; }
+      tbody tr:nth-child(even) > * { --bs-table-bg-type: transparent; }
+      > :not(caption) > * > * { padding-block: 0.55rem; }
+
+      tr.es-club > * {
+        --bs-table-bg-type: #{$azul-claro};
+        --bs-table-bg-state: #{$azul-claro};
+        --bs-table-color-type: #{$tinta};
+        --bs-table-color-state: #{$tinta};
+        color: $tinta;
+      }
+
+      tr.es-club .tabla-pos,
+      tr.es-club .text-body-secondary { color: $tinta !important; }
+    }
+
+    tr[class*='zona--'] .tabla-pos,
+    .tabla-leyenda li { border-left-width: 3px; }
+
+    .tabla-mas { border: 1px solid $borde-control; border-radius: 999px; color: $tinta; font-family: $ancha; font-weight: 600; font-size: 0.9rem; }
+
+    .lider { border: 1px solid $borde; border-radius: 12px; overflow: hidden; }
+    .lider-bastones { min-width: 5.5rem; }
+    .lider-numero { font-size: 2.75rem; }
+    .lider-nombre { font-size: 1.05rem; }
+  }
+
   // --- Encabezado y barra de secciones ---------------------------------------------------------
 
-  // En el Inicio el encabezado continúa la mitad de arriba: --barra es el color del local.
-  .sitio-header { background: var(--barra, #{$azul}); }
+  // Encabezado blanco y bajo: el color lo pone el contenido.
+  .sitio-header {
+    background: #fff;
+    box-shadow: 0 1px 0 $borde-suave;
+
+    .navbar { padding: 0.4rem 0; }
+    .container { padding-inline: 1.25rem; }
+    .marca { gap: 0.6rem; color: $tinta; }
+    :focus-visible { outline-color: $azul; }
+    &::after { height: 3px; }
+  }
 
   .con-duelo .sitio-header::after { display: none; }
 
   .marca-nombre {
-    @include ancha(800);
+    @include ancha;
     display: block;
-    font-size: 1.2rem;
-    line-height: 1.1;
+    font-size: 1rem;
     white-space: normal; // los nombres largos van en dos líneas
   }
 
   .marca > span { min-width: 0; }
   .marca-nota { display: none; }
-  .marca-escudo { width: 40px; height: 40px; }
+  .marca-escudo { width: 32px; height: 32px; }
 
   // Barra flotante: la sección actual se abre con su nombre y el resto queda en íconos (el
   // nombre sigue para el lector de pantalla).
   .nav-inferior {
-    inset: auto 1rem calc(0.75rem + env(safe-area-inset-bottom));
-    padding: 6px;
-    border: 0;
+    inset: auto 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+    padding: 5px;
+    border: 1px solid $borde;
     border-radius: 999px;
-    background: #101010;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+    background: #fff;
+    box-shadow: 0 6px 20px rgb(18 34 59 / 0.12);
 
     ul { display: flex; }
 
@@ -363,23 +480,24 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       flex-direction: row;
       justify-content: center;
       gap: 0.45rem;
-      min-height: 50px;
+      min-height: 44px;
       padding: 0;
       border-radius: 999px;
       font-family: $ancha;
-      font-size: 0.95rem;
-      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: $gris;
 
-      .icono { font-size: 1.25rem; }
+      .icono { font-size: 1.1rem; }
 
-      &:focus-visible { outline-color: #fff; outline-offset: -4px; }
+      &:focus-visible { outline-color: $tinta; outline-offset: -4px; }
 
       &[aria-current='page'] {
-        background: #fff;
-        color: #101010;
+        background: $tinta;
+        color: #fff;
 
         &::before { display: none; }
-        &:focus-visible { outline-color: #101010; }
+        &:focus-visible { outline-color: #fff; }
       }
 
       &:not([aria-current='page']) span {
@@ -393,7 +511,7 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     }
   }
 
-  .nav-escudo { width: 34px; height: 34px; object-fit: contain; }
+  .nav-escudo { width: 26px; height: 26px; object-fit: contain; }
 
   body { padding-bottom: 0; }
 

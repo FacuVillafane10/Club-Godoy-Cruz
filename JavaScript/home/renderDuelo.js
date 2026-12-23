@@ -11,8 +11,6 @@ import { agruparPorRonda } from '../lib/partidos-dia.js';
 import { clubActual } from '../lib/club.js';
 
 const fmt = (opciones) => new Intl.DateTimeFormat(CONFIG.locale, { ...opciones, timeZone: CONFIG.timeZone });
-const diaFmt = fmt({ day: 'numeric' });
-const mesFmt = fmt({ month: 'long' });
 const cortaFmt = fmt({ day: 'numeric', month: 'numeric' });
 const largaFmt = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
 const horaFmt = fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -23,32 +21,33 @@ const pintarLado = (nodo, { fondo, tinta }) => {
   return nodo;
 };
 
-const largo = (nombre) => (nombre.length <= 11 ? 'corto' : nombre.length <= 16 ? 'medio' : 'largo');
-
 const goles = (m, cual) => (m.goals ?? []).filter((g) => g.team === cual)
   .map((g) => `${g.player.replace(/^[A-ZÁÉÍÓÚÑ]\. /, '')} ${g.minute}${g.penalty ? ' (p)' : ''}${g.ownGoal ? ' (ec)' : ''}`)
   .join(', ');
 
-const dato = (grande, chico, clase = '') => el('p', { class: `duelo-dato${clase}` },
-  el('span', { class: 'duelo-dato-grande' }, String(grande)), chico ? el('span', { class: 'duelo-dato-chico' }, chico) : null);
+const linea = (...texto) => el('span', { class: 'duelo-linea' }, ...texto);
+const cuando = (texto, extra = {}) => el('strong', { class: 'duelo-cuando', ...extra }, texto);
 
-// Antes del partido: la fecha arriba y cuánto falta abajo.
-function datosPrevia(m) {
-  const d = new Date(m.date);
-  const hora = horaAConfirmar(m.date) ? null : horaFmt.format(d);
-  const faltan = diasHasta(m.date, new Date(), CONFIG.timeZone);
-  return [
-    dato(diaFmt.format(d), `de ${mesFmt.format(d)}`),
-    faltan > 1 ? dato(faltan, 'días faltan') : dato(faltan ? 'Mañana' : 'Hoy', hora, ' duelo-dato--texto'),
-  ];
+function faltan(m) {
+  const dias = diasHasta(m.date, new Date(), CONFIG.timeZone);
+  if (dias > 1) return `Faltan ${dias} días`;
+  return dias === 1 ? 'Es mañana' : 'Es hoy';
 }
 
+// Debajo de la franja: cuándo se juega (o cómo va) y de qué fecha es.
 function pie(m) {
-  if (m.status === 'en-juego') return el('span', { 'data-reloj': m.id }, textoEnJuego(m));
-  if (m.status === 'finalizado') return el('span', {}, m.detail ? `${m.round}. ${m.detail}` : `${m.round}, final`);
-  if (m.status === 'postergado') return el('span', {}, `${m.round}, postergado`);
-  const hora = horaAConfirmar(m.date) ? 'hora a confirmar' : `${horaFmt.format(new Date(m.date))} h`;
-  return el('span', {}, `${m.round}, ${hora}`, m.venue ? el('span', { class: 'duelo-cancha' }, m.venue) : null);
+  if (m.status === 'en-juego') return [cuando(textoEnJuego(m), { class: 'duelo-cuando duelo-cuando--vivo', 'data-reloj': m.id }), linea(m.round)];
+  if (m.status === 'finalizado') return [cuando('Final'), linea(m.round), m.detail ? linea(m.detail) : null];
+  const d = new Date(m.date);
+  const dia = largaFmt.format(d).replace(',', '').replace(/^./, (c) => c.toUpperCase());
+  if (m.status === 'postergado') return [cuando('Postergado'), linea(m.round)];
+  const aConfirmar = horaAConfirmar(m.date);
+  return [
+    cuando(aConfirmar ? dia : `${dia}, ${horaFmt.format(d)}`),
+    linea(aConfirmar ? `${m.round}, hora a confirmar` : m.round),
+    m.venue ? linea(m.venue) : null,
+    linea(faltan(m)),
+  ];
 }
 
 // Elección de la persona entre un dibujo y otro (el marcador en vivo vuelve a dibujar).
@@ -73,14 +72,12 @@ export function renderDuelo(container, meta, fixtures) {
   if (!m) {
     container.hidden = true;
     container.replaceChildren();
-    document.documentElement.style.removeProperty('--barra');
     return;
   }
 
   const conFoco = container.contains(document.activeElement) ? document.activeElement.dataset.vista ?? null : null;
   const { local, visita } = coloresDuelo(m.home.id, m.away.id);
   const conMarcador = m.score && ['en-juego', 'finalizado'].includes(m.status);
-  const [datoLocal, datoVisita] = conMarcador ? [dato(m.score.home), dato(m.score.away)] : datosPrevia(m);
 
   const boton = (clave, texto, activo) => {
     const b = el('button', { type: 'button', 'data-vista': clave, 'aria-pressed': String(activo) }, texto);
@@ -95,11 +92,12 @@ export function renderDuelo(container, meta, fixtures) {
       boton('primero', enJuego ? 'En vivo' : 'Último', m === primero), boton('proximo', 'Próximo', m === proximo))
     : null;
 
-  const nombre = (t) => el('span', { class: `duelo-nombre duelo-nombre--${largo(t.name)}` }, t.name);
-  const golesDe = (cual) => {
-    const texto = conMarcador ? goles(m, cual) : '';
-    return texto ? el('p', { class: 'duelo-goles' }, texto) : null;
-  };
+  const lado = (t, cual, valor) => pintarLado(el('div', { class: `duelo-lado duelo-lado--${cual}` },
+    el('div', { class: 'duelo-fila' }, escudo(t, { grande: true }),
+      conMarcador ? el('span', { class: 'duelo-numero' }, String(valor)) : null),
+    el('span', { class: 'duelo-nombre' }, t.name)), cual === 'local' ? local : visita);
+  const golesLocal = conMarcador ? goles(m, 'home') : '';
+  const golesVisita = conMarcador ? goles(m, 'away') : '';
   const porJugar = !conMarcador;
   const accion = porJugar
     ? el('button', { type: 'button', class: 'duelo-boton', 'data-vista': 'agendar' }, 'Agendar')
@@ -113,24 +111,15 @@ export function renderDuelo(container, meta, fixtures) {
     ? `${m.home.name} ${m.score.home}, ${m.away.name} ${m.score.away}`
     : `${m.home.name} contra ${m.away.name}, ${largaFmt.format(new Date(m.date))}`;
 
-  container.dataset.gana = (conMarcador && vaGanando(m.score)) || 'empate';
-  pintarLado(container, local);
-  document.documentElement.style.setProperty('--barra', local.fondo);
-  // En el celular la barra del sistema sigue el color de la mitad de arriba.
-  if (matchMedia('(max-width: 767.98px)').matches) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', local.fondo);
   container.setAttribute('aria-busy', 'false');
   container.replaceChildren(
     el('h2', { class: 'visually-hidden', id: 'duelo-titulo' }, titulo),
-    pintarLado(el('div', { class: 'duelo-corte', 'aria-hidden': 'true' }), visita),
-    el('div', { class: 'duelo-local' },
-      el('div', { class: 'duelo-cabecera' }, nombre(m.home), golesDe('home')),
-      el('div', { class: 'duelo-fila' }, escudo(m.home, { grande: true }) ?? el('span'), datoLocal)),
-    pintarLado(el('div', { class: 'duelo-visita' },
-      el('div', { class: 'duelo-fila' }, datoVisita, escudo(m.away, { grande: true }) ?? el('span')),
-      el('div', { class: 'duelo-cabecera' }, nombre(m.away), golesDe('away')),
-      el('div', { class: 'duelo-pie' }, pie(m), accion)), visita));
-  container.classList.toggle('duelo--con-vistas', Boolean(opciones));
-  if (opciones) container.append(opciones);
+    ...(opciones ? [opciones] : []),
+    pintarLado(el('div', { class: 'duelo-franja', 'data-gana': (conMarcador && vaGanando(m.score)) || 'empate' },
+      pintarLado(el('div', { class: 'duelo-corte', 'aria-hidden': 'true' }), visita),
+      lado(m.home, 'local', m.score?.home), lado(m.away, 'visita', m.score?.away)), local),
+    ...(golesLocal || golesVisita ? [el('div', { class: 'duelo-goles' }, el('p', {}, golesLocal), el('p', {}, golesVisita))] : []),
+    el('div', { class: 'duelo-pie' }, el('p', {}, pie(m)), accion));
   for (const img of container.querySelectorAll('.escudo')) img.loading = 'eager';
   container.hidden = false;
   if (conFoco) container.querySelector(`[data-vista="${conFoco}"]`)?.focus({ preventScroll: true });
@@ -146,10 +135,13 @@ export function mostrarEnDuelo(m) {
 }
 
 // ---------------------------------------------------------------------------
-// La fecha: una tira de dos colores por partido
+// La fecha: un renglón por partido, con el color de cada equipo en la punta
 // ---------------------------------------------------------------------------
 
 let ronda = null;
+let todas = false;
+// Partidos a la vista antes de "Ver los N partidos" (también en .tiras, _duelo.scss).
+const A_LA_VISTA = 5;
 
 function centro(m) {
   if (m.status === 'en-juego') {
@@ -164,7 +156,8 @@ function centro(m) {
 }
 
 function tira(m) {
-  const c = coloresDuelo(m.home.id, m.away.id);
+  // Cada uno con su color principal (acá no se tocan: no hace falta el alternativo del visitante).
+  const c = { local: coloresDuelo(m.home.id, m.away.id).local, visita: coloresDuelo(m.away.id, m.home.id).local };
   const lado = (t, cual) => pintarLado(el('span', { class: `tira-lado tira-lado--${cual}` },
     escudo(t), el('abbr', { title: t.name }, t.shortName ?? t.name)), c[cual]);
   return el('li', { class: 'tira', 'data-gana': m.score ? vaGanando(m.score) : null },
@@ -199,6 +192,20 @@ export function renderFecha(container, fixtures, { prode = false } = {}) {
       el('h2', { class: 'fecha-titulo', id: 'fecha-titulo', 'aria-live': 'polite' }, rondas[i].ronda),
       flecha(-1, 'Fecha anterior'), flecha(1, 'Fecha siguiente')),
     el('ul', { class: 'tiras', 'aria-labelledby': 'fecha-titulo' }, partidos.map(tira)));
-  if (prode) container.append(el('p', { class: 'fecha-accion' }, el('a', { class: 'proximo-boton proximo-boton--lleno', href: './html/prode.html' }, 'Pronosticar en el Prode')));
+  const lista = container.querySelector('.tiras');
+  const acciones = [];
+  if (partidos.length > A_LA_VISTA) {
+    const b = el('button', { type: 'button', 'data-paso': 'todas' });
+    const pintar = () => {
+      lista.classList.toggle('tiras--todas', todas);
+      b.setAttribute('aria-expanded', String(todas));
+      b.textContent = todas ? 'Ver menos' : `Ver los ${partidos.length} partidos`;
+    };
+    b.addEventListener('click', () => { todas = !todas; pintar(); });
+    pintar();
+    acciones.push(b);
+  }
+  if (prode) acciones.push(el('a', { href: './html/prode.html' }, 'Pronosticar en el Prode'));
+  if (acciones.length) container.append(el('div', { class: 'fecha-acciones' }, acciones));
   if (conFoco) container.querySelector(`[data-paso="${conFoco}"]`)?.focus({ preventScroll: true });
 }

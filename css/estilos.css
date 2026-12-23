@@ -4222,219 +4222,218 @@ main .temporada .nav-pills .nav-link.active {
   .duelo:not([hidden]) ~ .portada .tablero {
     margin: 0;
     border: 0;
+    background: none;
   }
   .duelo:not([hidden]) ~ .portada .racha {
-    padding: 1.1rem 1.25rem 1.25rem;
+    padding: 0 1.25rem 1.25rem;
     border: 0;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-titulo {
+    color: #56627a;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-lista {
+    gap: 0.4rem;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-lista li {
+    flex: 0 1 1.9rem;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-ficha {
+    height: auto;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-ficha[aria-pressed=true] {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #12223b;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-ficha:focus-visible {
+    outline-color: #12223b;
+  }
+  .duelo:not([hidden]) ~ .portada .racha-ayuda {
+    display: none;
   }
   .duelo:not([hidden]) ~ .accesos,
   .duelo:not([hidden]) ~ .container .proximo {
     display: none;
   }
   .duelo {
-    --corte-der: 38%;
-    --corte-izq: 58%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 600px;
-    overflow: hidden;
-    background: var(--fondo, var(--club-primario, #2b3a55));
-    color: var(--tinta, #fff);
-    border-bottom: 1px solid #d5dce7;
+    background: #fff;
+    color: #12223b;
+  }
+  .duelo[aria-busy=true] {
+    min-height: 260px;
   }
   .duelo[hidden] {
     display: none;
   }
-  .duelo[data-gana=local] {
-    --corte-der: 50%;
-  }
-  .duelo[data-gana=visita] {
-    --corte-izq: 47%;
-  }
-  .duelo--con-vistas {
-    --corte-der: 43%;
-    --corte-izq: 61%;
-    min-height: 650px;
-  }
-  .duelo--con-vistas[data-gana=local] {
-    --corte-der: 52%;
-  }
-  .duelo--con-vistas[data-gana=visita] {
-    --corte-izq: 51%;
-  }
   .duelo p {
     margin: 0;
   }
-  .duelo :focus-visible {
-    outline-color: currentColor;
+  .duelo-franja {
+    --corte-arriba: 57%;
+    --corte-abajo: 43%;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 1.25rem 1.4rem;
+    overflow: hidden;
+    background: var(--fondo);
+  }
+  .duelo-franja[data-gana=local] {
+    --corte-arriba: 63%;
+    --corte-abajo: 49%;
+  }
+  .duelo-franja[data-gana=visita] {
+    --corte-arriba: 51%;
+    --corte-abajo: 37%;
   }
   .duelo-corte {
     position: absolute;
     inset: 0;
     background: var(--fondo);
-    clip-path: polygon(100% var(--corte-der), 100% 100%, 0 100%, 0 var(--corte-izq));
+    clip-path: polygon(var(--corte-arriba) 0, 100% 0, 100% 100%, var(--corte-abajo) 100%);
     animation: corte 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @keyframes corte {
     from {
-      clip-path: polygon(100% 100%, 100% 100%, 0 100%, 0 100%);
+      clip-path: polygon(114% 0, 100% 0, 100% 100%, 100% 100%);
     }
   }
-  .duelo-local,
-  .duelo-visita {
+  .duelo-lado {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.5rem 1.25rem 0;
-  }
-  .duelo-visita {
-    padding: 0 1.25rem 1.25rem;
+    justify-content: space-between;
+    gap: 0.9rem;
+    width: 36%;
     color: var(--tinta);
   }
-  .duelo-visita .duelo-cabecera {
-    text-align: right;
-  }
-  .duelo-visita .duelo-fila {
+  .duelo-lado--visita {
     align-items: flex-end;
-  }
-  .duelo-nombre {
-    font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    display: block;
-    font-size: clamp(2rem, 10.4vw, 3.2rem);
-  }
-  .duelo-nombre--medio {
-    font-size: clamp(1.5rem, 7.4vw, 2.4rem);
-  }
-  .duelo-nombre--largo {
-    font-size: clamp(1.2rem, 5.6vw, 2rem);
-    line-height: 1.1;
-  }
-  .duelo-goles {
-    margin-top: 0.4rem !important;
-    font-size: 0.85rem;
-    line-height: 1.35;
+    text-align: right;
   }
   .duelo-fila {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .duelo-lado--visita .duelo-fila {
+    flex-direction: row-reverse;
   }
   .duelo-fila .escudo {
     flex: none;
-    width: 148px;
-    height: 148px;
+    width: 68px;
+    height: 68px;
     margin: 0;
     object-fit: contain;
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
   }
-  .duelo-dato {
-    min-width: 0;
-  }
-  .duelo-local .duelo-dato {
-    margin-left: auto;
-    text-align: right;
-  }
-  .duelo-dato-grande {
+  .duelo-numero {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
+    font-stretch: 110%;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 3rem;
     line-height: 1;
-    display: block;
-    font-size: 5.25rem;
-    line-height: 0.95;
     font-variant-numeric: tabular-nums;
   }
-  .duelo-dato--texto .duelo-dato-grande {
-    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+  .duelo-nombre {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 1.05rem;
+    text-wrap: balance;
   }
-  .duelo-dato-grande:only-child {
-    font-size: 7.5rem;
-    line-height: 0.85;
+  .duelo-franja {
+    border-bottom: 1px solid #e3e7ee;
   }
-  .duelo-dato--texto .duelo-dato-grande:only-child {
-    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
-    line-height: 1;
+  .duelo-goles {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.85rem 1.25rem 0;
+    color: #56627a;
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
-  .duelo-dato-chico {
-    display: block;
-    margin-top: 0.15rem;
-    font-weight: 600;
+  .duelo-goles p:last-child {
+    text-align: right;
   }
   .duelo-pie {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.35;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    color: #56627a;
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
-  .duelo-cancha {
+  .duelo-cuando {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     display: block;
-    font-weight: 400;
+    margin-bottom: 0.2rem;
+    font-size: 1.05rem;
+    color: #12223b;
+  }
+  .duelo-cuando--vivo {
+    color: #c8102e;
+  }
+  .duelo-linea {
+    display: block;
   }
   .duelo-boton {
     flex: none;
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0 1.4rem;
+    min-height: 44px;
+    padding: 0 1.15rem;
     border: 0;
     border-radius: 999px;
-    background: var(--tinta);
-    color: var(--fondo);
+    background: #12223b;
+    color: #fff;
     font-family: "Archivo", "Barlow", sans-serif;
-    font-weight: 800;
-    font-size: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-decoration: none;
   }
   .duelo-boton:active {
     transform: scale(0.96);
   }
   .duelo-vistas {
-    order: -1;
-    position: relative;
-    align-self: flex-start;
     display: flex;
-    margin: 0.25rem 1.25rem 0;
-    padding: 3px;
-    border-radius: 999px;
-    background: #fff;
+    gap: 1.5rem;
+    padding: 0 1.25rem;
   }
   .duelo-vistas button {
-    min-height: 40px;
-    padding: 0 1.1rem;
+    min-height: 44px;
+    padding: 0;
     border: 0;
-    border-radius: 999px;
+    border-bottom: 2px solid transparent;
     background: none;
-    color: #101010;
+    color: #56627a;
     font-family: "Archivo", "Barlow", sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
+    font-weight: 600;
+    font-size: 0.9rem;
   }
   .duelo-vistas button[aria-pressed=true] {
-    background: #101010;
-    color: #fff;
-  }
-  .duelo-vistas button:focus-visible {
-    outline-color: #101010;
-  }
-  .duelo-vistas button[aria-pressed=true]:focus-visible {
-    outline-offset: -5px;
-    outline-color: #fff;
+    border-bottom-color: #12223b;
+    color: #12223b;
   }
   .fecha {
-    padding: 1.75rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid #e3e7ee;
   }
   .fecha[hidden] {
     display: none;
@@ -4442,78 +4441,77 @@ main .temporada .nav-pills .nav-link.active {
   .fecha-cabecera {
     display: flex;
     align-items: center;
-    padding: 0 0.5rem 0.75rem 1.25rem;
+    padding: 0 0.5rem 0.25rem 1.25rem;
   }
   .fecha-titulo {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: clamp(1.25rem, 6vw, 1.75rem);
-    line-height: 1.1;
+    font-size: 1.2rem;
     color: #12223b;
   }
   .fecha-flecha {
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 0;
     background: none;
     color: #12223b;
-    font-size: 2.2rem;
+    font-size: 1.6rem;
     line-height: 1;
   }
   .fecha-flecha[disabled] {
     opacity: 0.3;
   }
-  .fecha-accion {
-    margin: 1.25rem 1.25rem 0;
-  }
   .tiras {
-    display: grid;
-    gap: 3px;
     margin: 0;
-    padding: 3px 0;
+    padding: 0 1.25rem;
     list-style: none;
-    background: #d5dce7;
+  }
+  .tiras:not(.tiras--todas) .tira:nth-child(n+6) {
+    display: none;
   }
   .tira {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1fr);
-    min-height: 68px;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
   }
-  .tira[data-gana=local] {
-    grid-template-columns: minmax(0, 1.5fr) 4.75rem minmax(0, 1fr);
-  }
-  .tira[data-gana=visita] {
-    grid-template-columns: minmax(0, 1fr) 4.75rem minmax(0, 1.5fr);
+  .tira + .tira {
+    border-top: 1px solid #e3e7ee;
   }
   .tira-lado {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     min-width: 0;
-    padding: 0 0.75rem;
-    overflow: hidden;
+  }
+  .tira-lado::before {
+    content: "";
+    flex: none;
+    width: 3px;
+    height: 26px;
+    border-radius: 2px;
     background: var(--fondo);
-    color: var(--tinta);
+    box-shadow: 0 0 0 1px rgba(18, 34, 59, 0.12);
   }
   .tira-lado abbr {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    font-size: 1.2rem;
+    font-stretch: 110%;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 0.95rem;
     text-decoration: none;
   }
   .tira-lado .escudo {
-    width: 42px;
-    height: 42px;
+    width: 28px;
+    height: 28px;
     margin: 0;
     object-fit: contain;
     flex: none;
@@ -4521,42 +4519,203 @@ main .temporada .nav-pills .nav-link.active {
   .tira-lado--visita {
     flex-direction: row-reverse;
   }
+  .tira[data-gana=local] .tira-lado--visita abbr,
+  .tira[data-gana=visita] .tira-lado--local abbr {
+    color: #56627a;
+    font-weight: 450;
+  }
   .tira-centro {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: #12223b;
-    font-size: 0.82rem;
-    line-height: 1.3;
+    color: #56627a;
+    font-size: 0.75rem;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
   .tira-centro strong {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-weight: 800;
-    font-size: 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #12223b;
     white-space: nowrap;
   }
   .tira-vivo {
     color: #c8102e;
     font-weight: 700;
   }
+  .fecha-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.35rem 1.25rem 0;
+  }
+  .fecha-acciones a,
+  .fecha-acciones button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--club-primario, #2b3a55);
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .con-duelo main .temporada {
+    padding: 2.25rem 1.25rem 0;
+  }
+  .con-duelo main .temporada .temporada-cabecera {
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .con-duelo main .temporada .temporada-titulo {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+    color: #12223b;
+  }
+  .con-duelo main .temporada .datos-torneo {
+    font-size: 0.95rem;
+  }
+  .con-duelo main .temporada .datos-meta p {
+    margin-bottom: 0.15rem;
+  }
+  .con-duelo main .temporada .ligas-ayuda {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .con-duelo main .temporada .datos-pretemporada {
+    display: none;
+  }
+  .con-duelo main .temporada .temporada-grilla {
+    gap: 2.25rem;
+  }
+  .con-duelo main .temporada .temporada-grilla > div:has(.datos-mensaje:not(.datos-mensaje--error)) {
+    display: none;
+  }
+  .con-duelo main .temporada .datos-card {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .con-duelo main .temporada .datos-card::before {
+    display: none;
+  }
+  .con-duelo main .temporada .datos-card-titulo {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+    color: #12223b;
+    margin-bottom: 0.75rem;
+  }
+  .con-duelo main .temporada .nav-pills .nav-link {
+    min-height: 36px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .con-duelo main .temporada .nav-pills .nav-link.active {
+    background-color: #12223b;
+    border-color: #12223b;
+  }
+  .con-duelo main .temporada .partido {
+    padding-inline: 0.75rem 0;
+    background: none;
+  }
+  .con-duelo main .temporada .table thead th {
+    border-bottom: 1px solid #d5dce7;
+    font-weight: 400;
+  }
+  .con-duelo main .temporada .table tbody tr:nth-child(even) > * {
+    --bs-table-bg-type: transparent;
+  }
+  .con-duelo main .temporada .table > :not(caption) > * > * {
+    padding-block: 0.55rem;
+  }
+  .con-duelo main .temporada .table tr.es-club > * {
+    --bs-table-bg-type: var(--club-claro, #e8eaee);
+    --bs-table-bg-state: var(--club-claro, #e8eaee);
+    --bs-table-color-type: #12223b;
+    --bs-table-color-state: #12223b;
+    color: #12223b;
+  }
+  .con-duelo main .temporada .table tr.es-club .tabla-pos,
+  .con-duelo main .temporada .table tr.es-club .text-body-secondary {
+    color: #12223b !important;
+  }
+  .con-duelo main .temporada tr[class*=zona--] .tabla-pos,
+  .con-duelo main .temporada .tabla-leyenda li {
+    border-left-width: 3px;
+  }
+  .con-duelo main .temporada .tabla-mas {
+    border: 1px solid #c5ccd8;
+    border-radius: 999px;
+    color: #12223b;
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .con-duelo main .temporada .lider {
+    border: 1px solid #d5dce7;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .con-duelo main .temporada .lider-bastones {
+    min-width: 5.5rem;
+  }
+  .con-duelo main .temporada .lider-numero {
+    font-size: 2.75rem;
+  }
+  .con-duelo main .temporada .lider-nombre {
+    font-size: 1.05rem;
+  }
   .sitio-header {
-    background: var(--barra, var(--club-primario, #2b3a55));
+    background: #fff;
+    box-shadow: 0 1px 0 #e3e7ee;
+  }
+  .sitio-header .navbar {
+    padding: 0.4rem 0;
+  }
+  .sitio-header .container {
+    padding-inline: 1.25rem;
+  }
+  .sitio-header .marca {
+    gap: 0.6rem;
+    color: #12223b;
+  }
+  .sitio-header :focus-visible {
+    outline-color: var(--club-primario, #2b3a55);
+  }
+  .sitio-header::after {
+    height: 3px;
   }
   .con-duelo .sitio-header::after {
     display: none;
   }
   .marca-nombre {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     display: block;
-    font-size: 1.2rem;
-    line-height: 1.1;
+    font-size: 1rem;
     white-space: normal;
   }
   .marca > span {
@@ -4566,16 +4725,16 @@ main .temporada .nav-pills .nav-link.active {
     display: none;
   }
   .marca-escudo {
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
   }
   .nav-inferior {
-    inset: auto 1rem calc(0.75rem + env(safe-area-inset-bottom));
-    padding: 6px;
-    border: 0;
+    inset: auto 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+    padding: 5px;
+    border: 1px solid #d5dce7;
     border-radius: 999px;
-    background: #101010;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(18, 34, 59, 0.12);
   }
   .nav-inferior ul {
     display: flex;
@@ -4591,26 +4750,27 @@ main .temporada .nav-pills .nav-link.active {
     flex-direction: row;
     justify-content: center;
     gap: 0.45rem;
-    min-height: 50px;
+    min-height: 44px;
     padding: 0;
     border-radius: 999px;
     font-family: "Archivo", "Barlow", sans-serif;
-    font-size: 0.95rem;
-    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #56627a;
   }
   .nav-inferior a .icono,
   .nav-inferior button .icono {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
   }
   .nav-inferior a:focus-visible,
   .nav-inferior button:focus-visible {
-    outline-color: #fff;
+    outline-color: #12223b;
     outline-offset: -4px;
   }
   .nav-inferior a[aria-current=page],
   .nav-inferior button[aria-current=page] {
-    background: #fff;
-    color: #101010;
+    background: #12223b;
+    color: #fff;
   }
   .nav-inferior a[aria-current=page]::before,
   .nav-inferior button[aria-current=page]::before {
@@ -4618,7 +4778,7 @@ main .temporada .nav-pills .nav-link.active {
   }
   .nav-inferior a[aria-current=page]:focus-visible,
   .nav-inferior button[aria-current=page]:focus-visible {
-    outline-color: #101010;
+    outline-color: #fff;
   }
   .nav-inferior a:not([aria-current=page]) span,
   .nav-inferior button:not([aria-current=page]) span {
@@ -4630,8 +4790,8 @@ main .temporada .nav-pills .nav-link.active {
     white-space: nowrap;
   }
   .nav-escudo {
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
   }
   body {
@@ -4676,10 +4836,10 @@ main .temporada .nav-pills .nav-link.active {
   }
   .prode-equipo abbr {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     font-size: 1.1rem;
   }
   .prode-equipo .escudo {
