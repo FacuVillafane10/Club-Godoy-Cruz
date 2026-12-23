@@ -4193,6 +4193,28 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 @media (min-width: 768px) {
+  .prode-empate {
+    display: none;
+  }
+}
+.prode-empate {
+  min-height: 32px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: #12223b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.prode-ayuda {
+  margin: 0 0 0.5rem;
+  color: #56627a;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
   .duelo,
   .fecha {
     display: none;
@@ -4793,62 +4815,127 @@ main .temporada .nav-pills .nav-link.active {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
   .prode-partidos {
-    margin-inline: -0.75rem;
-    border: 0;
+    border-top: 1px solid #e3e7ee;
   }
   .prode-partido {
-    padding: 0.75rem 0 0;
-    border: 0;
+    padding: 0.4rem 0;
+    border-bottom-color: #e3e7ee;
     background: none;
   }
   .prode-partido-info {
-    font-size: 0.85rem;
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    text-transform: none;
+  }
+  .prode-partido-info::first-letter {
+    text-transform: uppercase;
+  }
+  .prode-partido-info--repetida {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .prode-partido-fila {
-    grid-template-columns: minmax(0, 1fr) 7.25rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
     align-items: stretch;
     gap: 0;
-    min-height: 92px;
-    border-block: 1px solid #d5dce7;
-    transition: grid-template-columns 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .prode-partido-fila[data-gana=local] {
-    grid-template-columns: minmax(0, 1.45fr) 7.25rem minmax(0, 1fr);
-  }
-  .prode-partido-fila[data-gana=visita] {
-    grid-template-columns: minmax(0, 1fr) 7.25rem minmax(0, 1.45fr);
   }
   .prode-equipo {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.3rem;
-    overflow: hidden;
-    background: var(--fondo);
-    color: var(--tinta);
+    justify-content: flex-start;
+    gap: 0.6rem;
+    text-align: left;
+  }
+  .prode-equipo::before {
+    content: "";
+    flex: none;
+    width: 3px;
+    height: 26px;
+    border-radius: 2px;
+    background: var(--color-club);
+    box-shadow: 0 0 0 1px rgba(18, 34, 59, 0.12);
   }
   .prode-equipo abbr {
     font-family: "Archivo", "Barlow", sans-serif;
-    font-stretch: 125%;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    font-size: 1.1rem;
+    font-stretch: 110%;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-size: 0.95rem;
   }
   .prode-equipo .escudo {
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 28px;
     margin: 0;
     object-fit: contain;
   }
   .prode-equipo:focus-visible {
-    outline-color: currentColor;
-    outline-offset: -5px;
+    outline-color: #12223b;
+    outline-offset: -2px;
+  }
+  button.prode-equipo {
+    padding: 0;
+    border-radius: 6px;
+  }
+  button.prode-equipo:active {
+    background: #eef2f7;
+  }
+  .prode-partido-fila[data-gana=local] .prode-equipo--local abbr,
+  .prode-partido-fila[data-gana=visita] .prode-equipo--visitante abbr {
+    font-weight: 800;
+  }
+  .prode-partido-fila[data-gana=local] .prode-equipo--visitante abbr,
+  .prode-partido-fila[data-gana=visita] .prode-equipo--local abbr {
+    color: #56627a;
+    font-weight: 450;
   }
   .prode-marcador {
     flex-wrap: wrap;
     justify-content: center;
     align-content: center;
-    background: #fff;
+    row-gap: 0;
+  }
+  .prode-gol {
+    width: 2.75rem;
+    height: 40px;
+    border-width: 1px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+  }
+  .prode-mio {
+    border-width: 1px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  .prode-empate {
+    min-height: 28px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #56627a;
+    text-underline-offset: 3px;
+  }
+  .prode-ronda-titulo {
+    font-family: "Archivo", "Barlow", sans-serif;
+    font-stretch: 110%;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .prode-flecha {
+    border: 0;
+    background: none;
+    color: #12223b;
+    font-size: 1.6rem;
+  }
+  .prode-ayuda {
+    font-size: 0.85rem;
+  }
+  .prode-guardar .prode-boton {
+    width: 100%;
+    justify-content: center;
+    border-radius: 999px;
+    font-size: 1rem;
   }
   .prode-guardar {
     bottom: 0;
@@ -4858,44 +4945,16 @@ main .temporada .nav-pills .nav-link.active {
 }
 button.prode-equipo {
   border: 0;
-  background: var(--fondo-boton, none);
+  background: none;
   color: inherit;
   font: inherit;
   font-weight: 700;
   min-height: 44px;
 }
-@media (max-width: 767.98px) {
-  button.prode-equipo {
-    background: var(--fondo);
-    color: var(--tinta);
-  }
-}
 @media (min-width: 768px) {
   button.prode-equipo:hover {
     text-decoration: underline;
   }
-}
-
-@media (min-width: 768px) {
-  .prode-empate {
-    display: none;
-  }
-}
-.prode-empate {
-  min-height: 32px;
-  padding: 0 0.6rem;
-  border: 0;
-  background: none;
-  color: #12223b;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.prode-ayuda {
-  margin: 0 0 0.5rem;
-  color: #56627a;
-  font-size: 0.9rem;
 }
 
 /*# sourceMappingURL=estilos.css.map */

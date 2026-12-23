@@ -24,6 +24,22 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
   line-height: 1.15;
 }
 
+// Prode: base de "Empate" (solo celular) y de la ayuda; los ajustes del celular van abajo.
+.prode-empate {
+  @media (min-width: 768px) { display: none; }
+
+  min-height: 32px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: $tinta;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.prode-ayuda { margin: 0 0 0.5rem; color: $gris; font-size: 0.9rem; }
+
 @media (min-width: 768px) {
   .duelo,
   .fecha { display: none; }
@@ -524,46 +540,88 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
 
   // --- Prode -----------------------------------------------------------------------------------
 
-  .prode-partidos {
-    margin-inline: -0.75rem;
-    border: 0;
-  }
+  // Como la fecha del Inicio: renglones sobre blanco, escudos chicos y el color en la punta.
+  .prode-partidos { border-top: 1px solid $borde-suave; }
 
   .prode-partido {
-    padding: 0.75rem 0 0;
-    border: 0;
+    padding: 0.4rem 0;
+    border-bottom-color: $borde-suave;
     background: none;
   }
 
-  .prode-partido-info { font-size: 0.85rem; }
+  .prode-partido-info {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    text-transform: none;
+
+    &::first-letter { text-transform: uppercase; }
+
+    // El mismo día y hora que el partido de arriba: queda para el lector de pantalla.
+    &--repetida {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
 
   .prode-partido-fila {
-    grid-template-columns: minmax(0, 1fr) 7.25rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
     align-items: stretch;
     gap: 0;
-    min-height: 92px;
-    border-block: 1px solid $borde;
-    transition: grid-template-columns 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-
-    &[data-gana='local'] { grid-template-columns: minmax(0, 1.45fr) 7.25rem minmax(0, 1fr); }
-    &[data-gana='visita'] { grid-template-columns: minmax(0, 1fr) 7.25rem minmax(0, 1.45fr); }
   }
 
   .prode-equipo {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.3rem;
-    overflow: hidden;
-    background: var(--fondo);
-    color: var(--tinta);
+    justify-content: flex-start;
+    gap: 0.6rem;
+    text-align: left;
 
-    abbr { @include ancha; font-size: 1.1rem; }
-    .escudo { width: 40px; height: 40px; margin: 0; object-fit: contain; }
+    &::before {
+      content: '';
+      flex: none;
+      width: 3px;
+      height: 26px;
+      border-radius: 2px;
+      background: var(--color-club);
+      box-shadow: 0 0 0 1px rgb(18 34 59 / 0.12);
+    }
 
-    &:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+    abbr { @include serena(600); font-size: 0.95rem; }
+    .escudo { width: 28px; height: 28px; margin: 0; object-fit: contain; }
+
+    &:focus-visible { outline-color: $tinta; outline-offset: -2px; }
   }
 
-  .prode-marcador { flex-wrap: wrap; justify-content: center; align-content: center; background: #fff; }
+  button.prode-equipo { padding: 0; border-radius: 6px; }
+  button.prode-equipo:active { background: $cal; }
+
+  // El que gana en el pronóstico se destaca; el otro queda en segundo plano.
+  .prode-partido-fila[data-gana='local'] .prode-equipo--local abbr,
+  .prode-partido-fila[data-gana='visita'] .prode-equipo--visitante abbr { font-weight: 800; }
+
+  .prode-partido-fila[data-gana='local'] .prode-equipo--visitante abbr,
+  .prode-partido-fila[data-gana='visita'] .prode-equipo--local abbr { color: $gris; font-weight: 450; }
+
+  .prode-marcador { flex-wrap: wrap; justify-content: center; align-content: center; row-gap: 0; }
+
+  .prode-gol {
+    width: 2.75rem;
+    height: 40px;
+    border-width: 1px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+  }
+
+  .prode-mio { border-width: 1px; border-radius: 8px; font-size: 1rem; }
+
+  .prode-empate { min-height: 28px; font-size: 0.78rem; font-weight: 600; color: $gris; text-underline-offset: 3px; }
+
+  .prode-ronda-titulo { @include serena; }
+  .prode-flecha { border: 0; background: none; color: $tinta; font-size: 1.6rem; }
+  .prode-ayuda { font-size: 0.85rem; }
+  .prode-guardar .prode-boton { width: 100%; justify-content: center; border-radius: 999px; font-size: 1rem; }
+
   // Llega hasta abajo, detrás de la barra flotante: entre las dos no se asoman los partidos.
   .prode-guardar {
     bottom: 0;
@@ -576,33 +634,13 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
 
 button.prode-equipo {
   border: 0;
-  background: var(--fondo-boton, none);
+  background: none;
   color: inherit;
   font: inherit;
   font-weight: 700;
   min-height: 44px;
 
-  @media (max-width: 767.98px) {
-    background: var(--fondo);
-    color: var(--tinta);
-  }
-
   @media (min-width: 768px) {
     &:hover { text-decoration: underline; }
   }
 }
-
-.prode-empate {
-  @media (min-width: 768px) { display: none; }
-
-  min-height: 32px;
-  padding: 0 0.6rem;
-  border: 0;
-  background: none;
-  color: $tinta;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.prode-ayuda { margin: 0 0 0.5rem; color: $gris; font-size: 0.9rem; }
