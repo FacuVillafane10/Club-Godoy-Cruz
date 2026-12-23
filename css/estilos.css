@@ -4343,10 +4343,10 @@ main .temporada .nav-pills .nav-link.active {
   }
   .duelo-dato {
     min-width: 0;
+    text-align: center;
   }
   .duelo-local .duelo-dato {
     margin-left: auto;
-    text-align: right;
   }
   .duelo-dato-grande {
     font-family: "Archivo", "Barlow", sans-serif;

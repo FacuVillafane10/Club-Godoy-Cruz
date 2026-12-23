@@ -160,9 +160,10 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     }
   }
 
-  .duelo-dato { min-width: 0; }
+  // El texto va centrado con el número; el bloque sigue contra el margen.
+  .duelo-dato { min-width: 0; text-align: center; }
 
-  .duelo-local .duelo-dato { margin-left: auto; text-align: right; }
+  .duelo-local .duelo-dato { margin-left: auto; }
 
   .duelo-dato-grande {
     @include ancha;
