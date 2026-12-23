@@ -894,6 +894,7 @@
   color: $perdido;
   font-weight: 700;
 
+  &[hidden] { display: none; }
   &:hover { background: rgba($perdido, 0.08); }
   &[aria-pressed='true'] { background: $perdido; color: #fff; }
 }
