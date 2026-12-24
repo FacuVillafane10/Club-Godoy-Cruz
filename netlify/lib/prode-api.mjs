@@ -68,7 +68,8 @@ export async function partidosPublicados(req) {
   const res = await fetch(new URL('/data/fixtures.json', req.url), { headers: { 'Cache-Control': 'no-cache' } });
   if (!res.ok) throw new Error(`fixtures.json: HTTP ${res.status}`);
   const data = await res.json();
-  const partidos = data?.league?.matches ?? [];
+  // Los provisorios (fixture de Promiedos hasta que lo cargue ESPN) cambian de id: no se pronostican.
+  const partidos = (data?.league?.matches ?? []).filter((m) => !m.provisional);
   fixturesCache = { hasta: Date.now() + 60_000, partidos };
   return partidos;
 }

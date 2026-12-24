@@ -123,17 +123,19 @@ async function init() {
   // Si en la liga del club ya no le quedan partidos (torneo terminado) y otra liga tiene un
   // aviso, el bloque muestra ese aviso.
   const quedanPartidos = (l) => (l?.data.fixtures?.matches ?? []).some((m) => !['finalizado', 'suspendido'].includes(m.status));
+  // Terminado: tuvo partidos y no le queda ninguno. Una liga sin fixture todavía no empezó.
+  const terminado = (l) => Boolean(l?.data.fixtures?.matches?.length) && !quedanPartidos(l);
   // (Es el aviso cargado a mano de Godoy Cruz; en los demás clubes el aviso es solo el de cada liga.)
   const conAviso = () => (club?.id === 'godoy-cruz' ? ligas.find((l) => l.data.meta?.notice) : null);
   // El partido en juego va en el tablero de la portada: el bloque de abajo muestra el siguiente.
   const dibujarProximo = () => {
     const aviso = conAviso();
     // Celular: portada y fecha en dos colores. El prode es solo de Primera.
-    const sinPartido = propia && !quedanPartidos(propia) && aviso;
+    const sinPartido = propia && terminado(propia) && aviso;
     renderDuelo($('duelo'), principal.data.meta, sinPartido ? null : principal.data.fixtures);
     renderFecha($('fecha'), principal.data.fixtures, { prode: principal.clave === 'primera' });
     if (propia) renderTablero($('tablero'), propia.data.meta, propia.data.fixtures, { onElegir: mostrarEnDuelo });
-    if (propia && !quedanPartidos(propia) && aviso) renderProximo($('proximo'), { ...aviso.data.meta, team: null }, aviso.data.fixtures);
+    if (sinPartido) renderProximo($('proximo'), { ...aviso.data.meta, team: null }, aviso.data.fixtures);
     else renderProximo($('proximo'), principal.data.meta, principal.data.fixtures, { omitirEnJuego: Boolean(propia) });
   };
 

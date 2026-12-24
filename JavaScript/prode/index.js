@@ -26,6 +26,7 @@ const estado = {
   grupo: null, // el guardado: { id, nombre, jugador, clave }
   datos: null, // respuesta de verGrupo
   partidos: [],
+  provisorio: false, // hay partidos del fixture de respaldo (no se pronostican)
   ronda: null,
   pestana: 'pronosticos',
 };
@@ -190,7 +191,9 @@ async function vistaGrupo(guardado) {
     return;
   }
   estado.datos = datos;
-  estado.partidos = [...(fixtures?.league?.matches ?? [])].sort((a, b) => new Date(a.date) - new Date(b.date));
+  // Los provisorios (fixture de Promiedos hasta que lo cargue ESPN) cambian de id: no se pronostican.
+  estado.partidos = (fixtures?.league?.matches ?? []).filter((m) => !m.provisional).sort((a, b) => new Date(a.date) - new Date(b.date));
+  estado.provisorio = (fixtures?.league?.matches ?? []).some((m) => m.provisional);
   estado.ronda = rondaInicial(estado.partidos);
   pintarGrupo();
 }
@@ -292,7 +295,9 @@ function botonIrse(grupo, datos) {
 function vistaPronosticos() {
   const rondas = agruparPorRonda(estado.partidos);
   if (!rondas.length) {
-    return el('div', { class: 'prode-panel' }, aviso('El fixture todavía no está publicado. Cuando salga, los partidos aparecen acá.'));
+    return el('div', { class: 'prode-panel' }, aviso(estado.provisorio
+      ? 'El fixture ya salió. Los partidos se van a poder pronosticar cuando se carguen sus horarios: aparecen acá solos.'
+      : 'El fixture todavía no está publicado. Cuando salga, los partidos aparecen acá.'));
   }
   const i = Math.max(0, rondas.findIndex((r) => r.ronda === estado.ronda));
   const { ronda, partidos } = rondas[i];

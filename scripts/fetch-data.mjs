@@ -101,7 +101,7 @@ async function downloadEspn(config, liga) {
   const conf = configDeLiga(config, liga);
   console.log(`\n== ${conf.espn.competitionName} (ESPN ${conf.espn.league}) · temporada ${conf.espn.season ?? 'actual'} → ${liga.dir}/`);
   const cache = leerCache(liga.cache);
-  const result = await espn.fetchData(client, conf, { logos: localLogos(), cache, fechasDe: fechasDeLiga(conf) });
+  const result = await espn.fetchData(client, conf, { logos: localLogos(), cache, fechasDe: fechasDeLiga(conf), fixtureDeRespaldo: respaldoDeLiga(conf) });
   if (result.empty) {
     console.log(`\nESPN todavía no tiene tabla ni partidos para ${result.year}. Se conservan los datos actuales.`);
     return { client, data: null };
@@ -141,6 +141,23 @@ function fechasDeLiga(conf) {
     } catch (e) {
       if (args.has('--dry-run')) throw e;
       console.log(`::warning title=Promiedos::Fechas: ${e.message}. Se calculan por orden de partidos.`);
+      return null;
+    }
+  };
+}
+
+// Fixture desde Promiedos mientras ESPN no carga el del torneo (solo torneos cortos: Apertura y
+// Clausura; ver promiedos.fixtureDePromiedos). Si Promiedos falla, se sigue sin partidos.
+function respaldoDeLiga(conf) {
+  if (conf.espn.anual || !conf.promiedos.liga) return null;
+  return async (mapTeam, equipos) => {
+    try {
+      const partidos = await promiedos.fixtureDePromiedos(promiedos.createClient(), conf.promiedos.liga, mapTeam, equipos);
+      console.log(`::notice title=Fixture de Promiedos::ESPN todavía no tiene partidos de ${conf.espn.competitionName}: ${partidos.length} partidos provisorios desde Promiedos.`);
+      return partidos;
+    } catch (e) {
+      if (args.has('--dry-run')) throw e;
+      console.log(`::warning title=Promiedos::Fixture de respaldo: ${e.message}. Se sigue sin partidos.`);
       return null;
     }
   };
