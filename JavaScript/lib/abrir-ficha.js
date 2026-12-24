@@ -1,6 +1,7 @@
 // Acceso a la ficha de un partido. El código de la ficha se baja recién al abrir la primera: así no
 // pesa en la carga de Inicio ni de Partidos.
 import { copaDe, ligaDe } from './envivo.js';
+import { contar } from './visitas.js';
 
 // Id del partido en Promiedos, si salió de ahí: los del fixture provisorio ("promiedos-ejcigec") y
 // los de las copas que no están en ESPN. null si es de ESPN.
@@ -18,6 +19,7 @@ export async function abrirFicha(m, meta) {
   try {
     const { mostrarFicha } = await import('../partidos/ficha.js');
     mostrarFicha(m, meta);
+    contar('ficha');
   } catch (err) {
     console.warn('Ficha del partido:', err.message);
   }

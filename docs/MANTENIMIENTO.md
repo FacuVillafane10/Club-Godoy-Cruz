@@ -255,3 +255,10 @@ scripts/
 - **Datos (Netlify → Blobs → store `avisos`):** `vapid` (claves de envío: se generan solas la primera vez; **no borrarlas**, todas las suscripciones dejan de andar hasta que cada uno vuelva a activarlas), `subs/<hash>` (dirección de envío del navegador, club, grupos y avisos ya mandados) y `limites/<día>/<hash>` (20 suscripciones nuevas por IP por día; la IP no se guarda). Las vistas previas usan un store propio y Netlify no corre ahí la función programada: se puede probar con *Mandame uno de prueba*.
 - **Consumo:** la función programada son unas 2.900 invocaciones por mes, haya o no suscriptos. Las suscripciones se leen solo si hay un partido cerca.
 - **Si no llegan:** Netlify → Functions → `enviar-avisos` muestra en cada corrida `{ enviados, vencidas, errores, pendientes }`. `pendientes` mayor que 0: no alcanzaron los 20 segundos y siguen en la corrida siguiente.
+
+## Estadísticas de visitas
+
+- **Dónde se ven:** `https://<código>.goatcounter.com`, con la cuenta de GoatCounter. El código está en `CODIGO` (`JavaScript/lib/visitas.js`); vacío, no se cuenta nada.
+- **Qué se cuenta:** cada página (sin parámetros: el código de un grupo del prode no se manda) y los toques: abrir una ficha, elegir liga, cambiar de día, prender *Ver cuotas*, activar avisos y crear un grupo del prode. Para sumar otro: `contar('nombre')`, nunca con datos de la persona.
+- **Solo en producción:** ni las vistas previas ni la compu de desarrollo cuentan. Para no contar las visitas propias, abrir el sitio una vez en cada navegador con `#no-contarme` al final de la dirección.
+- Los bloqueadores de publicidad pueden frenarlo: los números sirven para comparar secciones, no como total exacto.

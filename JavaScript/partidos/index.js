@@ -6,6 +6,7 @@ import { cuentaRegresiva, elegirProximo } from '../home/renderProximo.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/sitio.js';
+import { contar } from '../lib/visitas.js';
 import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
@@ -469,6 +470,7 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
 
   const ir = (dia) => {
     diaElegido[clave] = dia;
+    contar('cambiar de día');
     mostrar();
   };
   anterior.addEventListener('click', () => ir(diaVecino(dias, diaElegido[clave] ?? inicial.dia, -1)));
@@ -795,7 +797,10 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
     ...ligas.map((l) => seccion(l.clave, l.nombre)),
   ];
   const armados = new Set();
-  const selector = selectorVista(items, (i) => mostrar(i));
+  const selector = selectorVista(items, (i) => {
+    mostrar(i);
+    contar('liga', ids[i] === TOMBA ? 'mi club' : items[i].nombre);
+  });
   function mostrar(i) {
     if (!armados.has(i)) {
       cuerpos[i].append(...contenidos[i]().filter((c) => c !== ''));
@@ -866,6 +871,7 @@ function interruptorCuotas(root) {
   boton.addEventListener('click', () => {
     const valor = boton.getAttribute('aria-checked') !== 'true';
     guardarVerCuotas(valor);
+    if (valor) contar('ver cuotas');
     poner(valor);
   });
   poner(verCuotasGuardado());
