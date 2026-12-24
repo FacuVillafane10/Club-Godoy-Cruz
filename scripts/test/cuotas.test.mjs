@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  combinarCuotas, cruzarCuotas, cuotasDelEvento, parecido, tienePartidosPronto,
+  combinarCuotas, cruzarCuotas, cuotasDelEvento, parecido, tienePartidosPronto, tocaConsultar,
 } from '../lib/cuotas.mjs';
 import { cuotaVisible, formatoCuota } from '../../JavaScript/lib/cuotas.js';
 
@@ -97,4 +97,11 @@ test('página: cuotas de antes del inicio también en partidos jugados, no en po
   assert.equal(cuotaVisible(null, partido('1', 'A', 'B', '2026-12-19T19:00:00Z')), null);
   assert.equal(formatoCuota(1.7), '1,70');
   assert.equal(formatoCuota(12), '12,00');
+});
+
+test('tocaConsultar: a las 20 horas de la última consulta, sin depender de la hora', () => {
+  const ultima = '2026-12-20T12:51:37.674Z';
+  assert.equal(tocaConsultar(ultima, new Date('2026-12-21T05:00:00Z')), false);
+  assert.equal(tocaConsultar(ultima, new Date('2026-12-21T11:11:00Z')), true);
+  assert.equal(tocaConsultar(undefined, new Date()), true);
 });

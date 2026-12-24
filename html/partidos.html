@@ -13,6 +13,7 @@
     <link rel="modulepreload" href="../JavaScript/home/config.js" />
     <link rel="modulepreload" href="../JavaScript/home/dataService.js" />
     <link rel="modulepreload" href="../JavaScript/home/dom.js" />
+    <link rel="modulepreload" href="../JavaScript/home/renderProximo.js" />
     <link rel="modulepreload" href="../JavaScript/home/renderStandings.js" />
     <link rel="modulepreload" href="../JavaScript/lib/abrir-ficha.js" />
     <link rel="modulepreload" href="../JavaScript/lib/agendar.js" />
@@ -96,8 +97,11 @@
       </div>
 
       <div class="container">
-        <div id="partidos-cuotas"></div>
+        <!-- Sin club no hay partido que mostrar: no se reserva su lugar. -->
+        <section id="partidos-club" class="partido-club" aria-labelledby="partido-club-titulo"><h2 id="partido-club-titulo" class="partido-club-titulo">Próximo partido</h2></section>
+        <script>try{if(!localStorage.getItem('club'))document.getElementById('partidos-club').hidden=true}catch(e){}</script>
         <div id="partidos-contenido"><div class="esqueleto" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="visually-hidden">Cargando…</p></div>
+        <div id="partidos-cuotas"></div>
         <noscript><p class="datos-mensaje">Activá JavaScript para ver los partidos.</p></noscript>
       </div>
     </main>

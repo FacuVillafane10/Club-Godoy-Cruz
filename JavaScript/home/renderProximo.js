@@ -35,6 +35,16 @@ export function cuentaRegresiva(iso, ahora = new Date()) {
     : `Faltan ${plural(dias, 'día', 'días')}`;
 }
 
+// El partido en juego o el próximo del club; null si no queda ninguno. Un postergado sin fecha nueva
+// conserva la vieja: si ya pasó no es el próximo.
+export function elegirProximo(matches, { omitirEnJuego = false, ahora = Date.now() } = {}) {
+  const orden = [...matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+  return (omitirEnJuego ? null : orden.find((m) => m.status === 'en-juego'))
+    ?? orden.find((m) => !['finalizado', 'en-juego', 'suspendido'].includes(m.status)
+      && !(m.status === 'postergado' && new Date(m.date) < ahora))
+    ?? null;
+}
+
 function equipo(team) {
   return el('span', { class: `proximo-equipo${esClub(team) ? ' es-club' : ''}` },
     escudo(team), el('span', { class: 'proximo-nombre' }, team.name));
@@ -100,9 +110,7 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
     return;
   }
 
-  const orden = [...fixtures.matches].sort((a, b) => new Date(a.date) - new Date(b.date));
-  const m = (omitirEnJuego ? null : orden.find((x) => x.status === 'en-juego'))
-    ?? orden.find((x) => !['finalizado', 'en-juego', 'suspendido'].includes(x.status));
+  const m = elegirProximo(fixtures.matches, { omitirEnJuego });
   if (!m) return;
 
   const enJuego = m.status === 'en-juego';

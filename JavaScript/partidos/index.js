@@ -2,6 +2,7 @@
 import { CONFIG } from '../home/config.js';
 import { loadJson, loadLigas } from '../home/dataService.js';
 import { el, escudo, esClub, icono, message } from '../home/dom.js';
+import { cuentaRegresiva, elegirProximo } from '../home/renderProximo.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/sitio.js';
@@ -446,18 +447,24 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
 
   const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día anterior con partidos' }, '‹');
   const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día siguiente con partidos' }, '›');
-  const titulo = el('p', { class: 'liga-dia-actual' });
+  // El día de la barra es también el buscador: el campo de fecha está encima, transparente, así el toque
+  // abre el calendario propio de cada teléfono.
+  const titulo = el('span', {});
   const campo = el('input', {
     type: 'date', id: `buscar-dia-${clave}`, class: 'liga-buscar-campo', min: dias[0], max: dias[dias.length - 1],
   });
+  const ayuda = el('span', { class: 'visually-hidden' }, 'Cambiar el día: ');
+  const flechita = el('span', { class: 'liga-selector-flecha', 'aria-hidden': 'true' });
+  const selectorDia = el('label', { class: 'liga-dia-actual', for: campo.id }, ayuda, titulo, flechita, campo);
+  // En la compu el campo solo abre el calendario desde su ícono, que acá no se ve.
+  campo.addEventListener('click', () => { try { campo.showPicker(); } catch { /* navegador viejo: se escribe la fecha */ } });
   const volverHoy = el('button', { type: 'button', class: 'liga-buscar-hoy' }, 'Volver a hoy');
   const enVivo = partidosEnVivo(league.matches);
   const vivo = el('button', {
     type: 'button', class: 'liga-vivo', 'aria-pressed': 'false', 'aria-label': `Solo en vivo: ${enVivo.length} ${enVivo.length === 1 ? 'partido' : 'partidos'}`,
   }, el('span', { class: 'liga-vivo-punto', 'aria-hidden': 'true' }), 'En vivo', ' ', el('span', { class: 'liga-vivo-cantidad', 'aria-hidden': 'true' }, String(enVivo.length)));
-  const busqueda = el('span', { class: 'liga-buscar-dia' },
-    el('label', { class: 'liga-buscar-texto', for: campo.id }, 'Buscar un día'), campo, volverHoy);
-  const buscador = el('div', { class: 'liga-buscar' }, busqueda, vivo);
+  const botones = el('div', { class: 'liga-buscar' }, volverHoy, vivo);
+  const conCalendario = (si) => { for (const n of [ayuda, flechita, campo]) n.hidden = !si; };
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
 
   const ir = (dia) => {
@@ -492,7 +499,8 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     titulo.textContent = 'En vivo ahora';
     anterior.disabled = true;
     siguiente.disabled = true;
-    busqueda.hidden = true;
+    conCalendario(false);
+    volverHoy.hidden = true;
     if (enVivo.length) {
       cuerpo.replaceChildren(...dibujarDia(enVivo));
       return;
@@ -521,7 +529,7 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
       mostrarEnVivo();
       return;
     }
-    busqueda.hidden = false;
+    conCalendario(true);
     const elegido = diaElegido[clave] ?? null;
     const dia = elegido ?? inicial.dia;
     const anteriorDia = diaVecino(dias, dia, -1);
@@ -551,12 +559,12 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
   mostrar();
   pestaniasDia.add({ mostrar, isConnected: () => cuerpo.isConnected });
 
-  return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
+  return [el('div', { class: 'liga-navegacion' }, anterior, selectorDia, siguiente), botones, cuerpo];
 }
 
 // Cruces de copa ya sorteados que todavía no tienen día, por ronda.
 function sinFecha(matches) {
-  return el('section', { class: 'fixture-seccion', 'aria-labelledby': 'sin-fecha-titulo' },
+  return el('section', { class: 'fixture-seccion sin-fecha', 'aria-labelledby': 'sin-fecha-titulo' },
     el('h2', { id: 'sin-fecha-titulo', class: 'partidos-subtitulo' }, 'Con día a confirmar'),
     agruparPorRonda(matches.map((m) => ({ ...m, round: rondaDe(m) }))).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
       el('h3', { class: 'liga-dia-titulo' }, ronda),
@@ -803,7 +811,41 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
   return [selector.nodo, ...cuerpos];
 }
 
-// Interruptor "Ver cuotas", arriba de los partidos: apagado salvo que el visitante lo prenda (queda
+// Arriba de todo, el partido del club (en juego o el próximo), sin tener que buscarlo entre las ligas.
+// En la vista del club no se muestra (_partidos.scss): ahí ya está la lista completa. `verClub` abre esa
+// vista. Tiene el mismo alto con partido o sin él, que es el que se reserva mientras cargan los datos.
+function partidoDelClub(meta, matches, club, verClub) {
+  const m = meta.team ? elegirProximo(matches) : null;
+  const todos = el('button', { type: 'button', class: 'partido-club-todos' }, 'Ver todos');
+  todos.setAttribute('aria-label', `Ver todos los partidos de ${club.nombre}`);
+  todos.addEventListener('click', verClub);
+  const enJuego = m?.status === 'en-juego';
+  const cabecera = (titulo) => el('div', { class: 'partido-club-cabecera' },
+    el('h2', { id: 'partido-club-titulo', class: 'partido-club-titulo' }, titulo), todos);
+  if (!m) {
+    return [cabecera(club.nombre), el('p', { class: 'partido-club-vacio' }, 'No tiene partidos programados por ahora.')];
+  }
+  const lado = (t) => el('span', { class: `partido-club-equipo${esClub(t) ? ' es-club' : ''}` }, escudo(t), el('span', {}, t.name));
+  const d = new Date(m.date);
+  const sinHora = horaAConfirmar(m.date);
+  const cuando = enJuego
+    ? el('span', { class: 'partido-club-vivo', 'data-reloj': m.id }, textoEnJuego(m))
+    : m.status === 'postergado' ? 'Postergado' : cuentaRegresiva(m.date);
+  return [
+    cabecera(enJuego ? 'En juego' : 'Próximo partido'),
+    el('div', { class: 'partido-club-fila' },
+      lado(m.home),
+      enJuego && m.score
+        ? centroFila(m, 'partido-club-centro', `${m.score.home} a ${m.score.away}`, `${m.score.home} - ${m.score.away}`)
+        : centroFila(m, 'partido-club-centro', sinHora ? 'vs' : `a las ${horaFmt.format(d)} contra`, sinHora ? 'vs' : horaFmt.format(d)),
+      lado(m.away)),
+    el('p', { class: 'partido-club-detalle' },
+      el('time', { datetime: m.date }, `${diaCorto(d)}${sinHora ? ', hora a confirmar' : ''}`), ' · ', cuando,
+      el('span', { class: 'partido-club-ronda' }, rondaDe(m))),
+  ];
+}
+
+// Interruptor "Ver cuotas", debajo de los partidos: apagado salvo que el visitante lo prenda (queda
 // guardado). Al prenderlo aparecen las cuotas y el aviso de que son solo informativas.
 const horaCuotasFmt = new Intl.DateTimeFormat(CONFIG.locale, {
   day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: CONFIG.timeZone,
@@ -871,7 +913,18 @@ async function init() {
   // (#todas, #tomba, #primera…): al redibujar se conserva. #tomba es la pestaña del club
   // (se llama así por los links de cuando el sitio era solo de Godoy Cruz).
   let grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
+  const verClub = () => {
+    history.replaceState(null, '', `#${TOMBA}`);
+    dibujar();
+    cont.querySelector('.vista-selector')?.focus();
+  };
+  const pintarPartidoDelClub = () => {
+    const caja = $('partidos-club');
+    caja.hidden = !club;
+    if (club) caja.replaceChildren(...partidoDelClub(meta, fixtures.matches, club, verClub));
+  };
   const dibujar = () => {
+    pintarPartidoDelClub();
     // Sin nada en la dirección se abre "Todas"; #calendario (el link del inicio) abre el club.
     const porDefecto = location.hash === '#calendario' ? TOMBA : TODAS;
     const vista = elegirVista(location.hash, grupos, { porDefecto });
@@ -920,7 +973,7 @@ async function init() {
         onCambio: ({ cambios }) => {
           pendiente ||= cambios;
           redibujar();
-          pintarRelojes(cont, [...f.matches, ...(f.league?.matches ?? [])]);
+          pintarRelojes(root, [...f.matches, ...(f.league?.matches ?? [])]);
         },
       });
     }

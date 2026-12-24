@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { estaEnTabla, vistaDelClub } from '../../JavaScript/lib/club.js';
-import { textoSinFixture } from '../../JavaScript/home/renderProximo.js';
+import { elegirProximo, textoSinFixture } from '../../JavaScript/home/renderProximo.js';
 
 const fila = (id, name) => ({ team: { id, name }, played: 0 });
 const tabla = (...ids) => ({ tables: [{ id: 'grupo-a', rows: ids.map((id) => fila(id, id)) }] });
@@ -62,4 +62,21 @@ test('texto del fixture sin publicar: torneo por su fase y fecha de inicio si se
   const t = textoSinFixture(nacional, 'Aldosivi', () => 'sábado 13 de febrero');
   assert.equal(t.titulo, 'El fixture de la Primera Nacional 2027 todavía no salió.');
   assert.equal(t.detalle, 'Apenas se publique, acá vas a ver el próximo partido de Aldosivi. El torneo empieza el sábado 13 de febrero.');
+});
+
+test('elegirProximo: el que se juega, si no el que sigue; un postergado con la fecha vencida no', () => {
+  const p = (id, date, status = 'programado') => ({ id, date, status });
+  const lista = [
+    p('sigue', '2027-02-10T21:00:00-03:00'),
+    p('viejo', '2027-02-01T21:00:00-03:00', 'postergado'),
+    p('jugado', '2027-01-30T21:00:00-03:00', 'finalizado'),
+    p('despues', '2027-02-17T21:00:00-03:00'),
+  ];
+  const ahora = Date.parse('2027-02-05T12:00:00-03:00');
+  assert.equal(elegirProximo(lista, { ahora }).id, 'sigue');
+  const vivo = p('vivo', '2027-02-05T11:00:00-03:00', 'en-juego');
+  assert.equal(elegirProximo([...lista, vivo], { ahora }).id, 'vivo');
+  assert.equal(elegirProximo([...lista, vivo], { ahora, omitirEnJuego: true }).id, 'sigue');
+  assert.equal(elegirProximo([p('reprog', '2027-02-08T21:00:00-03:00', 'postergado')], { ahora }).id, 'reprog');
+  assert.equal(elegirProximo([lista[2]], { ahora }), null);
 });
