@@ -16,6 +16,14 @@ const METRICAS = [
   ['speed-index', 'Speed Index', segundos],
 ];
 
+const TITULOS = {
+  'first-contentful-paint': 'primer dibujo',
+  'largest-contentful-paint': 'dibujo principal (LCP)',
+  'total-blocking-time': 'bloqueo (TBT)',
+  'cumulative-layout-shift': 'saltos de la página (CLS)',
+  'speed-index': 'Speed Index',
+};
+
 let manifest;
 try {
   manifest = JSON.parse(await readFile(new URL('manifest.json', DIR), 'utf8'));
@@ -37,14 +45,27 @@ for (const corrida of manifest.filter((m) => m.isRepresentativeRun)) {
   });
   filas.push(`| ${nombre} | **${puntaje}**${puntaje < MINIMO ? ' ❌' : ''} | ${valores.join(' | ')} |`);
 
+  // Puntos que pierde cada métrica (peso de Lighthouse × lo que le falta para 1).
+  const perdidas = informe.categories.performance.auditRefs
+    .filter((ref) => ref.weight > 0 && informe.audits[ref.id])
+    .map((ref) => ({ ref, auditoria: informe.audits[ref.id] }))
+    .map(({ ref, auditoria }) => ({ titulo: TITULOS[ref.id] ?? auditoria.title, puntos: Math.round(ref.weight * (1 - (auditoria.score ?? 0))) }))
+    .filter((p) => p.puntos > 0)
+    .sort((a, b) => b.puntos - a.puntos);
+
+  // Detalle para el log: qué elemento es el dibujo principal y qué elementos saltan.
+  console.log(`\n## ${nombre}: ${puntaje}`);
+  console.log(`Pierde: ${perdidas.map((p) => `${p.titulo} -${p.puntos}`).join(', ') || 'nada'}`);
+  const lcp = informe.audits['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node;
+  if (lcp) console.log(`Dibujo principal: ${lcp.selector} «${(lcp.nodeLabel ?? '').slice(0, 80)}»`);
+  const saltos = informe.audits['layout-shifts']?.details?.items ?? [];
+  for (const salto of saltos.slice(0, 8)) {
+    const causas = (salto.subItems?.items ?? []).map((c) => c.cause ?? c.extra?.value ?? '').filter(Boolean);
+    console.log(`Salto ${salto.score?.toFixed(3)}: ${salto.node?.selector ?? '?'} «${(salto.node?.nodeLabel ?? '').slice(0, 60)}»${causas.length ? ` (causa: ${causas.join('; ')})` : ''}`);
+  }
+
   if (puntaje < MINIMO) {
-    // Lo que más le resta: las oportunidades con más ahorro estimado.
-    const peores = Object.values(informe.audits)
-      .filter((a) => a.details?.type === 'opportunity' && (a.details.overallSavingsMs ?? 0) >= 100)
-      .sort((a, b) => b.details.overallSavingsMs - a.details.overallSavingsMs)
-      .slice(0, 3)
-      .map((a) => `${a.title} (~${segundos(a.details.overallSavingsMs)})`);
-    const detalle = peores.length ? ` Lo que más resta: ${peores.join('; ')}.` : '';
+    const detalle = perdidas.length ? ` Lo que más resta: ${perdidas.slice(0, 3).map((p) => `${p.titulo} (-${p.puntos})`).join(', ')}.` : '';
     anotaciones.push(`::error title=Rendimiento de ${nombre}::Puntaje ${puntaje}, el mínimo es ${MINIMO}.${detalle}`);
   }
 }
