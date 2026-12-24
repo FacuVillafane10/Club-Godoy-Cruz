@@ -26,6 +26,7 @@ function observar() {
   window.__saltos = [];
   window.__lcp = [];
   window.__pos = [];
+  window.__textos = [];
   const t0 = performance.now();
   const mirar = () => {
     const f = document.querySelector('footer');
@@ -41,6 +42,12 @@ function observar() {
         }).filter((x) => !x.endsWith(':0+0')).join(' ');
         window.__pos.push({ ms: Math.round(performance.now() - t0), r: r, hijos });
       }
+    }
+    const aviso = document.querySelector('#partidos-contenido .partidos-panel:not([hidden]) .liga-cuerpo, #partidos-contenido .partidos-vacio');
+    if (aviso) {
+      const b = aviso.getBoundingClientRect();
+      const t = `${Math.round(b.width)}x${Math.round(b.height)} «${aviso.innerText.slice(0, 120).replace(/\s+/g, ' ')}»`;
+      if (window.__textos.at(-1)?.t !== t) window.__textos.push({ ms: Math.round(performance.now() - t0), t });
     }
     if (performance.now() - t0 < 10000) requestAnimationFrame(mirar);
   };
@@ -88,7 +95,8 @@ try {
     const p = await contexto.newPage();
     await p.goto(servidor.url + pagina.ruta, { waitUntil: 'load' });
     await p.waitForTimeout(12000);
-    const { saltos, lcp, pos } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp, pos: window.__pos }));
+    const { saltos, lcp, pos, textos } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp, pos: window.__pos, textos: window.__textos }));
+    if (process.env.SALTOS_POSICIONES) for (const x of textos.slice(0, 20)) console.log(`  texto [${x.ms} ms] ${x.t}`);
     if (process.env.SALTOS_POSICIONES) for (const x of pos.slice(0, 40)) console.log(`  [${x.ms} ms] ${x.r}\n      ${x.hijos}`);
     const total = saltos.reduce((s, x) => s + x.valor, 0);
     console.log(`\n## ${pagina.nombre}: CLS total ${total.toFixed(3)}`);
