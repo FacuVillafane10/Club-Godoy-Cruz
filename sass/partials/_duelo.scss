@@ -74,8 +74,26 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       .racha { padding: 1.1rem 1.25rem 1.25rem; border: 0; }
     }
 
-    ~ .accesos,
-    ~ .container .proximo { display: none; }
+    ~ .accesos { display: none; }
+  }
+
+  .portada-zona:has(> .duelo:not([hidden])) ~ .container .proximo { display: none; }
+
+  // El duelo y la portada ocupan el mismo alto: cuando llegan los datos y se muestra uno u otro,
+  // la temporada de abajo no salta (Lighthouse lo cuenta como CLS). Sin duelo, los bastones de la
+  // portada crecen hasta completar el alto.
+  .portada-zona {
+    display: flex;
+    flex-direction: column;
+    min-height: 440px;
+  }
+
+  .duelo[hidden] ~ .portada {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+
+    .portada-bastones { flex: 1 0 76px; }
   }
 
   .duelo {

@@ -1,3 +1,4 @@
+@charset "UTF-8";
 *,
 *::before,
 *::after {
@@ -2350,6 +2351,12 @@ main .temporada .nav-pills .nav-link.active {
 .partidos-pagina .pagina-cabecera {
   text-align: center;
 }
+.partidos-pagina #partidos-torneo:empty::before {
+  content: " ";
+}
+.partidos-pagina #partidos-contenido:has(> .esqueleto) {
+  min-height: 100vh;
+}
 
 .partidos-subtitulo {
   font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
@@ -4252,9 +4259,24 @@ main .temporada .nav-pills .nav-link.active {
     padding: 1.1rem 1.25rem 1.25rem;
     border: 0;
   }
-  .duelo:not([hidden]) ~ .accesos,
-  .duelo:not([hidden]) ~ .container .proximo {
+  .duelo:not([hidden]) ~ .accesos {
     display: none;
+  }
+  .portada-zona:has(> .duelo:not([hidden])) ~ .container .proximo {
+    display: none;
+  }
+  .portada-zona {
+    display: flex;
+    flex-direction: column;
+    min-height: 440px;
+  }
+  .duelo[hidden] ~ .portada {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .duelo[hidden] ~ .portada .portada-bastones {
+    flex: 1 0 76px;
   }
   .duelo {
     --corte-der: 38%;

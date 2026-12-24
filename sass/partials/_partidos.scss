@@ -17,6 +17,11 @@
 
   // Título y bajada centrados, igual que el resto de la página
   .pagina-cabecera { text-align: center; }
+
+  // Mientras cargan los datos: la bajada ya ocupa su renglón y la lista el alto de una pantalla,
+  // así lo de abajo (y el pie) no salta al llegar los partidos (Lighthouse lo cuenta como CLS).
+  #partidos-torneo:empty::before { content: '\a0'; }
+  #partidos-contenido:has(> .esqueleto) { min-height: 100vh; }
 }
 
 .partidos-subtitulo {
