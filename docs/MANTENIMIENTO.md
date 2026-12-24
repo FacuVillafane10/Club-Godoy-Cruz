@@ -246,3 +246,12 @@ scripts/
   - **Tamaños:** 30 jugadores por grupo, apodo de 2 a 20 caracteres.
 - **Probar local:** `npx netlify-cli dev` (sirve el sitio y las funciones con Blobs local).
 - `@netlify/blobs` 11 pide Node 22.12+ (`netlify.toml`, `NODE_VERSION = "22"`). El sitio sigue sin build.
+
+## Avisos al celular
+
+- **Dónde está:** página `html/avisos.html` + `JavaScript/avisos/` y `JavaScript/lib/avisos.js`; API `netlify/functions/avisos.mjs`; envío `netlify/functions/enviar-avisos.mjs` (programada cada 15 minutos); lógica de las dos en `netlify/lib/avisos.mjs`; recepción en `sw.js` (`push`, `notificationclick`). Tests: `scripts/test/avisos.test.mjs`.
+- **Qué avisa:** *juega tu club* (entre 60 y 75 minutos antes, liga o copa) y *cierra el prode* (entre 3 h y 3 h 15 antes del primer partido del día sin pronóstico, uno por día). Los partidos sin hora confirmada no se avisan.
+- **De dónde salen los partidos:** `data/agenda.json`, que arma `scripts/build-agenda.mjs` en el workflow *Datos desde ESPN*. Si ese workflow no corre, los avisos salen con la última hora conocida.
+- **Datos (Netlify → Blobs → store `avisos`):** `vapid` (claves de envío: se generan solas la primera vez; **no borrarlas**, todas las suscripciones dejan de andar hasta que cada uno vuelva a activarlas), `subs/<hash>` (dirección de envío del navegador, club, grupos y avisos ya mandados) y `limites/<día>/<hash>` (20 suscripciones nuevas por IP por día; la IP no se guarda). Las vistas previas usan un store propio y Netlify no corre ahí la función programada: se puede probar con *Mandame uno de prueba*.
+- **Consumo:** la función programada son unas 2.900 invocaciones por mes, haya o no suscriptos. Las suscripciones se leen solo si hay un partido cerca.
+- **Si no llegan:** Netlify → Functions → `enviar-avisos` muestra en cada corrida `{ enviados, vencidas, errores, pendientes }`. `pendientes` mayor que 0: no alcanzaron los 20 segundos y siguen en la corrida siguiente.

@@ -317,6 +317,7 @@ function cabeceraGrupo(grupo, datos) {
       el('summary', {}, 'Tu código para entrar desde otro celular'),
       el('p', {}, 'Guardalo y no lo compartas: con él cualquiera juega por vos.'),
       el('code', { class: 'prode-codigo-valor' }, grupo.clave)),
+    el('p', { class: 'prode-otros' }, el('a', { href: './avisos.html', class: 'prode-link' }, 'Avisame en el celular cuando esté por cerrar')),
     el('p', { class: 'prode-otros' },
       otros.length ? [`Otros grupos: `, ...otros.flatMap((g, i) => [i ? ' · ' : '', el('a', { href: linkDeGrupo(g.id), class: 'prode-link' }, g.nombre)]), ' · '] : null,
       el('a', { href: './prode.html?nuevo', class: 'prode-link' }, 'Crear o entrar a otro grupo')),

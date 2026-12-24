@@ -75,6 +75,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
+            node scripts/build-agenda.mjs || echo "::warning::No se pudo regenerar la agenda de los avisos"
             node scripts/build-compartir.mjs || echo "::warning::No se pudo regenerar la vista previa por club"
             git add data club fotos/vista-previa _redirects
             if git diff --cached --quiet; then

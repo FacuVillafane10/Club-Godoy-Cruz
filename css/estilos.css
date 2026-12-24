@@ -5035,6 +5035,60 @@ main .temporada .nav-pills .nav-link.active {
   }
 }
 
+.avisos-opcion {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+.avisos-opcion .form-check-input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-color: #56627a;
+}
+.avisos-opcion .form-check-input:checked {
+  background-color: var(--club-primario, #14508c);
+  border-color: var(--club-primario, #14508c);
+}
+.avisos-opcion label {
+  font-weight: 700;
+}
+.avisos-opcion p {
+  margin: 0.15rem 0 0;
+}
+.avisos-opcion .prode-boton {
+  margin-top: 0.6rem;
+}
+
+.avisos-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.avisos-activos {
+  font-weight: 700;
+}
+
+.avisos-pasos {
+  padding-left: 1.25rem;
+}
+
+.avisos-estado {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  scroll-margin-bottom: 6rem;
+  font-weight: 600;
+}
+
+.avisos-estado--error {
+  color: #c8102e;
+}
+
 @media (min-width: 768px) {
   .prode-empate {
     display: none;

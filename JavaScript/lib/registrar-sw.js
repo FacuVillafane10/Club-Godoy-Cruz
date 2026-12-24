@@ -13,6 +13,8 @@ if ('serviceWorker' in navigator) {
       // Con la página ya lista, se bajan de fondo los datos de las otras (sw.js, calentar).
       const { active } = await navigator.serviceWorker.ready;
       cuandoEsteLibre(() => active?.postMessage('calentar'));
+      // Con los avisos activados, el servidor se entera si cambió el club o un grupo del prode.
+      if (localStorage.getItem('avisos')) cuandoEsteLibre(() => import('./avisos.js').then((m) => m.sincronizar()).catch(() => {}));
     } catch {
       // Sin service worker el sitio funciona igual, solo que no se ve sin señal.
     }
