@@ -796,7 +796,11 @@ async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
   // Primero Argentina (y lo que pida la dirección); Europa y las copas se bajan después de dibujar.
-  const { inicial, resto } = dividirCarga(CONFIG.ligas, location.hash);
+  // Si se abre en "Todas" (sin nada en la dirección) se espera a todas las ligas: dibujar primero
+  // solo Argentina mostraba "no hay partidos" con la fecha equivocada y redibujaba todo al llegar
+  // Europa. Los archivos ya vienen pedidos desde el <head> (npm run precarga).
+  const enTodas = ['', '#todas'].includes(location.hash);
+  const { inicial, resto } = enTodas ? { inicial: CONFIG.ligas, resto: [] } : dividirCarga(CONFIG.ligas, location.hash);
   const [cargadas, cuotasCargadas] = await Promise.all([loadLigas({ lista: inicial }), loadJson('cuotas.json').catch(() => null), clubListo]);
   if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
     cuotas = cuotasCargadas;

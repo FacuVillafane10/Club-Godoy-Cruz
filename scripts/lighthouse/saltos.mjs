@@ -1,5 +1,5 @@
 // Diagnóstico para cuando el trabajo `rendimiento` marca algo: abre Inicio y Partidos en un
-// celular como el que emula Lighthouse (primera visita, sin club) y lista cada salto (CLS) con lo
+// celular como el que emula Lighthouse (con "Sin club", como lighthouserc.cjs) y lista cada salto (CLS) con lo
 // que se movió y cuándo, los candidatos a dibujo principal (LCP) y las tareas largas (bloqueo).
 // Lighthouse simula una red y un procesador lentos; acá todo va a velocidad real, así que los
 // tiempos son más cortos, pero el orden de las cosas es el mismo.
@@ -9,8 +9,8 @@ import { chromium } from 'playwright';
 import { levantarServidor } from '../a11y/servidor.mjs';
 
 const PAGINAS = [
-  { nombre: 'Inicio', ruta: '' },
-  { nombre: 'Partidos', ruta: 'html/partidos.html' },
+  { nombre: 'Inicio', ruta: '?equipo=' },
+  { nombre: 'Partidos', ruta: 'html/partidos.html?equipo=' },
 ];
 // Lo mismo que bloquea lighthouserc.cjs: el marcador en vivo.
 const BLOQUEADOS = ['site.api.espn.com', 'api.promiedos.com.ar'];

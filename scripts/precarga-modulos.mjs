@@ -3,8 +3,8 @@
 // descubre los imports de a un nivel por vez (index.js → dom.js → …) y en un celular con red
 // lenta cada nivel suma una vuelta entera antes de pedir los datos.
 //
-// En Partidos también empieza a bajar los datos de la primera tanda (Argentina y las cuotas)
-// mientras llegan los módulos, en vez de esperar a que index.js los pida.
+// En Partidos también empieza a bajar los datos (las ligas y las cuotas) mientras llegan los
+// módulos, en vez de esperar a que index.js los pida.
 //
 // npm run precarga           reescribe los bloques
 // npm run precarga -- --check  falla si algún bloque no está al día (lo corre npm test)
@@ -59,19 +59,21 @@ export function bloque(pagina, html, leer) {
   return [`    ${INICIO}`, ...lineas, `    ${FIN}`].join('\n');
 }
 
-// Archivos de data/ de la primera tanda de Partidos: las ligas de Argentina (dividirCarga) con los
-// mismos archivos que pide loadAll (JavaScript/home/dataService.js) y las cuotas.
-export function archivosPrimeraTanda(ligas = CONFIG.ligas) {
-  const { inicial } = dividirCarga(ligas, '');
-  const nombres = (l) => (l.sinGoleadores ? ['meta', 'standings', 'fixtures'] : ['meta', 'standings', 'fixtures', 'scorers']);
-  return [...inicial.flatMap((l) => nombres(l).map((n) => `${l.dir}${n}.json`)), 'cuotas.json'];
+// Archivos de data/ que pide Partidos al entrar (JavaScript/partidos/index.js), con los mismos
+// nombres que loadAll (JavaScript/home/dataService.js): las ligas de Argentina siempre, y las demás
+// cuando abre en "Todas" (sin nada en la dirección), que las espera a todas. Más las cuotas.
+const archivosLiga = (l) => (l.sinGoleadores ? ['meta', 'standings', 'fixtures'] : ['meta', 'standings', 'fixtures', 'scorers'])
+  .map((n) => `${l.dir}${n}.json`);
+export function archivosPartidos(ligas = CONFIG.ligas) {
+  const { inicial, resto } = dividirCarga(ligas, '');
+  return { siempre: [...inicial.flatMap(archivosLiga), 'cuotas.json'], enTodas: resto.flatMap(archivosLiga) };
 }
 
 // Un <link rel="preload" as="fetch"> por archivo, con el mismo ?v= que arma loadJson (cambia cada
 // 5 minutos), así el navegador usa la respuesta precargada.
 function scriptDatos(dirDatos) {
-  const lista = JSON.stringify(archivosPrimeraTanda());
-  return `<script>try{var v=Math.floor(Date.now()/3e5);${lista}.forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='${dirDatos}/'+f+'?v='+v;document.head.appendChild(l)})}catch(e){}</script>`;
+  const { siempre, enTodas } = archivosPartidos();
+  return `<script>try{var v=Math.floor(Date.now()/3e5),f=${JSON.stringify(siempre)};if(!location.hash||location.hash==='#todas')f=f.concat(${JSON.stringify(enTodas)});f.forEach(function(a){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='${dirDatos}/'+a+'?v='+v;document.head.appendChild(l)})}catch(e){}</script>`;
 }
 
 export function actualizar(pagina, html, leer) {
