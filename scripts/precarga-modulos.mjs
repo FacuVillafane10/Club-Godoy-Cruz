@@ -3,14 +3,21 @@
 // descubre los imports de a un nivel por vez (index.js → dom.js → …) y en un celular con red
 // lenta cada nivel suma una vuelta entera antes de pedir los datos.
 //
+// En Partidos también empieza a bajar los datos de la primera tanda (Argentina y las cuotas)
+// mientras llegan los módulos, en vez de esperar a que index.js los pida.
+//
 // npm run precarga           reescribe los bloques
 // npm run precarga -- --check  falla si algún bloque no está al día (lo corre npm test)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CONFIG } from '../JavaScript/home/config.js';
+import { dividirCarga } from '../JavaScript/lib/grupos-ligas.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PAGINAS = ['index.html', 'html/partidos.html'];
+// Páginas que precargan los datos de la primera tanda (los mismos que pide su index.js).
+const CON_DATOS = new Set(['html/partidos.html']);
 export const INICIO = '<!-- precarga de módulos (npm run precarga, no editar a mano) -->';
 export const FIN = '<!-- fin precarga de módulos -->';
 
@@ -48,7 +55,23 @@ export function bloque(pagina, html, leer) {
     .map((r) => (r.startsWith('.') ? r : `./${r}`))
     .sort()
     .map((r) => `    <link rel="modulepreload" href="${posix.normalize(r).startsWith('.') ? r : `./${r}`}" />`);
+  if (CON_DATOS.has(pagina)) lineas.push(`    ${scriptDatos(relative(dirPagina, resolve(RAIZ, 'data')).split('\\').join('/'))}`);
   return [`    ${INICIO}`, ...lineas, `    ${FIN}`].join('\n');
+}
+
+// Archivos de data/ de la primera tanda de Partidos: las ligas de Argentina (dividirCarga) con los
+// mismos archivos que pide loadAll (JavaScript/home/dataService.js) y las cuotas.
+export function archivosPrimeraTanda(ligas = CONFIG.ligas) {
+  const { inicial } = dividirCarga(ligas, '');
+  const nombres = (l) => (l.sinGoleadores ? ['meta', 'standings', 'fixtures'] : ['meta', 'standings', 'fixtures', 'scorers']);
+  return [...inicial.flatMap((l) => nombres(l).map((n) => `${l.dir}${n}.json`)), 'cuotas.json'];
+}
+
+// Un <link rel="preload" as="fetch"> por archivo, con el mismo ?v= que arma loadJson (cambia cada
+// 5 minutos), así el navegador usa la respuesta precargada.
+function scriptDatos(dirDatos) {
+  const lista = JSON.stringify(archivosPrimeraTanda());
+  return `<script>try{var v=Math.floor(Date.now()/3e5);${lista}.forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='${dirDatos}/'+f+'?v='+v;document.head.appendChild(l)})}catch(e){}</script>`;
 }
 
 export function actualizar(pagina, html, leer) {

@@ -9,6 +9,29 @@
     <meta name="theme-color" content="#2b3a55" />
     <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
     <script>try{var t=JSON.parse(localStorage.getItem('club-tema'));if(t){var r=document.documentElement;for(var k in t.v)r.style.setProperty(k,t.v[k]);r.dataset.patron=t.p;document.querySelector('meta[name="theme-color"]').content=t.v['--club-primario']}}catch(e){}</script>
+    <!-- precarga de módulos (npm run precarga, no editar a mano) -->
+    <link rel="modulepreload" href="././JavaScript/home/config.js" />
+    <link rel="modulepreload" href="././JavaScript/home/dataService.js" />
+    <link rel="modulepreload" href="././JavaScript/home/dom.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderDuelo.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderFixtures.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderMeta.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderProximo.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderScorers.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderStandings.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderTablero.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/agendar.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/club.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/clubes.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/duelo.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/envivo.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/espn-partido.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/ics.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/instalar.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/partidos-dia.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/prode.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/promiedos-partido.js" />
+    <!-- fin precarga de módulos -->
     <link rel="canonical" href="https://hinchadeprimera.netlify.app/" />
 
     <!-- Vista previa al compartir (WhatsApp, redes) -->
@@ -37,29 +60,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
     <link rel="stylesheet" href="./css/estilos.css" />
     <script type="module" src="./JavaScript/home/index.js"></script>
-    <!-- precarga de módulos (npm run precarga, no editar a mano) -->
-    <link rel="modulepreload" href="././JavaScript/home/config.js" />
-    <link rel="modulepreload" href="././JavaScript/home/dataService.js" />
-    <link rel="modulepreload" href="././JavaScript/home/dom.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderDuelo.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderFixtures.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderMeta.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderProximo.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderScorers.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderStandings.js" />
-    <link rel="modulepreload" href="././JavaScript/home/renderTablero.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/agendar.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/club.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/clubes.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/duelo.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/envivo.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/espn-partido.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/ics.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/instalar.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/partidos-dia.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/prode.js" />
-    <link rel="modulepreload" href="././JavaScript/lib/promiedos-partido.js" />
-    <!-- fin precarga de módulos -->
     <script>try{if(!sessionStorage.getItem('portada')){document.documentElement.classList.add('entrada');sessionStorage.setItem('portada','1')}}catch(e){}</script>
   </head>
   <body class="con-duelo">
