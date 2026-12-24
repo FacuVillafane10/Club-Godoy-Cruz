@@ -145,3 +145,9 @@ export function tienePartidosPronto(partidos, dias, ahora = new Date()) {
   const hasta = desde + dias * 24 * HORAS;
   return partidos.some((m) => m.status === 'programado' && Date.parse(m.date) > desde && Date.parse(m.date) < hasta);
 }
+
+// ¿Pasaron `horas` desde la última consulta (ISO)? Sin consulta anterior, sí.
+export function tocaConsultar(ultima, ahora = new Date(), horas = 20) {
+  const t = Date.parse(ultima ?? '');
+  return !(ahora.getTime() - t < horas * HORAS);
+}

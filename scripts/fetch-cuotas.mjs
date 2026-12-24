@@ -2,21 +2,21 @@
 // por jugar; las de un partido que ya empezó quedan guardadas como estaban (las de antes del inicio).
 //
 // Uso: ODDS_API_KEY=... node scripts/fetch-cuotas.mjs [--todas] [--dry-run]
-//   --todas    consulta también las ligas de Europa (si no, solo a la hora de EUROPA_HORA_UTC)
+//   --todas    consulta también las ligas de Europa aunque ya se hayan consultado hoy
 //   --dry-run  baja y cruza, pero no escribe el archivo
 //
 // Plan gratis: 500 consultas por mes; cada liga es 1 consulta (mercado h2h, región eu). Por eso:
 // - Argentina, en cada corrida (el workflow corre cada 3 horas): hasta 240 por mes.
-// - Europa (5 ligas), una vez por día: hasta 150 por mes.
+// - Europa (5 ligas), cada una si pasaron 20 horas desde la última consulta: hasta 175 por mes. No depende
+//   de la hora: GitHub atrasa o saltea corridas y una hora fija podía no tocar nunca.
 // - Una liga sin partidos en los próximos días no se consulta.
 // Sin ODDS_API_KEY no hace nada (sale bien): el sitio no muestra el interruptor de cuotas.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { combinarCuotas, cruzarCuotas, tienePartidosPronto } from './lib/cuotas.mjs';
+import { combinarCuotas, cruzarCuotas, tienePartidosPronto, tocaConsultar } from './lib/cuotas.mjs';
 
 const API = 'https://api.the-odds-api.com/v4/sports';
 const SALIDA = 'data/cuotas.json';
-const EUROPA_HORA_UTC = 12; // 9 de la mañana en Argentina
 // Si quedan menos consultas que esto en el mes, no se gasta más.
 const RESERVA = 10;
 
@@ -42,17 +42,21 @@ async function main() {
     return;
   }
   const ahora = new Date();
-  const conEuropa = args.has('--todas') || ahora.getUTCHours() === EUROPA_HORA_UTC;
   const anterior = existsSync(SALIDA) ? leer(SALIDA) : null;
 
   const todos = [];
   const nuevas = {};
+  // Última consulta de cada liga de Europa. Si falla no se anota: se prueba de nuevo en la próxima corrida.
+  const consultas = { ...anterior?.consultas };
   let restantes = Infinity;
   let fallas = 0;
   for (const liga of LIGAS) {
     const partidos = partidosDe(liga.fixtures);
     todos.push(...partidos);
-    if (liga.europa && !conEuropa) continue;
+    if (liga.europa && !args.has('--todas') && !tocaConsultar(consultas[liga.clave], ahora)) {
+      console.log(`  ${liga.clave}: ya se consultó en las últimas 20 horas`);
+      continue;
+    }
     if (!tienePartidosPronto(partidos, liga.europa ? 3 : 4, ahora)) {
       console.log(`  ${liga.clave}: sin partidos en los próximos días, no se consulta`);
       continue;
@@ -73,6 +77,7 @@ async function main() {
       continue;
     }
     const eventos = await res.json();
+    if (liga.europa) consultas[liga.clave] = ahora.toISOString();
     const { cuotas, sinCruzar } = cruzarCuotas(eventos, partidos);
     Object.assign(nuevas, cuotas);
     console.log(`  ${liga.clave}: ${eventos.length} partidos en The Odds API, ${Object.keys(cuotas).length} cruzados con ESPN`);
@@ -81,13 +86,13 @@ async function main() {
   if (Number.isFinite(restantes)) console.log(`Consultas que quedan este mes: ${restantes}`);
 
   const partidos = combinarCuotas(anterior?.partidos, nuevas, todos, ahora);
-  const sinCambios = anterior && JSON.stringify(anterior.partidos) === JSON.stringify(partidos);
+  const sinCambios = anterior && JSON.stringify([anterior.partidos, anterior.consultas ?? {}]) === JSON.stringify([partidos, consultas]);
   if (args.has('--dry-run')) {
     console.log(`(dry-run) ${Object.keys(partidos).length} partidos con cuotas; no se escribe ${SALIDA}.`);
   } else if (sinCambios) {
     console.log(`Sin cambios en ${SALIDA}.`);
   } else {
-    writeFileSync(SALIDA, `${JSON.stringify({ schemaVersion: 1, actualizado: ahora.toISOString(), partidos }, null, 2)}\n`);
+    writeFileSync(SALIDA, `${JSON.stringify({ schemaVersion: 1, actualizado: ahora.toISOString(), consultas, partidos }, null, 2)}\n`);
     console.log(`✓ ${SALIDA}: ${Object.keys(partidos).length} partidos con cuotas.`);
   }
   if (fallas) process.exitCode = 1;
