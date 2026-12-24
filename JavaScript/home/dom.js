@@ -37,8 +37,37 @@ export { esClub } from '../lib/club.js';
 // son de fotos/escudos/ (ESPN, ícono del sitio) quedan igual.
 export const escudoGrande = (href) => href.replace(/(\/fotos\/escudos\/)([^/]+\.png)$/, '$1grandes/$2');
 
+// Los escudos de ESPN vienen en 500 px (de 15 a 100 KB cada uno) y acá se muestran a 20 o 40 px:
+// se piden achicados al servicio de imágenes de ESPN ("combiner"). Con 80 px se ven nítidos en
+// pantallas de alta densidad. Las demás direcciones quedan igual.
+export function escudoChico(href, px = 80) {
+  let u;
+  try {
+    u = new URL(href);
+  } catch {
+    return href;
+  }
+  if (u.hostname !== 'a.espncdn.com' || !/^\/i\/teamlogos\/[\w/.-]+\.png$/.test(u.pathname)) return href;
+  return `https://a.espncdn.com/combiner/i?img=${u.pathname}&w=${px}&h=${px}`;
+}
+
+// <img> de un escudo que, si la versión pedida (achicada o grande) no carga, prueba con la
+// original, y si tampoco, se quita sin dejar el ícono de imagen rota.
+export function imagenEscudo(original, pedido, attrs) {
+  const img = el('img', { ...attrs, src: pedido });
+  const quitar = () => img.addEventListener('error', () => img.remove(), { once: true });
+  if (pedido === original) {
+    quitar();
+    return img;
+  }
+  img.addEventListener('error', () => {
+    quitar();
+    img.src = original;
+  }, { once: true });
+  return img;
+}
+
 // Escudo chico junto al nombre. Decorativo (alt vacío): el nombre ya está al lado.
-// Si la imagen no carga se quita, sin dejar el ícono de imagen rota.
 // `grande`: para mostrarlo a más de 72 px, el de 500 px (fotos/escudos/grandes/); si no está, el de siempre.
 export function escudo(team, { grande = false } = {}) {
   if (!team?.logo) return null;
@@ -49,19 +78,9 @@ export function escudo(team, { grande = false } = {}) {
     return null;
   }
   if (src.protocol !== 'https:' && src.origin !== location.origin) return null;
-  const img = el('img', { class: 'escudo', src: src.href, alt: '', width: 20, height: 20, loading: 'lazy', decoding: 'async' });
-  const quitar = () => img.addEventListener('error', () => img.remove(), { once: true });
-  const enGrande = grande ? escudoGrande(src.href) : src.href;
-  if (enGrande === src.href) {
-    quitar();
-    return img;
-  }
-  img.addEventListener('error', () => {
-    quitar();
-    img.src = src.href;
-  }, { once: true });
-  img.src = enGrande;
-  return img;
+  const original = src.href;
+  const pedido = grande ? escudoGrande(original) : escudoChico(original);
+  return imagenEscudo(original, pedido, { class: 'escudo', alt: '', width: 20, height: 20, loading: 'lazy', decoding: 'async' });
 }
 
 export function message(text, kind = 'info') {

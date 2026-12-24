@@ -22,6 +22,6 @@ for (const c of manifest.filter((m) => m.isRepresentativeRun)) {
   const t0 = met.observedNavigationStart ?? 0;
   console.log(`=== REQS ${new URL(c.url).pathname} observedLCP=${lcp} fcp=${met.observedFirstContentfulPaint} lcpSim=${met.largestContentfulPaint}`);
   const items = r.audits['network-requests']?.details?.items ?? [];
-  for (const i of items.filter((x) => x.networkRequestTime <= lcp + 50)) console.log(`REQ ${Math.round(i.networkRequestTime)} ${Math.round(i.networkEndTime)} ${i.resourceType} ${i.priority} ${i.transferSize} ${i.url.replace(/^http:\/\/localhost:\d+/, '').slice(0, 90)}`);
+  for (const i of items.filter((x) => x.networkRequestTime <= lcp + 50)) console.log(`REQ ${Math.round(i.networkRequestTime)} ${Math.round(i.networkEndTime)} ${i.statusCode} ${i.resourceType} ${i.priority} ${i.transferSize} ${i.url.replace(/^http:\/\/localhost:\d+/, '').slice(0, 90)}`);
   console.log('REQ total', items.length);
 }

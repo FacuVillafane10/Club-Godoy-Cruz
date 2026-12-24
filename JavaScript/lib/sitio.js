@@ -2,7 +2,7 @@
 // selector de club (botones con data-elegir-club). Se carga en cada página como módulo.
 import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
-import { el, escudoGrande, icono } from '../home/dom.js';
+import { el, escudoChico, escudoGrande, icono, imagenEscudo } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
 import { agruparClubes, clubActual, clubesDeLaLista, clubesDescendidos, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
@@ -104,7 +104,7 @@ async function armarDialogo() {
   const opciones = new Map(); // id del equipo -> su botón
   const opcion = (t) => {
     const b = el('button', { type: 'button', class: 'club-opcion', 'aria-pressed': String(actual?.id === t.id) },
-      t.logo ? el('img', { src: url(t.logo), alt: '', width: 40, height: 40, loading: 'lazy' }) : null,
+      t.logo ? imagenEscudo(url(t.logo), escudoChico(url(t.logo)), { alt: '', width: 40, height: 40, loading: 'lazy' }) : null,
       el('span', {}, t.name));
     b.addEventListener('click', () => elegir({ id: t.id, nombre: t.name, logo: t.logo ?? null }));
     opciones.set(t.id, b);
