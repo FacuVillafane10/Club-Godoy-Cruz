@@ -1,3 +1,4 @@
+@charset "UTF-8";
 *,
 *::before,
 *::after {
@@ -715,7 +716,7 @@ body > main:focus {
 }
 @keyframes escudo-entra {
   from {
-    opacity: 0;
+    opacity: 0.3;
     transform: scale(0.6);
   }
   to {
@@ -725,7 +726,7 @@ body > main:focus {
 }
 @keyframes sube {
   from {
-    opacity: 0;
+    opacity: 0.3;
     transform: translateY(0.75rem);
   }
   to {
@@ -2350,6 +2351,15 @@ main .temporada .nav-pills .nav-link.active {
 .partidos-pagina .pagina-cabecera {
   text-align: center;
 }
+.partidos-pagina #partidos-torneo:empty::before {
+  content: " ";
+}
+.partidos-pagina #partidos-contenido:has(> .esqueleto) {
+  min-height: 100vh;
+}
+.partidos-pagina[aria-busy=true] #partidos-cuotas {
+  min-height: calc(44px + 1rem);
+}
 
 .partidos-subtitulo {
   font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
@@ -2946,8 +2956,18 @@ main .temporada .nav-pills .nav-link.active {
   display: none;
 }
 
+@keyframes asoma {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .partidos-panel {
-  animation: aparecer 0.2s ease-out;
+  animation: asoma 0.2s ease-out;
 }
 
 .liga-chip-sigla,
@@ -3102,7 +3122,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .liga-cuerpo {
-  animation: aparecer 0.2s ease-out;
+  animation: asoma 0.2s ease-out;
 }
 
 .liga-dia + .liga-dia {
@@ -4252,9 +4272,24 @@ main .temporada .nav-pills .nav-link.active {
     padding: 1.1rem 1.25rem 1.25rem;
     border: 0;
   }
-  .duelo:not([hidden]) ~ .accesos,
-  .duelo:not([hidden]) ~ .container .proximo {
+  .duelo:not([hidden]) ~ .accesos {
     display: none;
+  }
+  .portada-zona:has(> .duelo:not([hidden])) ~ .container .proximo {
+    display: none;
+  }
+  .portada-zona {
+    display: flex;
+    flex-direction: column;
+    min-height: 440px;
+  }
+  .duelo[hidden] ~ .portada {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .duelo[hidden] ~ .portada .portada-bastones {
+    flex: 1 0 76px;
   }
   .duelo {
     --corte-der: 38%;
@@ -4633,6 +4668,9 @@ main .temporada .nav-pills .nav-link.active {
   }
   .con-duelo main .temporada .datos-pretemporada {
     display: none;
+  }
+  .con-duelo main .temporada #temporada-ligas:empty {
+    min-height: calc(36px + 0.5rem);
   }
   .con-duelo main .temporada .temporada-grilla {
     gap: 2.25rem;

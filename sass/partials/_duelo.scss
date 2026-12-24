@@ -74,8 +74,26 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       .racha { padding: 1.1rem 1.25rem 1.25rem; border: 0; }
     }
 
-    ~ .accesos,
-    ~ .container .proximo { display: none; }
+    ~ .accesos { display: none; }
+  }
+
+  .portada-zona:has(> .duelo:not([hidden])) ~ .container .proximo { display: none; }
+
+  // El duelo y la portada ocupan el mismo alto: cuando llegan los datos y se muestra uno u otro,
+  // la temporada de abajo no salta (Lighthouse lo cuenta como CLS). Sin duelo, los bastones de la
+  // portada crecen hasta completar el alto.
+  .portada-zona {
+    display: flex;
+    flex-direction: column;
+    min-height: 440px;
+  }
+
+  .duelo[hidden] ~ .portada {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+
+    .portada-bastones { flex: 1 0 76px; }
   }
 
   .duelo {
@@ -406,6 +424,10 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
 
     // La fecha de inicio ya está en la portada.
     .datos-pretemporada { display: none; }
+
+    // Los botones de liga (Primera, Nacional) llegan con la segunda tanda de datos: su renglón
+    // queda reservado para que la tabla no salte (36 px del botón y el margen de abajo).
+    #temporada-ligas:empty { min-height: calc(36px + 0.5rem); }
 
     .temporada-grilla { gap: 2.25rem; }
 

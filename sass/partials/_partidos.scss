@@ -17,6 +17,13 @@
 
   // Título y bajada centrados, igual que el resto de la página
   .pagina-cabecera { text-align: center; }
+
+  // Mientras cargan los datos: la bajada ya ocupa su renglón y la lista el alto de una pantalla,
+  // así lo de abajo (y el pie) no salta al llegar los partidos (Lighthouse lo cuenta como CLS).
+  #partidos-torneo:empty::before { content: '\a0'; }
+  #partidos-contenido:has(> .esqueleto) { min-height: 100vh; }
+  // Lugar del interruptor "Ver cuotas" (44 px y su margen), que llega con los datos.
+  &[aria-busy='true'] #partidos-cuotas { min-height: calc(44px + 1rem); }
 }
 
 .partidos-subtitulo {
@@ -560,7 +567,14 @@
 }
 
 .partidos-panel[hidden] { display: none; }
-.partidos-panel { animation: aparecer 0.2s ease-out; }
+// "asoma" y no "aparecer": lo que arranca con opacidad 0 no cuenta como dibujado y Lighthouse
+// tomaba como dibujo principal el redibujo de cuando llegan las ligas de Europa.
+@keyframes asoma {
+  from { opacity: 0.3; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.partidos-panel { animation: asoma 0.2s ease-out; }
 
 // Escudo de cada liga (en el desplegable y en Todas): la imagen o, sin imagen, la sigla.
 .liga-chip-sigla,
@@ -698,7 +712,7 @@
   &[aria-current='true'] { background: $azul; color: #fff; }
 }
 
-.liga-cuerpo { animation: aparecer 0.2s ease-out; }
+.liga-cuerpo { animation: asoma 0.2s ease-out; }
 
 .liga-dia + .liga-dia { margin-top: 1rem; }
 

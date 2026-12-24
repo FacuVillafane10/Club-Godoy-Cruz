@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
     "playwright": "^1.66.1",
     "sass": "^1.77.0"
   },
@@ -17,7 +18,10 @@
     "data:plantel": "node scripts/fetch-plantel.mjs",
     "compartir": "node scripts/build-compartir.mjs",
     "compartir:check": "node scripts/build-compartir.mjs --check",
-    "test:a11y": "node --test --test-concurrency=1 scripts/a11y/*.test.mjs"
+    "test:a11y": "node --test --test-concurrency=1 scripts/a11y/*.test.mjs",
+    "test:lighthouse": "lhci autorun",
+    "saltos": "node scripts/lighthouse/saltos.mjs",
+    "precarga": "node scripts/precarga-modulos.mjs"
   },
   "type": "module",
   "dependencies": {

@@ -93,13 +93,15 @@
   to { clip-path: inset(0); }
 }
 
+// Sin arrancar de opacidad 0: el navegador no cuenta lo transparente como dibujado y Lighthouse
+// tomaba como "dibujo principal" algo que llega mucho después (los datos de la temporada).
 @keyframes escudo-entra {
-  from { opacity: 0; transform: scale(0.6); }
+  from { opacity: 0.3; transform: scale(0.6); }
   to { opacity: 1; transform: none; }
 }
 
 @keyframes sube {
-  from { opacity: 0; transform: translateY(0.75rem); }
+  from { opacity: 0.3; transform: translateY(0.75rem); }
   to { opacity: 1; transform: none; }
 }
 

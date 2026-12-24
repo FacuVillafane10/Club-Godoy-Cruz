@@ -9,6 +9,29 @@
     <meta name="theme-color" content="#2b3a55" />
     <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
     <script>try{var t=JSON.parse(localStorage.getItem('club-tema'));if(t){var r=document.documentElement;for(var k in t.v)r.style.setProperty(k,t.v[k]);r.dataset.patron=t.p;document.querySelector('meta[name="theme-color"]').content=t.v['--club-primario']}}catch(e){}</script>
+    <!-- precarga de módulos (npm run precarga, no editar a mano) -->
+    <link rel="modulepreload" href="././JavaScript/home/config.js" />
+    <link rel="modulepreload" href="././JavaScript/home/dataService.js" />
+    <link rel="modulepreload" href="././JavaScript/home/dom.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderDuelo.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderFixtures.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderMeta.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderProximo.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderScorers.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderStandings.js" />
+    <link rel="modulepreload" href="././JavaScript/home/renderTablero.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/agendar.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/club.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/clubes.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/duelo.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/envivo.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/espn-partido.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/ics.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/instalar.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/partidos-dia.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/prode.js" />
+    <link rel="modulepreload" href="././JavaScript/lib/promiedos-partido.js" />
+    <!-- fin precarga de módulos -->
     <link rel="canonical" href="https://hinchadeprimera.netlify.app/" />
 
     <!-- Vista previa al compartir (WhatsApp, redes) -->
@@ -66,9 +89,14 @@
     <main id="contenido" tabindex="-1">
       <!-- Lo que cambia solo durante un partido en vivo (gol, final) se anuncia acá: renderTablero.js. -->
       <p id="anuncio" class="visually-hidden" role="status"></p>
-      <!-- Celular: el partido en dos colores (JavaScript/home/renderDuelo.js, sass/partials/_duelo.scss).
-           Arranca vacío con el color del club; si no hay partido se oculta y queda la portada. -->
-      <section id="duelo" class="duelo" aria-labelledby="duelo-titulo" aria-busy="true"><h2 id="duelo-titulo" class="visually-hidden">Partido</h2></section>
+      <!-- Celular: el partido en dos colores (JavaScript/home/renderDuelo.js, sass/partials/_duelo.scss) o,
+           si no hay partido, la portada. Las dos ocupan el mismo alto (.portada-zona), así lo de abajo
+           no salta cuando llegan los datos. -->
+      <div class="portada-zona">
+      <!-- Con un club guardado arranca vacío con el color del club (no aparece la portada primero);
+           en la primera visita arranca con la portada y el duelo aparece si hay partido. -->
+      <section id="duelo" class="duelo" aria-labelledby="duelo-titulo" aria-busy="true" hidden><h2 id="duelo-titulo" class="visually-hidden">Partido</h2></section>
+      <script>try{if(localStorage.getItem('club')||/[?&#]equipo=[^&]/.test(location.href))document.getElementById('duelo').hidden=false}catch(e){}</script>
       <noscript><style>.duelo{display:none!important}</style></noscript>
         <section class="portada" aria-labelledby="portada-titulo">
         <div class="portada-bastones" aria-hidden="true"></div>
@@ -91,6 +119,7 @@
           <li><button type="button" class="acceso" data-elegir-club><svg class="icono" aria-hidden="true" focusable="false"><use href="./fotos/iconos.svg#i-shield-halved"></use></svg><span class="club-boton-texto">Tu club</span></button></li>
         </ul>
       </nav>
+      </div>
 
       <div class="container">
         <section id="proximo" class="proximo" hidden></section>

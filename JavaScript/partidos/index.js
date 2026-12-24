@@ -4,7 +4,7 @@ import { loadJson, loadLigas } from '../home/dataService.js';
 import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
-import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
+import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/sitio.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
@@ -406,7 +406,8 @@ const porRonda = (partidos) => agruparPorRonda(partidos).map(({ ronda, partidos:
 // Filtro "En vivo": vale para Todas y para cada liga, y queda elegido al cambiar de pestaña o al
 // redibujar por el marcador en vivo.
 let soloEnVivo = false;
-// Todas las pestañas ya están dibujadas (ocultas): al cambiar el filtro se redibujan todas.
+// Las pestañas ya armadas (las ocultas también) se redibujan al cambiar el filtro; las que se
+// arman después lo leen al armarse.
 const pestaniasDia = new Set();
 
 // `contenido(partidos)`: cómo dibujar los partidos del día elegido; por defecto, por ronda.
@@ -738,14 +739,22 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
     { nombre: nombreClub, icono: iconoClub(club) },
     ...ligas.map((l) => ({ nombre: l.nombre, icono: () => escudoLiga(l), grupo: l.nombreGrupo })),
   ];
-  const seccion = (id, nombre, ...contenido) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre }, ...contenido);
+  // Cada panel se arma la primera vez que se muestra: armar de entrada todas las ligas (con las
+  // tablas de Europa) frenaba el celular cada vez que se redibuja, como cuando llega la segunda tanda.
+  const seccion = (id, nombre) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre });
+  const contenidos = [() => contenidoTodas(irALiga), () => contenidoClub(), ...ligas.map((l) => () => contenidoLiga(l))];
   const cuerpos = [
-    seccion(TODAS, 'Todas las ligas', ...contenidoTodas(irALiga)),
-    seccion(TOMBA, nombreClub, ...contenidoClub()),
-    ...ligas.map((l) => seccion(l.clave, l.nombre, ...contenidoLiga(l))),
+    seccion(TODAS, 'Todas las ligas'),
+    seccion(TOMBA, nombreClub),
+    ...ligas.map((l) => seccion(l.clave, l.nombre)),
   ];
+  const armados = new Set();
   const selector = selectorVista(items, (i) => mostrar(i));
   function mostrar(i) {
+    if (!armados.has(i)) {
+      cuerpos[i].append(...contenidos[i]().filter((c) => c !== ''));
+      armados.add(i);
+    }
     selector.marcar(i);
     cuerpos.forEach((c, j) => { c.hidden = i !== j; });
     history.replaceState(null, '', `#${ids[i]}`);
@@ -787,11 +796,15 @@ async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
   // Primero Argentina (y lo que pida la dirección); Europa y las copas se bajan después de dibujar.
-  const { inicial, resto } = dividirCarga(CONFIG.ligas, location.hash);
+  // Si se abre en "Todas" (sin nada en la dirección) se espera a todas las ligas: dibujar primero
+  // solo Argentina mostraba "no hay partidos" con la fecha equivocada y redibujaba todo al llegar
+  // Europa. Los archivos ya vienen pedidos desde el <head> (npm run precarga).
+  const enTodas = ['', '#todas'].includes(location.hash);
+  const { inicial, resto } = enTodas ? { inicial: CONFIG.ligas, resto: [] } : dividirCarga(CONFIG.ligas, location.hash);
   const [cargadas, cuotasCargadas] = await Promise.all([loadLigas({ lista: inicial }), loadJson('cuotas.json').catch(() => null), clubListo]);
   if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
     cuotas = cuotasCargadas;
-    cont.before(interruptorCuotas(root));
+    $('partidos-cuotas').replaceChildren(interruptorCuotas(root));
   }
   const crudas = cargadas.filter((l) => l.data.meta && l.data.fixtures);
   root.setAttribute('aria-busy', 'false');
@@ -887,4 +900,5 @@ async function init() {
   (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1)))(cargarResto, { timeout: 2000 });
 }
 
-init();
+// Con lo principal ya dibujado (o el error), el selector de la primera visita puede abrirse.
+init().finally(contenidoDibujado);

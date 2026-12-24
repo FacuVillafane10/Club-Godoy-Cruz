@@ -49,3 +49,41 @@ jobs:
       - name: Marcar los problemas en el PR
         if: always()
         run: cat "${{ runner.temp }}/a11y-anotaciones.txt" 2>/dev/null || true
+
+  # Rendimiento de Inicio y Partidos con Lighthouse CI (lighthouserc.cjs): celular, 3 corridas por
+  # página; falla si el puntaje de la corrida del medio baja de 90. Tabla en el resumen de la corrida
+  # e informes completos como artefacto.
+  rendimiento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      # Certificado de prueba para el servidor local con HTTP/2 (scripts/lighthouse/servidor.mjs).
+      - name: Certificado para el servidor local
+        run: openssl req -x509 -newkey rsa:2048 -nodes -keyout "$RUNNER_TEMP/clave.pem" -out "$RUNNER_TEMP/cert.pem" -days 1 -subj /CN=localhost
+      # Usa el Chrome que ya trae la máquina de GitHub.
+      - name: Lighthouse (Inicio y Partidos)
+        run: npm run test:lighthouse
+        env:
+          LH_CLAVE: ${{ runner.temp }}/clave.pem
+          LH_CERT: ${{ runner.temp }}/cert.pem
+      - name: Resumen de puntajes
+        if: always()
+        run: node scripts/lighthouse/resumen.mjs
+      - name: Detalle de saltos y dibujo principal
+        if: always()
+        run: npm run saltos
+      - name: Guardar informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci/informes/
+          if-no-files-found: ignore
+          retention-days: 14
