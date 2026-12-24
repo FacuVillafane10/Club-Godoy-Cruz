@@ -88,6 +88,11 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     min-height: 440px;
   }
 
+  // Con los datos aparece la fecha (5 partidos) entre la portada y la temporada: hasta entonces la
+  // temporada queda debajo de la primera pantalla, así no se la ve saltar. Es margen y no alto
+  // para que la portada sin duelo no se estire.
+  .portada-zona:has(~ .temporada[aria-busy='true']) { margin-bottom: calc(100vh - 440px); }
+
   .duelo[hidden] ~ .portada {
     display: flex;
     flex: 1 0 auto;

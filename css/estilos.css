@@ -4292,6 +4292,9 @@ main .temporada .nav-pills .nav-link.active {
     flex-direction: column;
     min-height: 440px;
   }
+  .portada-zona:has(~ .temporada[aria-busy=true]) {
+    margin-bottom: calc(100vh - 440px);
+  }
   .duelo[hidden] ~ .portada {
     display: flex;
     flex: 1 0 auto;
