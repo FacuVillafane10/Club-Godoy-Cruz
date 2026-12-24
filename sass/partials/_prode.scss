@@ -329,7 +329,7 @@
   font-size: 0.8rem;
 
   &--3 { background: $ganado; }
-  &--1 { background: $otra-zona; }
+  &--1 { background: #a35600; } // $otra-zona más oscuro: texto blanco legible (AA)
   &--0 { background: $empatado; }
 }
 
@@ -425,3 +425,53 @@
 
   &[disabled] { opacity: 0.6; cursor: wait; }
 }
+
+// Lo que falta pronosticar, quién ganó la fecha y la evolución de la tabla
+.prode-falta,
+.prode-fecha-ganador {
+  padding: 0.6rem 0.75rem;
+  background: $azul-claro;
+  color: $tinta;
+  font-weight: 700;
+
+  // `hidden` le gana al estilo de Bootstrap solo si no se pisa el display.
+  &[hidden] { display: none; }
+}
+
+.prode-fecha-ganador { background: $cal; text-align: center; }
+
+.prode-mov {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--sube { color: #1f6b41; }
+  &--baja { color: $perdido; }
+}
+
+.prode-resumen { margin: 1rem 0; }
+
+.prode-fechas {
+  max-width: 36rem;
+  margin: 1.5rem 0;
+
+  ul { list-style: none; padding: 0; margin: 0; }
+
+  li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid $borde-suave;
+    font-size: 0.95rem;
+  }
+}
+
+.prode-evolucion-caja {
+  max-width: 36rem;
+
+  summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; color: $azul; }
+}
+
+.prode-evolucion .prode-tabla-nombre { min-width: 7rem; }

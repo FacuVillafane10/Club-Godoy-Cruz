@@ -65,6 +65,7 @@ La página lee `data/*.json` (Primera) y `data/nacional/*.json` (Primera Naciona
 - Quien crea un grupo recibe un link (`/html/prode.html?g=<código>`) para mandar por WhatsApp; cada amigo entra con un apodo. Su navegador guarda una clave secreta (en el servidor queda solo el hash) y la página le muestra un código para entrar desde otro celular.
 - Al entrar muestra lo último que se vio del grupo (queda en el navegador) y lo actualiza cuando responde el servidor.
 - Solo Primera (`data/fixtures.json`). El servidor no acepta pronósticos de partidos empezados y recién ahí muestra los de todos. Los resultados terminados se archivan para no perder puntos cuando el fixture pasa al torneo siguiente.
+- Con cada fecha muestra quién la ganó, los pronósticos que faltan (también en el Inicio del celular), cuánto subió o bajó cada uno y un resumen para compartir. Se arma en el navegador con lo que ya manda el servidor.
 - Reglas compartidas por la página, la función y los tests: `JavaScript/lib/prode.js`.
 
 Cómo funciona cada fuente, cómo cargar la temporada a mano desde `/admin/` y cómo está organizado el código: [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md).
