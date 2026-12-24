@@ -2,6 +2,7 @@
 // racha de los últimos resultados. Tocar una ficha de la racha muestra ese partido en el tablero.
 import { CONFIG } from './config.js';
 import { el, escudo, esClub } from './dom.js';
+import { competenciaDe, rondaDe } from '../lib/copas.js';
 import { textoEnJuego } from '../lib/envivo.js';
 
 const RACHA = 10;
@@ -157,9 +158,9 @@ export function renderTablero(container, meta, fixtures, { onElegir } = {}) {
   function mostrar(m, { animar = false } = {}) {
     actual = m;
     partido.replaceChildren(...[
-      cabecera(m, competencia),
+      cabecera(m, competenciaDe(m, competencia)),
       marcador(m),
-      titulo(m, competencia),
+      titulo(m, competenciaDe(m, competencia)),
       m.detail ? el('p', { class: 'tablero-detalle' }, m.detail) : null,
       m.venue ? el('p', { class: 'tablero-cancha' }, m.venue) : null,
     ].filter(Boolean));
@@ -179,8 +180,8 @@ export function renderTablero(container, meta, fixtures, { onElegir } = {}) {
       class: `racha-ficha racha-ficha--${r}`,
       'data-id': m.id,
       'aria-pressed': 'false',
-      'aria-label': `${m.round}, contra ${rival.name}: ${m.score.home} a ${m.score.away}, ${RESULTADO[r].texto}`,
-      title: `${m.round}: ${m.home.name} ${m.score.home}-${m.score.away} ${m.away.name}`,
+      'aria-label': `${rondaDe(m)}, contra ${rival.name}: ${m.score.home} a ${m.score.away}, ${RESULTADO[r].texto}`,
+      title: `${rondaDe(m)}: ${m.home.name} ${m.score.home}-${m.score.away} ${m.away.name}`,
     }, RESULTADO[r].letra);
     b.addEventListener('click', () => {
       elegidoId = m.id;

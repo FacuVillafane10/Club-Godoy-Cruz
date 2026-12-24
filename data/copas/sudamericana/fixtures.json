@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "teamId": null,
+  "matches": [],
+  "league": {
+    "name": "Copa Sudamericana 2027",
+    "matches": [
+      {
+        "id": "401945525",
+        "round": "Fase 1, ida",
+        "date": "2027-02-23T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "estudiantes-de-merida",
+          "name": "Estudiantes de Mérida",
+          "shortName": "EDM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6038.png"
+        },
+        "away": {
+          "id": "academia-puerto-cabello",
+          "name": "Academia Puerto Cabello",
+          "shortName": "APC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18995.png"
+        },
+        "score": null,
+        "venue": "Estadio Metropolitano de Mérida"
+      },
+      {
+        "id": "401945538",
+        "round": "Fase 1, ida",
+        "date": "2027-02-23T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "nublense",
+          "name": "Ñublense",
+          "shortName": "ÑUB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7427.png"
+        },
+        "away": {
+          "id": "deportes-limache",
+          "name": "Deportes Limache",
+          "shortName": "LIM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19195.png"
+        },
+        "score": null,
+        "venue": "Estadio Municipal Oyarzún Arenas"
+      },
+      {
+        "id": "401945547",
+        "round": "Fase 1, ida",
+        "date": "2027-02-23T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "independiente-medellin",
+          "name": "Independiente Medellín",
+          "shortName": "DIM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2690.png"
+        },
+        "away": {
+          "id": "once-caldas",
+          "name": "Once Caldas",
+          "shortName": "CAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2919.png"
+        },
+        "score": null,
+        "venue": "Atanasio Girardot"
+      },
+      {
+        "id": "401945529",
+        "round": "Fase 1, ida",
+        "date": "2027-02-23T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "sportivo-ameliano",
+          "name": "Sportivo Ameliano",
+          "shortName": "CSA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21313.png"
+        },
+        "away": {
+          "id": "sportivo-trinidense",
+          "name": "Sportivo Trinidense",
+          "shortName": "CST",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7466.png"
+        },
+        "score": null,
+        "venue": "Defensores del Chaco"
+      },
+      {
+        "id": "401945543",
+        "round": "Fase 1, ida",
+        "date": "2027-02-23T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "libertad-ecuador",
+          "name": "Libertad (Ecuador)",
+          "shortName": "LIB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21843.png"
+        },
+        "away": {
+          "id": "liga-de-quito",
+          "name": "Liga de Quito",
+          "shortName": "LDU",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4816.png"
+        },
+        "score": null,
+        "venue": "Banco del Austro Alejandro Serrano Aguil"
+      },
+      {
+        "id": "401945541",
+        "round": "Fase 1, ida",
+        "date": "2027-02-24T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "albion-fc",
+          "name": "Albion FC",
+          "shortName": "ALB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21403.png"
+        },
+        "away": {
+          "id": "racing-montevideo",
+          "name": "Racing (Montevideo)",
+          "shortName": "RAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9903.png"
+        },
+        "score": null,
+        "venue": "Estadio Centenario"
+      },
+      {
+        "id": "401945528",
+        "round": "Fase 1, ida",
+        "date": "2027-02-24T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "nacional-potosi",
+          "name": "Nacional Potosí",
+          "shortName": "POT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10311.png"
+        },
+        "away": {
+          "id": "aurora",
+          "name": "Aurora",
+          "shortName": "AUR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6046.png"
+        },
+        "score": null,
+        "venue": "Estadio Víctor Agustín Ugarte"
+      },
+      {
+        "id": "401945549",
+        "round": "Fase 1, ida",
+        "date": "2027-02-24T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "guarani",
+          "name": "Guaraní",
+          "shortName": "GUA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7385.png"
+        },
+        "away": {
+          "id": "cerro-porteno",
+          "name": "Cerro Porteño",
+          "shortName": "CPT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2671.png"
+        },
+        "score": null,
+        "venue": "Defensores del Chaco"
+      },
+      {
+        "id": "401945523",
+        "round": "Fase 1, ida",
+        "date": "2027-02-24T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "guayaquil-city-fc",
+          "name": "Guayaquil City FC",
+          "shortName": "GCF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11124.png"
+        },
+        "away": {
+          "id": "barcelona-sc",
+          "name": "Barcelona SC",
+          "shortName": "BAR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2686.png"
+        },
+        "score": null,
+        "venue": "Estadio Christian Benítez Betancourt"
+      },
+      {
+        "id": "401945524",
+        "round": "Fase 1, ida",
+        "date": "2027-02-24T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "cienciano-del-cusco",
+          "name": "Cienciano del Cusco",
+          "shortName": "CIE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3372.png"
+        },
+        "away": {
+          "id": "sporting-cristal",
+          "name": "Sporting Cristal",
+          "shortName": "SCR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2673.png"
+        },
+        "score": null,
+        "venue": "Estadio Inca Garcilaso de la Vega"
+      },
+      {
+        "id": "401945537",
+        "round": "Fase 1, ida",
+        "date": "2027-02-25T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "guabira",
+          "name": "Guabirá",
+          "shortName": "GUA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9497.png"
+        },
+        "away": {
+          "id": "oriente-petrolero",
+          "name": "Oriente Petrolero",
+          "shortName": "ORI",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2682.png"
+        },
+        "score": null,
+        "venue": "Estadio Gilberto Parada"
+      },
+      {
+        "id": "401945554",
+        "round": "Fase 1, ida",
+        "date": "2027-02-25T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "ucv-fc",
+          "name": "UCV FC",
+          "shortName": "UCV",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10094.png"
+        },
+        "away": {
+          "id": "portuguesa",
+          "name": "Portuguesa",
+          "shortName": "POR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6762.png"
+        },
+        "score": null,
+        "venue": "Estadio Olímpico de la UCV"
+      },
+      {
+        "id": "401945542",
+        "round": "Fase 1, ida",
+        "date": "2027-02-25T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "universidad-catolica",
+          "name": "Universidad Católica",
+          "shortName": "CDUC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/885.png"
+        },
+        "away": {
+          "id": "la-serena",
+          "name": "La Serena",
+          "shortName": "LSE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4137.png"
+        },
+        "score": null,
+        "venue": "Estadio San Carlos de Apoquindo"
+      },
+      {
+        "id": "401945539",
+        "round": "Fase 1, ida",
+        "date": "2027-02-25T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "montevideo-wanderers",
+          "name": "Montevideo Wanderers",
+          "shortName": "WAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5501.png"
+        },
+        "away": {
+          "id": "deportivo-maldonado",
+          "name": "Deportivo Maldonado",
+          "shortName": "MAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10000.png"
+        },
+        "score": null,
+        "venue": "Parque Alfredo Víctor Viera"
+      },
+      {
+        "id": "401945544",
+        "round": "Fase 1, ida",
+        "date": "2027-02-25T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "cusco-fc",
+          "name": "Cusco FC",
+          "shortName": "CFC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11995.png"
+        },
+        "away": {
+          "id": "deportivo-garcilaso",
+          "name": "Deportivo Garcilaso",
+          "shortName": "GAR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21819.png"
+        },
+        "score": null,
+        "venue": "Estadio Inca Garcilaso de la Vega"
+      },
+      {
+        "id": "401945560",
+        "round": "Fase 1, ida",
+        "date": "2027-02-25T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportivo-cali",
+          "name": "Deportivo Cali",
+          "shortName": "DCI",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2672.png"
+        },
+        "away": {
+          "id": "atletico-bucaramanga",
+          "name": "Atlético Bucaramanga",
+          "shortName": "BUC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6137.png"
+        },
+        "score": null,
+        "venue": "Deportivo Cali"
+      },
+      {
+        "id": "401945533",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-02T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "academia-puerto-cabello",
+          "name": "Academia Puerto Cabello",
+          "shortName": "APC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18995.png"
+        },
+        "away": {
+          "id": "estudiantes-de-merida",
+          "name": "Estudiantes de Mérida",
+          "shortName": "EDM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6038.png"
+        },
+        "score": null,
+        "venue": "Estadio Misael Delgado"
+      },
+      {
+        "id": "401945557",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-02T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportes-limache",
+          "name": "Deportes Limache",
+          "shortName": "LIM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19195.png"
+        },
+        "away": {
+          "id": "nublense",
+          "name": "Ñublense",
+          "shortName": "ÑUB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7427.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401945546",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-02T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "once-caldas",
+          "name": "Once Caldas",
+          "shortName": "CAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2919.png"
+        },
+        "away": {
+          "id": "independiente-medellin",
+          "name": "Independiente Medellín",
+          "shortName": "DIM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2690.png"
+        },
+        "score": null,
+        "venue": "Palogrande"
+      },
+      {
+        "id": "401945548",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-02T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "sportivo-trinidense",
+          "name": "Sportivo Trinidense",
+          "shortName": "CST",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7466.png"
+        },
+        "away": {
+          "id": "sportivo-ameliano",
+          "name": "Sportivo Ameliano",
+          "shortName": "CSA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21313.png"
+        },
+        "score": null,
+        "venue": "Defensores del Chaco"
+      },
+      {
+        "id": "401945540",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-02T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "liga-de-quito",
+          "name": "Liga de Quito",
+          "shortName": "LDU",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4816.png"
+        },
+        "away": {
+          "id": "libertad-ecuador",
+          "name": "Libertad (Ecuador)",
+          "shortName": "LIB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21843.png"
+        },
+        "score": null,
+        "venue": "Rodrigo Paz Delgado"
+      },
+      {
+        "id": "401945531",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-03T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "aurora",
+          "name": "Aurora",
+          "shortName": "AUR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6046.png"
+        },
+        "away": {
+          "id": "nacional-potosi",
+          "name": "Nacional Potosí",
+          "shortName": "POT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10311.png"
+        },
+        "score": null,
+        "venue": "Estadio Félix Capriles"
+      },
+      {
+        "id": "401945526",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-03T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "racing-montevideo",
+          "name": "Racing (Montevideo)",
+          "shortName": "RAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9903.png"
+        },
+        "away": {
+          "id": "albion-fc",
+          "name": "Albion FC",
+          "shortName": "ALB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21403.png"
+        },
+        "score": null,
+        "venue": "Estadio Centenario"
+      },
+      {
+        "id": "401945551",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-03T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "barcelona-sc",
+          "name": "Barcelona SC",
+          "shortName": "BAR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2686.png"
+        },
+        "away": {
+          "id": "guayaquil-city-fc",
+          "name": "Guayaquil City FC",
+          "shortName": "GCF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11124.png"
+        },
+        "score": null,
+        "venue": "Estadio Banco Pichincha"
+      },
+      {
+        "id": "401945555",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-03T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "cerro-porteno",
+          "name": "Cerro Porteño",
+          "shortName": "CPT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2671.png"
+        },
+        "away": {
+          "id": "guarani",
+          "name": "Guaraní",
+          "shortName": "GUA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7385.png"
+        },
+        "score": null,
+        "venue": "Estadio ueno La Nueva Olla"
+      },
+      {
+        "id": "401945527",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-03T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "sporting-cristal",
+          "name": "Sporting Cristal",
+          "shortName": "SCR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2673.png"
+        },
+        "away": {
+          "id": "cienciano-del-cusco",
+          "name": "Cienciano del Cusco",
+          "shortName": "CIE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3372.png"
+        },
+        "score": null,
+        "venue": "Estadio Nacional de Lima"
+      },
+      {
+        "id": "401945545",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-04T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "la-serena",
+          "name": "La Serena",
+          "shortName": "LSE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4137.png"
+        },
+        "away": {
+          "id": "universidad-catolica",
+          "name": "Universidad Católica",
+          "shortName": "CDUC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/885.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401945532",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-04T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "oriente-petrolero",
+          "name": "Oriente Petrolero",
+          "shortName": "ORI",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2682.png"
+        },
+        "away": {
+          "id": "guabira",
+          "name": "Guabirá",
+          "shortName": "GUA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9497.png"
+        },
+        "score": null,
+        "venue": "Estadio Ramón Tahuichi"
+      },
+      {
+        "id": "401945556",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-04T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "portuguesa",
+          "name": "Portuguesa",
+          "shortName": "POR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6762.png"
+        },
+        "away": {
+          "id": "ucv-fc",
+          "name": "UCV FC",
+          "shortName": "UCV",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10094.png"
+        },
+        "score": null,
+        "venue": "Estadio Olímpico de la UCV"
+      },
+      {
+        "id": "401945550",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-04T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportivo-maldonado",
+          "name": "Deportivo Maldonado",
+          "shortName": "MAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10000.png"
+        },
+        "away": {
+          "id": "montevideo-wanderers",
+          "name": "Montevideo Wanderers",
+          "shortName": "WAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5501.png"
+        },
+        "score": null,
+        "venue": "Estadio Domingo Burgueño Miguel"
+      },
+      {
+        "id": "401945558",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-04T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "atletico-bucaramanga",
+          "name": "Atlético Bucaramanga",
+          "shortName": "BUC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6137.png"
+        },
+        "away": {
+          "id": "deportivo-cali",
+          "name": "Deportivo Cali",
+          "shortName": "DCI",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2672.png"
+        },
+        "score": null,
+        "venue": "Estadio Alfonso López"
+      },
+      {
+        "id": "401945530",
+        "round": "Fase 1, vuelta",
+        "date": "2027-03-04T23:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportivo-garcilaso",
+          "name": "Deportivo Garcilaso",
+          "shortName": "GAR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21819.png"
+        },
+        "away": {
+          "id": "cusco-fc",
+          "name": "Cusco FC",
+          "shortName": "CFC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11995.png"
+        },
+        "score": null,
+        "venue": "Estadio Inca Garcilaso de la Vega"
+      }
+    ]
+  }
+}

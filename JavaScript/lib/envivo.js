@@ -139,7 +139,9 @@ export function seguirEnVivo({ meta, fixtures, onCambio, fetchImpl = fetch, ahor
   const copa = copaDe(meta);
   if ((!liga && !copa) || !fixtures) return () => {};
 
-  const todos = [...(fixtures.matches ?? []), ...(fixtures.league?.matches ?? [])];
+  // Los partidos de otra copa sumados a los del club (lib/copas.js) los sigue su propia copa.
+  const todos = [...(fixtures.matches ?? []), ...(fixtures.league?.matches ?? [])]
+    .filter((m) => !m.copa || m.copa === meta.competition?.name);
   // Un partido del Tomba está en las dos listas (objetos distintos): se actualizan los dos.
   const porId = new Map();
   for (const m of todos) {

@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "teamId": null,
+  "matches": [],
+  "league": {
+    "name": "Copa Argentina 2027",
+    "matches": [],
+    "sinFecha": [
+      {
+        "id": "401950247",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "aldosivi",
+          "name": "Aldosivi",
+          "shortName": "ALD",
+          "logo": "fotos/escudos/ALD.png"
+        },
+        "away": {
+          "id": "almirante-brown",
+          "name": "Almirante Brown",
+          "shortName": "ALM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9740.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950250",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "sportivo-italiano",
+          "name": "Sportivo Italiano",
+          "shortName": "CLU",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17703.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950242",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "ciudad-de-bolivar",
+          "name": "Ciudad de Bolívar",
+          "shortName": "CDB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21799.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950233",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "talleres-de-remedios",
+          "name": "Talleres de Remedios",
+          "shortName": "REM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10161.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950234",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "atlanta",
+          "name": "Atlanta",
+          "shortName": "ATL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10146.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950254",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "sacachispas",
+          "name": "Sacachispas",
+          "shortName": "SAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10051.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950245",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "sportivo-atenas",
+          "name": "Sportivo Atenas",
+          "shortName": "ATN",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950238",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "camioneros",
+          "name": "Camioneros",
+          "shortName": "CAM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18662.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950235",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "colon",
+          "name": "Colón",
+          "shortName": "COL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950222",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "gimnasia-y-tiro-salta",
+          "name": "Gimnasia y Tiro (Salta)",
+          "shortName": "GYT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10743.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950255",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-jujuy",
+          "name": "Gimnasia y Esgrima (Jujuy)",
+          "shortName": "GEJ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5263.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950251",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "arsenal-sarandi",
+          "name": "Arsenal Sarandi",
+          "shortName": "ARS",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2635.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950248",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "estudiantes-rc",
+          "name": "Estudiantes (RC)",
+          "shortName": "ERC",
+          "logo": "fotos/escudos/ERC.png"
+        },
+        "away": {
+          "id": "ferro-carril-oeste",
+          "name": "Ferro Carril Oeste",
+          "shortName": "FCO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9743.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950249",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "midland",
+          "name": "Midland",
+          "shortName": "MID",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10109.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950223",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "excursionistas",
+          "name": "Excursionistas",
+          "shortName": "EXC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10054.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950237",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "colegiales",
+          "name": "Colegiales",
+          "shortName": "COL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10149.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950231",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "gimnasia-chivilcoy",
+          "name": "Gimnasia Chivilcoy",
+          "shortName": "CHI",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950241",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "defensores-de-belgrano-villa-ramallo",
+          "name": "Defensores de Belgrano (Villa Ramallo)",
+          "shortName": "DVR",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950257",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "tristan-suarez",
+          "name": "Tristán Suárez",
+          "shortName": "TRI",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10163.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950224",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "deportivo-moron",
+          "name": "Deportivo Morón",
+          "shortName": "MOR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950232",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "olimpo",
+          "name": "Olimpo",
+          "shortName": "OBB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2636.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950256",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "canuelas",
+          "name": "Cañuelas",
+          "shortName": "CAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10046.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950246",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "berazategui",
+          "name": "Berazategui",
+          "shortName": "BER",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17349.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950252",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "cipolletti",
+          "name": "Cipolletti",
+          "shortName": "CIP",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950253",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "sol-de-america",
+          "name": "Sol de America",
+          "shortName": "Sol de Ameri",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950240",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "douglas-haig",
+          "name": "Douglas Haig",
+          "shortName": "CADH",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11942.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950239",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "kimberley-de-mar-del-plata",
+          "name": "Kimberley de Mar del Plata",
+          "shortName": "KIM",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950219",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "deportivo-maipu",
+          "name": "Deportivo Maipú",
+          "shortName": "CDM",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11978.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950220",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "lujan",
+          "name": "Luján",
+          "shortName": "LUJ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6499.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950243",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "alvarado-mar-del-plata",
+          "name": "Alvarado (Mar del Plata)",
+          "shortName": "ALV",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19143.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950221",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "temperley",
+          "name": "Temperley",
+          "shortName": "TEMP",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10162.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401950236",
+        "round": "32avos de final",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "san-martin-de-formosa",
+          "name": "San Martín de Formosa",
+          "shortName": "SMF",
+          "logo": null
+        },
+        "score": null,
+        "venue": null
+      }
+    ]
+  }
+}

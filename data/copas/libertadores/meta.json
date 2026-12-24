@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "season": 2027,
+  "competition": {
+    "id": "espn-conmebol.libertadores",
+    "name": "Copa Libertadores",
+    "phase": "2027"
+  },
+  "team": null,
+  "status": "pretemporada",
+  "startsAt": "2027-02-02",
+  "source": "espn",
+  "updatedAt": "2026-12-24T18:06:12.281Z"
+}

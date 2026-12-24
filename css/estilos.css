@@ -4652,6 +4652,16 @@ main .temporada .nav-pills .nav-link.active {
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
+  .fecha-acciones .fecha-nota {
+    margin: 0;
+    color: #56627a;
+    font-size: 0.85rem;
+    line-height: 44px;
+  }
+  .fecha-acciones .fecha-nota a {
+    min-height: 0;
+    font-size: inherit;
+  }
   .con-duelo main .temporada {
     padding: 2.25rem 1.25rem 0;
   }

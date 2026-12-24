@@ -4,6 +4,7 @@ import { CONFIG } from './config.js';
 import { el, escudo, esClub } from './dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
+import { competenciaDe, rondaDe } from '../lib/copas.js';
 import { textoEnJuego } from '../lib/envivo.js';
 
 const fechaFmt = new Intl.DateTimeFormat(CONFIG.locale, {
@@ -106,7 +107,7 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
   const enJuego = m.status === 'en-juego';
   const d = new Date(m.date);
   const sinHora = horaAConfirmar(m.date);
-  const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
+  const competencia = competenciaDe(m, [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' '));
   const centro = enJuego && m.score
     ? el('span', { class: 'proximo-marcador', 'aria-label': `${m.score.home} a ${m.score.away}` }, `${m.score.home} - ${m.score.away}`)
     : el('span', { class: 'proximo-vs', 'aria-label': 'contra' }, 'vs');
@@ -138,7 +139,7 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
     el('div', { class: 'proximo-bastones', 'aria-hidden': 'true' }),
     el('div', { class: 'proximo-cuerpo' },
       el('h2', { class: 'proximo-etiqueta' }, enJuego ? 'Partido en juego' : 'Próximo partido',
-        el('span', { class: 'proximo-fecha-torneo' }, m.round)),
+        el('span', { class: 'proximo-fecha-torneo' }, rondaDe(m))),
       el('div', { class: 'proximo-fila' }, equipo(m.home), centro, equipo(m.away)),
       el('p', { class: 'proximo-detalle' },
         el('time', { datetime: m.date }, fechaFmt.format(d), sinHora ? ', hora a confirmar' : `, ${horaFmt.format(d)}`),

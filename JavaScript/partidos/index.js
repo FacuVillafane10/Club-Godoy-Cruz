@@ -8,6 +8,7 @@ import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/
 import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
+import { competenciaDe, rondaDe, soloLiga, sumarCopas } from '../lib/copas.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
 import {
   FILTROS, conteosFiltro, filtrarPartidos, normalizarFiltro, resultadoDe, resumenCampania,
@@ -81,7 +82,7 @@ function partido(m, competencia) {
   const boton = proximo
     ? el('button', { type: 'button', class: 'fixture-agendar', 'aria-label': `Agendar ${m.home.name} contra ${m.away.name}` }, 'Agendar')
     : null;
-  boton?.addEventListener('click', () => agendarPartido(m, competencia));
+  boton?.addEventListener('click', () => agendarPartido(m, competenciaDe(m, competencia)));
 
   return el('li', { class: `fixture${res ? ` fixture--${res.key}` : ''}` },
     el('time', { class: 'fixture-fecha', datetime: m.date },
@@ -89,7 +90,7 @@ function partido(m, competencia) {
       el('span', { class: 'fixture-mes' }, mesFmt.format(d).replace('.', ''))),
     el('div', { class: 'fixture-cuerpo' },
       el('p', { class: 'fixture-info' },
-        el('span', {}, m.round),
+        el('span', {}, rondaDe(m)),
         el('span', {}, semanaFmt.format(d)),
         sinHora ? el('span', {}, 'Hora a confirmar') : null,
         estado,
@@ -107,7 +108,9 @@ function partido(m, competencia) {
 const goles = (l) => `${l.gf}-${l.gc}`;
 
 // Campaña: los totales grandes y, abajo, la misma campaña separada en local y visitante.
-function campania(matches) {
+// Solo la liga: los partidos de copa están en la lista, pero no suman en la tabla.
+function campania(todos) {
+  const matches = soloLiga(todos);
   const { total, local, visitante } = resumenCampania(matches, esClub);
   if (!total.pj) return null;
   const dato = (n, txt) => el('div', { class: 'campania-dato' }, el('dt', {}, txt), el('dd', {}, n));
@@ -116,7 +119,7 @@ function campania(matches) {
     el('th', { scope: 'row' }, titulo), celda(l.pj), celda(l.g), celda(l.e), celda(l.p), celda(goles(l)));
   const columna = (abrev, titulo) => el('th', { scope: 'col' }, el('abbr', { title: titulo }, abrev));
   return el('section', { class: 'campania', 'aria-labelledby': 'campania-titulo' },
-    el('h2', { id: 'campania-titulo', class: 'partidos-subtitulo' }, 'Campaña'),
+    el('h2', { id: 'campania-titulo', class: 'partidos-subtitulo' }, matches.length < todos.length ? 'Campaña en la liga' : 'Campaña'),
     el('dl', { class: 'campania-datos' },
       dato(total.pj, 'Jugados'), dato(total.g, 'Ganados'), dato(total.e, 'Empatados'), dato(total.p, 'Perdidos'),
       dato(goles(total), 'Goles')),
@@ -254,6 +257,7 @@ function etapas(matches) {
 }
 
 function estadoCorto(m) {
+  if (!m.date) return 'A conf.';
   const d = new Date(m.date);
   return {
     finalizado: 'Final',
@@ -343,7 +347,7 @@ function panelFechas(league, clave) {
   };
   const menu = el('div', { id: `liga-menu-${clave}`, class: 'liga-menu', hidden: true },
     grupo('Fase regular', regulares, 'liga-menu-fechas'),
-    ...lista.grupos.map((t) => grupo(t || 'Fase final', t === null ? finales : finales.filter(([e]) => e.torneo === t), 'liga-menu-fases')));
+    ...lista.grupos.map((t) => grupo(t || (regulares.length ? 'Fase final' : 'Fases'), t === null ? finales : finales.filter(([e]) => e.torneo === t), 'liga-menu-fases')));
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
 
   const abierto = () => !menu.hidden;
@@ -529,9 +533,20 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
   return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
 }
 
+// Cruces de copa ya sorteados que todavía no tienen día, por ronda.
+function sinFecha(matches) {
+  return el('section', { class: 'fixture-seccion', 'aria-labelledby': 'sin-fecha-titulo' },
+    el('h2', { id: 'sin-fecha-titulo', class: 'partidos-subtitulo' }, 'Con día a confirmar'),
+    agruparPorRonda(matches.map((m) => ({ ...m, round: rondaDe(m) }))).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
+      el('h3', { class: 'liga-dia-titulo' }, ronda),
+      el('ol', { class: 'liga-lista' }, ms.map(filaLiga)))));
+}
+
 // Pestaña de una liga: arriba se elige cómo verla. "Por día" (lo que se abre) muestra los partidos
 // de hoy y permite buscar un día; "Todo el torneo" recorre la liga fecha por fecha.
 function panelLiga(league, clave, nombre) {
+  // Una copa recién sorteada: todos los cruces, ninguno con día.
+  if (!league?.matches?.length && league?.sinFecha?.length) return [sinFecha(league.sinFecha)];
   if (!league?.matches?.length) {
     return [el('div', { class: 'partidos-vacio' },
       el('p', { class: 'partidos-vacio-titulo' }, 'Todavía no hay partidos del torneo.'),
@@ -563,7 +578,7 @@ function panelLiga(league, clave, nombre) {
     }
   }
   pintar();
-  return [fila, cuerpo];
+  return [fila, cuerpo, league.sinFecha?.length ? sinFecha(league.sinFecha) : ''].filter(Boolean);
 }
 
 // Pestaña "Todas" (la que se abre al entrar): los partidos de todas las ligas por día (hoy,
@@ -624,6 +639,7 @@ function panelClub(meta, fixtures, competencia, club) {
     meta.status === 'ejemplo' || meta.notice ? el('p', { class: 'datos-aviso', role: 'note' }, meta.notice ?? 'Datos de ejemplo.') : '',
     campania(orden) ?? '',
     suscripcion(club),
+    fixtures.sinFecha?.length ? sinFecha(fixtures.sinFecha) : '',
     proximos.length ? lista('Próximos', 'proximos-titulo', proximos, competencia) : '',
     jugados.length ? jugadosConFiltros(jugados, competencia) : '',
   ];
@@ -824,7 +840,8 @@ async function init() {
   const conClub = (l) => (l.porClub === false ? l : { ...l, data: vistaDelClub(l.data, club) });
   let ligas = crudas.map(conClub);
   const propia = ligas.find((l) => l.data.meta.team) ?? null;
-  const { meta, fixtures } = (propia ?? ligas[0]).data;
+  const copas = crudas.filter((l) => l.copa).map((l) => l.data);
+  const { meta, fixtures } = sumarCopas((propia ?? ligas[0]).data, copas, club);
   const competencia = [meta.competition?.name, meta.competition?.phase].filter(Boolean).join(' ');
   $('partidos-torneo').textContent = competencia;
 

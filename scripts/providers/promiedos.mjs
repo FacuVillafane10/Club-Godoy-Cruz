@@ -262,6 +262,24 @@ export function tablaPromedios(liga, mapTeam) {
   };
 }
 
+// Descensos: Promiedos marca el de los promedios pero no el de la tabla anual (`descensoAnual`:
+// cuántos bajan por ella, config.mjs). Si el último es el mismo en las dos, por promedios baja
+// también el anteúltimo. Si Promiedos ya trae la franja en la anual, se respeta la suya.
+export function marcarDescensos(tablas, descensoAnual = 0) {
+  const anual = tablas.find((t) => t.id === 'tabla-anual');
+  if (!descensoAnual || !anual?.rows.length) return tablas;
+  const esDescenso = (z) => z.type === 'descenso';
+  const n = anual.rows.length;
+  if (!anual.zones.some(esDescenso)) anual.zones.push({ from: n - descensoAnual + 1, to: n, type: 'descenso', label: 'Descenso' });
+
+  const promedios = tablas.find((t) => t.id === 'promedios');
+  const zona = promedios?.zones.find(esDescenso);
+  const peor = promedios?.rows.at(-1);
+  if (zona && zona.from === promedios.rows.length && peor.played > 0 && anual.rows.at(-1).played > 0
+    && peor.team.id === anual.rows.at(-1).team.id) zona.from -= 1;
+  return tablas;
+}
+
 // ---------------------------------------------------------------------------
 // Penales. Promiedos los muestra en cada partido pero no en la tabla de goleadores; los
 // partidos de ESPN (los de data/fixtures.json) marcan cada gol de penal. Se cruzan por
@@ -345,7 +363,7 @@ export async function fetchPromiedos(client, config, mapTeam, { participa, match
     nombreLiga: ligaData.league?.name ?? null,
     year,
   });
-  const tablas = [tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean);
+  const tablas = marcarDescensos([tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean), config.espn.descensoAnual);
   return { scorers: agregarPenales(scorers, matches), tablas };
 }
 

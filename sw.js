@@ -19,7 +19,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-6cc685f3ca04';
+const VERSION = 'primera-86fd83913509';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // El sitio completo. Rutas relativas a este archivo.
@@ -60,6 +60,7 @@ const BASE = [
   'JavaScript/lib/campania.js',
   'JavaScript/lib/club.js',
   'JavaScript/lib/clubes.js',
+  'JavaScript/lib/copas.js',
   'JavaScript/lib/cuotas.js',
   'JavaScript/lib/duelo.js',
   'JavaScript/lib/edad.js',
@@ -97,6 +98,15 @@ const DATOS = [
   'data/copas/trofeo-de-campeones/meta.json',
   'data/copas/trofeo-de-campeones/standings.json',
   'data/copas/trofeo-de-campeones/fixtures.json',
+  'data/copas/copa-argentina/meta.json',
+  'data/copas/copa-argentina/standings.json',
+  'data/copas/copa-argentina/fixtures.json',
+  'data/copas/libertadores/meta.json',
+  'data/copas/libertadores/standings.json',
+  'data/copas/libertadores/fixtures.json',
+  'data/copas/sudamericana/meta.json',
+  'data/copas/sudamericana/standings.json',
+  'data/copas/sudamericana/fixtures.json',
   'data/cuotas.json',
   'data/europa/premier/meta.json',
   'data/europa/premier/standings.json',

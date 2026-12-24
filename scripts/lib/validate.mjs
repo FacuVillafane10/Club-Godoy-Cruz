@@ -102,6 +102,14 @@ export function validateData({ meta, standings, fixtures, scorers }) {
       check(fixtures.league?.tournament === undefined || typeof fixtures.league.tournament === 'string',
         'fixtures.json: league.tournament debe ser texto');
     }
+    // league.sinFecha (opcional, copas): cruces sorteados que todavía no tienen día (date: null).
+    for (const [i, m] of (fixtures.league?.sinFecha ?? []).entries()) {
+      const w = `fixtures.json league.sinFecha[${i}]`;
+      check(typeof m.id === 'string', `${w}: falta id`);
+      check(m.date === null, `${w}: date debe ser null`);
+      checkTeam(m.home, `${w}.home`);
+      checkTeam(m.away, `${w}.away`);
+    }
     const todos = [
       ...(fixtures.matches ?? []).map((m, i) => [m, `fixtures.json matches[${i}]`]),
       ...(fixtures.league?.matches ?? []).map((m, i) => [m, `fixtures.json league.matches[${i}]`]),

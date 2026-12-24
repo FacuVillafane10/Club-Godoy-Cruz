@@ -17,6 +17,7 @@ import { createClient, fetchAll, probe } from './providers/apiFootball.mjs';
 import * as espn from './providers/espn.mjs';
 import * as promiedos from './providers/promiedos.mjs';
 import { fetchCopa } from './providers/promiedos-copa.mjs';
+import { fetchCopaEspn } from './providers/espn-copa.mjs';
 import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
 import { corregirGoleadores, corregirPartidos } from './lib/correcciones.mjs';
@@ -291,18 +292,22 @@ async function mainEspn(config) {
       if (client) console.log(statsLine(client));
     }
   }
-  // Copas de Promiedos: si una falla, las demás y las ligas se publican igual.
+  // Copas: si una falla, las demás y las ligas se publican igual, y para los calendarios se usa lo
+  // último publicado de esa copa (si no, sus partidos se borrarían de los calendarios ya suscriptos).
   const copas = [];
   for (const copa of config.copas ?? []) {
     try {
-      console.log(`\n== ${copa.clave} (Promiedos ${copa.promiedos}) → ${copa.dir}/`);
-      const data = await fetchCopa(promiedos.createClient(), copa, { logos: localLogos() });
-      const ok = publicar(data, copa.dir);
-      if (!ok) process.exitCode = 1;
-      else copas.push(data);
+      console.log(`\n== ${copa.clave} (${copa.espn ? `ESPN ${copa.espn.league}` : `Promiedos ${copa.promiedos}`}) → ${copa.dir}/`);
+      const data = copa.espn
+        ? await fetchCopaEspn(espn.createClient(), copa, { logos: localLogos() })
+        : await fetchCopa(promiedos.createClient(), copa, { logos: localLogos() });
+      if (!publicar(data, copa.dir)) throw new Error('los datos no pasan la validación');
+      copas.push(data);
     } catch (e) {
       console.error(`\n✗ ${copa.clave}: ${e.message}`);
       process.exitCode = 1;
+      const publicada = readData(copa.dir);
+      if (publicada.meta && publicada.fixtures) copas.push(publicada);
     }
   }
   if (args.has('--dry-run')) return;
@@ -312,11 +317,12 @@ async function mainEspn(config) {
   // Las ligas con `calendarios: false` (Europa) no entran: no hay club propio que suscribir.
   const conCalendario = resultados.filter((r) => r.liga.calendarios !== false);
   if (!conCalendario.length || !conCalendario.every((r) => r.completa)) return;
-  const partidos = [
-    ...conCalendario.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]),
-    ...copas.flatMap((c) => c.fixtures.league.matches),
-  ];
-  writeIcs(OUT_DIR, { meta: { competition: null }, fixtures: { matches: [], league: { matches: partidos } } });
+  const deLigas = conCalendario.flatMap((r) => [...(r.data.fixtures.league?.matches ?? []), ...(r.data.fixtures.matches ?? [])]);
+  // Los partidos de copa llevan su nombre: en el calendario se mezclan con los de la liga.
+  const deCopas = copas.flatMap((c) => c.fixtures.league.matches.map((m) => ({ ...m, copa: c.meta.competition.name })));
+  // Calendario solo para los clubes de las ligas, no para cada rival de copa.
+  const clubes = new Set(deLigas.flatMap((m) => [m.home.id, m.away.id]));
+  writeIcs(OUT_DIR, { meta: { competition: null }, fixtures: { matches: [], league: { matches: [...deLigas, ...deCopas] } } }, console.log, { clubes });
 }
 
 async function main() {

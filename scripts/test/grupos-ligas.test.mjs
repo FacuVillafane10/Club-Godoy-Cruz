@@ -108,7 +108,7 @@ test('moverIndice: flechas dan la vuelta, Home y End van a las puntas', () => {
 test('config: grupos y ligas con claves únicas, cada liga en un grupo que existe y con sigla', () => {
   const grupos = CONFIG.grupos.map((g) => g.clave);
   const ligas = CONFIG.ligas.map((l) => l.clave);
-  assert.deepEqual(grupos, ['argentina', 'europa', 'copas']);
+  assert.deepEqual(grupos, ['argentina', 'copas', 'europa']);
   assert.equal(new Set([...grupos, ...ligas, TOMBA]).size, grupos.length + ligas.length + 1, 'claves repetidas entre grupos, ligas y tomba');
   for (const l of CONFIG.ligas) {
     assert.ok(grupos.includes(l.grupo), `${l.clave}: grupo "${l.grupo}" no existe`);
@@ -118,10 +118,11 @@ test('config: grupos y ligas con claves únicas, cada liga en un grupo que exist
   }
 });
 
-test('config: Argentina (Primera, Nacional y Trofeo de Campeones) y las 5 grandes ligas de Europa', () => {
+test('config: Argentina (con sus copas), las copas de la Conmebol y las 5 grandes ligas de Europa', () => {
   const gs = agruparLigas(CONFIG.grupos, CONFIG.ligas);
   assert.deepEqual(claves(gs), [
-    ['argentina', ['primera', 'nacional', 'trofeo-campeones']],
+    ['argentina', ['primera', 'nacional', 'trofeo-campeones', 'copa-argentina']],
+    ['copas', ['libertadores', 'sudamericana']],
     ['europa', ['premier', 'laliga', 'serie-a', 'bundesliga', 'ligue-1']],
   ]);
 });
@@ -169,10 +170,10 @@ test('config: todas las ligas tienen escudo liviano, guardado para verse sin se�
 // Carga en dos tandas de la página de Partidos: primero lo que se ve, después el resto.
 const clavesDe = (ligas) => ligas.map((l) => l.clave);
 
-test('dividirCarga: sin nada en la dirección, primero Argentina y Europa después', () => {
+test('dividirCarga: sin nada en la dirección, primero Argentina y las copas, y Europa después', () => {
   const { inicial, resto } = dividirCarga(CONFIG.ligas, '');
-  assert.deepEqual(clavesDe(inicial), clavesDe(CONFIG.ligas.filter((l) => l.grupo === 'argentina')));
-  assert.deepEqual(clavesDe(resto), clavesDe(CONFIG.ligas.filter((l) => l.grupo !== 'argentina')));
+  assert.deepEqual(clavesDe(inicial), clavesDe(CONFIG.ligas.filter((l) => l.grupo === 'argentina' || l.copa)));
+  assert.deepEqual(clavesDe(resto), clavesDe(CONFIG.ligas.filter((l) => l.grupo === 'europa')));
   assert.ok(clavesDe(inicial).includes('primera') && clavesDe(inicial).includes('nacional'));
   assert.ok(clavesDe(resto).includes('premier'));
 });

@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
 import { el, escudo, esClub, message, formatDateTime } from './dom.js';
+import { rondaDe } from '../lib/copas.js';
 import { textoEnJuego } from '../lib/envivo.js';
 
 const PLAYED = ['finalizado', 'en-juego'];
@@ -30,7 +31,7 @@ function matchItem(match) {
 
   return el('li', { class: `partido${res ? ` partido--${res.key}` : ''}` },
     el('div', { class: 'partido-info' },
-      el('span', {}, match.round),
+      el('span', {}, rondaDe(match)),
       el('time', { datetime: match.date }, formatDateTime(match.date)),
       match.status === 'en-juego' ? el('span', { class: 'badge text-bg-danger', 'data-reloj': match.id }, textoEnJuego(match)) : null,
       match.status === 'postergado' ? el('span', { class: 'badge text-bg-warning' }, 'Postergado') : null),

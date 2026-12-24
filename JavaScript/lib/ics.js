@@ -60,7 +60,7 @@ export function evento(match, { competencia = '' } = {}) {
   }
   lineas.push(`SUMMARY:${escapar(titulo(match))}`);
   if (match.venue) lineas.push(`LOCATION:${escapar(match.venue)}`);
-  const desc = [competencia, match.round, horaAConfirmar(match.date) ? 'Hora a confirmar' : ''].filter(Boolean).join(' - ');
+  const desc = [match.copa ?? competencia, match.round, horaAConfirmar(match.date) ? 'Hora a confirmar' : ''].filter(Boolean).join(' - ');
   if (desc) lineas.push(`DESCRIPTION:${escapar(desc)}`);
   if (match.status === 'suspendido') lineas.push('STATUS:CANCELLED');
   else if (match.status === 'postergado') lineas.push('STATUS:TENTATIVE');

@@ -49,10 +49,11 @@ export const ICS_DIR = 'calendarios';
 // sigue generando igual para quien ya estaba suscripto.
 export const ICS_HEREDADO = { archivo: 'partidos.ics', club: 'godoy-cruz' };
 
-export function partidosPorClub(data) {
+// solo (Set de ids): si se pasa, los demás equipos no tienen calendario (los rivales de copa).
+export function partidosPorClub(data, solo = null) {
   const clubes = new Map();
   const sumar = (team, m) => {
-    if (!team?.id) return;
+    if (!team?.id || (solo && !solo.has(team.id))) return;
     if (!clubes.has(team.id)) clubes.set(team.id, { nombre: team.name, partidos: new Map() });
     clubes.get(team.id).partidos.set(m.id, m);
   };
@@ -69,11 +70,11 @@ const escribirSiCambia = (file, txt) => {
   return true;
 };
 
-export function writeIcs(dir, data, log = console.log) {
+export function writeIcs(dir, data, log = console.log, { clubes: solo = null } = {}) {
   const carpeta = join(dir, ICS_DIR);
   mkdirSync(carpeta, { recursive: true });
   const competencia = data.meta?.competition?.name ?? '';
-  const clubes = partidosPorClub(data);
+  const clubes = partidosPorClub(data, solo);
   let cambios = 0;
   for (const [id, { nombre, partidos }] of clubes) {
     const ics = calendario(partidos, { nombre: `${nombre} - Partidos`, competencia });

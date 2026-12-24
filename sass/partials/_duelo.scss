@@ -406,6 +406,16 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
     }
+
+    // "El Prode abre cuando…": el link va dentro de la frase.
+    .fecha-nota {
+      margin: 0;
+      color: $gris;
+      font-size: 0.85rem;
+      line-height: 44px;
+
+      a { min-height: 0; font-size: inherit; }
+    }
   }
 
   // --- Temporada (Inicio): sin cajas ni bastones, solo títulos y aire ----------------------------

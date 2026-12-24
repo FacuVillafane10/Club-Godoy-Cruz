@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "season": 2027,
+  "competition": {
+    "id": "espn-arg.copa",
+    "name": "Copa Argentina",
+    "phase": "2027"
+  },
+  "team": null,
+  "status": "pretemporada",
+  "startsAt": null,
+  "source": "espn",
+  "updatedAt": "2026-12-24T18:06:12.016Z"
+}

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   agregarPenales, createClient, cruzarEquipos, datosDePagina, fechasDePromiedos, fechasPorPartido, fetchPromiedos, horaDeServidor,
-  juegosDeRonda, normalizarGoleadores, rondasRegulares, tablaAnual, tablaPromedios,
+  juegosDeRonda, marcarDescensos, normalizarGoleadores, rondasRegulares, tablaAnual, tablaPromedios,
 } from '../providers/promiedos.mjs';
 import { makeTeamMapper } from '../providers/espn.mjs';
 import { validateData } from '../lib/validate.mjs';
@@ -393,4 +393,16 @@ test('fechas: descarga la página de la liga y una consulta por fecha', async ()
     'https://api.promiedos.com.ar/league/games/ebj/k1',
     'https://api.promiedos.com.ar/league/games/ebj/k2',
   ]);
+});
+
+test('marcarDescensos: franja en la anual y, si el último es el mismo en las dos, dos por promedios', () => {
+  const tablas = (ultimoAnual, played = 5) => [
+    { id: 'tabla-anual', zones: [], rows: ['a', 'b', ultimoAnual].map((id) => ({ team: { id }, played })) },
+    { id: 'promedios', zones: [{ from: 3, to: 3, type: 'descenso', label: 'Descenso' }], rows: ['x', 'y', 'z'].map((id) => ({ team: { id }, played })) },
+  ];
+  const franjas = (ts) => ts.map((t) => t.zones.map((z) => [z.from, z.to]));
+  assert.deepEqual(franjas(marcarDescensos(tablas('w'), 1)), [[[3, 3]], [[3, 3]]]);
+  assert.deepEqual(franjas(marcarDescensos(tablas('z'), 1)), [[[3, 3]], [[2, 3]]]);
+  assert.deepEqual(franjas(marcarDescensos(tablas('z', 0), 1)), [[[3, 3]], [[3, 3]]], 'sin jugar no se suma nada');
+  assert.deepEqual(franjas(marcarDescensos(tablas('z'), 0)), [[], [[3, 3]]]);
 });

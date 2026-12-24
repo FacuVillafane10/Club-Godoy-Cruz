@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "teamId": null,
+  "matches": [],
+  "league": {
+    "name": "Copa Libertadores 2027",
+    "matches": [
+      {
+        "id": "401945573",
+        "round": "Fase 1, ida",
+        "date": "2027-02-02T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "real-potosi",
+          "name": "Real Potosí",
+          "shortName": "RPO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6051.png"
+        },
+        "away": {
+          "id": "melgar",
+          "name": "Melgar",
+          "shortName": "MGR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7312.png"
+        },
+        "score": null,
+        "venue": "Estadio Víctor Agustín Ugarte"
+      },
+      {
+        "id": "401945572",
+        "round": "Fase 1, ida",
+        "date": "2027-02-03T21:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportivo-recoleta",
+          "name": "Deportivo Recoleta",
+          "shortName": "DEP",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22517.png"
+        },
+        "away": {
+          "id": "universidad-catolica-quito",
+          "name": "Universidad Católica (Quito)",
+          "shortName": "UCA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9283.png"
+        },
+        "score": null,
+        "venue": "Defensores del Chaco"
+      },
+      {
+        "id": "401945571",
+        "round": "Fase 1, ida",
+        "date": "2027-02-04T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportivo-la-guaira",
+          "name": "Deportivo La Guaira",
+          "shortName": "LGA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17090.png"
+        },
+        "away": {
+          "id": "nacional",
+          "name": "Nacional",
+          "shortName": "NAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2684.png"
+        },
+        "score": null,
+        "venue": "Estadio Olímpico de la UCV"
+      },
+      {
+        "id": "401945570",
+        "round": "Fase 1, vuelta",
+        "date": "2027-02-09T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "melgar",
+          "name": "Melgar",
+          "shortName": "MGR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7312.png"
+        },
+        "away": {
+          "id": "real-potosi",
+          "name": "Real Potosí",
+          "shortName": "RPO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6051.png"
+        },
+        "score": null,
+        "venue": "Estadio Monumental de la UNSA"
+      },
+      {
+        "id": "401945590",
+        "round": "Fase 1, vuelta",
+        "date": "2027-02-10T21:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "universidad-catolica-quito",
+          "name": "Universidad Católica (Quito)",
+          "shortName": "UCA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9283.png"
+        },
+        "away": {
+          "id": "deportivo-recoleta",
+          "name": "Deportivo Recoleta",
+          "shortName": "DEP",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22517.png"
+        },
+        "score": null,
+        "venue": "Estadio Olímpico Atahualpa"
+      },
+      {
+        "id": "401945569",
+        "round": "Fase 1, vuelta",
+        "date": "2027-02-11T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "nacional",
+          "name": "Nacional",
+          "shortName": "NAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2684.png"
+        },
+        "away": {
+          "id": "deportivo-la-guaira",
+          "name": "Deportivo La Guaira",
+          "shortName": "LGA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17090.png"
+        },
+        "score": null,
+        "venue": "Gran Parque Central"
+      },
+      {
+        "id": "401945589",
+        "round": "Fase 2, ida",
+        "date": "2027-02-16T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "everton-cd",
+          "name": "Everton CD",
+          "shortName": "EVE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4129.png"
+        },
+        "away": {
+          "id": "santos",
+          "name": "Santos",
+          "shortName": "SAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png"
+        },
+        "score": null,
+        "venue": "Estadio Sausalito"
+      },
+      {
+        "id": "401945568",
+        "round": "Fase 2, ida",
+        "date": "2027-02-16T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "the-strongest",
+          "name": "The Strongest",
+          "shortName": "STR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2687.png"
+        },
+        "score": null,
+        "venue": "Malvinas Argentinas (Mendoza)"
+      },
+      {
+        "id": "401945588",
+        "round": "Fase 2, ida",
+        "date": "2027-02-17T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "coquimbo-unido",
+          "name": "Coquimbo Unido",
+          "shortName": "COQ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8186.png"
+        },
+        "away": {
+          "id": "america-de-cali",
+          "name": "América de Cali",
+          "shortName": "AME",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8109.png"
+        },
+        "score": null,
+        "venue": "Estadio Francisco Sánchez Rumoroso"
+      },
+      {
+        "id": "401945567",
+        "round": "Fase 2, ida",
+        "date": "2027-02-18T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "aucas",
+          "name": "Aucas",
+          "shortName": "AUC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6017.png"
+        },
+        "away": {
+          "id": "montevideo-city-torque",
+          "name": "Montevideo City Torque",
+          "shortName": "MCT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19002.png"
+        },
+        "score": null,
+        "venue": "Estadio Gonzalo Pozo Ripalda"
+      },
+      {
+        "id": "401945566",
+        "round": "Fase 2, ida",
+        "date": "2027-02-18T21:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "sport-huancayo",
+          "name": "Sport Huancayo",
+          "shortName": "SHO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10318.png"
+        },
+        "away": {
+          "id": "atletico-nacional",
+          "name": "Atlético Nacional",
+          "shortName": "NAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5264.png"
+        },
+        "score": null,
+        "venue": "Estadio Huancayo"
+      },
+      {
+        "id": "401945592",
+        "round": "Fase 2",
+        "date": "2027-02-23T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "libertad",
+          "name": "Libertad",
+          "shortName": "LIB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2670.png"
+        },
+        "away": {
+          "id": "a-definir",
+          "name": "A definir",
+          "shortName": "?",
+          "logo": null
+        },
+        "score": null,
+        "venue": "Estadio Tigo La Huerta"
+      },
+      {
+        "id": "401945586",
+        "round": "Fase 2, vuelta",
+        "date": "2027-02-23T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "santos",
+          "name": "Santos",
+          "shortName": "SAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png"
+        },
+        "away": {
+          "id": "everton-cd",
+          "name": "Everton CD",
+          "shortName": "EVE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4129.png"
+        },
+        "score": null,
+        "venue": "Estádio Vila Belmiro (Urbano Caldeira)"
+      },
+      {
+        "id": "401945587",
+        "round": "Fase 2, vuelta",
+        "date": "2027-02-23T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "the-strongest",
+          "name": "The Strongest",
+          "shortName": "STR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2687.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "score": null,
+        "venue": "Estadio Hernando Siles"
+      },
+      {
+        "id": "401945595",
+        "round": "Fase 2",
+        "date": "2027-02-24T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "athletico-pr",
+          "name": "Athletico-PR",
+          "shortName": "CAP",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3458.png"
+        },
+        "away": {
+          "id": "a-definir",
+          "name": "A definir",
+          "shortName": "?",
+          "logo": null
+        },
+        "score": null,
+        "venue": "Arena da Baixada"
+      },
+      {
+        "id": "401945596",
+        "round": "Fase 2",
+        "date": "2027-02-24T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "deportivo-tachira",
+          "name": "Deportivo Táchira",
+          "shortName": "TAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4818.png"
+        },
+        "away": {
+          "id": "a-definir",
+          "name": "A definir",
+          "shortName": "?",
+          "logo": null
+        },
+        "score": null,
+        "venue": "Estadio Pueblo Nuevo"
+      },
+      {
+        "id": "401945565",
+        "round": "Fase 2, vuelta",
+        "date": "2027-02-24T21:30:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "america-de-cali",
+          "name": "América de Cali",
+          "shortName": "AME",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8109.png"
+        },
+        "away": {
+          "id": "coquimbo-unido",
+          "name": "Coquimbo Unido",
+          "shortName": "COQ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8186.png"
+        },
+        "score": null,
+        "venue": "Pascual Guerrero"
+      },
+      {
+        "id": "401945564",
+        "round": "Fase 2, vuelta",
+        "date": "2027-02-25T19:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "montevideo-city-torque",
+          "name": "Montevideo City Torque",
+          "shortName": "MCT",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19002.png"
+        },
+        "away": {
+          "id": "aucas",
+          "name": "Aucas",
+          "shortName": "AUC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6017.png"
+        },
+        "score": null,
+        "venue": "Estadio Centenario"
+      },
+      {
+        "id": "401945585",
+        "round": "Fase 2, vuelta",
+        "date": "2027-02-25T21:00:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "atletico-nacional",
+          "name": "Atlético Nacional",
+          "shortName": "NAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5264.png"
+        },
+        "away": {
+          "id": "sport-huancayo",
+          "name": "Sport Huancayo",
+          "shortName": "SHO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10318.png"
+        },
+        "score": null,
+        "venue": "Atanasio Girardot"
+      }
+    ],
+    "sinFecha": [
+      {
+        "id": "401945591",
+        "round": "Fase 2",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "a-definir",
+          "name": "A definir",
+          "shortName": "?",
+          "logo": null
+        },
+        "away": {
+          "id": "athletico-pr",
+          "name": "Athletico-PR",
+          "shortName": "CAP",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3458.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401945593",
+        "round": "Fase 2",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "a-definir",
+          "name": "A definir",
+          "shortName": "?",
+          "logo": null
+        },
+        "away": {
+          "id": "deportivo-tachira",
+          "name": "Deportivo Táchira",
+          "shortName": "TAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4818.png"
+        },
+        "score": null,
+        "venue": null
+      },
+      {
+        "id": "401945594",
+        "round": "Fase 2",
+        "date": null,
+        "status": "programado",
+        "home": {
+          "id": "a-definir",
+          "name": "A definir",
+          "shortName": "?",
+          "logo": null
+        },
+        "away": {
+          "id": "libertad",
+          "name": "Libertad",
+          "shortName": "LIB",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2670.png"
+        },
+        "score": null,
+        "venue": null
+      }
+    ]
+  }
+}
