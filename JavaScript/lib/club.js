@@ -251,12 +251,18 @@ export function aplicarTema(t = tema(leer(CLAVE))) {
 // Al cargar el módulo: un ?equipo= de la dirección manda sobre lo guardado.
 desdeLaDireccion();
 
+// ¿El club está en alguna tabla de la liga? (antes de que salga el fixture, la tabla ya trae a
+// los equipos del torneo con 0 partidos jugados).
+export const estaEnTabla = (standings, id) => Boolean(id)
+  && (standings?.tables ?? []).some((t) => t.rows.some((r) => r.team?.id === id));
+
 // Los datos de data/ vistos desde el club elegido, con la forma que esperan las páginas:
 // meta.team es el club (o null si no hay club o no juega la temporada), fixtures.matches sus
-// partidos y scorers.team sus goleadores.
+// partidos y scorers.team sus goleadores. El club juega la liga si tiene partidos en el fixture
+// o si está en su tabla (fixture todavía sin publicar: juega, pero sin partidos).
 export function vistaDelClub(data, club) {
   const partidos = partidosDelClub(data.fixtures, club?.id);
-  const juega = Boolean(club) && partidos.length > 0;
+  const juega = Boolean(club) && (partidos.length > 0 || estaEnTabla(data.standings, club.id));
   const meta = data.meta && {
     ...data.meta,
     team: !juega ? null : data.meta.team?.id === club.id ? data.meta.team : { id: club.id, name: club.nombre },

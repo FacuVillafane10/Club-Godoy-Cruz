@@ -45,6 +45,35 @@ if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) alVolver?.(); });
 }
 
+// "del Apertura 2027" (la fase con nombre) o "de la Primera Nacional 2027" (torneo anual, la
+// fase es solo el año). Las ligas argentinas son femeninas: la Liga Profesional, la Nacional.
+function delTorneo(meta) {
+  const { name, phase } = meta.competition ?? {};
+  if (phase && /\D/.test(phase)) return `del ${phase}`;
+  return `de la ${[name ?? 'liga', phase ?? meta.season].filter(Boolean).join(' ')}`;
+}
+
+// Club que juega la liga, pero la liga todavía no tiene partidos cargados (el fixture no salió):
+// el texto lo dice y, apenas el workflow baje el fixture, el bloque pasa a ser el partido.
+export function textoSinFixture(meta, nombreClub, formatoDia = (d) => fechaFmt.format(new Date(`${d}T12:00:00-03:00`))) {
+  const empieza = meta.startsAt ? ` El torneo empieza el ${formatoDia(meta.startsAt)}.` : '';
+  return {
+    titulo: `El fixture ${delTorneo(meta)} todavía no salió.`,
+    detalle: `Apenas se publique, acá vas a ver el próximo partido de ${nombreClub}.${empieza}`,
+  };
+}
+
+function bloqueAviso(container, textos, accion) {
+  container.hidden = false;
+  container.append(
+    el('div', { class: 'proximo-bastones', 'aria-hidden': 'true' }),
+    el('div', { class: 'proximo-cuerpo' },
+      el('h2', { class: 'proximo-etiqueta' }, 'Próximo partido'),
+      ...textos,
+      el('p', { class: 'proximo-acciones' },
+        el('a', { class: 'proximo-boton', href: accion.href }, accion.texto))));
+}
+
 // omitirEnJuego: el partido en juego ya está en el tablero de la portada; acá va el siguiente.
 export function renderProximo(container, meta, fixtures, { omitirEnJuego = false } = {}) {
   container.replaceChildren();
@@ -56,14 +85,16 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
   // Sin club en la temporada: el aviso ocupa el lugar del partido.
   if (meta.team === null) {
     if (!meta.notice) return;
-    container.hidden = false;
-    container.append(
-      el('div', { class: 'proximo-bastones', 'aria-hidden': 'true' }),
-      el('div', { class: 'proximo-cuerpo' },
-        el('h2', { class: 'proximo-etiqueta' }, 'Próximo partido'),
-        el('p', { class: 'proximo-aviso' }, meta.notice),
-        el('p', { class: 'proximo-acciones' },
-          el('a', { class: 'proximo-boton', href: './html/partidos.html#primera' }, 'Ver los partidos de la Primera'))));
+    bloqueAviso(container, [el('p', { class: 'proximo-aviso' }, meta.notice)],
+      { href: './html/partidos.html#primera', texto: 'Ver los partidos de la Primera' });
+    return;
+  }
+
+  // El club juega la liga, pero todavía no hay ningún partido cargado.
+  if (!fixtures.matches.length && !(fixtures.league?.matches ?? []).length) {
+    const { titulo, detalle } = textoSinFixture(meta, meta.team.name);
+    bloqueAviso(container, [el('p', { class: 'proximo-aviso' }, titulo), el('p', { class: 'proximo-detalle-aviso' }, detalle)],
+      { href: '#temporada', texto: `Ver la tabla de la ${meta.competition?.name ?? 'liga'}` });
     return;
   }
 

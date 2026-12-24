@@ -1185,6 +1185,15 @@ body > main:focus {
   margin: 0 0 1.25rem;
 }
 
+.proximo-aviso:has(+ .proximo-detalle-aviso) {
+  margin-bottom: 0.5rem;
+}
+
+.proximo-detalle-aviso {
+  max-width: 52ch;
+  margin: 0 0 1.25rem;
+}
+
 .proximo-acciones {
   display: flex;
   flex-wrap: wrap;
