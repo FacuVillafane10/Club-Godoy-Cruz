@@ -16,7 +16,7 @@ Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de 
 
 ## Club elegido
 
-- La primera visita abre un selector con los escudos de la temporada (botón *Tu club* / *Cambiar club* en el menú para cambiarlo). También se puede elegir *Sin club*.
+- La primera visita abre un selector con los escudos de la temporada (botón *Tu club* / *Cambiar club* en el menú para cambiarlo). También se puede elegir *Selección Argentina* (sin club).
 - Se guarda en el navegador (`localStorage`): no hay usuarios ni servidor. Un link con `?equipo=<id>` (por ejemplo `?equipo=boca-juniors`) elige el club y queda guardado; sirve para compartir.
 - **Vista previa al compartir**: cada club tiene su página chica, `club/<id>/` (por ejemplo `/club/boca-juniors/`), con el escudo y los colores del club para WhatsApp y redes, que enseguida abre el sitio con ese club. Los links `?equipo=<id>` llegan ahí solos (reglas de Netlify en `_redirects`). Las páginas, las imágenes (`fotos/vista-previa/`) y las reglas las arma `scripts/build-compartir.mjs`, que el workflow *Vista previa por club* corre al cambiar los clubes o los escudos.
 - Quien tenía instalado el sitio del Tomba sigue con Godoy Cruz sin que se le pregunte (lo detecta por la caché vieja del service worker).

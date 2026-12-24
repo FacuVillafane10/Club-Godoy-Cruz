@@ -42,10 +42,11 @@ export function pintarClub(club = clubActual()) {
   for (const b of document.querySelectorAll('[data-elegir-club] .club-boton-texto')) {
     b.textContent = club ? 'Cambiar club' : 'Elegí tu club';
   }
-  // Celular: en la barra de abajo, el escudo del club en lugar del ícono.
+  // Celular: en la barra de abajo, el escudo del club (o el de la AFA, si eligió seguir sin club)
+  // en lugar del ícono.
   const botonClub = document.querySelector('.nav-inferior [data-elegir-club]');
-  if (botonClub && club?.logo) {
-    const img = el('img', { class: 'nav-escudo', src: logo, alt: '', width: 34, height: 34 });
+  if (botonClub && (club ? club.logo : yaEligio())) {
+    const img = el('img', { class: club ? 'nav-escudo' : 'nav-escudo escudo-afa', src: logo, alt: '', width: 34, height: 34 });
     img.addEventListener('error', () => img.replaceWith(icono('shield-halved')), { once: true });
     botonClub.querySelector('.icono, .nav-escudo')?.replaceWith(img);
   }
@@ -112,7 +113,9 @@ async function armarDialogo() {
     opciones.set(t.id, b);
     return b;
   };
-  const ninguno = el('button', { type: 'button', class: 'club-ninguno', 'aria-pressed': String(yaEligio() && !actual) }, 'Sin club: solo la liga');
+  const ninguno = el('button', { type: 'button', class: 'club-ninguno', 'aria-pressed': String(yaEligio() && !actual) },
+    el('img', { class: 'escudo-afa', src: url(SITIO.escudo), alt: '', width: 40, height: 40 }),
+    el('span', {}, 'Selección Argentina', el('span', { class: 'club-ninguno-nota' }, 'Sin club: toda la liga')));
   ninguno.addEventListener('click', () => elegir(null));
   const cerrar = el('button', { type: 'button', class: 'club-cerrar', 'aria-label': 'Cerrar' }, '×');
   const secciones = grupos.map((g) => el('section', { class: 'club-grupo', 'aria-labelledby': `club-grupo-${g.clave}` },
@@ -127,8 +130,8 @@ async function armarDialogo() {
     el('p', { class: 'club-dialogo-bajada' },
       'El sitio toma los colores de tu club y te muestra sus partidos y goleadores, además de toda la Primera. Lo podés cambiar cuando quieras.'),
     buscador.nodo,
-    el('div', { id: 'club-lista' }, secciones),
-    ninguno);
+    ninguno,
+    el('div', { id: 'club-lista' }, secciones));
   // Cerrar sin elegir: la primera vez cuenta como "sin club", para no volver a preguntar en cada página.
   const alCerrar = () => { if (!yaEligio()) elegirClub(null); };
   cerrar.addEventListener('click', () => d.close());
