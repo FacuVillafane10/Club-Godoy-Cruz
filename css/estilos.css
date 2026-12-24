@@ -4630,6 +4630,175 @@ main .temporada .nav-pills .nav-link.active {
   cursor: wait;
 }
 
+.simulador-grilla {
+  display: grid;
+  gap: 0 1.5rem;
+  align-items: start;
+}
+.simulador-grilla > * {
+  min-width: 0;
+}
+@media (min-width: 992px) {
+  .simulador-grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.simulador-objetivos,
+.simulador-partidos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.simulador-objetivos {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.simulador-objetivo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 0.15rem 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #eef2f7;
+  border-left: 5px solid #6b7891;
+  font-size: 0.9rem;
+}
+.simulador-objetivo strong {
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
+  font-size: 1.1rem;
+}
+.simulador-objetivo > :last-child {
+  grid-column: 1/-1;
+}
+.simulador-objetivo--asegurado, .simulador-objetivo--dentro {
+  border-left-color: #2e8b57;
+}
+.simulador-objetivo--fuera, .simulador-objetivo--imposible {
+  border-left-color: #c8102e;
+}
+
+.simulador-objetivo-tabla {
+  grid-column: 1/-1;
+  font-size: 0.8rem;
+  color: #56627a;
+}
+
+.simulador-objetivo-estado {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.simulador-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.simulador-controles select {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.simulador-estado {
+  position: sticky;
+  top: 3.875rem;
+}
+@media (min-width: 768px) {
+  .simulador-estado {
+    top: 4.5rem;
+  }
+}
+.simulador-estado {
+  z-index: 2;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--club-claro, #e5ecf2);
+  color: #12223b;
+  font-weight: 700;
+}
+.simulador-estado:empty {
+  display: none;
+}
+
+.simulador .tabla-posiciones,
+.simulador .table-responsive {
+  animation: none;
+}
+
+.simulador-borrar {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 2px solid var(--club-primario, #14508c);
+  background: #fff;
+  color: var(--club-primario, #14508c);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.simulador-borrar[disabled] {
+  opacity: 0.45;
+}
+
+.simulador-partidos {
+  border-top: 2px solid var(--club-primario, #14508c);
+}
+.simulador-partidos li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+
+.simulador-cruce {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.simulador-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.simulador-opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #56627a;
+  background: #fff;
+  color: #12223b;
+  font-weight: 700;
+}
+.simulador-opcion:hover {
+  border-color: var(--club-primario, #14508c);
+}
+.simulador-opcion[aria-pressed=true] {
+  background: var(--club-primario, #14508c);
+  border-color: var(--club-primario, #14508c);
+  color: #fff;
+}
+
+.simulador-notas {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+.simulador-notas summary {
+  min-height: 44px;
+  display: list-item;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--club-primario, #14508c);
+}
+.simulador-notas li + li {
+  margin-top: 0.35rem;
+}
+
 @media (min-width: 768px) {
   .prode-empate {
     display: none;
