@@ -120,7 +120,7 @@ npm run saltos                       # qué salta y qué tarda
 
 Lo que lo mantiene arriba del mínimo (si se toca, volver a mirar el puntaje):
 
-- **Sin saltos al cargar.** En el Inicio del celular el duelo y la portada ocupan el mismo alto (`.portada-zona`, 440 px); sin club guardado arranca con la portada y el duelo aparece si hay partido. El renglón de los botones de liga de Temporada queda reservado. En Partidos la bajada, el interruptor de cuotas y la lista (una pantalla) reservan su lugar mientras cargan.
+- **Sin saltos al cargar.** En el Inicio del celular el duelo y la portada ocupan el mismo alto (`.portada-zona`, 440 px); sin club guardado arranca con la portada y el duelo aparece si hay partido. Mientras cargan los datos, Temporada queda debajo de la primera pantalla: la fecha que aparece antes la empujaba a la vista. El renglón de los botones de liga de Temporada queda reservado. En Partidos la bajada, el interruptor de cuotas y la lista (una pantalla) reservan su lugar mientras cargan.
 - **Lo principal no arranca transparente.** Lo que entra con una animación desde opacidad 0 no cuenta como dibujado: la portada (`escudo-entra`, `sube`) y los paneles de Partidos (`asoma`) arrancan en 0,3.
 - **Módulos y datos de entrada.** `index.html` y `html/partidos.html` tienen un bloque `<link rel="modulepreload">` con todos los módulos que importan (y Partidos, los datos de la primera tanda). Lo arma `npm run precarga` (`scripts/precarga-modulos.mjs`) y `npm test` avisa si quedó viejo: correrlo al sumar o sacar un import.
 - **Partidos arma cada panel al mostrarlo**, no todas las ligas de entrada. Si abre en "Todas" espera a todas las ligas (precargadas desde el `<head>`) y dibuja una sola vez; con una liga o el club en la dirección sigue cargando en dos tandas.
@@ -133,11 +133,20 @@ Lo que lo mantiene arriba del mínimo (si se toca, volver a mirar el puntaje):
 
 ### Instalable y sin señal
 
-El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`: páginas, datos, CSS y JS se piden primero a la red y, si no hay señal o la red tarda más de 4 segundos (`ESPERA_RED`), se usa la última copia guardada (la red la actualiza igual al llegar). Una página sin copia y sin señal muestra `offline.html`, no la 404; imágenes y fuentes salen de la copia guardada. Si se agrega un archivo JS o una página nueva, sumarlo a la lista `BASE` de `sw.js`.
+El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`, que también hace que cambiar de página no espere a la red:
+
+- **El sitio** (la lista `BASE`: páginas, CSS, JS e íconos) sale siempre de la copia guardada. Cada versión se baja entera al instalarse y reemplaza a la anterior; se ve desde la siguiente página que se abre.
+- **Los datos** (`data/*.json`) salen de la copia si tiene menos de 5 minutos; hasta los 30 minutos también, y se actualizan de fondo; más viejos, o si se recarga la página, se piden a la red y se usa la copia solo si no hay señal o tarda más de 4 segundos (`ESPERA_RED`). El marcador en vivo no pasa por acá.
+- **Los datos de las otras páginas** (lista `DATOS`, unos 80 KB comprimidos) se bajan de fondo cuando la primera ya está lista.
+- Imágenes y fuentes salen de la copia guardada. Una página sin copia y sin señal muestra `offline.html`, no la 404.
+
+En Chrome y Edge, además, al apuntar o tocar un link a Inicio o Partidos la página se arma de antemano (`speculationrules` en `JavaScript/lib/registrar-sw.js`). El prode queda afuera porque al abrirse consulta la API.
+
+Si se agrega un archivo JS o una página nueva, sumarlo a `BASE`.
 
 **Carga de Partidos en dos tandas.** Si abre en "Todas" (sin nada en la dirección o `#todas`) espera a todas las ligas y dibuja una vez. Con otra vista, `html/partidos.html` dibuja primero con las ligas de Argentina (y la liga o el grupo que nombre la dirección, como `#premier` o `#europa`, así un link compartido abre lo que pide) y baja Europa y las copas cuando el navegador queda libre; al llegar se suman al selector y a "Todas" sin perder la vista elegida. La división está en `dividirCarga` / `unirLigas` (`JavaScript/lib/grupos-ligas.js`).
 
-Si se cambian estilos o scripts, subir `VERSION` en `sw.js` para que quien tiene el sitio instalado reciba lo nuevo.
+**Al cambiar páginas, estilos, scripts o íconos, correr `npm run sw`** (después de `npm run precarga`, si hizo falta): reescribe `VERSION` en `sw.js` a partir del contenido de esos archivos. Sin eso los visitantes seguirían viendo lo viejo, así que `npm test` falla si no está al día. Los cambios de `data/` no lo necesitan.
 
 ### Celular y animaciones
 
