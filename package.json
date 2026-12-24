@@ -20,7 +20,8 @@
     "compartir:check": "node scripts/build-compartir.mjs --check",
     "test:a11y": "node --test --test-concurrency=1 scripts/a11y/*.test.mjs",
     "test:lighthouse": "lhci autorun",
-    "saltos": "node scripts/lighthouse/saltos.mjs"
+    "saltos": "node scripts/lighthouse/saltos.mjs",
+    "precarga": "node scripts/precarga-modulos.mjs"
   },
   "type": "module",
   "dependencies": {

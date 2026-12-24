@@ -223,6 +223,17 @@ export const clubListo = (async () => {
   }
 })();
 
+// <body data-espera-contenido>: la página avisa con contenidoDibujado() cuando ya dibujó lo
+// principal (Partidos), y recién ahí se abre solo el selector de la primera visita. Así sus
+// escudos (unos 60) no se bajan antes que los partidos en un celular con red lenta. Si la página
+// no avisa en 4 segundos, se abre igual.
+let avisarDibujado;
+const dibujado = new Promise((r) => { avisarDibujado = r; });
+// Espera a que el navegador pinte lo que se acaba de agregar.
+export function contenidoDibujado() {
+  requestAnimationFrame(() => setTimeout(avisarDibujado, 0));
+}
+
 async function iniciar() {
   await clubListo;
   if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
@@ -230,7 +241,9 @@ async function iniciar() {
   pintarClub();
   // <body data-sin-selector>: la página no lo abre sola (el prode: quien llega con una invitación
   // va directo a sumarse; el club se elige igual desde el menú).
-  if (!yaEligio() && !('sinSelector' in document.body.dataset)) abrirSelector();
+  if (yaEligio() || 'sinSelector' in document.body.dataset) return;
+  if ('esperaContenido' in document.body.dataset) await Promise.race([dibujado, new Promise((r) => setTimeout(r, 4000))]);
+  abrirSelector();
 }
 
 iniciar();

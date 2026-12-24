@@ -4,7 +4,7 @@ import { loadJson, loadLigas } from '../home/dataService.js';
 import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
-import { abrirSelector, clubListo, pintarClub } from '../lib/sitio.js';
+import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/sitio.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
@@ -887,4 +887,5 @@ async function init() {
   (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1)))(cargarResto, { timeout: 2000 });
 }
 
-init();
+// Con lo principal ya dibujado (o el error), el selector de la primera visita puede abrirse.
+init().finally(contenidoDibujado);
