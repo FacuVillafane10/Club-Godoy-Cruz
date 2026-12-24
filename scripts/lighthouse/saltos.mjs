@@ -33,7 +33,14 @@ function observar() {
     const d = document.querySelector('dialog[open]');
     if (f) {
       const r = `pie=${Math.round(f.getBoundingClientRect().top)} main=${Math.round(c?.getBoundingClientRect().height ?? -1)} dialogo=${d ? 'abierto' : 'no'} scroll=${Math.round(scrollY)}`;
-      if (window.__pos.at(-1)?.r !== r) window.__pos.push({ ms: Math.round(performance.now() - t0), r });
+      if (window.__pos.at(-1)?.r !== r) {
+        void 0;
+        const hijos = [...(c?.children ?? [])].map((h) => {
+          const b = h.getBoundingClientRect();
+          return `${h.tagName.toLowerCase()}${h.id ? '#' + h.id : '.' + (h.classList[0] ?? '')}:${Math.round(b.top)}+${Math.round(b.height)}`;
+        }).filter((x) => !x.endsWith(':0+0')).join(' ');
+        window.__pos.push({ ms: Math.round(performance.now() - t0), r: r, hijos });
+      }
     }
     if (performance.now() - t0 < 10000) requestAnimationFrame(mirar);
   };
@@ -82,7 +89,7 @@ try {
     await p.goto(servidor.url + pagina.ruta, { waitUntil: 'load' });
     await p.waitForTimeout(12000);
     const { saltos, lcp, pos } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp, pos: window.__pos }));
-    if (process.env.SALTOS_POSICIONES) for (const x of pos.slice(0, 40)) console.log(`  [${x.ms} ms] ${x.r}`);
+    if (process.env.SALTOS_POSICIONES) for (const x of pos.slice(0, 40)) console.log(`  [${x.ms} ms] ${x.r}\n      ${x.hijos}`);
     const total = saltos.reduce((s, x) => s + x.valor, 0);
     console.log(`\n## ${pagina.nombre}: CLS total ${total.toFixed(3)}`);
     for (const s of saltos.filter((x) => x.valor >= 0.001)) {
