@@ -8,7 +8,7 @@ for (const c of manifest.filter((m) => m.isRepresentativeRun)) {
   console.log(`=== ${nombre}`);
   console.log('UA', r.environment?.networkUserAgent, 'screen', JSON.stringify(r.configSettings?.screenEmulation));
   console.log('layout-shifts', JSON.stringify(r.audits['layout-shifts']?.details?.items?.map((i) => ({ score: i.score, sel: i.node?.selector, rect: i.node?.boundingRect, snippet: i.node?.snippet?.slice(0, 200), sub: i.subItems })), null, 0));
-  console.log('lcp-el', JSON.stringify(r.audits['largest-contentful-paint-element']?.details, null, 0).slice(0, 1500));
+  console.log('lcp-el', String(JSON.stringify(r.audits['largest-contentful-paint-element']?.details ?? r.audits['lcp-breakdown-insight']?.details ?? null)).slice(0, 1500)); console.log('cls-insight', String(JSON.stringify(r.audits['cls-culprits-insight']?.details ?? null)).slice(0, 3000));
   const thumbs = r.audits['screenshot-thumbnails']?.details?.items ?? [];
   thumbs.forEach((t, i) => console.log(`THUMB ${nombre} ${i} ${t.timing} ${t.data}`));
   const fin = r.fullPageScreenshot?.screenshot;

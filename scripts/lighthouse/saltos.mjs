@@ -65,7 +65,7 @@ try {
     await contexto.addInitScript(observar);
     const p = await contexto.newPage();
     await p.goto(servidor.url + pagina.ruta, { waitUntil: 'load' });
-    await p.waitForTimeout(5000);
+    await p.waitForTimeout(12000);
     const { saltos, lcp } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp }));
     const total = saltos.reduce((s, x) => s + x.valor, 0);
     console.log(`\n## ${pagina.nombre}: CLS total ${total.toFixed(3)}`);
