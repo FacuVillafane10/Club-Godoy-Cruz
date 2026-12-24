@@ -42,6 +42,15 @@ El workflow **Datos desde ESPN** corre cada hora, baja de la fuente pública de 
 - Equipos: `EQUIPOS_ESPN` en `scripts/providers/espn.mjs` relaciona el id de ESPN con el código y nombre del sitio (y su escudo en `fotos/escudos/`). Un equipo que no está ahí (por ejemplo un ascendido) se muestra igual, con el nombre y el escudo de ESPN.
 - Probar sin publicar: Actions → *Datos desde ESPN* → *Run workflow* → `dry-run`. Cada PR que toca el adaptador hace esa prueba sola.
 
+### Temporadas anteriores: desde ESPN
+
+`scripts/archivar-temporadas.mjs` guarda cada temporada terminada en `data/archivo/{liga}-{año}.json` (formato en `scripts/lib/archivo.mjs`) y el resumen en `data/archivo/index.json`. Corre dentro de **Datos desde ESPN**: cuando `meta.json` pasa a un año nuevo, archiva el anterior una sola vez. Para rehacer una: `node scripts/archivar-temporadas.mjs primera 2025`.
+
+- Las tablas se calculan con los partidos y se comparan con las de ESPN; si no coinciden, esa temporada no se guarda y la corrida avisa. En el Apertura no hay con qué comparar: ESPN solo guarda la última tabla del año.
+- Las quitas de puntos salen de la diferencia entre los puntos ganados y los de la tabla. El dato `deductions` de ESPN no se usa: trae quitas anuladas y le faltan otras.
+- Ascensos y descensos salen de en qué categoría está cada club al año siguiente.
+- Una fase con un nombre nuevo en ESPN corta con "fase desconocida": sumarla en `faseDe`.
+
 ### Plantel: desde Promiedos
 
 El workflow **Planteles desde Promiedos** corre una vez por día y baja el plantel de cada club de Primera y de la Primera Nacional de su página en Promiedos (`scripts/fetch-plantel.mjs`) a `data/planteles/{club}.json`: jugadores con posición, puesto, fecha de nacimiento (la edad se calcula en la página), altura y nacionalidad, y el cuerpo técnico. Publica solo los que cambiaron. Promiedos no tiene números de camiseta ni fotos: una foto de `fotos/jugadores/` (solo Godoy Cruz) se usa si se llama como el jugador (`lucas-arce.jpeg`) o como su apellido (`claa.jpg`); sin foto, la lista muestra sus iniciales. Si un club falla, no tiene plantel en Promiedos o llega con menos de la mitad de los jugadores que había, queda lo ya publicado y la corrida muestra un aviso. Un club de la Nacional que Promiedos y ESPN escriben distinto va en `ID_DEL_SITIO` (`promiedos.mjs`). Para probar sin escribir: `npm run data:plantel -- --dry-run`.
