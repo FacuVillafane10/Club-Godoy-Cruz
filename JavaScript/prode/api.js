@@ -70,10 +70,33 @@ export function guardarGrupo({ grupo, jugador, clave }) {
 
 export function olvidarGrupo(id) {
   try {
+    localStorage.removeItem(claveCopia(id));
     localStorage.setItem(CLAVE_GRUPOS, JSON.stringify(gruposGuardados().filter((g) => g.id !== id)));
     if (localStorage.getItem(CLAVE_ACTUAL) === id) localStorage.removeItem(CLAVE_ACTUAL);
   } catch {
     // nada que borrar
+  }
+}
+
+// Lo último que respondió el servidor sobre cada grupo, para mostrarlo al entrar sin esperarlo.
+const claveCopia = (id) => `prode-copia-${id}`;
+const VERSION_COPIA = 1; // subir si cambia la respuesta de verGrupo
+
+export function guardarCopia(id, datos) {
+  try {
+    localStorage.setItem(claveCopia(id), JSON.stringify({ v: VERSION_COPIA, datos }));
+  } catch {
+    // sin localStorage o sin espacio: la próxima vez se espera al servidor
+  }
+}
+
+// La copia del grupo, o null si no hay o es de otro jugador (salió y volvió a entrar con otro apodo).
+export function copiaDe({ id, jugador }) {
+  try {
+    const copia = JSON.parse(localStorage.getItem(claveCopia(id)));
+    return copia?.v === VERSION_COPIA && copia.datos?.yo?.id === jugador?.id ? copia.datos : null;
+  } catch {
+    return null;
   }
 }
 

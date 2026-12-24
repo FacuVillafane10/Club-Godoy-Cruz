@@ -11,7 +11,7 @@ import {
   APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, cerrado, idDeGrupo, puntos, resultadoFinal,
 } from '../lib/prode.js';
 import {
-  ErrorApi, borrarGrupo, crearGrupo, grupoActual, gruposGuardados, guardarGrupo, guardarPronosticos, linkDeGrupo,
+  ErrorApi, borrarGrupo, copiaDe, crearGrupo, grupoActual, gruposGuardados, guardarCopia, guardarGrupo, guardarPronosticos, linkDeGrupo,
   marcarActual, olvidarGrupo, recuperar, salirDelGrupo, unirse, verGrupo,
 } from './api.js';
 
@@ -168,20 +168,47 @@ async function vistaInvitacion(id) {
 
 // --- Grupo --------------------------------------------------------------------------------------
 
+// Cuenta las veces que se abrió un grupo o se guardó: una respuesta pedida antes ya no vale.
+let vigente = 0;
+
 async function vistaGrupo(guardado) {
   estado.grupo = guardado;
   marcarActual(guardado.id);
+  vigente += 1;
+  const pedido = vigente;
+  const pedidoGrupo = verGrupo(guardado.id, guardado.clave);
+  const pedidoFixture = loadJson('fixtures.json');
+  pedidoGrupo.catch(() => {}); // se maneja más abajo, después de mostrar la copia
+
+  // Lo último que se vio del grupo, enseguida; el servidor lo actualiza al responder.
+  let copia = copiaDe(guardado);
+  if (copia) {
+    try {
+      ponerPartidos(await pedidoFixture);
+      if (pedido !== vigente) return;
+      estado.datos = copia;
+      estado.ronda = rondaInicial(estado.partidos);
+      pintarGrupo();
+    } catch {
+      copia = null; // sin fixture no hay qué mostrar: sigue como si no hubiera copia
+    }
+  }
+
   let datos;
-  let fixtures;
   try {
-    [datos, fixtures] = await Promise.all([verGrupo(guardado.id, guardado.clave), loadJson('fixtures.json')]);
+    const [d, fixtures] = await Promise.all([pedidoGrupo, pedidoFixture]);
+    datos = d;
+    if (pedido !== vigente) return;
+    if (!copia) ponerPartidos(fixtures);
   } catch (e) {
+    if (pedido !== vigente) return;
     if (e.status === 404) {
       olvidarGrupo(guardado.id);
       pintar(aviso('Ese grupo ya no existe.', true), el('p', {}, el('a', { href: './prode.html', class: 'prode-link' }, 'Ir al prode')));
       return;
     }
-    pintar(aviso(textoError(e), true));
+    if (copia) raiz.prepend(aviso(`${textoError(e)} Estás viendo lo último guardado en este navegador.`, true));
+    else pintar(aviso(textoError(e), true));
     return;
   }
   if (!datos.yo) {
@@ -190,11 +217,33 @@ async function vistaGrupo(guardado) {
     vistaInvitacion(guardado.id);
     return;
   }
+  guardarCopia(guardado.id, datos);
   estado.datos = datos;
+  if (!copia) {
+    estado.ronda = rondaInicial(estado.partidos);
+    pintarGrupo();
+  } else if (JSON.stringify(datos) !== JSON.stringify(copia)) {
+    redibujarAlSoltar(pedido);
+  }
+}
+
+function ponerPartidos(fixtures) {
+  const todos = fixtures?.league?.matches ?? [];
   // Los provisorios (fixture de Promiedos hasta que lo cargue ESPN) cambian de id: no se pronostican.
-  estado.partidos = (fixtures?.league?.matches ?? []).filter((m) => !m.provisional).sort((a, b) => new Date(a.date) - new Date(b.date));
-  estado.provisorio = (fixtures?.league?.matches ?? []).some((m) => m.provisional);
-  estado.ronda = rondaInicial(estado.partidos);
+  estado.partidos = todos.filter((m) => !m.provisional).sort((a, b) => new Date(a.date) - new Date(b.date));
+  estado.provisorio = todos.some((m) => m.provisional);
+}
+
+// Con lo nuevo del servidor se vuelve a dibujar, pero no mientras se está pronosticando (se perdería
+// lo que no se guardó) ni con algo desplegado: se espera a que termine. Cambiar de fecha o de
+// pestaña ya dibuja con lo nuevo.
+function redibujarAlSoltar(pedido) {
+  if (pedido !== vigente) return;
+  const sinGuardar = [...raiz.querySelectorAll('.prode-gol')].some((i) => i.value !== i.defaultValue);
+  if (sinGuardar || document.activeElement?.matches('.prode-gol') || raiz.querySelector('details[open]')) {
+    setTimeout(() => redibujarAlSoltar(pedido), 1000);
+    return;
+  }
   pintarGrupo();
 }
 
@@ -355,9 +404,12 @@ function vistaPronosticos() {
     guardar.disabled = true;
     estadoLinea.textContent = 'Guardando…';
     try {
+      vigente += 1; // una actualización en camino no trae lo que se está guardando
       const r = await guardarPronosticos(estado.grupo.id, estado.grupo.clave, cambios);
       for (const id of r.guardados) mios[id] = cambios[id];
-      estado.datos.mios = mios;
+      // Sobre lo último del servidor, que pudo llegar después de dibujar este formulario.
+      estado.datos.mios = { ...estado.datos.mios, ...Object.fromEntries(r.guardados.map((id) => [id, cambios[id]])) };
+      guardarCopia(estado.grupo.id, estado.datos);
       const partes = [`Guardado${r.guardados.length === 1 ? '' : 's'}: ${r.guardados.length}.`];
       if (r.rechazados.length) partes.push(`${r.rechazados.length} no se guardaron porque el partido ya empezó.`);
       if (incompletos) partes.push(`${incompletos} quedaron incompletos.`);
@@ -504,6 +556,7 @@ function vistaTabla() {
 // --- Arranque -------------------------------------------------------------------------------------
 
 function iniciar() {
+  vigente += 1; // lo que se haya pedido para la vista anterior ya no se dibuja
   main.setAttribute('aria-busy', 'true');
   const params = new URLSearchParams(location.search);
   if (params.has('nuevo')) {

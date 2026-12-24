@@ -61,6 +61,7 @@ La página lee `data/*.json` (Primera) y `data/nacional/*.json` (Primera Naciona
 
 - Es la única parte con servidor: una función de Netlify (`netlify/functions/prode.mjs`, lógica en `netlify/lib/prode-api.mjs`) que guarda grupos y pronósticos en **Netlify Blobs** (store `prode`). Sin login ni claves externas.
 - Quien crea un grupo recibe un link (`/html/prode.html?g=<código>`) para mandar por WhatsApp; cada amigo entra con un apodo. Su navegador guarda una clave secreta (en el servidor queda solo el hash) y la página le muestra un código para entrar desde otro celular.
+- Al entrar muestra lo último que se vio del grupo (queda en el navegador) y lo actualiza cuando responde el servidor.
 - Solo Primera (`data/fixtures.json`). El servidor no acepta pronósticos de partidos empezados y recién ahí muestra los de todos. Los resultados terminados se archivan para no perder puntos cuando el fixture pasa al torneo siguiente.
 - Reglas compartidas por la página, la función y los tests: `JavaScript/lib/prode.js`.
 

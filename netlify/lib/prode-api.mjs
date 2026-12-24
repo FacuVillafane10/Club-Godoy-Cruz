@@ -199,12 +199,13 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
     return error(503, 'No se pudo crear el grupo. Probá de nuevo.');
   }
 
-  async function verGrupo(req, s, grupo) {
-    const lista = await partidos(req);
+  // `pedidos`: los partidos ya pedidos (una promesa). Los pronósticos no los esperan.
+  async function verGrupo(req, s, grupo, pedidos) {
     const t = ahora();
-    const [archivo, cierres, pares] = await Promise.all([
-      resultados(s, lista),
-      registrarCierres(s, lista, t),
+    const [lista, archivo, cierres, pares] = await Promise.all([
+      pedidos,
+      pedidos.then((l) => resultados(s, l)),
+      pedidos.then((l) => registrarCierres(s, l, t)),
       Promise.all(grupo.miembros.map(async (m) => [m.id, (await s.get(`pron/${grupo.id}/${m.id}`, { type: 'json' })) ?? {}])),
     ]);
     const porJugador = Object.fromEntries(pares);
@@ -320,10 +321,13 @@ export function crearApi({ store, partidos = partidosPublicados, ahora = Date.no
       const id = partes[1];
       if (!ID_GRUPO.test(id) || partes.length > 3) return error(404, 'No existe ese grupo.');
       const s = store();
+      // Ver el grupo necesita también el fixture: se piden a la vez, no uno después del otro.
+      const pedidos = req.method === 'GET' && !partes[2] ? partidos(req) : null;
+      pedidos?.catch(() => {}); // si el grupo no existe nadie lo espera; si existe, falla en verGrupo
       const { grupo, etag } = await leerGrupo(s, id);
       if (!grupo) return error(404, 'No existe ese grupo.');
       switch (`${req.method} ${partes[2] ?? ''}`) {
-        case 'GET ': return await verGrupo(req, s, grupo);
+        case 'GET ': return await verGrupo(req, s, grupo, pedidos);
         case 'POST unirse': return await unirse(req, s, grupo, etag);
         case 'POST recuperar': return await recuperar(req, grupo);
         case 'PUT pronosticos': return await guardarPronosticos(req, s, grupo);
