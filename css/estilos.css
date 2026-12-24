@@ -2406,8 +2406,104 @@ main .temporada .nav-pills .nav-link.active {
 .partidos-pagina #partidos-contenido:has(> .esqueleto) {
   min-height: 100vh;
 }
-.partidos-pagina[aria-busy=true] #partidos-cuotas {
-  min-height: calc(44px + 1rem);
+
+.partido-club {
+  position: relative;
+  max-width: 46rem;
+  min-height: 11.75rem;
+  margin: 0 auto 1.5rem;
+  padding: 0.6rem 1rem 0.9rem;
+  border: 2px solid var(--club-primario, #14508c);
+  background: #fff;
+}
+.partido-club[hidden], .partidos-pagina:has(#panel-tomba:not([hidden])) .partido-club {
+  display: none;
+}
+
+.partido-club-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.partido-club-titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--club-primario, #14508c);
+}
+
+.partido-club-todos {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--club-primario, #14508c);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.partido-club-fila {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.partido-club-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.partido-club-equipo.es-club {
+  color: var(--club-primario, #14508c);
+}
+.partido-club-equipo .escudo {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.partido-club-centro {
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--club-primario, #14508c);
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.partido-club-detalle {
+  margin: 0.5rem 0 0;
+  color: #56627a;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.partido-club-ronda {
+  display: block;
+}
+
+.partido-club-vivo {
+  color: #c8102e;
+  font-weight: 700;
+}
+
+.partido-club-vacio {
+  margin: 0.25rem 0 0;
 }
 
 .partidos-subtitulo {
@@ -3534,7 +3630,7 @@ main .temporada .nav-pills .nav-link.active {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.75rem;
-  margin-bottom: 1rem;
+  margin-top: 1.5rem;
 }
 
 .cuotas-interruptor {

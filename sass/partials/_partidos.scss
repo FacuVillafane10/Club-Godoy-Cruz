@@ -22,9 +22,100 @@
   // así lo de abajo (y el pie) no salta al llegar los partidos (Lighthouse lo cuenta como CLS).
   #partidos-torneo:empty::before { content: '\a0'; }
   #partidos-contenido:has(> .esqueleto) { min-height: 100vh; }
-  // Lugar del interruptor "Ver cuotas" (44 px y su margen), que llega con los datos.
-  &[aria-busy='true'] #partidos-cuotas { min-height: calc(44px + 1rem); }
 }
+
+// Partido del club, arriba de las ligas (partidoDelClub en JavaScript/partidos/index.js).
+.partido-club {
+  position: relative; // para el toque en toda la caja (.abre-ficha)
+  max-width: 46rem;
+  min-height: 11.75rem; // el lugar que ocupa con los datos
+  margin: 0 auto 1.5rem;
+  padding: 0.6rem 1rem 0.9rem;
+  border: 2px solid $azul;
+  background: #fff;
+
+  &[hidden],
+  .partidos-pagina:has(#panel-tomba:not([hidden])) & { display: none; }
+}
+
+.partido-club-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.partido-club-titulo {
+  margin: 0;
+  font-family: $titulos;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $azul;
+}
+
+.partido-club-todos {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: $azul;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.partido-club-fila {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.partido-club-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+
+  &.es-club { color: $azul; }
+
+  .escudo {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    object-fit: contain;
+  }
+}
+
+.partido-club-centro {
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $azul;
+  font-family: $titulos;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.partido-club-detalle {
+  margin: 0.5rem 0 0;
+  color: $gris;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.partido-club-ronda { display: block; }
+
+.partido-club-vivo { color: $perdido; font-weight: 700; }
+
+.partido-club-vacio { margin: 0.25rem 0 0; }
 
 .partidos-subtitulo {
   font-family: $titulos;
@@ -1044,7 +1135,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.75rem;
-  margin-bottom: 1rem;
+  margin-top: 1.5rem;
 }
 
 .cuotas-interruptor {
