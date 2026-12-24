@@ -2,15 +2,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { agruparClubes, clubesDeLaLista, clubesDescendidos, filtrarClubes, normalizar, textoResultados } from '../../JavaScript/lib/club.js';
+import { agruparClubes, clubesDeLaLista, filtrarClubes, normalizar, textoResultados } from '../../JavaScript/lib/club.js';
 
 const equipos = (grupos) => grupos.flatMap((g) => g.equipos.map((t) => t.name));
 const total = (grupos) => grupos.reduce((n, g) => n + g.equipos.length, 0);
 
-// Los dos grupos con los 66 equipos de las tablas de data/, como los arma el selector.
-const leer = (ruta) => JSON.parse(readFileSync(ruta, 'utf8'));
-const equiposDe = (standings) => standings.tables.flatMap((t) => t.rows.map((r) => r.team));
-const GRUPOS = agruparClubes(equiposDe(leer('data/standings.json')), [...equiposDe(leer('data/nacional/standings.json')), ...clubesDescendidos()]);
+// Grupos fijos para probar el filtro, armados como en el selector. No salen de data/: las tablas
+// cambian cada temporada (ascensos y descensos) y el bot que las publica no corre los tests.
+const club = (name) => ({ id: normalizar(name).replace(/ /g, '-'), name, logo: null });
+const PRIMERA = ['Atlético Tucumán', 'Belgrano', 'Boca Juniors', 'Deportivo Riestra', 'Estudiantes (LP)', 'Godoy Cruz', "Newell's Old Boys", 'Vélez Sarsfield'];
+const NACIONAL = ['Colón', 'Defensores de Belgrano', 'Güemes', 'Quilmes', 'San Martín (San Juan)', 'San Martín (Tucumán)'];
+const GRUPOS = agruparClubes(PRIMERA.map(club), NACIONAL.map(club));
 
 test('normalizar: sin tildes, diéresis, mayúsculas ni apóstrofos', () => {
   assert.equal(normalizar('Güemes'), 'guemes');
@@ -24,7 +26,7 @@ test('normalizar: sin tildes, diéresis, mayúsculas ni apóstrofos', () => {
 test('filtrarClubes: sin búsqueda devuelve todos los grupos', () => {
   assert.equal(filtrarClubes(GRUPOS, ''), GRUPOS);
   assert.equal(filtrarClubes(GRUPOS, '   '), GRUPOS);
-  assert.equal(total(GRUPOS), 66);
+  assert.equal(total(GRUPOS), PRIMERA.length + NACIONAL.length);
 });
 
 test('filtrarClubes: sin importar tildes ni mayúsculas', () => {
@@ -52,11 +54,16 @@ test('filtrarClubes: los grupos sin coincidencias no quedan y el orden se respet
   assert.deepEqual(filtrarClubes(GRUPOS, 'quilmes').map((g) => g.clave), ['nacional']);
   assert.deepEqual(filtrarClubes(GRUPOS, 'zzz'), []);
   // No cambia los grupos que recibe.
-  assert.equal(total(GRUPOS), 66);
+  assert.equal(total(GRUPOS), PRIMERA.length + NACIONAL.length);
 });
 
-test('filtrarClubes: también con la lista de temas (sin datos)', () => {
-  assert.deepEqual(equipos(filtrarClubes(clubesDeLaLista(), 'guemes')), ['Güemes']);
+test('filtrarClubes: también con la lista de temas (sin datos), cada club se encuentra por su nombre', () => {
+  const lista = clubesDeLaLista();
+  assert.ok(total(lista) > 0);
+  for (const nombre of equipos(lista)) {
+    assert.ok(equipos(filtrarClubes(lista, nombre)).includes(nombre), nombre);
+    assert.ok(equipos(filtrarClubes(lista, normalizar(nombre))).includes(nombre), `${nombre} sin tildes`);
+  }
 });
 
 test('textoResultados: cantidad, Enter y mensaje claro sin coincidencias', () => {

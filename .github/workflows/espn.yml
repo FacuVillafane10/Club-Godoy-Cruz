@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # aviso de clubes nuevos sin tema (scripts/clubes-sin-tema.mjs)
 
 concurrency:
   group: datos-espn
@@ -61,13 +62,16 @@ jobs:
         run: node scripts/fetch-data.mjs --dry-run
 
       # También si falló una liga: se publica la otra (el job queda en rojo y GitHub avisa).
+      # La vista previa por club se regenera en el mismo commit: usa los escudos de ESPN de las
+      # tablas, y un push del bot no dispara el workflow "Vista previa por club".
       - name: Publicar cambios
         if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
-            git add data
+            node scripts/build-compartir.mjs || echo "::warning::No se pudo regenerar la vista previa por club"
+            git add data club fotos/vista-previa _redirects
             if git diff --cached --quiet; then
               echo "Sin cambios en data/."
               exit 0
@@ -82,3 +86,29 @@ jobs:
             sleep 3
           done
           exit 1
+
+      # Un club nuevo en las tablas (ascensos, descensos) sin colores en JavaScript/lib/clubes.js no
+      # rompe el sitio (usa el tema neutro), pero se avisa con un issue que trae la línea para sumar.
+      # El issue se actualiza en cada corrida y se cierra solo cuando todos tienen tema.
+      - name: Avisar clubes sin tema
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITULO: Clubes sin colores en clubes.js
+        run: |
+          set +e
+          node scripts/clubes-sin-tema.mjs --informe "$RUNNER_TEMP/sin-tema.md"
+          codigo=$?
+          set -e
+          if [ "$codigo" != 0 ] && [ "$codigo" != 3 ]; then exit "$codigo"; fi
+          numero=$(gh issue list --state open --search "\"$TITULO\" in:title" --json number,title \
+            --jq "map(select(.title == env.TITULO)) | .[0].number // empty") || { echo "::warning::No se pudieron leer los issues"; exit 0; }
+          if [ "$codigo" = 3 ]; then
+            if [ -n "$numero" ]; then
+              gh issue edit "$numero" --body-file "$RUNNER_TEMP/sin-tema.md" || echo "::warning::No se pudo actualizar el issue #$numero"
+            else
+              gh issue create --title "$TITULO" --body-file "$RUNNER_TEMP/sin-tema.md" || echo "::warning::No se pudo abrir el issue"
+            fi
+          elif [ -n "$numero" ]; then
+            gh issue close "$numero" --comment "Ya tienen colores todos los clubes de las tablas." || true
+          fi

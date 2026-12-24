@@ -18,6 +18,7 @@
     "data:plantel": "node scripts/fetch-plantel.mjs",
     "compartir": "node scripts/build-compartir.mjs",
     "compartir:check": "node scripts/build-compartir.mjs --check",
+    "clubes:sin-tema": "node scripts/clubes-sin-tema.mjs",
     "test:a11y": "node --test --test-concurrency=1 scripts/a11y/*.test.mjs",
     "test:lighthouse": "lhci autorun",
     "saltos": "node scripts/lighthouse/saltos.mjs",

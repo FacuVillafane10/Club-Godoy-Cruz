@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CLUBES, NEUTRO, PATRONES } from '../../JavaScript/lib/clubes.js';
 import { agruparClubes, clubesDeLaLista, clubesDescendidos, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
 import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
+import { clubesSinTema, informe, lineaClub } from '../clubes-sin-tema.mjs';
 
 const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
 const SOBRE_OSCURO = '#c9d6ea'; // texto secundario del tablero (sass/partials/_main.scss)
@@ -31,13 +32,39 @@ test('clubes: todos los equipos de ESPN tienen tema y escudo', () => {
     assert.ok(c, `${nombre} (${slug(nombre)}) sin tema en JavaScript/lib/clubes.js`);
     assert.equal(c.codigo, codigo, `${nombre}: código`);
   }
-  // Los de la temporada en curso, con el id que usa data/.
-  const standings = JSON.parse(readFileSync('data/standings.json', 'utf8'));
-  for (const t of standings.tables) for (const r of t.rows) assert.ok(CLUBES[r.team.id], `${r.team.id} sin tema`);
-  const nacional = JSON.parse(readFileSync('data/nacional/standings.json', 'utf8'));
-  for (const t of nacional.tables) for (const r of t.rows) assert.ok(CLUBES[r.team.id], `${r.team.id} (Nacional) sin tema`);
+  // Los clubes de las tablas de data/ no se controlan acá: cambian con cada temporada y los publica
+  // el bot, que no corre los tests. Los controla scripts/clubes-sin-tema.mjs en la corrida de datos.
   for (const c of Object.values(CLUBES)) {
     if (c.codigo && !['COL'].includes(c.codigo)) assert.ok(existsSync(`fotos/escudos/${c.codigo}.png`), `falta el escudo ${c.codigo}`);
+  }
+});
+
+test('clubes sin tema: los de las tablas que faltan en clubes.js, sin repetidos', () => {
+  const fila = (id, name) => ({ team: { id, name } });
+  const tablas = [
+    { liga: 'primera', standings: { tables: [{ rows: [fila('boca-juniors', 'Boca Juniors'), fila('club-nuevo', 'Club Nuevo')] }, { rows: [fila('club-nuevo', 'Club Nuevo')] }] } },
+    { liga: 'nacional', standings: { tables: [{ rows: [fila('quilmes', 'Quilmes'), fila("o'higgins", "O'Higgins")] }] } },
+    { liga: 'nacional', standings: null },
+  ];
+  const faltan = clubesSinTema(tablas);
+  assert.deepEqual(faltan, [
+    { id: 'club-nuevo', nombre: 'Club Nuevo', liga: 'primera' },
+    { id: "o'higgins", nombre: "O'Higgins", liga: 'nacional' },
+  ]);
+  assert.deepEqual(clubesSinTema(tablas, { 'club-nuevo': {}, "o'higgins": {}, 'boca-juniors': {}, quilmes: {} }), []);
+  // La línea sugerida se puede pegar tal cual en clubes.js.
+  assert.equal(lineaClub(faltan[0]), "  'club-nuevo': { nombre: 'Club Nuevo', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones' },");
+  const entrada = Function(`return {${lineaClub(faltan[1])}}`)();
+  assert.equal(entrada["o'higgins"].nombre, "O'Higgins");
+  assert.equal(entrada["o'higgins"].liga, 'nacional');
+  assert.match(informe(faltan), /Club Nuevo \(`club-nuevo`, Primera\)/);
+});
+
+test('clubes que dejaron las dos ligas: siguen con tema pero no aparecen en el selector sin datos', () => {
+  const lista = clubesDeLaLista().flatMap((g) => g.equipos.map((t) => t.id));
+  for (const [id, c] of Object.entries(CLUBES)) {
+    assert.ok([undefined, 'primera', 'nacional', 'otra'].includes(c.liga), `${id}: liga ${c.liga}`);
+    assert.equal(lista.includes(id), c.liga !== 'otra', id);
   }
 });
 

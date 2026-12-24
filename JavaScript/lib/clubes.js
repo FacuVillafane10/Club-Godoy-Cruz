@@ -14,6 +14,10 @@
 // - codigo: el del escudo en fotos/escudos/{codigo}.png (null = sin escudo propio: se usa el de ESPN).
 // - liga: 'primera' (si no se pone) o 'nacional' (los de la temporada 2027). Es solo el respaldo para armar el selector sin
 //   datos: cuando se pueden leer, manda la tabla de posiciones de cada liga (JavaScript/lib/club.js).
+//   'otra': ya no juega ninguna de las dos (se queda para que los links ?equipo= viejos sigan con sus colores).
+//
+// Un club nuevo en las tablas de data/ sin tema acá usa el tema neutro. La corrida de datos de cada hora
+// lo detecta (scripts/clubes-sin-tema.mjs) y abre un issue en GitHub con la línea a sumar.
 //
 // Son aproximaciones de los colores de cada camiseta: revisarlas si un club se ve raro.
 // scripts/test/clubes.test.mjs controla el contraste de todos.
@@ -54,36 +58,40 @@ export const CLUBES = {
   'velez-sarsfield': { nombre: 'Vélez Sarsfield', codigo: 'VEL', primario: '#0047ab', camiseta: ['#ffffff', '#0047ab'], patron: 'banda' },
   // Primera Nacional. Sin escudo propio (el de ESPN). Los de color neutro están a confirmar:
   // se les pone el color de su camiseta cuando se verifique (el test de contraste los controla).
-  'acassuso': { nombre: 'Acassuso', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'acassuso': { nombre: 'Acassuso', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'otra' },
   'agropecuario': { nombre: 'Agropecuario', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'all-boys': { nombre: 'All Boys', codigo: null, primario: '#1f1f1f', camiseta: ['#ffffff', '#151515'], patron: 'franja', liga: 'nacional' },
   'almagro': { nombre: 'Almagro', codigo: null, primario: '#0d2a7a', camiseta: ['#0d2a7a', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'almirante-brown': { nombre: 'Almirante Brown', codigo: null, primario: '#1f1f1f', camiseta: ['#ffd200', '#151515'], patron: 'bastones', liga: 'nacional' },
+  'arsenal-sarandi': { nombre: 'Arsenal (Sarandí)', codigo: null, primario: '#1d5f99', camiseta: ['#6cace4', '#d50032'], patron: 'banda', liga: 'nacional' },
   'atlanta': { nombre: 'Atlanta', codigo: null, primario: '#0b2a6b', camiseta: ['#0b2a6b', '#ffd200'], patron: 'bastones', liga: 'nacional' },
   'atletico-rafaela': { nombre: 'Atlético Rafaela', codigo: null, primario: '#1d5f99', camiseta: ['#6cace4', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'central-norte': { nombre: 'Central Norte', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'chacarita-juniors': { nombre: 'Chacarita Juniors', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'chaco-for-ever': { nombre: 'Chaco For Ever', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'cipolletti': { nombre: 'Cipolletti', codigo: null, primario: '#1f1f1f', camiseta: ['#ffffff', '#151515'], patron: 'bastones', liga: 'nacional' },
   'ciudad-de-bolivar': { nombre: 'Ciudad de Bolívar', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'colegiales': { nombre: 'Colegiales', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'defensores-de-belgrano': { nombre: 'Defensores de Belgrano', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'deportivo-maipu': { nombre: 'Deportivo Maipú', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'deportivo-moron': { nombre: 'Deportivo Morón', codigo: null, primario: '#c8102e', camiseta: ['#ffffff', '#d50032'], patron: 'franja', liga: 'nacional' },
   'estudiantes-buenos-aires': { nombre: 'Estudiantes (Buenos Aires)', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'excursionistas': { nombre: 'Excursionistas', codigo: null, primario: '#00693e', camiseta: ['#00843d', '#ffffff'], patron: 'franja', liga: 'nacional' },
   'ferro-carril-oeste': { nombre: 'Ferro Carril Oeste', codigo: null, primario: '#00693e', camiseta: ['#00843d', '#ffffff'], patron: 'liso', liga: 'nacional' },
   'gimnasia-y-esgrima-jujuy': { nombre: 'Gimnasia y Esgrima (Jujuy)', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'gimnasia-y-tiro-salta': { nombre: 'Gimnasia y Tiro (Salta)', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
-  'guemes': { nombre: 'Güemes', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'guemes': { nombre: 'Güemes', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'otra' },
   'los-andes': { nombre: 'Los Andes', codigo: null, primario: '#c8102e', camiseta: ['#d50032', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'midland': { nombre: 'Midland', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'mitre-santiago-del-estero': { nombre: 'Mitre (Santiago del Estero)', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
-  'nueva-chicago': { nombre: 'Nueva Chicago', codigo: null, primario: '#00693e', camiseta: ['#00843d', '#151515'], patron: 'bastones', liga: 'nacional' },
+  'nueva-chicago': { nombre: 'Nueva Chicago', codigo: null, primario: '#00693e', camiseta: ['#00843d', '#151515'], patron: 'bastones', liga: 'otra' },
   'patronato': { nombre: 'Patronato', codigo: null, primario: '#1f1f1f', camiseta: ['#151515', '#d50032'], patron: 'bastones', liga: 'nacional' },
   'quilmes': { nombre: 'Quilmes', codigo: null, primario: '#1d5f99', camiseta: ['#ffffff', '#6cace4'], patron: 'bastones', liga: 'nacional' },
   'racing-cordoba': { nombre: 'Racing (Córdoba)', codigo: null, primario: '#1d5f99', camiseta: ['#6cace4', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'san-martin-de-formosa': { nombre: 'San Martín (Formosa)', codigo: null, primario: '#1c2c5b', camiseta: ['#ffffff', '#1c2c5b'], patron: 'franja', liga: 'nacional' },
   'san-martin-san-juan': { nombre: 'San Martín (San Juan)', codigo: null, primario: '#00693e', camiseta: ['#00843d', '#151515'], patron: 'bastones', liga: 'nacional' },
   'san-martin-tucuman': { nombre: 'San Martín (Tucumán)', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
-  'san-miguel': { nombre: 'San Miguel', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
+  'san-miguel': { nombre: 'San Miguel', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'otra' },
   'san-telmo': { nombre: 'San Telmo', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'temperley': { nombre: 'Temperley', codigo: null, primario: '#1d5f99', camiseta: ['#6cace4', '#ffffff'], patron: 'bastones', liga: 'nacional' },
   'tristan-suarez': { nombre: 'Tristán Suárez', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
