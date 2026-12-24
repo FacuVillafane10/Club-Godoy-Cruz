@@ -5,6 +5,7 @@ import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
 import { el, escudo, icono } from '../home/dom.js';
 import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
+import { contar } from '../lib/visitas.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
 import { coloresDuelo, tocarPronostico, vaGanando } from '../lib/duelo.js';
@@ -101,6 +102,7 @@ function vistaInicio() {
     campo('prode-apodo', 'Tu apodo', { ...apodoAttrs, placeholder: 'Como te conocen' }),
   ], 'Crear grupo', async (form) => {
     const r = await crearGrupo(form.nombre.value, form.apodo.value);
+    contar('crear grupo del prode');
     guardarGrupo(r);
     irAlGrupo(r.grupo.id);
   });

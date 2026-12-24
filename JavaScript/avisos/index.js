@@ -3,6 +3,7 @@ import { el, message } from '../home/dom.js';
 import { activar, desactivar, elegidos, pedirClave, probar, soporte } from '../lib/avisos.js';
 import { clubActual } from '../lib/club.js';
 import { abrirSelector, clubListo } from '../lib/sitio.js';
+import { contar } from '../lib/visitas.js';
 import { gruposGuardados } from '../prode/api.js';
 
 const caja = document.getElementById('avisos');
@@ -89,6 +90,7 @@ function pintar() {
     }
     if (!publica) throw Object.assign(new Error('Todavía no se pudo conectar. Esperá unos segundos y probá de nuevo.'), { status: 0 });
     await activar(opciones, publica);
+    if (!activos) contar('activar avisos');
     pintar();
     decir(activos ? 'Cambios guardados.' : 'Listo, avisos activados en este dispositivo.');
     document.getElementById('avisos-probar')?.focus();

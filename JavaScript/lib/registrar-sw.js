@@ -1,7 +1,11 @@
 // Registra el service worker (sw.js, en la raíz del sitio) para instalar el sitio, cambiar de
 // página sin esperar a la red y verlo sin señal. Las rutas salen de este archivo, así funciona en
-// cualquier subcarpeta. También carga la invitación a instalarlo (tarjeta del inicio y link del pie).
+// cualquier subcarpeta. También carga la invitación a instalarlo (tarjeta del inicio y link del pie)
+// y cuenta la visita.
 import './instalar.js';
+import { contarVisita } from './visitas.js';
+
+contarVisita();
 
 const raiz = new URL('../../', import.meta.url);
 const cuandoEsteLibre = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1000));
