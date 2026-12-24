@@ -10,6 +10,10 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+.volviendo main {
+  visibility: hidden;
+}
+
 body {
   margin: 0;
   font-family: "Merriweather Sans", system-ui, sans-serif;

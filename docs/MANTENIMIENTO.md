@@ -148,6 +148,10 @@ Si se agrega un archivo JS o una página nueva, sumarlo a `BASE`.
 
 **Al cambiar páginas, estilos, scripts o íconos, correr `npm run sw`** (después de `npm run precarga`, si hizo falta): reescribe `VERSION` en `sw.js` a partir del contenido de esos archivos. Sin eso los visitantes seguirían viendo lo viejo, así que `npm test` falla si no está al día. Los cambios de `data/` no lo necesitan.
 
+### Volver a donde se estaba
+
+Al volver a Inicio, Partidos o Prode desde el menú o con Atrás se sigue en el mismo lugar, con la liga, el día o la pestaña que se había elegido (`JavaScript/lib/lugar.js`, en `sessionStorage`: dura lo que dura la pestaña). Un link a algo puntual (`#tabla`, `#primera`) abre eso; tocar en el menú la sección en la que ya se está la abre desde arriba; cambiar de club borra lo guardado. Lo prueba `scripts/a11y/lugar.test.mjs`.
+
 ### Celular y animaciones
 
 **Duelo (portada del celular).** Debajo de 768 px el Inicio abre con el partido partido en dos, cada mitad con el color de un equipo. Debajo van la fecha en una lista sin fondo (5 partidos y «Ver los N partidos») y la temporada sin cajas; las tarjetas que todavía no tienen datos no se muestran (`JavaScript/home/renderDuelo.js`, estilos en `sass/partials/_duelo.scss`). En escritorio siguen el tablero y el bloque del próximo partido. Los colores salen de `coloresDuelo` (`JavaScript/lib/duelo.js`): el local va con su `primario` de `clubes.js` y, si el del visitante se confunde, el visitante usa el color de su camiseta que más se distingue, o blanco. `scripts/test/duelo.test.mjs` controla contraste y distancia en todos los cruces. En el prode los partidos van como en la fecha (renglones sin fondo) y tocar un equipo lo pone ganando y le suma goles (`tocarPronostico`); el puntaje no cambia. Los escudos de la portada son los de 500 px de `fotos/escudos/grandes/` (ESPN, `npm run data:escudos-grandes`, también en el workflow *Bajar escudos*); si falta uno se usa el de 150 px.
