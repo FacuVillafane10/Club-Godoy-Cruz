@@ -70,6 +70,9 @@ jobs:
       - name: Resumen de puntajes
         if: always()
         run: node scripts/lighthouse/resumen.mjs
+      - name: Detalle de saltos y dibujo principal
+        if: always()
+        run: npm run saltos
       - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v4

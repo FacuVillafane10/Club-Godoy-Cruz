@@ -1,0 +1,83 @@
+// Diagnóstico de saltos (CLS) y del dibujo principal (LCP) en celular, primera visita, como los ve
+// Lighthouse: lista cada salto con el elemento que se movió, cuánto y cuándo. Sirve para encontrar
+// qué los causa cuando el trabajo `rendimiento` marca CLS alto.
+//
+// Correrlo: npm run saltos (usa el Chrome instalado; si no hay, el Chromium de Playwright).
+import { chromium } from 'playwright';
+import { levantarServidor } from '../a11y/servidor.mjs';
+
+const PAGINAS = [
+  { nombre: 'Inicio', ruta: '' },
+  { nombre: 'Partidos', ruta: 'html/partidos.html' },
+];
+const BLOQUEADOS = ['site.api.espn.com', 'api.promiedos.com.ar'];
+
+function observar() {
+  const describir = (n) => {
+    if (!n || n.nodeType !== 1) return n?.nodeName ?? '?';
+    const partes = [];
+    for (let e = n; e && e.nodeType === 1 && partes.length < 4; e = e.parentElement) {
+      partes.unshift(e.tagName.toLowerCase() + (e.id ? `#${e.id}` : '') + [...e.classList].slice(0, 2).map((c) => `.${c}`).join(''));
+      if (e.id) break;
+    }
+    return partes.join(' > ');
+  };
+  const caja = (r) => `y=${Math.round(r.y)} alto=${Math.round(r.height)}`;
+  window.__saltos = [];
+  window.__lcp = [];
+  new PerformanceObserver((lista) => {
+    for (const e of lista.getEntries()) {
+      if (e.hadRecentInput) continue;
+      window.__saltos.push({
+        valor: e.value,
+        ms: Math.round(e.startTime),
+        fuentes: e.sources.map((s) => `${describir(s.node)} (${caja(s.previousRect)} → ${caja(s.currentRect)})`),
+      });
+    }
+  }).observe({ type: 'layout-shift', buffered: true });
+  new PerformanceObserver((lista) => {
+    for (const e of lista.getEntries()) {
+      window.__lcp.push({ ms: Math.round(e.startTime), elemento: describir(e.element), url: e.url || '' });
+    }
+  }).observe({ type: 'largest-contentful-paint', buffered: true });
+}
+
+const servidor = await levantarServidor();
+let navegador;
+try {
+  navegador = await chromium.launch({ channel: 'chrome' });
+} catch {
+  navegador = await chromium.launch();
+}
+
+try {
+  for (const pagina of PAGINAS) {
+    const contexto = await navegador.newContext({
+      viewport: { width: 412, height: 823 },
+      deviceScaleFactor: 1.75,
+      isMobile: true,
+      hasTouch: true,
+    });
+    await contexto.route('**/*', (ruta) => {
+      const host = new URL(ruta.request().url()).hostname;
+      return BLOQUEADOS.includes(host) ? ruta.abort() : ruta.continue();
+    });
+    await contexto.addInitScript(observar);
+    const p = await contexto.newPage();
+    await p.goto(servidor.url + pagina.ruta, { waitUntil: 'load' });
+    await p.waitForTimeout(5000);
+    const { saltos, lcp } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp }));
+    const total = saltos.reduce((s, x) => s + x.valor, 0);
+    console.log(`\n## ${pagina.nombre}: CLS total ${total.toFixed(3)}`);
+    for (const s of saltos.filter((x) => x.valor >= 0.001)) {
+      console.log(`- ${s.valor.toFixed(3)} a los ${s.ms} ms`);
+      for (const f of s.fuentes) console.log(`    ${f}`);
+    }
+    const ultimo = lcp.at(-1);
+    if (ultimo) console.log(`LCP: ${ultimo.elemento} a los ${ultimo.ms} ms ${ultimo.url}`);
+    await contexto.close();
+  }
+} finally {
+  await navegador.close();
+  await servidor.cerrar();
+}
