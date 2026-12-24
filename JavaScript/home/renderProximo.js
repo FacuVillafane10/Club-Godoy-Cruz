@@ -4,7 +4,8 @@ import { CONFIG } from './config.js';
 import { el, escudo, esClub } from './dom.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
-import { competenciaDe, rondaDe } from '../lib/copas.js';
+import { abrirFicha, tieneFicha } from '../lib/abrir-ficha.js';
+import { competenciaDe, metaDe, rondaDe } from '../lib/copas.js';
 import { textoEnJuego } from '../lib/envivo.js';
 
 const fechaFmt = new Intl.DateTimeFormat(CONFIG.locale, {
@@ -134,6 +135,10 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
   const agendar = enJuego ? null : el('button', { type: 'button', class: 'proximo-boton proximo-boton--lleno' }, 'Agendar');
   agendar?.addEventListener('click', () => agendarPartido(m, competencia));
 
+  const ficha = tieneFicha(m, metaDe(m, meta))
+    ? el('button', { type: 'button', class: 'proximo-boton' }, 'Ver ficha') : null;
+  ficha?.addEventListener('click', () => abrirFicha(m, metaDe(m, meta)));
+
   container.hidden = false;
   container.append(
     el('div', { class: 'proximo-bastones', 'aria-hidden': 'true' }),
@@ -147,6 +152,7 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
       cuenta,
       el('p', { class: 'proximo-acciones' },
         agendar,
+        ficha,
         el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos')),
       agendar ? el('p', { class: 'proximo-nota' }, 'Agendar suma solo este partido. Para tenerlos todos y que los cambios de horario se actualicen solos, ',
         el('a', { href: './html/partidos.html#calendario' }, 'suscribite al calendario'), '.') : null));

@@ -138,6 +138,15 @@ Lo que lo mantiene arriba del mínimo (si se toca, volver a mirar el puntaje):
 
 `html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
 
+### Ficha del partido
+
+Tocar un partido en Partidos (o "Ver ficha" en Inicio) abre una ventana con canal, cancha, árbitro, incidencias, estadísticas, formaciones e historial. No guarda nada en `data/`: el navegador lo pide al abrirla (`JavaScript/lib/ficha.js`; la ventana es `JavaScript/partidos/ficha.js`, que se baja recién ahí). En juego se actualiza cada 30 segundos.
+
+- **ESPN** (`summary`): incidencias, estadísticas, formaciones y árbitro. Se pide desde 2 horas antes. Sus canales son los de Estados Unidos y no se usan.
+- **Promiedos** (`games/DD-MM-AAAA` y `gamecenter/{id}`): canal en Argentina e historial. Exige el encabezado `x-ver` (con cualquier valor). El partido se busca por liga (`LIGAS_PROMIEDOS`), día y los dos equipos; ante la duda no se muestra el canal. Si un club se escribe muy distinto en cada fuente, sumarlo a `SINONIMOS`. Al agregar una liga, sumar su id a `LIGAS_PROMIEDOS`.
+- Si una fuente falla se muestra lo de la otra, con un aviso.
+- ESPN rechaza al Chrome automatizado (403): en las pruebas las respuestas van armadas.
+
 ### Instalable y sin señal
 
 El sitio se puede instalar en el celular (`manifest.webmanifest`, íconos en `fotos/icono-*.png`) y se ve sin conexión gracias a `sw.js`, que también hace que cambiar de página no espere a la red:

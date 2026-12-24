@@ -9,6 +9,7 @@ Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de 
 ## Páginas
 
 - **Inicio**: portada con el escudo y los colores del club elegido, accesos rápidos, próximo partido del club (con cuenta regresiva y Agendar) y sección *Temporada* (últimos resultados del club, tabla de posiciones, goleadores del torneo y del club, con el club destacado). Sin club, se ve la liga sola.
+- **Ficha del partido**: al tocar un partido, canal, árbitro, incidencias, estadísticas, formaciones e historial.
 - **Partidos**: pestaña del club (fixture de la temporada con sus partidos de Copa Argentina, Libertadores y Sudamericana, campaña y suscripción al calendario) y pestaña *Primera* (todos los partidos del torneo actual, por fecha, con goleadores).
 - **Prode**: grupos de amigos que pronostican los partidos de Primera (exacto 3 pts, ganador/empate 1 pt) y comparten una tabla. Aparte de los datos reales. Ver *Prode* más abajo.
 - **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).

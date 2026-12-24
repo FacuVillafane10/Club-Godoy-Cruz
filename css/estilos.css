@@ -3598,6 +3598,372 @@ main .temporada .nav-pills .nav-link.active {
   font-weight: 400;
 }
 
+.abre-ficha {
+  background: none;
+}
+.abre-ficha.liga-marcador {
+  border: 0;
+  padding: 0;
+}
+.abre-ficha::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.abre-ficha:focus-visible {
+  outline: 0;
+}
+.abre-ficha:focus-visible::after {
+  outline: 3px solid var(--club-primario, #2b3a55);
+  outline-offset: -3px;
+}
+
+.fixture:has(.abre-ficha),
+.liga-partido:has(.abre-ficha) {
+  position: relative;
+}
+@media (hover: hover) {
+  .fixture:has(.abre-ficha):hover,
+  .liga-partido:has(.abre-ficha):hover {
+    background: var(--club-claro, #e8eaee);
+  }
+}
+
+.fixture-agendar {
+  position: relative;
+  z-index: 1;
+}
+
+.liga-partido:has(.abre-ficha) {
+  padding-right: 1rem;
+}
+.liga-partido:has(.abre-ficha)::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  color: #56627a;
+  font-size: 1.2rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.fp {
+  width: min(42rem, 100vw - 1rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0 1.25rem 1.5rem;
+  border: 0;
+  border-top: 6px solid var(--club-primario, #2b3a55);
+  border-radius: 6px;
+  color: #12223b;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  overflow: auto;
+}
+.fp::backdrop {
+  background: rgba(10, 18, 32, 0.55);
+}
+.fp h3, .fp h4, .fp h5, .fp p, .fp dl, .fp dd, .fp ol, .fp ul {
+  margin: 0;
+}
+.fp ol, .fp ul {
+  list-style: none;
+  padding: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fp[open] {
+    animation: aparecer 0.18s ease-out;
+  }
+}
+
+.fp-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 -1.25rem;
+  padding: 0.6rem 1.25rem;
+  background: #fff;
+}
+
+.fp-torneo {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #56627a;
+}
+
+.fp-marcador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fp-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.fp-equipo.es-club {
+  color: var(--club-primario, #2b3a55);
+}
+.fp-equipo .escudo {
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.fp-resultado {
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
+  font-size: 2.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fp-resultado--hora {
+  font-size: 1.5rem;
+}
+
+.fp-estado {
+  padding-top: 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  color: #56627a;
+}
+.fp-estado--vivo {
+  color: #c8102e;
+}
+
+.fp-datos {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0 0;
+}
+.fp-datos > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.fp-datos dt {
+  font-weight: 400;
+  color: #56627a;
+}
+.fp-datos dd {
+  font-weight: 700;
+}
+.fp-datos dd::first-letter {
+  text-transform: uppercase;
+}
+
+.fp-aviso {
+  padding: 1.25rem 0 0.75rem;
+  color: #56627a;
+}
+
+.fp-seccion {
+  padding-top: 1.75rem;
+}
+
+.fp-subtitulo {
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--club-primario, #2b3a55);
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--club-primario, #2b3a55);
+}
+
+.fp-incidencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25rem minmax(0, 1fr);
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #e3e7ee;
+  line-height: 1.3;
+}
+.fp-incidencia--home .fp-suceso {
+  grid-column: 1;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.fp-incidencia--away .fp-suceso {
+  grid-column: 3;
+}
+
+.fp-minuto {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #56627a;
+}
+
+.fp-suceso {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fp-suceso small {
+  color: #56627a;
+}
+.fp-suceso .icono {
+  flex: none;
+}
+
+.fp-marca {
+  flex: none;
+  display: inline-block;
+  font-weight: 700;
+}
+.fp-marca--amarilla, .fp-marca--roja {
+  width: 0.65rem;
+  height: 0.9rem;
+  border-radius: 1px;
+  vertical-align: -0.1rem;
+  background: #f2c200;
+  box-shadow: 0 0 0 1px rgba(18, 34, 59, 0.25);
+}
+.fp-marca--roja {
+  background: #c8102e;
+}
+
+.fp-estadisticas {
+  width: 100%;
+}
+.fp-estadisticas td, .fp-estadisticas th {
+  padding: 0.45rem 0;
+  font-weight: 700;
+  text-align: center;
+}
+.fp-estadisticas td {
+  width: 3.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.fp-estadisticas th {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #56627a;
+}
+
+.fp-barra {
+  display: block;
+  height: 6px;
+  margin-top: 0.25rem;
+  background: #c5ccd8;
+}
+.fp-barra span {
+  display: block;
+  height: 100%;
+  background: var(--club-primario, #2b3a55);
+  border-right: 2px solid #fff;
+}
+
+.fp-formaciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+.fp-formacion {
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.fp-formacion h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.fp-formacion h4 span {
+  font-weight: 400;
+  color: #56627a;
+}
+.fp-formacion h5 {
+  padding: 0.75rem 0 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #56627a;
+}
+.fp-formacion li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.25rem;
+  padding: 0.15rem 0;
+}
+.fp-formacion .icono {
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.15rem;
+}
+.fp-formacion .fp-marca {
+  margin: 0 0.15rem;
+}
+
+.fp-numero {
+  color: #56627a;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fp-jugador {
+  overflow-wrap: anywhere;
+}
+
+.fp-cambio {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.fp-cambio--entra {
+  color: #1f6e42;
+}
+.fp-cambio--sale {
+  color: #c8102e;
+}
+
+.fp-balance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.75rem 0;
+  text-align: center;
+}
+.fp-balance > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.fp-balance dt {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #56627a;
+}
+.fp-balance dd {
+  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.fp-cruces li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e3e7ee;
+  line-height: 1.35;
+}
+
+.fp-cruce-fecha {
+  display: block;
+  font-size: 0.8rem;
+  color: #56627a;
+}
+
 .plantel-foto {
   display: block;
   width: 100%;
@@ -4465,6 +4831,19 @@ main .temporada .nav-pills .nav-link.active {
   .duelo-cancha {
     display: block;
     font-weight: 400;
+  }
+  .duelo-ficha {
+    flex: none;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .duelo-boton {
     flex: none;

@@ -8,6 +8,7 @@ import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/
 import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
+import { abrirFicha, tieneFicha } from '../lib/abrir-ficha.js';
 import { competenciaDe, rondaDe, soloLiga, sumarCopas } from '../lib/copas.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
 import {
@@ -40,6 +41,26 @@ const ETIQUETAS = { g: 'Ganado', e: 'Empatado', p: 'Perdido' };
 // (clase ver-cuotas en la página).
 let cuotas = null;
 
+// Liga o copa de cada partido (id → meta.json): la ficha se pide a su fuente.
+const metas = new Map();
+function anotarMetas(ligas) {
+  for (const { data: { meta, fixtures } } of ligas) {
+    for (const m of [...fixtures.matches, ...(fixtures.league?.matches ?? [])]) metas.set(m.id, meta);
+  }
+}
+
+// El marcador (o la hora) de una fila. Si el partido tiene ficha es un botón que la abre, y toda la
+// fila responde al toque (.abre-ficha en _partidos.scss).
+function centroFila(m, cls, etiqueta, texto) {
+  if (!tieneFicha(m, metas.get(m.id))) return el('span', { class: cls, 'aria-label': etiqueta }, texto);
+  const b = el('button', {
+    type: 'button', class: `${cls} abre-ficha`, 'data-ficha': m.id, 'aria-haspopup': 'dialog',
+    'aria-label': `Ficha de ${m.home.name} ${etiqueta ?? 'contra'} ${m.away.name}`,
+  }, texto);
+  b.addEventListener('click', () => abrirFicha(m, metas.get(m.id)));
+  return b;
+}
+
 function filaCuotas(m, cls) {
   const c = cuotaVisible(cuotas, m);
   if (!c) return null;
@@ -69,8 +90,8 @@ function partido(m, competencia) {
   const sinHora = horaAConfirmar(m.date);
   const jugado = JUGADOS.includes(m.status) && m.score;
   const centro = jugado
-    ? el('span', { class: 'fixture-marcador', 'aria-label': `${m.score.home} a ${m.score.away}` }, `${m.score.home} - ${m.score.away}`)
-    : el('span', { class: 'fixture-marcador fixture-marcador--hora' }, sinHora ? 'A conf.' : horaFmt.format(d));
+    ? centroFila(m, 'fixture-marcador', `${m.score.home} a ${m.score.away}`, `${m.score.home} - ${m.score.away}`)
+    : centroFila(m, 'fixture-marcador fixture-marcador--hora', null, sinHora ? 'A conf.' : horaFmt.format(d));
 
   const estado = {
     'en-juego': el('span', { class: 'fixture-estado fixture-estado--vivo', 'data-reloj': m.id }, textoEnJuego(m)),
@@ -287,7 +308,7 @@ function filaLiga(m) {
   return el('li', { class: `liga-partido${propio ? ' liga-partido--tomba' : ''}${m.status === 'en-juego' ? ' liga-partido--vivo' : ''}` },
     el('span', { class: 'liga-estado', 'data-reloj': m.status === 'en-juego' ? m.id : null, 'data-reloj-corto': true }, estadoCorto(m)),
     lado(m.home, 'liga-local'),
-    el('span', { class: 'liga-marcador', 'aria-label': jugado ? `${m.score.home} a ${m.score.away}` : 'contra' },
+    centroFila(m, 'liga-marcador', jugado ? `${m.score.home} a ${m.score.away}` : 'contra',
       jugado ? `${m.score.home} - ${m.score.away}` : '-'),
     lado(m.away, 'liga-visitante'),
     m.goals?.length ? el('span', { class: 'liga-goles liga-goles--local' }, golesDeLado(m.goals, 'home')) : null,
@@ -833,6 +854,7 @@ async function init() {
     cont.append(message('No se pudieron cargar los partidos. Probá recargar la página.', 'error'));
     return;
   }
+  anotarMetas(crudas);
   const club = completarClub(crudas[0].data);
   pintarClub(club);
   // Cada liga se filtra por el club elegido; la pestaña del club sale de la liga en la que juega
@@ -912,6 +934,7 @@ async function init() {
     const nuevas = (await loadLigas({ lista: resto }).catch(() => []))
       .filter((l) => l.data.meta && l.data.fixtures).map(conClub);
     if (!nuevas.length) return;
+    anotarMetas(nuevas);
     ligas = unirLigas(CONFIG.ligas, ligas, nuevas);
     grupos = agruparLigas(CONFIG.grupos ?? [], ligas);
     pendiente = true;

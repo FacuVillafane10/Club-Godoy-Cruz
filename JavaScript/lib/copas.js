@@ -18,7 +18,7 @@ export function sumarCopas(data, copas, club) {
     const copa = c?.meta?.competition?.name;
     if (!copa || c.meta.season !== data.meta.season) continue;
     const propios = (lista) => (lista ?? []).filter((m) => m.home.id === club.id || m.away.id === club.id)
-      .map((m) => Object.assign(m, { copa }));
+      .map((m) => Object.assign(m, { copa, metaCopa: c.meta }));
     matches.push(...propios(c.fixtures?.league?.matches));
     sinFecha.push(...propios(c.fixtures?.league?.sinFecha));
   }
@@ -29,6 +29,9 @@ export const soloLiga = (matches) => matches.filter((m) => !m.copa);
 
 // "Copa Argentina · 32avos de final"; en un partido de liga, solo la fecha.
 export const rondaDe = (m) => [m.copa, m.round].filter(Boolean).join(' · ');
+
+// Los datos (meta.json) de su liga o copa, para saber dónde pedir la ficha.
+export const metaDe = (m, deLiga) => m.metaCopa ?? deLiga;
 
 // Torneo de un partido: la copa o, si es de liga, `deLiga`.
 export const competenciaDe = (m, deLiga = '') => m.copa ?? deLiga;

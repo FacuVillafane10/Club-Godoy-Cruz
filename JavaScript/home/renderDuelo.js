@@ -5,7 +5,8 @@ import { CONFIG } from './config.js';
 import { el, escudo } from './dom.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { coloresDuelo, diasHasta, partidosDuelo, rondaInicial, vaGanando } from '../lib/duelo.js';
-import { competenciaDe, rondaDe } from '../lib/copas.js';
+import { abrirFicha, tieneFicha } from '../lib/abrir-ficha.js';
+import { competenciaDe, metaDe, rondaDe } from '../lib/copas.js';
 import { textoEnJuego } from '../lib/envivo.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
@@ -108,9 +109,16 @@ export function renderDuelo(container, meta, fixtures) {
     return texto ? el('p', { class: 'duelo-goles' }, texto) : null;
   };
   const porJugar = !conMarcador;
+  // La ficha: el botón principal si ya se juega o terminó; si falta, un link al lado de Agendar.
+  const botonFicha = (cls) => {
+    const b = el('button', { type: 'button', class: cls, 'data-vista': 'ficha' }, 'Ver ficha');
+    b.addEventListener('click', () => abrirFicha(m, metaDe(m, meta)));
+    return b;
+  };
+  const conFicha = tieneFicha(m, metaDe(m, meta));
   const accion = porJugar
     ? el('button', { type: 'button', class: 'duelo-boton', 'data-vista': 'agendar' }, 'Agendar')
-    : el('a', { class: 'duelo-boton', href: './html/partidos.html' }, 'Partidos');
+    : conFicha ? botonFicha('duelo-boton') : el('a', { class: 'duelo-boton', href: './html/partidos.html' }, 'Partidos');
   if (porJugar) {
     const competencia = competenciaDe(m, [meta?.competition?.name, meta?.competition?.phase].filter(Boolean).join(' '));
     accion.addEventListener('click', () => agendarPartido(m, competencia));
@@ -135,7 +143,7 @@ export function renderDuelo(container, meta, fixtures) {
     pintarLado(el('div', { class: 'duelo-visita' },
       el('div', { class: 'duelo-fila' }, datoVisita, escudo(m.away, { grande: true }) ?? el('span')),
       el('div', { class: 'duelo-cabecera' }, nombre(m.away), golesDe('away')),
-      el('div', { class: 'duelo-pie' }, pie(m), accion)), visita));
+      el('div', { class: 'duelo-pie' }, pie(m), porJugar && conFicha ? botonFicha('duelo-ficha') : null, accion)), visita));
   container.classList.toggle('duelo--con-vistas', Boolean(opciones));
   if (opciones) container.append(opciones);
   for (const img of container.querySelectorAll('.escudo')) img.loading = 'eager';
