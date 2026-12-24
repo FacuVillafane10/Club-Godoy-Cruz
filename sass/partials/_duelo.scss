@@ -425,6 +425,10 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     // La fecha de inicio ya está en la portada.
     .datos-pretemporada { display: none; }
 
+    // Los botones de liga (Primera, Nacional) llegan con la segunda tanda de datos: su renglón
+    // queda reservado para que la tabla no salte (36 px del botón y el margen de abajo).
+    #temporada-ligas:empty { min-height: calc(36px + 0.5rem); }
+
     .temporada-grilla { gap: 2.25rem; }
 
     // Una tarjeta que solo diría "todavía no hay…" no ocupa lugar (un error sí se muestra).

@@ -4656,6 +4656,9 @@ main .temporada .nav-pills .nav-link.active {
   .con-duelo main .temporada .datos-pretemporada {
     display: none;
   }
+  .con-duelo main .temporada #temporada-ligas:empty {
+    min-height: calc(36px + 0.5rem);
+  }
   .con-duelo main .temporada .temporada-grilla {
     gap: 2.25rem;
   }
