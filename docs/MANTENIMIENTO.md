@@ -106,6 +106,16 @@ npx playwright install chromium
 npm run test:a11y      # scripts/a11y/, levanta un servidor local; necesita red para fuentes y Bootstrap
 ```
 
+### Rendimiento
+
+En cada PR, el trabajo `rendimiento` de `.github/workflows/ci.yml` mide Inicio y Partidos con [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (configuración en `lighthouserc.cjs`): celular con conexión lenta simulada, tres corridas por página, y toma la del medio. Falla si el puntaje de rendimiento queda por debajo de 90. El resumen de la corrida muestra una tabla con el puntaje y las métricas (primer dibujo, LCP, bloqueo, saltos) y, si una página no llega, una anotación con lo que más le resta; los informes completos quedan en el artefacto `lighthouse` durante 14 días. El marcador en vivo (ESPN y Promiedos) no se carga en la medición porque cambia según haya partidos. Para correrlo en la compu (necesita Chrome instalado):
+
+```bash
+npm install
+npm run test:lighthouse              # informes en .lighthouseci/informes/
+node scripts/lighthouse/resumen.mjs  # tabla de puntajes
+```
+
 ### Partidos y calendario
 
 `html/partidos.html` muestra el fixture completo de Godoy Cruz (próximos y jugados), la campaña y cada partido con su cancha. `npm run data:build` genera además `data/partidos.ics` cuando el Tomba juega el torneo: la página ofrece suscribirse (los cambios de horario se actualizan solos en el calendario del celular) o agendar un partido suelto. Un partido cargado sin hora (`"dia": "AAAA-MM-DD"`) se muestra como "Hora a confirmar".
