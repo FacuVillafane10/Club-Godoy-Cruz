@@ -2953,8 +2953,18 @@ main .temporada .nav-pills .nav-link.active {
   display: none;
 }
 
+@keyframes asoma {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .partidos-panel {
-  animation: aparecer 0.2s ease-out;
+  animation: asoma 0.2s ease-out;
 }
 
 .liga-chip-sigla,
@@ -3109,7 +3119,7 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .liga-cuerpo {
-  animation: aparecer 0.2s ease-out;
+  animation: asoma 0.2s ease-out;
 }
 
 .liga-dia + .liga-dia {
