@@ -1195,6 +1195,23 @@
         {
           "position": 8,
           "team": {
+            "id": "gimnasia-y-esgrima-lp",
+            "name": "Gimnasia y Esgrima (LP)",
+            "shortName": "GLP",
+            "logo": "fotos/escudos/GLP.png"
+          },
+          "seasonPoints": [
+            39,
+            57,
+            0
+          ],
+          "points": 96,
+          "played": 64,
+          "average": 1.5
+        },
+        {
+          "position": 9,
+          "team": {
             "id": "velez-sarsfield",
             "name": "Vélez Sarsfield",
             "shortName": "VEL",
@@ -1208,23 +1225,6 @@
           "points": 96,
           "played": 64,
           "average": 1.5
-        },
-        {
-          "position": 9,
-          "team": {
-            "id": "gimnasia-y-esgrima-lp",
-            "name": "Gimnasia y Esgrima (LP)",
-            "shortName": "GLP",
-            "logo": "fotos/escudos/GLP.png"
-          },
-          "seasonPoints": [
-            38,
-            57,
-            0
-          ],
-          "points": 95,
-          "played": 64,
-          "average": 1.484
         },
         {
           "position": 10,
@@ -1552,27 +1552,27 @@
         {
           "position": 29,
           "team": {
-            "id": "godoy-cruz",
-            "name": "Godoy Cruz",
-            "shortName": "GOD",
-            "logo": "fotos/escudos/GOD.png"
-          },
-          "seasonPoints": [
-            29,
-            0,
-            0
-          ],
-          "points": 29,
-          "played": 32,
-          "average": 0.906
-        },
-        {
-          "position": 30,
-          "team": {
             "id": "deportivo-madryn",
             "name": "Deportivo Madryn",
             "shortName": "DMA",
             "logo": "fotos/escudos/DMA.png"
+          },
+          "seasonPoints": [
+            0,
+            0,
+            0
+          ],
+          "points": 0,
+          "played": 0,
+          "average": 0
+        },
+        {
+          "position": 30,
+          "team": {
+            "id": "godoy-cruz",
+            "name": "Godoy Cruz",
+            "shortName": "GOD",
+            "logo": "fotos/escudos/GOD.png"
           },
           "seasonPoints": [
             0,

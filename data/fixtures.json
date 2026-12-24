@@ -1,9 +1,5291 @@
 {
   "schemaVersion": 1,
-  "teamId": null,
-  "matches": [],
+  "teamId": "godoy-cruz",
+  "matches": [
+    {
+      "id": "promiedos-ejciged",
+      "round": "Fecha 1",
+      "matchday": 1,
+      "date": "2027-01-24T00:00:00-03:00",
+      "home": {
+        "id": "racing-club",
+        "name": "Racing Club",
+        "shortName": "RAC",
+        "logo": "fotos/escudos/RAC.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejciigb",
+      "round": "Fecha 2",
+      "matchday": 2,
+      "date": "2027-01-31T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "argentinos-juniors",
+        "name": "Argentinos Juniors",
+        "shortName": "ARG",
+        "logo": "fotos/escudos/ARG.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejciifb",
+      "round": "Fecha 3",
+      "matchday": 3,
+      "date": "2027-02-07T00:00:00-03:00",
+      "home": {
+        "id": "tigre",
+        "name": "Tigre",
+        "shortName": "TIG",
+        "logo": "fotos/escudos/TIG.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejciicj",
+      "round": "Fecha 4",
+      "matchday": 4,
+      "date": "2027-02-14T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "gimnasia-y-esgrima-mendoza",
+        "name": "Gimnasia y Esgrima (Mendoza)",
+        "shortName": "GMZ",
+        "logo": "fotos/escudos/GMZ.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejciiai",
+      "round": "Fecha 5",
+      "matchday": 5,
+      "date": "2027-02-21T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "deportivo-madryn",
+        "name": "Deportivo Madryn",
+        "shortName": "DMA",
+        "logo": "fotos/escudos/DMA.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejciiaa",
+      "round": "Fecha 6",
+      "matchday": 6,
+      "date": "2027-02-28T00:00:00-03:00",
+      "home": {
+        "id": "gimnasia-y-esgrima-lp",
+        "name": "Gimnasia y Esgrima (LP)",
+        "shortName": "GLP",
+        "logo": "fotos/escudos/GLP.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcihjb",
+      "round": "Fecha 7",
+      "matchday": 7,
+      "date": "2027-03-07T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "belgrano",
+        "name": "Belgrano",
+        "shortName": "BEL",
+        "logo": "fotos/escudos/BEL.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcihhb",
+      "round": "Fecha 8",
+      "matchday": 8,
+      "date": "2027-03-14T00:00:00-03:00",
+      "home": {
+        "id": "san-lorenzo",
+        "name": "San Lorenzo",
+        "shortName": "SLO",
+        "logo": "fotos/escudos/SLO.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcihgb",
+      "round": "Fecha 9",
+      "matchday": 9,
+      "date": "2027-03-21T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "barracas-central",
+        "name": "Barracas Central",
+        "shortName": "BAR",
+        "logo": "fotos/escudos/BAR.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcihec",
+      "round": "Fecha 10",
+      "matchday": 10,
+      "date": "2027-04-04T00:00:00-03:00",
+      "home": {
+        "id": "defensa-y-justicia",
+        "name": "Defensa y Justicia",
+        "shortName": "DYJ",
+        "logo": "fotos/escudos/DYJ.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcihcj",
+      "round": "Fecha 11",
+      "matchday": 11,
+      "date": "2027-04-11T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "central-cordoba",
+        "name": "Central Córdoba",
+        "shortName": "CCO",
+        "logo": "fotos/escudos/CCO.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcihbc",
+      "round": "Fecha 12",
+      "matchday": 12,
+      "date": "2027-04-18T00:00:00-03:00",
+      "home": {
+        "id": "newell-s-old-boys",
+        "name": "Newell's Old Boys",
+        "shortName": "NOB",
+        "logo": "fotos/escudos/NOB.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcigji",
+      "round": "Fecha 13",
+      "matchday": 13,
+      "date": "2027-04-25T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "lanus",
+        "name": "Lanús",
+        "shortName": "LAN",
+        "logo": "fotos/escudos/LAN.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejcigid",
+      "round": "Fecha 14",
+      "matchday": 14,
+      "date": "2027-05-02T00:00:00-03:00",
+      "home": {
+        "id": "union",
+        "name": "Unión",
+        "shortName": "UNI",
+        "logo": "fotos/escudos/UNI.png"
+      },
+      "away": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    },
+    {
+      "id": "promiedos-ejciggh",
+      "round": "Fecha 15",
+      "matchday": 15,
+      "date": "2027-05-09T00:00:00-03:00",
+      "home": {
+        "id": "godoy-cruz",
+        "name": "Godoy Cruz",
+        "shortName": "GOD",
+        "logo": "fotos/escudos/GOD.png"
+      },
+      "away": {
+        "id": "river-plate",
+        "name": "River Plate",
+        "shortName": "RIV",
+        "logo": "fotos/escudos/RIV.png"
+      },
+      "venue": null,
+      "status": "programado",
+      "score": null,
+      "provisional": true
+    }
+  ],
   "league": {
     "name": "Apertura 2027",
-    "matches": []
+    "matches": [
+      {
+        "id": "promiedos-ejcigec",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciged",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigee",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigef",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigeg",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigeh",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigei",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigej",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfa",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfb",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfc",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfd",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfe",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigff",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfg",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifc",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifd",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciife",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiff",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifg",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifh",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifi",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifj",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiga",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciigb",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciigc",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciigd",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciige",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciigf",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciigg",
+        "round": "Fecha 2",
+        "matchday": 2,
+        "date": "2027-01-31T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidh",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidi",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidj",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiea",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciieb",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiec",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciied",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiee",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciief",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciieg",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciieh",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiei",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiej",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifa",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciifb",
+        "round": "Fecha 3",
+        "matchday": 3,
+        "date": "2027-02-07T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciicc",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciicd",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciice",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciicf",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciicg",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciich",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciici",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciicj",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciida",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidb",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidc",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidd",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciide",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidf",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciidg",
+        "round": "Fecha 4",
+        "matchday": 4,
+        "date": "2027-02-14T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiah",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiai",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiaj",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiba",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibb",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibc",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibd",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibe",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibf",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibg",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibh",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibi",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciibj",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciica",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciicb",
+        "round": "Fecha 5",
+        "matchday": 5,
+        "date": "2027-02-21T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjc",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjd",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihje",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjf",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjg",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjh",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihji",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjj",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiaa",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiab",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiac",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiad",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiae",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiaf",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciiag",
+        "round": "Fecha 6",
+        "matchday": 6,
+        "date": "2027-02-28T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhh",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhi",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhj",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihia",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihib",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihic",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihid",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihie",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihif",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihig",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihih",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihii",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihij",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihja",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihjb",
+        "round": "Fecha 7",
+        "matchday": 7,
+        "date": "2027-03-07T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgc",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgd",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihge",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgf",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgg",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgh",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgi",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgj",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihha",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhb",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhc",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhd",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhe",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhf",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihhg",
+        "round": "Fecha 8",
+        "matchday": 8,
+        "date": "2027-03-14T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciheh",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihei",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihej",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfa",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfb",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfc",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfd",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfe",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihff",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfg",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfh",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfi",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihfj",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihga",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihgb",
+        "round": "Fecha 9",
+        "matchday": 9,
+        "date": "2027-03-21T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdc",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdd",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihde",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdf",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdg",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdh",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdi",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdj",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihea",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciheb",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihec",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihed",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihee",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihef",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciheg",
+        "round": "Fecha 10",
+        "matchday": 10,
+        "date": "2027-04-04T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbh",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbi",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbj",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihca",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihcb",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihcc",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihcd",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihce",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihcf",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihcg",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihch",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihci",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihcj",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihda",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihdb",
+        "round": "Fecha 11",
+        "matchday": 11,
+        "date": "2027-04-11T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihac",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihad",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihae",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihaf",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihag",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihah",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihai",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihaj",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihba",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbb",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbc",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbd",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbe",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbf",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihbg",
+        "round": "Fecha 12",
+        "matchday": 12,
+        "date": "2027-04-18T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigih",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigii",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigij",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigja",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjb",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjc",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjd",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigje",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjf",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjg",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjh",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigji",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigjj",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihaa",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcihab",
+        "round": "Fecha 13",
+        "matchday": 13,
+        "date": "2027-04-25T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighc",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "away": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighd",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "away": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighe",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "away": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighf",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighg",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighh",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "away": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighi",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighj",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "away": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigia",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "away": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigib",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "away": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigic",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigid",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "away": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigie",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigif",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "away": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigig",
+        "round": "Fecha 14",
+        "matchday": 14,
+        "date": "2027-05-02T00:00:00-03:00",
+        "home": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "away": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfh",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "platense",
+          "name": "Platense",
+          "shortName": "PLA",
+          "logo": "fotos/escudos/PLA.png"
+        },
+        "away": {
+          "id": "velez-sarsfield",
+          "name": "Vélez Sarsfield",
+          "shortName": "VEL",
+          "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfi",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "sarmiento",
+          "name": "Sarmiento",
+          "shortName": "SAR",
+          "logo": "fotos/escudos/SAR.png"
+        },
+        "away": {
+          "id": "defensa-y-justicia",
+          "name": "Defensa y Justicia",
+          "shortName": "DYJ",
+          "logo": "fotos/escudos/DYJ.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfj",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
+        },
+        "away": {
+          "id": "deportivo-madryn",
+          "name": "Deportivo Madryn",
+          "shortName": "DMA",
+          "logo": "fotos/escudos/DMA.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigga",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "independiente",
+          "name": "Independiente",
+          "shortName": "IND",
+          "logo": "fotos/escudos/IND.png"
+        },
+        "away": {
+          "id": "independiente-rivadavia",
+          "name": "Independiente Rivadavia",
+          "shortName": "IRV",
+          "logo": "fotos/escudos/IRV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggb",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "instituto",
+          "name": "Instituto",
+          "shortName": "INS",
+          "logo": "fotos/escudos/INS.png"
+        },
+        "away": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggc",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "banfield",
+          "name": "Banfield",
+          "shortName": "BAN",
+          "logo": "fotos/escudos/BAN.png"
+        },
+        "away": {
+          "id": "belgrano",
+          "name": "Belgrano",
+          "shortName": "BEL",
+          "logo": "fotos/escudos/BEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggd",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-mendoza",
+          "name": "Gimnasia y Esgrima (Mendoza)",
+          "shortName": "GMZ",
+          "logo": "fotos/escudos/GMZ.png"
+        },
+        "away": {
+          "id": "racing-club",
+          "name": "Racing Club",
+          "shortName": "RAC",
+          "logo": "fotos/escudos/RAC.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigge",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "rosario-central",
+          "name": "Rosario Central",
+          "shortName": "CEN",
+          "logo": "fotos/escudos/CEN.png"
+        },
+        "away": {
+          "id": "huracan",
+          "name": "Huracán",
+          "shortName": "HUR",
+          "logo": "fotos/escudos/HUR.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggf",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "atletico-tucuman",
+          "name": "Atlético Tucumán",
+          "shortName": "ATU",
+          "logo": "fotos/escudos/ATU.png"
+        },
+        "away": {
+          "id": "deportivo-riestra",
+          "name": "Deportivo Riestra",
+          "shortName": "RIE",
+          "logo": "fotos/escudos/RIE.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggg",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "tigre",
+          "name": "Tigre",
+          "shortName": "TIG",
+          "logo": "fotos/escudos/TIG.png"
+        },
+        "away": {
+          "id": "argentinos-juniors",
+          "name": "Argentinos Juniors",
+          "shortName": "ARG",
+          "logo": "fotos/escudos/ARG.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggh",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "godoy-cruz",
+          "name": "Godoy Cruz",
+          "shortName": "GOD",
+          "logo": "fotos/escudos/GOD.png"
+        },
+        "away": {
+          "id": "river-plate",
+          "name": "River Plate",
+          "shortName": "RIV",
+          "logo": "fotos/escudos/RIV.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggi",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "gimnasia-y-esgrima-lp",
+          "name": "Gimnasia y Esgrima (LP)",
+          "shortName": "GLP",
+          "logo": "fotos/escudos/GLP.png"
+        },
+        "away": {
+          "id": "union",
+          "name": "Unión",
+          "shortName": "UNI",
+          "logo": "fotos/escudos/UNI.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejciggj",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "talleres",
+          "name": "Talleres",
+          "shortName": "TAL",
+          "logo": "fotos/escudos/TAL.png"
+        },
+        "away": {
+          "id": "lanus",
+          "name": "Lanús",
+          "shortName": "LAN",
+          "logo": "fotos/escudos/LAN.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigha",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "san-lorenzo",
+          "name": "San Lorenzo",
+          "shortName": "SLO",
+          "logo": "fotos/escudos/SLO.png"
+        },
+        "away": {
+          "id": "newell-s-old-boys",
+          "name": "Newell's Old Boys",
+          "shortName": "NOB",
+          "logo": "fotos/escudos/NOB.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcighb",
+        "round": "Fecha 15",
+        "matchday": 15,
+        "date": "2027-05-09T00:00:00-03:00",
+        "home": {
+          "id": "barracas-central",
+          "name": "Barracas Central",
+          "shortName": "BAR",
+          "logo": "fotos/escudos/BAR.png"
+        },
+        "away": {
+          "id": "central-cordoba",
+          "name": "Central Córdoba",
+          "shortName": "CCO",
+          "logo": "fotos/escudos/CCO.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      }
+    ]
   }
 }

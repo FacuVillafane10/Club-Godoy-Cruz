@@ -6,9 +6,12 @@
     "name": "Liga Profesional",
     "phase": "Apertura 2027"
   },
-  "team": null,
-  "status": "en-curso",
-  "startsAt": null,
+  "team": {
+    "id": "godoy-cruz",
+    "name": "Godoy Cruz"
+  },
+  "status": "pretemporada",
+  "startsAt": "2027-01-24",
   "source": "espn",
-  "updatedAt": "2026-12-23T17:59:39.135Z"
+  "updatedAt": "2026-12-24T16:32:31.868Z"
 }
