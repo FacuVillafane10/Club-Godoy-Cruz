@@ -95,6 +95,90 @@ export function pronosticosVisibles(pronosticos, partidos, ahora = Date.now(), c
   return out;
 }
 
+// --- Por fecha. `visibles` y `resultados` son los de la respuesta del servidor; `rondas`, las de
+// agruparPorRonda (partidos-dia.js) en orden.
+
+// { [matchId]: { [jugadorId]: pron } } → { [jugadorId]: { [matchId]: pron } }, lo que pide armarTabla.
+function porJugador(visibles) {
+  const out = {};
+  for (const [matchId, prons] of Object.entries(visibles ?? {})) {
+    for (const [id, pron] of Object.entries(prons)) (out[id] ??= {})[matchId] = pron;
+  }
+  return out;
+}
+
+// Una fecha: su tabla, cuántos partidos terminaron y quién va primero (varios si empatan en puntos,
+// exactos y aciertos; nadie si no sumó ninguno). Un partido postergado la deja sin terminar.
+export function resumenFecha(miembros, visibles, partidos, resultados) {
+  const suyos = Object.fromEntries(partidos.filter((p) => resultados?.[p.id]).map((p) => [p.id, resultados[p.id]]));
+  const tabla = armarTabla(miembros, porJugador(visibles), suyos);
+  const jugados = Object.keys(suyos).length;
+  return {
+    tabla,
+    jugados,
+    faltan: partidos.length - jugados,
+    primeros: tabla.filter((f) => f.pos === 1 && f.pts > 0),
+  };
+}
+
+// Posición de cada uno en la tabla general después de cada fecha con resultados:
+// [{ ronda, posiciones: { [jugadorId]: pos } }]. Arranca con los puntos de torneos anteriores (partidos
+// que ya no están en el fixture), así la última coincide con la tabla del grupo.
+export function evolucion(miembros, visibles, rondas, resultados) {
+  const prons = porJugador(visibles);
+  const deEstas = new Set(rondas.flatMap((r) => r.partidos.map((p) => p.id)));
+  const acumulado = Object.fromEntries(Object.entries(resultados ?? {}).filter(([id]) => !deEstas.has(id)));
+  const out = [];
+  for (const { ronda, partidos } of rondas) {
+    const terminados = partidos.filter((p) => resultados?.[p.id]);
+    if (!terminados.length) continue;
+    for (const p of terminados) acumulado[p.id] = resultados[p.id];
+    out.push({ ronda, posiciones: Object.fromEntries(armarTabla(miembros, prons, acumulado).map((f) => [f.id, f.pos])) });
+  }
+  return out;
+}
+
+// Lo que falta pronosticar en la fecha del próximo partido abierto (no en la primera con abiertos: un
+// postergado de una fecha vieja taparía la que viene): { ronda, faltan, cierra } (cierra: el partido
+// sin pronóstico que empieza antes), o null si no hay partidos abiertos.
+export function pendientes(rondas, mios, ahora = Date.now(), cierres = {}) {
+  const inicio = (p) => Date.parse(p.date);
+  const abiertas = rondas
+    .map(({ ronda, partidos }) => ({ ronda, abiertos: partidos.filter((p) => !cerrado(p, ahora, cierres)).sort((a, b) => inicio(a) - inicio(b)) }))
+    .filter((r) => r.abiertos.length)
+    .sort((a, b) => inicio(a.abiertos[0]) - inicio(b.abiertos[0]));
+  if (!abiertas.length) return null;
+  const { ronda, abiertos } = abiertas[0];
+  const sin = abiertos.filter((p) => !mios?.[p.id]);
+  return { ronda, faltan: sin.length, cierra: sin[0] ?? null };
+}
+
+const pts = (n) => `${n} ${n === 1 ? 'punto' : 'puntos'}`;
+const partidosTexto = (n) => `${n} ${n === 1 ? 'partido' : 'partidos'}`;
+const lista = (nombres) => (nombres.length < 2 ? nombres.join('') : `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}`);
+
+// "Ganó la fecha: Ana, con 7 puntos." / "Va ganando la fecha: … Falta 1 partido."
+export function textoFecha({ primeros, jugados, faltan }) {
+  if (!jugados) return null;
+  const quedan = faltan ? ` ${faltan === 1 ? 'Falta' : 'Faltan'} ${partidosTexto(faltan)}.` : '';
+  if (!primeros.length) return faltan ? `Nadie sumó todavía.${quedan}` : 'Nadie sumó en esta fecha.';
+  const varios = primeros.length > 1;
+  const verbo = faltan ? (varios ? 'Van ganando' : 'Va ganando') : (varios ? 'Ganaron' : 'Ganó');
+  return `${verbo} la fecha: ${lista(primeros.map((f) => f.apodo))}, con ${pts(primeros[0].pts)}.${quedan}`;
+}
+
+// Resumen para mandar al grupo de WhatsApp (los *asteriscos* son la negrita de WhatsApp).
+export function textoResumen({ nombre, tabla, ronda, fecha }) {
+  const linea = fecha && textoFecha(fecha);
+  return [
+    `*Prode ${nombre}*`,
+    linea ? `${ronda}: ${linea}` : null,
+    '',
+    '*Tabla*',
+    ...tabla.map((f) => `${f.pos}. ${f.apodo}: ${pts(f.pts)}`),
+  ].filter((l) => l !== null).join('\n');
+}
+
 // Validaciones. Devuelven el valor limpio o null.
 export function golesValidos(n) {
   return Number.isInteger(n) && n >= 0 && n <= MAX_GOLES ? n : null;

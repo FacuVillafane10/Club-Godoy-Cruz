@@ -9,7 +9,8 @@ import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
 import { coloresDuelo, tocarPronostico, vaGanando } from '../lib/duelo.js';
 import {
-  APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, cerrado, idDeGrupo, puntos, resultadoFinal,
+  APODO_MAX, APODO_MIN, MAX_GOLES, NOMBRE_MAX, cerrado, evolucion, idDeGrupo, pendientes, puntos, resultadoFinal,
+  resumenFecha, textoFecha, textoResumen,
 } from '../lib/prode.js';
 import {
   ErrorApi, borrarGrupo, copiaDe, crearGrupo, grupoActual, gruposGuardados, guardarCopia, guardarGrupo, guardarPronosticos, linkDeGrupo,
@@ -251,8 +252,7 @@ function redibujarAlSoltar(pedido) {
 
 function rondaInicial(partidos) {
   const rondas = agruparPorRonda(partidos);
-  const abierta = rondas.find((r) => r.partidos.some((p) => !estaCerrado(p)));
-  return (abierta ?? rondas.at(-1))?.ronda ?? null;
+  return pendientes(rondas, {}, Date.now(), estado.datos?.cierres)?.ronda ?? rondas.at(-1)?.ronda ?? null;
 }
 
 // Al volver al mismo grupo, la fecha y la pestaña que se estaban mirando.
@@ -283,27 +283,28 @@ function pintarGrupo() {
   );
 }
 
+// Abre el menú de compartir del celular; si no hay, copia. `linea` muestra cómo salió.
+async function compartir(texto, url, linea) {
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Prode', text: texto, url });
+      return;
+    }
+  } catch (e) {
+    if (e?.name === 'AbortError') return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${texto}${texto.includes('\n') ? '\n\n' : ' '}${url}`);
+    linea.textContent = 'Copiado. Pegalo en el grupo de WhatsApp.';
+  } catch {
+    linea.textContent = url;
+  }
+}
+
 function cabeceraGrupo(grupo, datos) {
   const invitar = el('button', { type: 'button', class: 'prode-boton prode-boton--chico' }, icono('arrow-up-from-bracket', 'me-1'), 'Invitar');
   const estadoInvitar = el('span', { class: 'prode-estado-inline', role: 'status', 'aria-live': 'polite' });
-  invitar.addEventListener('click', async () => {
-    const url = linkDeGrupo(grupo.id);
-    const texto = `Sumate a "${datos.grupo.nombre}" en el prode de la Primera:`;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: 'Prode', text: texto, url });
-        return;
-      }
-    } catch (e) {
-      if (e?.name === 'AbortError') return;
-    }
-    try {
-      await navigator.clipboard.writeText(`${texto} ${url}`);
-      estadoInvitar.textContent = 'Link copiado. Pegalo en el grupo de WhatsApp.';
-    } catch {
-      estadoInvitar.textContent = url;
-    }
-  });
+  invitar.addEventListener('click', () => compartir(`Sumate a "${datos.grupo.nombre}" en el prode de la Primera:`, linkDeGrupo(grupo.id), estadoInvitar));
 
   const otros = gruposGuardados().filter((g) => g.id !== grupo.id);
   return el('section', { class: 'prode-cabecera' },
@@ -352,6 +353,13 @@ function botonIrse(grupo, datos) {
 
 // --- Pronósticos ----------------------------------------------------------------------------------
 
+const resumenDe = (r) => resumenFecha(estado.datos.miembros, estado.datos.visibles, r.partidos, estado.datos.resultados);
+
+function textoFalta({ ronda, faltan, cierra }) {
+  if (!faltan) return `${ronda}: ya pronosticaste todos los partidos abiertos.`;
+  return `${ronda}: te ${faltan === 1 ? 'falta 1 pronóstico' : `faltan ${faltan} pronósticos`}. El primero cierra ${cuandoEs(cierra)}.`;
+}
+
 function vistaPronosticos() {
   const rondas = agruparPorRonda(estado.partidos);
   if (!rondas.length) {
@@ -380,11 +388,22 @@ function vistaPronosticos() {
     ? el('button', { type: 'submit', class: 'prode-boton' }, 'Guardar pronósticos')
     : null;
 
+  const fecha = textoFecha(resumenDe(rondas[i]));
+  const falta = el('p', { class: 'prode-falta' });
+  const pintarFalta = () => {
+    const p = pendientes(rondas, estado.datos.mios, Date.now(), estado.datos.cierres);
+    falta.hidden = !p;
+    if (p) falta.textContent = textoFalta(p);
+  };
+  pintarFalta();
+
   const form = el('form', { class: 'prode-panel', novalidate: true },
+    falta,
     el('div', { class: 'prode-ronda' },
       flecha(-1, 'anterior', 'Fecha anterior'),
       el('h3', { class: 'prode-ronda-titulo' }, ronda),
       flecha(1, 'siguiente', 'Fecha siguiente')),
+    fecha ? el('p', { class: 'prode-fecha-ganador' }, fecha) : null,
     abiertos.length ? el('p', { class: 'prode-ayuda' }, 'Tocá el equipo que gana: cada toque le suma un gol. También podés escribir el resultado.') : null,
     el('ul', { class: 'prode-partidos' }, filas),
     guardar ? el('div', { class: 'prode-guardar' }, guardar, estadoLinea) : null);
@@ -421,6 +440,7 @@ function vistaPronosticos() {
       // Sobre lo último del servidor, que pudo llegar después de dibujar este formulario.
       estado.datos.mios = { ...estado.datos.mios, ...Object.fromEntries(r.guardados.map((id) => [id, cambios[id]])) };
       guardarCopia(estado.grupo.id, estado.datos);
+      pintarFalta();
       const partes = [`Guardado${r.guardados.length === 1 ? '' : 's'}: ${r.guardados.length}.`];
       if (r.rechazados.length) partes.push(`${r.rechazados.length} no se guardaron porque el partido ya empezó.`);
       if (incompletos) partes.push(`${incompletos} quedaron incompletos.`);
@@ -542,6 +562,9 @@ function delGrupo(p, final) {
 function vistaTabla() {
   const { tabla, yo } = estado.datos;
   const algunoJugado = tabla.some((f) => f.jugados > 0);
+  const conResultados = agruparPorRonda(estado.partidos).filter((r) => r.partidos.some((p) => estado.datos.resultados?.[p.id]));
+  const pasos = evolucion(estado.datos.miembros, estado.datos.visibles, conResultados, estado.datos.resultados);
+  const antes = pasos.at(-2)?.posiciones;
   return el('div', { class: 'prode-panel' },
     algunoJugado ? null : aviso('Todavía no terminó ningún partido pronosticado. La tabla se llena a medida que se juegan.'),
     el('div', { class: 'table-responsive' },
@@ -555,13 +578,50 @@ function vistaTabla() {
           el('th', { scope: 'col' }, el('abbr', { title: 'Aciertos de ganador o empate (1 pt)' }, 'Ac')),
           el('th', { scope: 'col' }, el('abbr', { title: 'Partidos pronosticados ya jugados' }, 'PJ')))),
         el('tbody', {}, tabla.map((f) => el('tr', { class: f.id === yo.id ? 'prode-tabla-yo' : '' },
-          el('td', {}, f.pos),
+          el('td', {}, f.pos, antes ? movimiento(antes[f.id] - f.pos) : null),
           el('th', { scope: 'row', class: 'prode-tabla-nombre' }, f.apodo, f.id === yo.id ? el('span', { class: 'visually-hidden' }, ' (vos)') : null),
           el('td', { class: 'prode-tabla-pts' }, f.pts),
           el('td', {}, f.exactos),
           el('td', {}, f.aciertos),
           el('td', {}, f.jugados))))),
-    ));
+    ),
+    algunoJugado ? botonResumen(tabla, conResultados.at(-1)) : null,
+    conResultados.length ? ganadoresPorFecha(conResultados) : null,
+    pasos.length > 1 ? tablaEvolucion(tabla, pasos) : null);
+}
+
+// Puestos que subió o bajó con la última fecha.
+function movimiento(n) {
+  if (!n) return null;
+  const puestos = `${Math.abs(n)} ${Math.abs(n) === 1 ? 'puesto' : 'puestos'}`;
+  return el('span', { class: `prode-mov prode-mov--${n > 0 ? 'sube' : 'baja'}` },
+    el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '▲' : '▼'}${Math.abs(n)}`),
+    el('span', { class: 'visually-hidden' }, ` ${n > 0 ? 'subió' : 'bajó'} ${puestos}`));
+}
+
+function botonResumen(tabla, ultima) {
+  const linea = el('span', { class: 'prode-estado-inline', role: 'status', 'aria-live': 'polite' });
+  const b = el('button', { type: 'button', class: 'prode-boton prode-boton--chico' }, icono('arrow-up-from-bracket', 'me-1'), 'Compartir la tabla');
+  b.addEventListener('click', () => compartir(textoResumen({
+    nombre: estado.datos.grupo.nombre, tabla, ronda: ultima?.ronda, fecha: ultima ? resumenDe(ultima) : null,
+  }), linkDeGrupo(estado.grupo.id), linea));
+  return el('p', { class: 'prode-resumen' }, b, ' ', linea);
+}
+
+const ganadoresPorFecha = (rondas) => el('section', { class: 'prode-fechas' },
+  el('h3', { class: 'prode-subtitulo' }, 'Fecha por fecha'),
+  el('ul', {}, [...rondas].reverse().map((r) => el('li', {}, el('strong', {}, r.ronda), el('span', {}, textoFecha(resumenDe(r)))))));
+
+function tablaEvolucion(tabla, pasos) {
+  const caja = el('div', { class: 'table-responsive', tabindex: 0, role: 'region', 'aria-label': 'Posiciones después de cada fecha' },
+    el('table', { class: 'prode-tabla prode-evolucion' },
+      el('caption', { class: 'visually-hidden' }, 'Posición de cada jugador después de cada fecha'),
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col', class: 'prode-tabla-nombre' }, 'Jugador'),
+        pasos.map((p) => el('th', { scope: 'col' }, el('abbr', { title: p.ronda }, p.ronda.replace(/^Fecha /, 'F')))))),
+      el('tbody', {}, tabla.map((f) => el('tr', { class: f.id === estado.datos.yo.id ? 'prode-tabla-yo' : '' },
+        el('th', { scope: 'row', class: 'prode-tabla-nombre' }, f.apodo),
+        pasos.map((p) => el('td', { class: p.posiciones[f.id] === 1 ? 'prode-tabla-pts' : null }, `${p.posiciones[f.id]}°`)))))));
+  return el('details', { class: 'prode-evolucion-caja' }, el('summary', {}, 'Cómo cambiaron las posiciones'), caja);
 }
 
 // --- Arranque -------------------------------------------------------------------------------------

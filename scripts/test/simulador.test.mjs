@@ -41,7 +41,7 @@ test('simular: iguales en puntos, diferencia y goles conservan el orden que ten�
 const anual = (rows) => ({ id: 'tabla-anual', name: 'Tabla anual', type: 'general', zones: [{ from: rows.length, to: rows.length, type: 'descenso', label: 'Descenso' }], rows });
 const promedios = (rows, from = rows.length) => ({ id: 'promedios', name: 'Promedios', type: 'promedios', seasons: [2026, 2027], zones: [{ from, to: rows.length, type: 'descenso', label: 'Descenso' }], rows });
 
-test('promedios: suma a la temporada actual; si el último es el mismo que en la anual, bajan dos', () => {
+test('promedios: suma a la temporada actual; si el último es el mismo que en la anual, bajan dos por la anual', () => {
   const an = anual([fila('a', 1, 3, 1), fila('b', 2, 3, 1), fila('c', 3, 1, 1), fila('d', 4, 0, 1)]);
   const pr = promedios([prom('a', 1, [50, 3], 31), prom('b', 2, [40, 3], 31), prom('d', 3, [30, 0], 31), prom('c', 4, [20, 1], 31)]);
   const ps = [partido('c', 'a'), partido('d', 'b')];
@@ -49,18 +49,27 @@ test('promedios: suma a la temporada actual; si el último es el mismo que en la
   const uno = simular([an, pr], ps, { 'c|a': 'L' });
   assert.deepEqual(uno[1].rows.find((r) => r.team.id === 'c').seasonPoints, [20, 4]);
   assert.equal(uno[1].rows.at(-1).average, 24 / 32);
-  assert.equal(uno[1].zones[0].from, 4);
-  // Gana d y pierde c: c es último en las dos.
+  assert.deepEqual(uno.map((t) => t.zones[0].from), [4, 4]);
+  // Gana d y pierde c: c es último en las dos. El otro descenso es del anteúltimo de la anual.
   const dos = simular([an, pr], ps, { 'c|a': 'V', 'd|b': 'L' });
-  assert.equal(orden(dos[0]).at(-1), 'c');
-  assert.equal(orden(dos[1]).at(-1), 'c');
-  assert.equal(dos[1].zones[0].from, 3);
-  assert.equal(pr.zones[0].from, 4);
-  // Si los datos ya venían con dos y dejan de coincidir, vuelve a uno.
-  const an2 = anual([fila('a', 1, 3, 1), fila('b', 2, 3, 1), fila('d', 3, 1, 1), fila('c', 4, 0, 1)]);
-  const pr2 = promedios(pr.rows, 3);
-  assert.equal(simular([an2, pr2], ps, { 'c|a': 'L' })[1].zones[0].from, 4);
-  assert.equal(simular([an2, pr2], ps, { 'c|a': 'V' })[1].zones[0].from, 3);
+  assert.deepEqual(dos.map((t) => orden(t).at(-1)), ['c', 'c']);
+  assert.deepEqual(dos.map((t) => t.zones[0].from), [3, 4]);
+  assert.equal(an.zones[0].from, 4);
+  // Si los datos ya venían con el lugar corrido y dejan de coincidir, vuelve a uno.
+  const an2 = { ...anual([fila('a', 1, 3, 1), fila('b', 2, 3, 1), fila('d', 3, 1, 1), fila('c', 4, 0, 1)]), zones: [{ from: 3, to: 4, type: 'descenso', label: 'Descenso' }] };
+  assert.equal(simular([an2, pr], ps, { 'c|a': 'L' })[0].zones[0].from, 4);
+  assert.equal(simular([an2, pr], ps, { 'c|a': 'V' })[0].zones[0].from, 3);
+});
+
+test('salvarse por la anual: el anteúltimo no está asegurado mientras se pueda correr el descenso', () => {
+  const rows = [fila('a', 1, 20, 10), fila('b', 2, 10, 10), fila('c', 3, 1, 10)];
+  const pr = promedios([prom('a', 1, [50, 20], 40), prom('b', 2, [40, 10], 40), prom('c', 3, [10, 1], 40)]);
+  const de = (id, ...t) => queNecesita(t, id, { torneo: 11, anio: 11 })[0].estado;
+  assert.equal(de('b', anual(rows)), 'asegurado'); // sin promedios baja uno solo
+  const corrida = { ...anual(rows), zones: [{ from: 2, to: 3, type: 'descenso', label: 'Descenso' }] };
+  assert.equal(de('b', corrida, pr), 'fuera');
+  assert.equal(de('a', corrida, pr), 'asegurado');
+  assert.equal(de('c', corrida, pr), 'imposible');
 });
 
 const estado = (rows, id, torneo) => queNecesita([general(rows)], id, { torneo, anio: 30 })[0];
@@ -119,8 +128,24 @@ test('salvarse: anual y promedios cuentan las fechas de todo el año', () => {
     ['Tabla anual', 'fuera', 'Desciende: está a 2 puntos de salir.'],
     ['Promedios', 'fuera', 'Desciende: está a unos 4 puntos de salir.'],
   ]);
-  assert.equal(de('a', 5)[0].estado, 'asegurado'); // a d le queda uno: llega a 4
+  assert.equal(de('a', 5)[0].estado, 'asegurado'); // a c y a d les queda uno: llegan a 6 y a 4
   assert.equal(de('a', 30)[0].estado, 'dentro');
   const nuevo = queNecesita([anual([fila('a', 1, 0, 0), fila('b', 2, 0, 0)])], 'b', { torneo: 15, anio: 30 });
   assert.deepEqual(nuevo.map((x) => x.estado), ['pendiente']);
+});
+
+test('salvarse: una igualdad final en el límite va a partido desempate', () => {
+  const an = anual([fila('a', 1, 9, 5), fila('b', 2, 4, 5, 3), fila('c', 3, 4, 5, 1)]);
+  const de = (id) => queNecesita([an], id, { torneo: 5, anio: 5 })[0];
+  assert.deepEqual([de('a').estado, de('b').estado, de('c').estado], ['asegurado', 'pendiente', 'pendiente']);
+  assert.match(de('c').texto, /partido desempate/);
+});
+
+test('copas por la anual: los cupos se corren, así que no da a nadie por afuera', () => {
+  const zones = [{ from: 1, to: 1, type: 'clasifica', label: 'Campeón de Liga' }, { from: 2, to: 2, type: 'clasifica', label: 'Copa Libertadores (Fase de grupos)' }];
+  const an = { ...anual([fila('a', 1, 30, 10), fila('b', 2, 25, 10), fila('c', 3, 5, 10)]), zones };
+  const [campeon, copa] = queNecesita([an], 'c', { torneo: 5, anio: 11 });
+  assert.equal(campeon.estado, 'imposible');
+  assert.deepEqual([copa.objetivo, copa.estado], ['Copa Libertadores', 'fuera']);
+  assert.match(copa.texto, /corran los cupos/);
 });

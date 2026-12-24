@@ -4519,7 +4519,7 @@ main .temporada .nav-pills .nav-link.active {
   background: #2e8b57;
 }
 .prode-pts--1 {
-  background: #c76a00;
+  background: #a35600;
 }
 .prode-pts--0 {
   background: #6b7891;
@@ -4628,6 +4628,73 @@ main .temporada .nav-pills .nav-link.active {
 .prode-peligro[disabled] {
   opacity: 0.6;
   cursor: wait;
+}
+
+.prode-falta,
+.prode-fecha-ganador {
+  padding: 0.6rem 0.75rem;
+  background: var(--club-claro, #e5ecf2);
+  color: #12223b;
+  font-weight: 700;
+}
+.prode-falta[hidden],
+.prode-fecha-ganador[hidden] {
+  display: none;
+}
+
+.prode-fecha-ganador {
+  background: #eef2f7;
+  text-align: center;
+}
+
+.prode-mov {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.prode-mov--sube {
+  color: #1f6b41;
+}
+.prode-mov--baja {
+  color: #c8102e;
+}
+
+.prode-resumen {
+  margin: 1rem 0;
+}
+
+.prode-fechas {
+  max-width: 36rem;
+  margin: 1.5rem 0;
+}
+.prode-fechas ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.prode-fechas li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e3e7ee;
+  font-size: 0.95rem;
+}
+
+.prode-evolucion-caja {
+  max-width: 36rem;
+}
+.prode-evolucion-caja summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--club-primario, #14508c);
+}
+
+.prode-evolucion .prode-tabla-nombre {
+  min-width: 7rem;
 }
 
 .simulador-grilla {

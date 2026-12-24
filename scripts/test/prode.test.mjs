@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  armarTabla, bloqueado, claveApodo, golesValidos, idDeGrupo, limpiarApodo, limpiarNombre, puntos,
-  pronosticosVisibles, resultadoFinal,
+  armarTabla, bloqueado, claveApodo, evolucion, golesValidos, idDeGrupo, limpiarApodo, limpiarNombre, pendientes, puntos,
+  pronosticosVisibles, resultadoFinal, resumenFecha, textoFecha, textoResumen,
 } from '../../JavaScript/lib/prode.js';
 import { copiaDe, guardarCopia, olvidarGrupo, ErrorApi, crearGrupo as crearGrupoCliente } from '../../JavaScript/prode/api.js';
 import { crearApi, storeDelProde } from '../../netlify/lib/prode-api.mjs';
@@ -76,6 +76,56 @@ test('pronosticosVisibles: solo de partidos cerrados', () => {
   // Un partido con cierre registrado sigue visible aunque el fixture lo muestre abierto.
   assert.deepEqual(pronosticosVisibles(pron, partidos, ahora, { m2: '2027-01-24T19:00:00.000Z' }),
     { m1: { x: { l: 1, v: 0 }, y: { l: 0, v: 0 } }, m2: { x: { l: 2, v: 2 } } });
+});
+
+// Dos fechas: la 1 terminada y la 2 con un partido por jugar.
+const MIEMBROS = [{ id: 'x', apodo: 'Ana' }, { id: 'y', apodo: 'Beto' }];
+const RONDAS = [
+  { ronda: 'Fecha 1', partidos: [partido('m1', '2027-01-24T19:00:00-03:00'), partido('m2', '2027-01-25T19:00:00-03:00')] },
+  { ronda: 'Fecha 2', partidos: [partido('m3', '2027-01-31T19:00:00-03:00'), partido('m4', '2027-02-01T19:00:00-03:00')] },
+];
+const RESULTADOS = { m1: { home: 1, away: 0 }, m2: { home: 0, away: 0 }, m3: { home: 2, away: 2 } };
+const VISIBLES = {
+  m1: { x: { l: 1, v: 0 }, y: { l: 2, v: 0 } }, // Ana 3, Beto 1
+  m2: { x: { l: 1, v: 0 }, y: { l: 1, v: 1 } }, // Ana 0, Beto 1
+  m3: { x: { l: 1, v: 0 }, y: { l: 2, v: 2 } }, // Ana 0, Beto 3
+};
+
+test('fecha: ganador, parcial, empate y nadie', () => {
+  const de = (partidos, visibles = VISIBLES) => textoFecha(resumenFecha(MIEMBROS, visibles, partidos, RESULTADOS));
+  assert.equal(de(RONDAS[0].partidos), 'Ganó la fecha: Ana, con 3 puntos.');
+  assert.equal(de(RONDAS[1].partidos), 'Va ganando la fecha: Beto, con 3 puntos. Falta 1 partido.');
+  assert.equal(de(RONDAS[0].partidos, { m1: { x: { l: 2, v: 1 }, y: { l: 3, v: 0 } } }), 'Ganaron la fecha: Ana y Beto, con 1 punto.');
+  assert.equal(de(RONDAS[0].partidos, {}), 'Nadie sumó en esta fecha.');
+  assert.equal(de([RONDAS[1].partidos[1]]), null);
+});
+
+test('evolución: la última posición es la de la tabla, también con puntos de un torneo anterior', () => {
+  assert.deepEqual(evolucion(MIEMBROS, VISIBLES, RONDAS, RESULTADOS), [
+    { ronda: 'Fecha 1', posiciones: { x: 1, y: 2 } },
+    { ronda: 'Fecha 2', posiciones: { x: 2, y: 1 } },
+  ]);
+  const viejo = { v1: { home: 1, away: 0 }, v2: { home: 1, away: 0 }, ...RESULTADOS };
+  const conViejo = { v1: { x: { l: 1, v: 0 } }, v2: { x: { l: 1, v: 0 } }, ...VISIBLES };
+  assert.deepEqual(evolucion(MIEMBROS, conViejo, RONDAS, viejo).at(-1).posiciones, { x: 1, y: 2 });
+});
+
+test('pendientes: la primera fecha abierta, sin los cerrados ni los ya pronosticados', () => {
+  const t = Date.parse('2027-01-24T20:00:00-03:00');
+  assert.deepEqual(pendientes(RONDAS, {}, t), { ronda: 'Fecha 1', faltan: 1, cierra: RONDAS[0].partidos[1] });
+  assert.deepEqual(pendientes(RONDAS, { m2: { l: 0, v: 0 } }, t), { ronda: 'Fecha 1', faltan: 0, cierra: null });
+  assert.equal(pendientes(RONDAS, {}, t, { m2: 'x' }).ronda, 'Fecha 2');
+  assert.equal(pendientes(RONDAS, {}, Date.parse('2027-03-01')), null);
+  // Un postergado de la fecha 1, para marzo, no tapa la fecha 2.
+  const conPostergado = [{ ronda: 'Fecha 1', partidos: [partido('m2', '2027-03-10T19:00:00-03:00', 'postergado')] }, RONDAS[1]];
+  assert.deepEqual(pendientes(conPostergado, {}, t), { ronda: 'Fecha 2', faltan: 2, cierra: RONDAS[1].partidos[0] });
+});
+
+test('resumen para WhatsApp', () => {
+  const tabla = [{ pos: 1, apodo: 'Beto', pts: 5 }, { pos: 2, apodo: 'Ana', pts: 1 }];
+  const fecha = resumenFecha(MIEMBROS, VISIBLES, RONDAS[1].partidos, RESULTADOS);
+  assert.equal(textoResumen({ nombre: 'Los del asado', tabla, ronda: 'Fecha 2', fecha }),
+    '*Prode Los del asado*\nFecha 2: Va ganando la fecha: Beto, con 3 puntos. Falta 1 partido.\n\n*Tabla*\n1. Beto: 5 puntos\n2. Ana: 1 punto');
 });
 
 test('validaciones de goles, apodo, nombre e id de grupo', () => {

@@ -190,6 +190,19 @@ function tira(m) {
     lado(m.home, 'local'), el('span', { class: 'tira-centro' }, centro(m)), lado(m.away, 'visita'));
 }
 
+// Con un grupo del prode en este navegador, el link dice cuántos pronósticos faltan. Sale de lo último
+// que se vio del grupo (sin pedirle nada al servidor); sin grupos no se baja ni el módulo.
+async function avisarFaltantes(link, partidos) {
+  try {
+    if (!localStorage.getItem('prode-grupos')) return;
+    const [{ copiaDe, grupoActual }, { pendientes }] = await Promise.all([import('../prode/api.js'), import('../lib/prode.js')]);
+    const grupo = grupoActual();
+    const copia = grupo && copiaDe(grupo);
+    const p = copia && pendientes(agruparPorRonda(partidos), copia.mios, Date.now(), copia.cierres);
+    if (p?.faltan) link.textContent = `Prode: te ${p.faltan === 1 ? 'falta 1 pronóstico' : `faltan ${p.faltan} pronósticos`}`;
+  } catch { /* queda el link de siempre */ }
+}
+
 export function renderFecha(container, fixtures, { prode = false } = {}) {
   const orden = [...(fixtures?.league?.matches ?? [])].sort((a, b) => new Date(a.date) - new Date(b.date));
   const rondas = agruparPorRonda(orden);
@@ -237,6 +250,7 @@ export function renderFecha(container, fixtures, { prode = false } = {}) {
     acciones.push(sinAbrir
       ? el('p', { class: 'fecha-nota' }, 'El ', el('a', { href: './html/prode.html' }, 'Prode'), ' abre cuando se confirmen los horarios')
       : el('a', { href: './html/prode.html' }, 'Pronosticar en el Prode'));
+    if (!sinAbrir) avisarFaltantes(acciones.at(-1), orden.filter((m) => !m.provisional));
   }
   if (acciones.length) container.append(el('div', { class: 'fecha-acciones' }, acciones));
   if (conFoco) container.querySelector(`[data-paso="${conFoco}"]`)?.focus({ preventScroll: true });

@@ -263,8 +263,9 @@ export function tablaPromedios(liga, mapTeam) {
 }
 
 // Descensos: Promiedos marca el de los promedios pero no el de la tabla anual (`descensoAnual`:
-// cuántos bajan por ella, config.mjs). Si el último es el mismo en las dos, por promedios baja
-// también el anteúltimo. Si Promiedos ya trae la franja en la anual, se respeta la suya.
+// cuántos bajan por ella, config.mjs). Si el último es el mismo en las dos, ya baja por promedios y el
+// otro descenso pasa al siguiente de la anual (Estatuto AFA, art. 93; pasó en 2025: San Martín (SJ)
+// último en las dos y Godoy Cruz anteúltimo de la anual).
 export function marcarDescensos(tablas, descensoAnual = 0) {
   const anual = tablas.find((t) => t.id === 'tabla-anual');
   if (!descensoAnual || !anual?.rows.length) return tablas;
@@ -272,11 +273,11 @@ export function marcarDescensos(tablas, descensoAnual = 0) {
   const n = anual.rows.length;
   if (!anual.zones.some(esDescenso)) anual.zones.push({ from: n - descensoAnual + 1, to: n, type: 'descenso', label: 'Descenso' });
 
+  const zona = anual.zones.find(esDescenso);
   const promedios = tablas.find((t) => t.id === 'promedios');
-  const zona = promedios?.zones.find(esDescenso);
-  const peor = promedios?.rows.at(-1);
-  if (zona && zona.from === promedios.rows.length && peor.played > 0 && anual.rows.at(-1).played > 0
-    && peor.team.id === anual.rows.at(-1).team.id) zona.from -= 1;
+  const [a, p] = [anual.rows.at(-1), promedios?.rows.at(-1)];
+  if (promedios?.zones.some(esDescenso) && p.played > 0 && a.played > 0 && a.team.id === p.team.id
+    && zona.from === n - descensoAnual + 1) zona.from -= 1;
   return tablas;
 }
 
