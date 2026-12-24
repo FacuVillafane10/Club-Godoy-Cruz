@@ -22,6 +22,8 @@
   // así lo de abajo (y el pie) no salta al llegar los partidos (Lighthouse lo cuenta como CLS).
   #partidos-torneo:empty::before { content: '\a0'; }
   #partidos-contenido:has(> .esqueleto) { min-height: 100vh; }
+  // Lugar del interruptor "Ver cuotas" (44 px y su margen), que llega con los datos.
+  &[aria-busy='true'] #partidos-cuotas { min-height: calc(44px + 1rem); }
 }
 
 .partidos-subtitulo {

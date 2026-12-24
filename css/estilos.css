@@ -2357,6 +2357,9 @@ main .temporada .nav-pills .nav-link.active {
 .partidos-pagina #partidos-contenido:has(> .esqueleto) {
   min-height: 100vh;
 }
+.partidos-pagina[aria-busy=true] #partidos-cuotas {
+  min-height: calc(44px + 1rem);
+}
 
 .partidos-subtitulo {
   font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);

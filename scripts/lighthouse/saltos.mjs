@@ -62,6 +62,10 @@ function observar() {
       });
     }
   }).observe({ type: 'layout-shift', buffered: true });
+  window.__largas = [];
+  new PerformanceObserver((lista) => {
+    for (const e of lista.getEntries()) window.__largas.push(`${Math.round(e.startTime)}+${Math.round(e.duration)}`);
+  }).observe({ type: 'longtask', buffered: true });
   new PerformanceObserver((lista) => {
     for (const e of lista.getEntries()) {
       window.__lcp.push({ ms: Math.round(e.startTime), elemento: describir(e.element), url: e.url || '', tam: e.size });
@@ -95,7 +99,8 @@ try {
     const p = await contexto.newPage();
     await p.goto(servidor.url + pagina.ruta, { waitUntil: 'load' });
     await p.waitForTimeout(12000);
-    const { saltos, lcp, pos, textos } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp, pos: window.__pos, textos: window.__textos }));
+    const { saltos, lcp, pos, textos, largas } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp, pos: window.__pos, textos: window.__textos, largas: window.__largas }));
+    if (process.env.SALTOS_POSICIONES) console.log(`  tareas largas: ${largas.join(' ')}`);
     if (process.env.SALTOS_POSICIONES) for (const x of textos.slice(0, 20)) console.log(`  texto [${x.ms} ms] ${x.t}`);
     if (process.env.SALTOS_POSICIONES) for (const x of pos.slice(0, 40)) console.log(`  [${x.ms} ms] ${x.r}\n      ${x.hijos}`);
     const total = saltos.reduce((s, x) => s + x.valor, 0);

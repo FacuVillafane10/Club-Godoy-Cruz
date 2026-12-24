@@ -791,7 +791,7 @@ async function init() {
   const [cargadas, cuotasCargadas] = await Promise.all([loadLigas({ lista: inicial }), loadJson('cuotas.json').catch(() => null), clubListo]);
   if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
     cuotas = cuotasCargadas;
-    cont.before(interruptorCuotas(root));
+    $('partidos-cuotas').replaceChildren(interruptorCuotas(root));
   }
   const crudas = cargadas.filter((l) => l.data.meta && l.data.fixtures);
   root.setAttribute('aria-busy', 'false');
