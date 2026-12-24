@@ -12,6 +12,9 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+// Volviendo a una sección: el contenido aparece ya en su lugar (JavaScript/lib/lugar.js).
+.volviendo main { visibility: hidden; }
+
 body {
   margin: 0;
   font-family: $texto;

@@ -4,6 +4,7 @@ import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
 import { el, escudoChico, escudoGrande, icono, imagenEscudo } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
+import { olvidarLugares } from './lugar.js';
 import { agruparClubes, clubActual, clubesDeLaLista, clubesDescendidos, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
 export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png' };
@@ -94,6 +95,7 @@ let buscador = null;
 
 function elegir(club) {
   elegirClub(club);
+  olvidarLugares();
   // Todo el sitio depende del club: se vuelve a cargar la página con el tema nuevo.
   location.reload();
 }

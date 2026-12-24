@@ -4,6 +4,7 @@
 import { CONFIG } from '../home/config.js';
 import { loadJson } from '../home/dataService.js';
 import { el, escudo, icono } from '../home/dom.js';
+import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
 import { coloresDuelo, tocarPronostico, vaGanando } from '../lib/duelo.js';
@@ -35,6 +36,7 @@ function pintar(...hijos) {
   // replaceChildren escribe "null" si le llega un null (a diferencia de el()): se filtran.
   raiz.replaceChildren(...hijos.filter((h) => h !== null && h !== undefined && h !== false));
   main.setAttribute('aria-busy', 'false');
+  volverAlLugar(); // solo la primera vez hace algo
 }
 
 const aviso = (texto, error = false) => el('p', { class: `prode-aviso${error ? ' prode-aviso--error' : ''}`, role: error ? 'alert' : 'status' }, texto);
@@ -187,7 +189,7 @@ async function vistaGrupo(guardado) {
       ponerPartidos(await pedidoFixture);
       if (pedido !== vigente) return;
       estado.datos = copia;
-      estado.ronda = rondaInicial(estado.partidos);
+      estado.ronda = rondaAlEntrar();
       pintarGrupo();
     } catch {
       copia = null; // sin fixture no hay qué mostrar: sigue como si no hubiera copia
@@ -220,7 +222,7 @@ async function vistaGrupo(guardado) {
   guardarCopia(guardado.id, datos);
   estado.datos = datos;
   if (!copia) {
-    estado.ronda = rondaInicial(estado.partidos);
+    estado.ronda = rondaAlEntrar();
     pintarGrupo();
   } else if (JSON.stringify(datos) !== JSON.stringify(copia)) {
     redibujarAlSoltar(pedido);
@@ -251,6 +253,15 @@ function rondaInicial(partidos) {
   const rondas = agruparPorRonda(partidos);
   const abierta = rondas.find((r) => r.partidos.some((p) => !estaCerrado(p)));
   return (abierta ?? rondas.at(-1))?.ronda ?? null;
+}
+
+// Al volver al mismo grupo, la fecha y la pestaña que se estaban mirando.
+let volviendo = elegidoAntes.grupo ? elegidoAntes : null;
+function rondaAlEntrar() {
+  const antes = volviendo?.grupo === estado.grupo.id ? volviendo : null;
+  volviendo = null;
+  if (antes?.pestana) estado.pestana = antes.pestana;
+  return estado.partidos.some((p) => p.round === antes?.ronda) ? antes.ronda : rondaInicial(estado.partidos);
 }
 
 function pintarGrupo() {
@@ -575,4 +586,5 @@ function iniciar() {
   else vistaInicio();
 }
 
+recordarLugar(() => ({ grupo: estado.datos && estado.grupo.id, pestana: estado.pestana, ronda: estado.ronda }));
 iniciar();

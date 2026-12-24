@@ -5,6 +5,7 @@ import { el, escudo, esClub, icono, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { completarClub, vistaDelClub } from '../lib/club.js';
 import { abrirSelector, clubListo, contenidoDibujado, pintarClub } from '../lib/sitio.js';
+import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
@@ -165,7 +166,7 @@ function lista(titulo, id, matches, competencia) {
 
 // Filtros de Jugados: dónde jugó el club y cómo le fue. Se combinan, y quedan elegidos
 // cuando la página se redibuja (marcador en vivo o datos nuevos).
-let filtroJugados = normalizarFiltro();
+let filtroJugados = normalizarFiltro(elegidoAntes.filtroJugados);
 
 function jugadosConFiltros(matches, competencia) {
   const lista = el('ol', { class: 'fixture-lista' });
@@ -306,7 +307,7 @@ function partidosDeEtapa(etapa) {
 
 // Al redibujar por el marcador en vivo se mantiene la fecha que se estaba mirando en cada
 // liga, y el listener del documento del render anterior se descarta.
-const etapaElegida = {};
+const etapaElegida = { ...elegidoAntes.etapaElegida };
 const listeners = {};
 
 // Todo el torneo de una liga (clave: 'primera' o 'nacional'): una fecha a la vez.
@@ -384,8 +385,8 @@ function panelFechas(league, clave) {
 // siguiente con partidos, y el campo de fecha busca un día puntual.
 // Lo elegido en cada liga (modo y día) se mantiene al redibujar por el marcador en vivo. Si no se
 // eligió un día, se vuelve a calcular en cada dibujo: pasada la medianoche, "hoy" es el día nuevo.
-const modoLiga = {};
-const diaElegido = {};
+const modoLiga = { ...elegidoAntes.modoLiga };
+const diaElegido = { ...elegidoAntes.diaElegido };
 
 // Mediodía de Argentina del día 'AAAA-MM-DD' (Argentina no tiene horario de verano: -03:00).
 const aFecha = (dia) => new Date(`${dia}T12:00:00-03:00`);
@@ -795,6 +796,8 @@ function interruptorCuotas(root) {
 async function init() {
   const root = document.querySelector('.partidos-pagina');
   const cont = $('partidos-contenido');
+  // Al volver sin nada en la dirección se abre la vista (Todas, el club, una liga) que se miraba.
+  if (elegidoAntes.vista && !location.hash) history.replaceState(null, '', elegidoAntes.vista);
   // Primero Argentina (y lo que pida la dirección); Europa y las copas se bajan después de dibujar.
   // Si se abre en "Todas" (sin nada en la dirección) se espera a todas las ligas: dibujar primero
   // solo Argentina mostraba "no hay partidos" con la fecha equivocada y redibujaba todo al llegar
@@ -854,6 +857,8 @@ async function init() {
   const irAlCalendario = location.hash === '#calendario';
   dibujar();
   if (irAlCalendario) $('calendario')?.scrollIntoView();
+  recordarLugar(() => ({ vista: location.hash, filtroJugados, etapaElegida, modoLiga, diaElegido }));
+  volverAlLugar();
 
   // Mientras se juega un partido, el marcador se actualiza sin esperar a data/. Si se está
   // eligiendo una fecha (menú abierto), el redibujo espera a la próxima consulta.

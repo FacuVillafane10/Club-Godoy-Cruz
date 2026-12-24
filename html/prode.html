@@ -9,6 +9,8 @@
     <meta name="theme-color" content="#2b3a55" />
     <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
     <script>try{var t=JSON.parse(localStorage.getItem('club-tema'));if(t){var r=document.documentElement;for(var k in t.v)r.style.setProperty(k,t.v[k]);r.dataset.patron=t.p;document.querySelector('meta[name="theme-color"]').content=t.v['--club-primario']}}catch(e){}</script>
+    <!-- Si se vuelve a esta sección, lo que se estaba viendo (JavaScript/lib/lugar.js) -->
+    <script>try{var n=performance.getEntriesByType('navigation')[0].type,g=JSON.parse(sessionStorage.getItem('lugar:'+location.pathname.replace(/(index)?\.html$/,'')));if(g&&(n==='back_forward'||n==='navigate'&&!location.hash&&!location.search)){window.lugar=g;if(g.y){document.documentElement.classList.add('volviendo');setTimeout(function(){document.documentElement.classList.remove('volviendo')},1000)}}}catch(e){}</script>
     <link rel="canonical" href="https://hinchadeprimera.netlify.app/html/prode.html" />
 
     <!-- Vista previa al compartir (WhatsApp, redes) -->

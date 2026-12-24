@@ -11,6 +11,7 @@ import { mostrarEnDuelo, renderDuelo, renderFecha } from './renderDuelo.js';
 import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
 import { clubActual, completarClub, vistaDelClub } from '../lib/club.js';
 import { clubListo, pintarClub } from '../lib/sitio.js';
+import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -89,6 +90,18 @@ function textoAyuda(liga, ligas, propia, club) {
 const ligaCandidata = (tablas, clubId) => Math.max(0, tablas.findIndex((st) =>
   Boolean(clubId) && (st?.tables ?? []).some((t) => t.rows.some((r) => r.team?.id === clubId))));
 
+// Lo elegido dentro de la temporada: qué tabla (zona, anual…) y cuáles están enteras.
+const botonesTabla = () => [...$('datos-tabla').querySelectorAll('.nav-pills button')];
+const CON_VER_MAS = ['datos-tabla', 'datos-goleadores'];
+const elegidoEnTemporada = () => ({
+  tabla: botonesTabla().findIndex((b) => b.classList.contains('active')),
+  enteras: CON_VER_MAS.filter((id) => $(id).querySelector('.recortada.abierta')),
+});
+function repetirElegido({ tabla = -1, enteras = [] }) {
+  botonesTabla()[tabla]?.click();
+  for (const id of enteras) $(id)?.querySelector('.recortada:not(.abierta) .tabla-mas')?.click();
+}
+
 async function init() {
   const root = $('temporada');
   if (!root) return;
@@ -119,6 +132,7 @@ async function init() {
   let propia = ligas[0].data.meta?.team ? ligas[0] : null;
   let principal = propia ?? ligas[0];
   let actual = principal;
+  recordarLugar(() => ({ liga: actual.clave, ...elegidoEnTemporada() }));
 
   // Si en la liga del club ya no le quedan partidos (torneo terminado) y otra liga tiene un
   // aviso, el bloque muestra ese aviso.
@@ -154,6 +168,12 @@ async function init() {
 
   dibujarProximo();
   renderTemporada(principal, club);
+  // Si se vuelve y se estaba viendo la otra liga, se espera a que llegue (más abajo).
+  const otraLiga = elegidoAntes.liga && elegidoAntes.liga !== principal.clave;
+  if (!otraLiga) {
+    repetirElegido(elegidoAntes);
+    volverAlLugar();
+  }
   seguir(ligas[0]);
 
   // 2. El resto de las ligas, en el orden de CONFIG. Una sin meta.json queda afuera.
@@ -175,11 +195,16 @@ async function init() {
     renderTemporada(principal, club);
   }
 
-  selectorDeLigas($('temporada-ligas'), ligas, principal, propia, club, (liga) => {
+  const inicial = (otraLiga && ligas.find((l) => l.clave === elegidoAntes.liga)) || principal;
+  selectorDeLigas($('temporada-ligas'), ligas, inicial, propia, club, (liga) => {
     if (liga === actual) return; // ya está en pantalla
     actual = liga;
     renderTemporada(liga, club);
   });
+  if (otraLiga) {
+    if (inicial !== principal) repetirElegido(elegidoAntes);
+    volverAlLugar();
+  }
 }
 
 init().catch((e) => {
