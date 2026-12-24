@@ -25,3 +25,10 @@ for (const c of manifest.filter((m) => m.isRepresentativeRun)) {
   for (const i of items.filter((x) => x.networkRequestTime <= lcp + 50)) console.log(`REQ ${Math.round(i.networkRequestTime)} ${Math.round(i.networkEndTime)} ${i.statusCode} ${i.resourceType} ${i.priority} ${i.transferSize} ${i.url.replace(/^http:\/\/localhost:\d+/, '').slice(0, 90)}`);
   console.log('REQ total', items.length);
 }
+for (const c of manifest.filter((m) => m.isRepresentativeRun)) {
+  const r = JSON.parse(await readFile(c.jsonPath, 'utf8'));
+  console.log(`=== TBT ${new URL(c.url).pathname}`);
+  for (const t of (r.audits['long-tasks']?.details?.items ?? []).slice(0, 10)) console.log(`LARGA ${Math.round(t.startTime)} ${Math.round(t.duration)} ${String(t.url).replace(/^http:\/\/localhost:\d+/, '')}`);
+  for (const b of (r.audits['bootup-time']?.details?.items ?? []).slice(0, 8)) console.log(`BOOT ${Math.round(b.total)} script=${Math.round(b.scripting)} ${String(b.url).replace(/^http:\/\/localhost:\d+/, '')}`);
+  for (const m of (r.audits['mainthread-work-breakdown']?.details?.items ?? []).slice(0, 6)) console.log(`HILO ${m.group} ${Math.round(m.duration)}`);
+}
