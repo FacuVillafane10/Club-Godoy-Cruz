@@ -939,14 +939,40 @@
 
 // Por día: el día en la barra de colores y, abajo, el buscador de fecha
 .liga-dia-actual {
-  margin: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  border-radius: 4px;
   color: #fff;
   font-family: $titulos;
   font-weight: 700;
   font-size: 1.25rem;
   text-align: center;
+
+  [hidden] { display: none; }
+
+  &:has(.liga-buscar-campo:not([hidden])):hover { background: rgba(#fff, 0.15); }
+  &:has(.liga-buscar-campo:focus-visible) { outline: 3px solid #fff; }
 }
 
+// Campo de fecha transparente sobre el día de la barra: recibe el toque y abre el calendario.
+.liga-buscar-campo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1rem; // con menos, el iPhone hace zoom al tocarlo
+  opacity: 0;
+  cursor: pointer;
+}
+
+// "Volver a hoy" y el filtro "En vivo", cuando hay alguno.
 .liga-buscar {
   display: flex;
   flex-wrap: wrap;
@@ -954,37 +980,12 @@
   justify-content: center;
   gap: 0.5rem 0.75rem;
   margin: -0.5rem 0 1.25rem;
+
+  &:not(:has(> :not([hidden]))) { display: none; }
 }
 
-.liga-buscar-texto {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: $gris;
-}
-
-.liga-buscar-campo {
-  min-height: 44px;
-  padding: 0 0.6rem;
-  border: 2px solid $azul;
-  border-radius: 4px;
-  background: #fff;
-  color: $tinta;
-  font-family: $texto;
-  font-size: 1rem;
-
-  &:focus-visible { outline: 3px solid $azul; outline-offset: 2px; }
-}
-
-// "Buscar un día" y el campo van juntos; el filtro "En vivo" al lado (abajo en el celular angosto)
-.liga-buscar-dia {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 0.75rem;
-
-  &[hidden] { display: none; }
-}
+// Cruces de copa sin día, debajo de los que ya lo tienen.
+* + .sin-fecha { margin-top: 2.5rem; }
 
 // Filtro "En vivo": píldora con punto rojo y cantidad de partidos en juego
 .liga-vivo {

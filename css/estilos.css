@@ -3423,12 +3423,40 @@ main .temporada .nav-pills .nav-link.active {
 }
 
 .liga-dia-actual {
-  margin: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  border-radius: 4px;
   color: #fff;
   font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
   font-weight: 700;
   font-size: 1.25rem;
   text-align: center;
+}
+.liga-dia-actual [hidden] {
+  display: none;
+}
+.liga-dia-actual:has(.liga-buscar-campo:not([hidden])):hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.liga-dia-actual:has(.liga-buscar-campo:focus-visible) {
+  outline: 3px solid #fff;
+}
+
+.liga-buscar-campo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .liga-buscar {
@@ -3439,37 +3467,12 @@ main .temporada .nav-pills .nav-link.active {
   gap: 0.5rem 0.75rem;
   margin: -0.5rem 0 1.25rem;
 }
-
-.liga-buscar-texto {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #56627a;
-}
-
-.liga-buscar-campo {
-  min-height: 44px;
-  padding: 0 0.6rem;
-  border: 2px solid var(--club-primario, #14508c);
-  border-radius: 4px;
-  background: #fff;
-  color: #12223b;
-  font-family: "Merriweather Sans", system-ui, sans-serif;
-  font-size: 1rem;
-}
-.liga-buscar-campo:focus-visible {
-  outline: 3px solid var(--club-primario, #14508c);
-  outline-offset: 2px;
-}
-
-.liga-buscar-dia {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 0.75rem;
-}
-.liga-buscar-dia[hidden] {
+.liga-buscar:not(:has(> :not([hidden]))) {
   display: none;
+}
+
+* + .sin-fecha {
+  margin-top: 2.5rem;
 }
 
 .liga-vivo {

@@ -447,18 +447,24 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
 
   const anterior = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día anterior con partidos' }, '‹');
   const siguiente = el('button', { type: 'button', class: 'liga-flecha', 'aria-label': 'Día siguiente con partidos' }, '›');
-  const titulo = el('p', { class: 'liga-dia-actual' });
+  // El día de la barra es también el buscador: el campo de fecha está encima, transparente, así el toque
+  // abre el calendario propio de cada teléfono.
+  const titulo = el('span', {});
   const campo = el('input', {
     type: 'date', id: `buscar-dia-${clave}`, class: 'liga-buscar-campo', min: dias[0], max: dias[dias.length - 1],
   });
+  const ayuda = el('span', { class: 'visually-hidden' }, 'Cambiar el día: ');
+  const flechita = el('span', { class: 'liga-selector-flecha', 'aria-hidden': 'true' });
+  const selectorDia = el('label', { class: 'liga-dia-actual', for: campo.id }, ayuda, titulo, flechita, campo);
+  // En la compu el campo solo abre el calendario desde su ícono, que acá no se ve.
+  campo.addEventListener('click', () => { try { campo.showPicker(); } catch { /* navegador viejo: se escribe la fecha */ } });
   const volverHoy = el('button', { type: 'button', class: 'liga-buscar-hoy' }, 'Volver a hoy');
   const enVivo = partidosEnVivo(league.matches);
   const vivo = el('button', {
     type: 'button', class: 'liga-vivo', 'aria-pressed': 'false', 'aria-label': `Solo en vivo: ${enVivo.length} ${enVivo.length === 1 ? 'partido' : 'partidos'}`,
   }, el('span', { class: 'liga-vivo-punto', 'aria-hidden': 'true' }), 'En vivo', ' ', el('span', { class: 'liga-vivo-cantidad', 'aria-hidden': 'true' }, String(enVivo.length)));
-  const busqueda = el('span', { class: 'liga-buscar-dia' },
-    el('label', { class: 'liga-buscar-texto', for: campo.id }, 'Buscar un día'), campo, volverHoy);
-  const buscador = el('div', { class: 'liga-buscar' }, busqueda, vivo);
+  const botones = el('div', { class: 'liga-buscar' }, volverHoy, vivo);
+  const conCalendario = (si) => { for (const n of [ayuda, flechita, campo]) n.hidden = !si; };
   const cuerpo = el('div', { class: 'liga-cuerpo', 'aria-live': 'polite' });
 
   const ir = (dia) => {
@@ -493,7 +499,8 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
     titulo.textContent = 'En vivo ahora';
     anterior.disabled = true;
     siguiente.disabled = true;
-    busqueda.hidden = true;
+    conCalendario(false);
+    volverHoy.hidden = true;
     if (enVivo.length) {
       cuerpo.replaceChildren(...dibujarDia(enVivo));
       return;
@@ -522,7 +529,7 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
       mostrarEnVivo();
       return;
     }
-    busqueda.hidden = false;
+    conCalendario(true);
     const elegido = diaElegido[clave] ?? null;
     const dia = elegido ?? inicial.dia;
     const anteriorDia = diaVecino(dias, dia, -1);
@@ -552,12 +559,12 @@ function panelDia(league, clave, nombre, { contenido: dibujarDia = porRonda } = 
   mostrar();
   pestaniasDia.add({ mostrar, isConnected: () => cuerpo.isConnected });
 
-  return [el('div', { class: 'liga-navegacion' }, anterior, titulo, siguiente), buscador, cuerpo];
+  return [el('div', { class: 'liga-navegacion' }, anterior, selectorDia, siguiente), botones, cuerpo];
 }
 
 // Cruces de copa ya sorteados que todavía no tienen día, por ronda.
 function sinFecha(matches) {
-  return el('section', { class: 'fixture-seccion', 'aria-labelledby': 'sin-fecha-titulo' },
+  return el('section', { class: 'fixture-seccion sin-fecha', 'aria-labelledby': 'sin-fecha-titulo' },
     el('h2', { id: 'sin-fecha-titulo', class: 'partidos-subtitulo' }, 'Con día a confirmar'),
     agruparPorRonda(matches.map((m) => ({ ...m, round: rondaDe(m) }))).map(({ ronda, partidos: ms }) => el('section', { class: 'liga-dia' },
       el('h3', { class: 'liga-dia-titulo' }, ronda),
