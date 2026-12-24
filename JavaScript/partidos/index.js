@@ -406,7 +406,8 @@ const porRonda = (partidos) => agruparPorRonda(partidos).map(({ ronda, partidos:
 // Filtro "En vivo": vale para Todas y para cada liga, y queda elegido al cambiar de pestaña o al
 // redibujar por el marcador en vivo.
 let soloEnVivo = false;
-// Todas las pestañas ya están dibujadas (ocultas): al cambiar el filtro se redibujan todas.
+// Las pestañas ya armadas (las ocultas también) se redibujan al cambiar el filtro; las que se
+// arman después lo leen al armarse.
 const pestaniasDia = new Set();
 
 // `contenido(partidos)`: cómo dibujar los partidos del día elegido; por defecto, por ronda.
@@ -738,14 +739,22 @@ function navegacion({ grupos, contenidoTodas, contenidoClub, contenidoLiga, nomb
     { nombre: nombreClub, icono: iconoClub(club) },
     ...ligas.map((l) => ({ nombre: l.nombre, icono: () => escudoLiga(l), grupo: l.nombreGrupo })),
   ];
-  const seccion = (id, nombre, ...contenido) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre }, ...contenido);
+  // Cada panel se arma la primera vez que se muestra: armar de entrada todas las ligas (con las
+  // tablas de Europa) frenaba el celular cada vez que se redibuja, como cuando llega la segunda tanda.
+  const seccion = (id, nombre) => el('div', { id: `panel-${id}`, class: 'partidos-panel', role: 'region', 'aria-label': nombre });
+  const contenidos = [() => contenidoTodas(irALiga), () => contenidoClub(), ...ligas.map((l) => () => contenidoLiga(l))];
   const cuerpos = [
-    seccion(TODAS, 'Todas las ligas', ...contenidoTodas(irALiga)),
-    seccion(TOMBA, nombreClub, ...contenidoClub()),
-    ...ligas.map((l) => seccion(l.clave, l.nombre, ...contenidoLiga(l))),
+    seccion(TODAS, 'Todas las ligas'),
+    seccion(TOMBA, nombreClub),
+    ...ligas.map((l) => seccion(l.clave, l.nombre)),
   ];
+  const armados = new Set();
   const selector = selectorVista(items, (i) => mostrar(i));
   function mostrar(i) {
+    if (!armados.has(i)) {
+      cuerpos[i].append(...contenidos[i]().filter((c) => c !== ''));
+      armados.add(i);
+    }
     selector.marcar(i);
     cuerpos.forEach((c, j) => { c.hidden = i !== j; });
     history.replaceState(null, '', `#${ids[i]}`);
