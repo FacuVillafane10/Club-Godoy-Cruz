@@ -7,7 +7,7 @@
 //   club-tema  { v: variables CSS, p: patrón }, que el script del <head> aplica antes de pintar
 //
 // Las funciones de colores y de datos son puras (sin DOM) y las prueban scripts/test.
-import { CLUBES, NEUTRO } from './clubes.js';
+import { CLUBES, NEUTRO, SELECCION } from './clubes.js';
 
 const CLAVE = 'club';
 const CLAVE_INFO = 'club-info';
@@ -40,8 +40,8 @@ export function contraste(a, b) {
   return (x + 0.05) / (y + 0.05);
 }
 
-// Datos de un club conocido, o el tema neutro.
-export const datosClub = (id) => (id && CLUBES[id]) || NEUTRO;
+// Datos de un club conocido, el tema neutro (club sin tema) o el de la Selección (sin club).
+export const datosClub = (id) => (id ? CLUBES[id] ?? NEUTRO : SELECCION);
 
 // Variables CSS del tema. Las mismas que usa sass/partials/_variables.scss.
 export function tema(id) {
@@ -250,6 +250,15 @@ export function aplicarTema(t = tema(leer(CLAVE))) {
 
 // Al cargar el módulo: un ?equipo= de la dirección manda sobre lo guardado.
 desdeLaDireccion();
+
+// El tema guardado es una copia: si los colores cambiaron desde que se eligió, se pone al día.
+if (typeof document !== 'undefined' && yaEligio()) {
+  const t = JSON.stringify(tema(leer(CLAVE)));
+  if (t !== leer(CLAVE_TEMA)) {
+    guardar(CLAVE_TEMA, t);
+    aplicarTema();
+  }
+}
 
 // ¿El club está en alguna tabla de la liga? (antes de que salga el fixture, la tabla ya trae a
 // los equipos del torneo con 0 partidos jugados).

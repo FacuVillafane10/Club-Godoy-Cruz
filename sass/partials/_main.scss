@@ -12,6 +12,7 @@
   @include bastones(clamp(22px, 4vw, 44px));
   height: clamp(140px, 22vw, 240px);
   border-bottom: 6px solid $azul;
+  @include seleccion { border-bottom-color: $dorado; }
 }
 
 .portada-escudo {
@@ -24,6 +25,11 @@
   border: 6px solid #fff;
   outline: 4px solid $azul;
   position: relative;
+  // El emblema de la AFA es dorado: sobre blanco no se lee.
+  @include seleccion {
+    background: $azul-noche;
+    outline-color: $dorado;
+  }
 }
 
 .portada-titulo {
