@@ -716,7 +716,7 @@ body > main:focus {
 }
 @keyframes escudo-entra {
   from {
-    opacity: 0;
+    opacity: 0.3;
     transform: scale(0.6);
   }
   to {
@@ -726,7 +726,7 @@ body > main:focus {
 }
 @keyframes sube {
   from {
-    opacity: 0;
+    opacity: 0.3;
     transform: translateY(0.75rem);
   }
   to {

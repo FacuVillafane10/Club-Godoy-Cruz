@@ -57,7 +57,7 @@ function observar() {
   }).observe({ type: 'layout-shift', buffered: true });
   new PerformanceObserver((lista) => {
     for (const e of lista.getEntries()) {
-      window.__lcp.push({ ms: Math.round(e.startTime), elemento: describir(e.element), url: e.url || '' });
+      window.__lcp.push({ ms: Math.round(e.startTime), elemento: describir(e.element), url: e.url || '', tam: e.size });
     }
   }).observe({ type: 'largest-contentful-paint', buffered: true });
 }
@@ -96,8 +96,7 @@ try {
       console.log(`- ${s.valor.toFixed(3)} a los ${s.ms} ms`);
       for (const f of s.fuentes) console.log(`    ${f}`);
     }
-    const ultimo = lcp.at(-1);
-    if (ultimo) console.log(`LCP: ${ultimo.elemento} a los ${ultimo.ms} ms ${ultimo.url}`);
+    for (const x of lcp) console.log(`LCP candidato: ${x.elemento} (${x.tam} px²) a los ${x.ms} ms ${x.url}`);
     await contexto.close();
   }
 } finally {
