@@ -1,0 +1,138 @@
+@use "variables" as *;
+
+// Simulador (html/simulador.html, JavaScript/simulador/index.js)
+.simulador-grilla {
+  display: grid;
+  gap: 0 1.5rem;
+  align-items: start;
+
+  > * { min-width: 0; }
+
+  @media (min-width: 992px) { grid-template-columns: 1fr 1fr; }
+}
+
+.simulador-objetivos,
+.simulador-partidos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.simulador-objetivos {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.simulador-objetivo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 0.15rem 0.75rem;
+  padding: 0.75rem 1rem;
+  background: $cal;
+  border-left: 5px solid $empatado;
+  font-size: 0.9rem;
+
+  strong { font-family: $titulos; font-size: 1.1rem; }
+
+  > :last-child { grid-column: 1 / -1; }
+
+  &--asegurado,
+  &--dentro { border-left-color: $ganado; }
+  &--fuera,
+  &--imposible { border-left-color: $perdido; }
+}
+
+.simulador-objetivo-tabla {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: $gris;
+}
+
+.simulador-objetivo-estado { font-weight: 700; white-space: nowrap; }
+
+.simulador-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+
+  select { flex: 1 1 16rem; min-width: 0; min-height: 44px; }
+}
+
+// Queda a la vista mientras se eligen resultados: en el celular las tablas están más abajo.
+.simulador-estado {
+  position: sticky;
+  top: 3.875rem; // debajo del encabezado fijo
+
+  @media (min-width: 768px) { top: 4.5rem; }
+
+  z-index: 2;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: $azul-claro;
+  color: $tinta;
+  font-weight: 700;
+
+  &:empty { display: none; }
+}
+
+// Se dibuja de nuevo con cada toque: sin el fundido de las otras páginas, que haría parpadear.
+.simulador .tabla-posiciones,
+.simulador .table-responsive { animation: none; }
+
+.simulador-borrar {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 2px solid $azul;
+  background: #fff;
+  color: $azul;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &[disabled] { opacity: 0.45; }
+}
+
+.simulador-partidos {
+  border-top: 2px solid $azul;
+
+  li { padding: 0.75rem 0; border-bottom: 1px solid $borde; }
+}
+
+.simulador-cruce { margin: 0 0 0.4rem; font-size: 0.9rem; }
+
+.simulador-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.simulador-opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid $gris;
+  background: #fff;
+  color: $tinta;
+  font-weight: 700;
+
+  &:hover { border-color: $azul; }
+
+  &[aria-pressed='true'] {
+    background: $azul;
+    border-color: $azul;
+    color: #fff;
+  }
+}
+
+.simulador-notas {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+
+  summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 700; color: $azul; }
+  li + li { margin-top: 0.35rem; }
+}
