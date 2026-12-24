@@ -7,7 +7,7 @@ import {
   armarTabla, bloqueado, claveApodo, golesValidos, idDeGrupo, limpiarApodo, limpiarNombre, puntos,
   pronosticosVisibles, resultadoFinal,
 } from '../../JavaScript/lib/prode.js';
-import { ErrorApi, crearGrupo as crearGrupoCliente } from '../../JavaScript/prode/api.js';
+import { copiaDe, guardarCopia, olvidarGrupo, ErrorApi, crearGrupo as crearGrupoCliente } from '../../JavaScript/prode/api.js';
 import { crearApi, storeDelProde } from '../../netlify/lib/prode-api.mjs';
 
 const partido = (id, date, status = 'programado', score = null) => ({
@@ -469,4 +469,59 @@ test('storeDelProde: producción (o contexto desconocido) usa el store del sitio
   assert.equal(storeDelProde({ deploy: { context: 'preview-server' } }, blobs), 'deploy');
   assert.equal(storeDelProde({ deploy: { context: 'staging' } }, blobs), 'deploy');
   assert.deepEqual(llamadas.map(([, o]) => o), Array(8).fill(opciones));
+});
+
+test('API: ver el grupo pide el fixture y los pronósticos sin esperar uno al otro', async () => {
+  const { s, pedir } = entorno();
+  const { body: { grupo, clave } } = await pedir('POST', 'grupos', { nombre: 'G', apodo: 'Facu' });
+  let soltarGrupo;
+  let soltarPartidos;
+  const pedidos = [];
+  const anotado = {
+    ...s,
+    getWithMetadata: async (k, o) => {
+      if (k.startsWith('grupos/')) await new Promise((r) => { soltarGrupo = r; });
+      return s.getWithMetadata(k, o);
+    },
+    get: async (k, o) => { pedidos.push(k); return s.get(k, o); },
+  };
+  const api = crearApi({
+    store: () => anotado,
+    partidos: () => { pedidos.push('partidos'); return new Promise((r) => { soltarPartidos = () => r([]); }); },
+  });
+  const vuelta = () => new Promise((r) => { setTimeout(r, 10); });
+  const res = api(new Request(`https://sitio.test/api/prode/grupos/${grupo.id}`, { headers: { Authorization: `Bearer ${clave}` } }));
+  await vuelta();
+  assert.deepEqual(pedidos, ['partidos'], 'el fixture no espera al grupo');
+  soltarGrupo();
+  await vuelta();
+  assert.ok(pedidos.some((k) => k.startsWith('pron/')), 'los pronósticos no esperan al fixture');
+  soltarPartidos();
+  assert.equal((await res).status, 200);
+});
+
+test('API: si el fixture no se puede leer, un grupo que no existe da 404 y uno que existe 500', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const { s, pedir } = entorno();
+  const { body: { grupo } } = await pedir('POST', 'grupos', { nombre: 'G', apodo: 'Facu' });
+  const api = crearApi({ store: () => s, partidos: async () => { throw new Error('sin fixture'); } });
+  assert.equal((await api(new Request('https://sitio.test/api/prode/grupos/zzzzzzzz'))).status, 404);
+  assert.equal((await api(new Request(`https://sitio.test/api/prode/grupos/${grupo.id}`))).status, 500);
+});
+
+test('cliente: la copia del grupo es del mismo jugador y se borra al olvidarlo', (t) => {
+  const guardado = new Map();
+  const antes = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: (k) => guardado.get(k) ?? null, setItem: (k, v) => guardado.set(k, v), removeItem: (k) => guardado.delete(k) },
+  });
+  t.after(() => { if (antes) Object.defineProperty(globalThis, 'localStorage', antes); else delete globalThis.localStorage; });
+  const datos = { yo: { id: 'j1' }, mios: {} };
+  guardarCopia('g1', datos);
+  assert.deepEqual(copiaDe({ id: 'g1', jugador: { id: 'j1' } }), datos);
+  assert.equal(copiaDe({ id: 'g1', jugador: { id: 'j2' } }), null);
+  assert.equal(copiaDe({ id: 'g2', jugador: { id: 'j1' } }), null);
+  olvidarGrupo('g1');
+  assert.equal(copiaDe({ id: 'g1', jugador: { id: 'j1' } }), null);
 });
