@@ -6,9 +6,9 @@
 //
 // Solo este archivo conoce la forma de las páginas de Promiedos.
 //
-// Ojo si algún día se toman horarios de acá: los partidos traen start_time ("12-12-2026 16:00")
-// en la hora del servidor, 3 horas menos que la de Argentina; la página la convierte en el
-// navegador. Hoy los horarios salen de ESPN.
+// Horarios: la API da start_time ("12-12-2026 16:00") en la hora del país de quien pide, según su
+// IP. Se le pide siempre la de Argentina (country_id=AR): sin eso, la hora cambia según dónde
+// corra el workflow. Las páginas ignoran ese parámetro: de ahí no se toman horarios.
 
 import { withRanks } from '../lib/output.mjs';
 import { EQUIPOS_ESPN, fechaLocal, slug } from './espn.mjs';
@@ -73,7 +73,7 @@ export function createClient({ fetchImpl = fetch, log = console.log } = {}) {
   const page = async (path) => (await props(path)).data;
   // JSON de la API.
   async function api(path) {
-    const url = `${API}/${path}`;
+    const url = `${API}/${path}${path.includes('?') ? '&' : '?'}country_id=AR`;
     const res = await fetchImpl(url, { headers: { accept: 'application/json' } });
     calls += 1;
     if (!res.ok) throw new Error(`Promiedos ${url}: HTTP ${res.status}`);
@@ -262,6 +262,24 @@ export function tablaPromedios(liga, mapTeam) {
   };
 }
 
+// Descensos: Promiedos marca el de los promedios pero no el de la tabla anual (`descensoAnual`:
+// cuántos bajan por ella, config.mjs). Si el último es el mismo en las dos, por promedios baja
+// también el anteúltimo. Si Promiedos ya trae la franja en la anual, se respeta la suya.
+export function marcarDescensos(tablas, descensoAnual = 0) {
+  const anual = tablas.find((t) => t.id === 'tabla-anual');
+  if (!descensoAnual || !anual?.rows.length) return tablas;
+  const esDescenso = (z) => z.type === 'descenso';
+  const n = anual.rows.length;
+  if (!anual.zones.some(esDescenso)) anual.zones.push({ from: n - descensoAnual + 1, to: n, type: 'descenso', label: 'Descenso' });
+
+  const promedios = tablas.find((t) => t.id === 'promedios');
+  const zona = promedios?.zones.find(esDescenso);
+  const peor = promedios?.rows.at(-1);
+  if (zona && zona.from === promedios.rows.length && peor.played > 0 && anual.rows.at(-1).played > 0
+    && peor.team.id === anual.rows.at(-1).team.id) zona.from -= 1;
+  return tablas;
+}
+
 // ---------------------------------------------------------------------------
 // Penales. Promiedos los muestra en cada partido pero no en la tabla de goleadores; los
 // partidos de ESPN (los de data/fixtures.json) marcan cada gol de penal. Se cruzan por
@@ -345,7 +363,7 @@ export async function fetchPromiedos(client, config, mapTeam, { participa, match
     nombreLiga: ligaData.league?.name ?? null,
     year,
   });
-  const tablas = [tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean);
+  const tablas = marcarDescensos([tablaAnual(ligaData, mapTeam), tablaPromedios(ligaData, mapTeam)].filter(Boolean), config.espn.descensoAnual);
   return { scorers: agregarPenales(scorers, matches), tablas };
 }
 
@@ -364,10 +382,10 @@ export function rondasRegulares(liga) {
     .filter((r) => r.fecha > 0 && r.key);
 }
 
-// "25-07-2026 13:00", hora del servidor (3 horas menos que la de Argentina) → milisegundos.
-export function horaDeServidor(txt) {
+// "25-07-2026 13:00", hora de Argentina (la API se pide con country_id=AR) → milisegundos.
+export function horaDePromiedos(txt) {
   const m = /^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2})$/.exec(String(txt ?? ''));
-  return m ? Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-06:00`) : NaN;
+  return m ? Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-03:00`) : NaN;
 }
 
 // Partidos de una fecha (respuesta de la API): local, visitante y hora.
@@ -376,7 +394,7 @@ export function juegosDeRonda(body, fecha) {
   return body.games.map((g) => {
     const [local, visitante] = g.teams ?? [];
     if (!local?.url_name || !visitante?.url_name) throw new Error(`Fecha ${fecha}: partido ${g.id} sin equipos`);
-    return { fecha, local: local.url_name, visitante: visitante.url_name, hora: horaDeServidor(g.start_time) };
+    return { fecha, local: local.url_name, visitante: visitante.url_name, hora: horaDePromiedos(g.start_time) };
   });
 }
 
@@ -421,8 +439,10 @@ export function cruzarEquipos(partidos, juegos) {
   return cruce;
 }
 
-// { idDePartidoEspn: fecha } para los partidos de la fase regular. Error si alguno no se cruza.
-export function fechasPorPartido(partidos, juegos) {
+// { idDePartidoEspn: fecha } para los partidos de la fase regular. Error si un equipo no se
+// cruza. Un partido que Promiedos no trae también es error, salvo que se pase `faltan`: ahí se
+// anota en esa lista y se devuelven los demás.
+export function fechasPorPartido(partidos, juegos, { faltan: anotar = null } = {}) {
   const cruce = cruzarEquipos(partidos, juegos);
   const sinCruzar = [...new Set(partidos.flatMap((m) => [m.home, m.away]).filter((t) => !cruce.has(t.id)).map((t) => t.name))];
   if (sinCruzar.length) throw new Error(`equipos de ESPN sin cruzar con Promiedos: ${sinCruzar.join(', ')}`);
@@ -442,19 +462,62 @@ export function fechasPorPartido(partidos, juegos) {
     if (j) out[m.id] = j.fecha;
     else faltan.push(`${m.home.name}-${m.away.name}`);
   }
-  if (faltan.length) throw new Error(`partidos de ESPN que no están en Promiedos: ${faltan.slice(0, 5).join(', ')}${faltan.length > 5 ? '…' : ''}`);
+  if (anotar) anotar.push(...faltan);
+  else if (faltan.length) throw new Error(`partidos de ESPN que no están en Promiedos: ${faltan.slice(0, 5).join(', ')}${faltan.length > 5 ? '…' : ''}`);
   return out;
 }
 
-// Descarga: la página de la liga y una consulta a la API por fecha.
-export async function fechasDePromiedos(client, ligaPath, partidos) {
+const pausa = (ms) => new Promise((r) => { setTimeout(r, ms); });
+
+// Partidos de las fechas de la fase regular: [{ fecha, body }]. Promiedos a veces contesta con
+// fechas vacías o a medias, y con la lista de fechas cortada: se junta lo de varias vueltas (hasta
+// `intentos`) y se vuelven a pedir solo las que tienen menos partidos que la más completa.
+// `total`: partidos que tiene que haber; sin eso alcanza con que todas las fechas tengan los mismos.
+// Devuelve { rondas, completo }.
+export async function descargarRondas(client, ligaPath, { total = null, intentos = 6, espera = 5000 } = {}) {
   const id = String(ligaPath ?? '').split('/').pop();
   if (!id) throw new Error('falta la página de la liga en Promiedos');
-  const rondas = rondasRegulares(await client.page(ligaPath));
-  if (!rondas.length) throw new Error('la liga no tiene fechas de fase regular');
-  const juegos = [];
-  for (const r of rondas) juegos.push(...juegosDeRonda(await client.api(`league/games/${id}/${r.key}`), r.fecha));
-  return fechasPorPartido(partidos, juegos);
+  const claves = new Map();
+  const porFecha = new Map(); // fecha → Map(partido → juego)
+  const cuantos = (f) => porFecha.get(f)?.size ?? 0;
+  const maximo = () => Math.max(0, ...[...claves.keys()].map(cuantos));
+  const completo = () => maximo() > 0 && [...claves.keys()].every((f) => cuantos(f) === maximo())
+    && (total === null || claves.size * maximo() >= total);
+  for (let i = 0; i < intentos; i += 1) {
+    if (i) await pausa(espera);
+    // Desde la segunda vuelta la dirección cambia: la misma queda 5 minutos en la caché de Promiedos.
+    const v = i ? `?v=${Date.now()}` : '';
+    for (const r of rondasRegulares(await client.page(`${ligaPath}${v}`))) claves.set(r.fecha, r.key);
+    if (!claves.size) throw new Error('la liga no tiene fechas de fase regular');
+    const pedir = [...claves].filter(([f]) => !cuantos(f) || cuantos(f) < maximo());
+    for (const [fecha, key] of pedir) {
+      const body = await client.api(`league/games/${id}/${key}${v}`);
+      if (!Array.isArray(body?.games)) throw new Error(`Fecha ${fecha}: la API no trae games`);
+      const juegos = porFecha.get(fecha) ?? new Map();
+      for (const g of body.games) juegos.set(g.id ?? g.teams?.map((t) => t.url_name).join('|'), g);
+      porFecha.set(fecha, juegos);
+    }
+    if (completo()) break;
+  }
+  const rondas = [...claves.keys()].sort((a, b) => a - b).map((fecha) => ({ fecha, body: { games: [...porFecha.get(fecha).values()] } }));
+  return { rondas, completo: completo() };
+}
+
+// Descarga las fechas y las cruza con los partidos de ESPN. Si Promiedos no llegó a dar todas,
+// devuelve las confirmadas; error si no confirma ni la mitad (¿cambió la página?). Promiedos solo
+// tiene la temporada actual: si los partidos son de otro año, el error lleva `otraTemporada: true`.
+export async function fechasDePromiedos(client, ligaPath, partidos, opciones = {}) {
+  const { rondas } = await descargarRondas(client, ligaPath, { total: partidos.length, ...opciones });
+  const juegos = rondas.flatMap((r) => juegosDeRonda(r.body, r.fecha));
+  const anios = (lista) => new Set(lista.map((t) => new Date(t).getUTCFullYear()));
+  const deEspn = anios(partidos.map((m) => m.date));
+  if (juegos.length && ![...anios(juegos.map((j) => j.hora))].some((a) => deEspn.has(a))) {
+    throw Object.assign(new Error('Promiedos ya muestra otra temporada'), { otraTemporada: true });
+  }
+  const faltan = [];
+  const fechas = fechasPorPartido(partidos, juegos, { faltan });
+  if (faltan.length * 2 > partidos.length) throw new Error(`Promiedos no trae ${faltan.length} de ${partidos.length} partidos de ESPN: ${faltan.slice(0, 5).join(', ')}…`);
+  return fechas;
 }
 
 // ---------------------------------------------------------------------------
@@ -485,7 +548,7 @@ export function partidosDeFechas(rondas, mapTeam, equipos) {
     for (const g of body.games) {
       const [local, visitante] = g.teams ?? [];
       if (!g.id || !local || !visitante) throw new Error(`Fecha ${fecha}: partido ${g.id ?? '?'} sin equipos`);
-      const ms = horaDeServidor(g.start_time);
+      const ms = horaDePromiedos(g.start_time);
       if (Number.isNaN(ms)) throw new Error(`Fecha ${fecha}: partido ${g.id} con hora ilegible (${g.start_time})`);
       const home = equipo(local);
       const away = equipo(visitante);
@@ -507,14 +570,12 @@ export function partidosDeFechas(rondas, mapTeam, equipos) {
   return matches.sort((a, b) => new Date(a.date) - new Date(b.date) || a.matchday - b.matchday);
 }
 
-// Descarga: la página de la liga (sus fechas) y una consulta a la API por fecha.
-export async function fixtureDePromiedos(client, ligaPath, mapTeam, equipos) {
-  const id = String(ligaPath ?? '').split('/').pop();
-  if (!id) throw new Error('falta la página de la liga en Promiedos');
-  const fechas = rondasRegulares(await client.page(ligaPath));
-  if (!fechas.length) throw new Error('la liga no tiene fechas de fase regular');
-  const rondas = [];
-  for (const r of fechas) rondas.push({ fecha: r.fecha, body: await client.api(`league/games/${id}/${r.key}`) });
+// Descarga: la página de la liga (sus fechas) y una consulta a la API por fecha. `total`:
+// partidos ya publicados, para notar una lista de fechas cortada. Si no llega completo, el error
+// lleva `incompleto: true` (es Promiedos, no un cambio de formato).
+export async function fixtureDePromiedos(client, ligaPath, mapTeam, equipos, opciones = {}) {
+  const { rondas, completo } = await descargarRondas(client, ligaPath, opciones);
+  if (!completo) throw Object.assign(new Error('Promiedos contestó con fechas incompletas'), { incompleto: true });
   return partidosDeFechas(rondas, mapTeam, equipos);
 }
 

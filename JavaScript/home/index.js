@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadJson, loadLiga } from './dataService.js';
+import { loadCopas, loadJson, loadLiga } from './dataService.js';
 import { renderMeta } from './renderMeta.js';
 import { el } from './dom.js';
 import { renderStandings } from './renderStandings.js';
@@ -10,6 +10,7 @@ import { renderTablero } from './renderTablero.js';
 import { mostrarEnDuelo, renderDuelo, renderFecha } from './renderDuelo.js';
 import { pintarRelojes, seguirEnVivo } from '../lib/envivo.js';
 import { clubActual, completarClub, vistaDelClub } from '../lib/club.js';
+import { sumarCopas } from '../lib/copas.js';
 import { clubListo, pintarClub } from '../lib/sitio.js';
 import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 
@@ -109,6 +110,8 @@ async function init() {
   // 1. Tablas de las ligas argentinas y la liga candidata entera: con eso se pinta todo.
   //    Las otras ligas se bajan después, sin apuro, para el selector Primera / Nacional.
   const pedidas = CONFIG.ligas.filter((l) => l.grupo === 'argentina' && !l.copa);
+  // Con club elegido, también las copas: su próximo partido puede ser de copa.
+  const pedidoCopas = clubActual() ? loadCopas() : Promise.resolve([]);
   const [tablas] = await Promise.all([
     Promise.all(pedidas.map((l) => loadJson(`${l.dir}standings.json`, { prioridad: 'high' }).catch(() => null))),
     clubListo,
@@ -126,8 +129,9 @@ async function init() {
   const club = completarClub(primera.data);
   pintarClub(club);
   // Cada liga se filtra por el club elegido: sus partidos y sus goleadores salen de los de la liga.
-  const vista = (l) => ({ ...l, data: vistaDelClub(l.data, club) });
+  const vista = (l) => ({ ...l, data: sumarCopas(vistaDelClub(l.data, club), copas, club) });
 
+  const copas = await pedidoCopas;
   let ligas = [vista(primera)];
   let propia = ligas[0].data.meta?.team ? ligas[0] : null;
   let principal = propia ?? ligas[0];
@@ -175,6 +179,20 @@ async function init() {
     volverAlLugar();
   }
   seguir(ligas[0]);
+  // Cada copa sigue los suyos: son los mismos objetos que ya están en los partidos del club.
+  for (const { meta, fixtures } of copas) {
+    seguirEnVivo({
+      meta,
+      fixtures: { matches: fixtures.league.matches.filter((m) => m.copa) },
+      onCambio: ({ cambios }) => {
+        if (cambios) {
+          dibujarProximo();
+          if (actual === propia) renderFixtures(null, $('datos-resultados'), actual.data.fixtures);
+        }
+        pintarRelojes(document, principal.data.fixtures.matches);
+      },
+    });
+  }
 
   // 2. El resto de las ligas, en el orden de CONFIG. Una sin meta.json queda afuera.
   const resto = await Promise.all(pedidas.map((_, i) => (i === iCandidata ? null : cargar(i, 'low'))));

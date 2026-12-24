@@ -1132,3 +1132,235 @@
   color: $gris;
   font-weight: 400;
 }
+
+// --- Ficha del partido ---------------------------------------------------------------------------
+
+// El marcador es el botón; su ::after cubre la fila entera, así se puede tocar en cualquier parte.
+.abre-ficha {
+  background: none;
+
+  &.liga-marcador { border: 0; padding: 0; }
+
+  &::after { content: ''; position: absolute; inset: 0; }
+  &:focus-visible { outline: 0; }
+  &:focus-visible::after { outline: 3px solid $azul; outline-offset: -3px; }
+}
+
+.fixture:has(.abre-ficha),
+.liga-partido:has(.abre-ficha) {
+  position: relative;
+
+  @media (hover: hover) { &:hover { background: $azul-claro; } }
+}
+
+.fixture-agendar { position: relative; z-index: 1; }
+
+// Flechita a la derecha: avisa que la fila se abre.
+.liga-partido:has(.abre-ficha) {
+  padding-right: 1rem;
+
+  &::after {
+    content: '›';
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    transform: translateY(-50%);
+    color: $gris;
+    font-size: 1.2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+}
+
+.fp {
+  width: min(42rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0 1.25rem 1.5rem;
+  border: 0;
+  border-top: 6px solid $azul;
+  border-radius: $radio;
+  color: $tinta;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+  overflow: auto;
+
+  &::backdrop { background: $velo; }
+
+  h3, h4, h5, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { list-style: none; padding: 0; }
+
+  @media (prefers-reduced-motion: no-preference) { &[open] { animation: aparecer 0.18s ease-out; } }
+}
+
+.fp-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 -1.25rem;
+  padding: 0.6rem 1.25rem;
+  background: #fff;
+}
+
+.fp-torneo { font-size: 0.9rem; font-weight: 700; color: $gris; }
+
+.fp-marcador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fp-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  &.es-club { color: $azul; }
+  .escudo { width: 56px; height: 56px; margin: 0; object-fit: contain; }
+}
+
+.fp-resultado {
+  font-family: $titulos;
+  font-size: 2.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  &--hora { font-size: 1.5rem; }
+}
+
+.fp-estado {
+  padding-top: 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  color: $gris;
+
+  &--vivo { color: $perdido; }
+}
+
+.fp-datos {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0 0;
+
+  > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem; }
+  dt { font-weight: 400; color: $gris; }
+  dd { font-weight: 700; }
+  dd::first-letter { text-transform: uppercase; }
+}
+
+.fp-aviso { padding: 1.25rem 0 0.75rem; color: $gris; }
+
+.fp-seccion { padding-top: 1.75rem; }
+
+.fp-subtitulo {
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid $azul;
+  font-family: $titulos;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: $azul;
+}
+
+// Una columna por equipo, con el minuto en el medio.
+.fp-incidencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25rem minmax(0, 1fr);
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid $borde-suave;
+  line-height: 1.3;
+
+  &--home .fp-suceso { grid-column: 1; flex-direction: row-reverse; text-align: right; }
+  &--away .fp-suceso { grid-column: 3; }
+}
+
+.fp-minuto { grid-column: 2; grid-row: 1; text-align: center; font-size: 0.85rem; font-weight: 700; color: $gris; }
+
+.fp-suceso {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  small { color: $gris; }
+  .icono { flex: none; }
+}
+
+.fp-marca {
+  flex: none;
+  display: inline-block;
+  font-weight: 700;
+
+  &--amarilla,
+  &--roja { width: 0.65rem; height: 0.9rem; border-radius: 1px; vertical-align: -0.1rem; background: #f2c200; box-shadow: 0 0 0 1px rgb(18 34 59 / 0.25); }
+  &--roja { background: $perdido; }
+}
+
+.fp-estadisticas {
+  width: 100%;
+
+  td, th { padding: 0.45rem 0; font-weight: 700; text-align: center; }
+  td { width: 3.5rem; font-variant-numeric: tabular-nums; }
+  th { font-size: 0.9rem; font-weight: 400; color: $gris; }
+}
+
+.fp-barra {
+  display: block;
+  height: 6px;
+  margin-top: 0.25rem;
+  background: $borde-control;
+
+  span { display: block; height: 100%; background: $azul; border-right: 2px solid #fff; }
+}
+
+.fp-formaciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+.fp-formacion {
+  font-size: 0.9rem;
+  line-height: 1.3;
+
+  h4 { font-size: 1rem; font-weight: 700; span { font-weight: 400; color: $gris; } }
+  h5 { padding: 0.75rem 0 0.15rem; font-size: 0.8rem; font-weight: 400; color: $gris; }
+  li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.25rem; padding: 0.15rem 0; }
+  .icono { width: 0.85em; height: 0.85em; margin: 0 0.15rem; }
+  .fp-marca { margin: 0 0.15rem; }
+}
+
+.fp-numero { color: $gris; text-align: right; font-variant-numeric: tabular-nums; }
+.fp-jugador { overflow-wrap: anywhere; }
+
+.fp-cambio {
+  white-space: nowrap;
+  font-size: 0.8rem;
+
+  &--entra { color: #1f6e42; }
+  &--sale { color: $perdido; }
+}
+
+.fp-balance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.75rem 0;
+  text-align: center;
+
+  > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dt { font-size: 0.8rem; font-weight: 400; color: $gris; }
+  dd { font-family: $titulos; font-size: 1.5rem; font-weight: 700; }
+}
+
+.fp-cruces li { padding: 0.5rem 0; border-bottom: 1px solid $borde-suave; line-height: 1.35; }
+.fp-cruce-fecha { display: block; font-size: 0.8rem; color: $gris; }

@@ -28,12 +28,13 @@ export function agruparLigas(grupos, ligas) {
   return lista.filter((g) => g.ligas.length);
 }
 
-// Carga en dos tandas (página de Partidos): primero el grupo `primero` (Argentina) y la liga o el
+// Carga en dos tandas (página de Partidos): primero el grupo `primero` (Argentina), las copas (la
+// pestaña del club suma sus partidos) y la liga o el
 // grupo que nombre la dirección (#premier, #europa: así un link compartido abre lo que pide);
-// el resto (Europa, copas) se baja después de dibujar. Devuelve { inicial, resto } en el orden de `ligas`.
+// el resto (Europa) se baja después de dibujar. Devuelve { inicial, resto } en el orden de `ligas`.
 export function dividirCarga(ligas, hash, { primero = 'argentina' } = {}) {
   const pedida = String(hash ?? '').replace(/^#/, '');
-  const ya = (l) => l.grupo === primero || (pedida !== '' && (l.clave === pedida || l.grupo === pedida));
+  const ya = (l) => l.grupo === primero || Boolean(l.copa) || (pedida !== '' && (l.clave === pedida || l.grupo === pedida));
   return { inicial: ligas.filter(ya), resto: ligas.filter((l) => !ya(l)) };
 }
 

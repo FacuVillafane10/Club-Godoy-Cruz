@@ -36,6 +36,16 @@ export async function loadLigas({ grupo = null, lista = null } = {}) {
   return ligas.filter((l, i) => i === 0 || l.data.meta);
 }
 
+// Las copas (CONFIG.ligas con `copa`) para sumar al club: [{ meta, fixtures }], sin sus tablas. Una
+// que no se pudo bajar queda afuera: el resto de la portada se ve igual.
+export async function loadCopas() {
+  const copas = await Promise.all(CONFIG.ligas.filter((l) => l.copa).map(async (l) => {
+    const [meta, fixtures] = await Promise.all(['meta', 'fixtures'].map((n) => loadJson(`${l.dir}${n}.json`).catch(() => null)));
+    return { meta, fixtures };
+  }));
+  return copas.filter((c) => c.meta && c.fixtures);
+}
+
 // La liga en la que juega el club elegido: la de sus datos propios (meta.team) y, si no, la
 // primera donde aparece en el fixture. `vista` es la liga ya filtrada por club (vistaDelClub).
 export const ligaDelClub = (ligas) => ligas.find((l) => l.data.meta?.team) ?? null;

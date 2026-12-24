@@ -12,8 +12,8 @@ export const CONFIG = {
   // uno, abajo aparecen sus ligas. Un grupo sin ligas publicadas no se muestra.
   grupos: [
     { clave: 'argentina', nombre: 'Argentina' },
-    { clave: 'europa', nombre: 'Europa' },
     { clave: 'copas', nombre: 'Copas' },
+    { clave: 'europa', nombre: 'Europa' },
   ],
   // Ligas que se muestran, cada una con sus archivos en data/{dir}. La primera es la de
   // siempre; el Tomba sale de la liga en la que juega (meta.team).
@@ -25,9 +25,13 @@ export const CONFIG = {
   ligas: [
     { clave: 'primera', nombre: 'Primera', dir: '', grupo: 'argentina', sigla: 'LPF', escudo: 'fotos/ligas/primera.webp' },
     { clave: 'nacional', nombre: 'Nacional', dir: 'nacional/', grupo: 'argentina', sigla: 'PN', escudo: 'fotos/ligas/nacional.webp' },
-    // Copas de un solo cruce (de Promiedos): solo partidos, sin tabla ni goleadores. `copa: true`
-    // las deja en su grupo de Partidos pero afuera de la Temporada del Inicio (Primera / Nacional).
+    // Copas: sin goleadores, y con tablas solo si hay fase de grupos. `copa: true` las deja afuera de
+    // la Temporada del Inicio (Primera / Nacional) y suma sus partidos a los del club elegido
+    // (JavaScript/lib/copas.js). Son las mismas que DATA_CONFIG.copas (scripts/config.mjs).
     { clave: 'trofeo-campeones', nombre: 'Trofeo de Campeones', dir: 'copas/trofeo-de-campeones/', grupo: 'argentina', copa: true, sigla: 'TC', escudo: 'fotos/ligas/trofeo-campeones.webp', porClub: false, sinGoleadores: true },
+    { clave: 'copa-argentina', nombre: 'Copa Argentina', dir: 'copas/copa-argentina/', grupo: 'argentina', copa: true, sigla: 'CA', porClub: false, sinGoleadores: true },
+    { clave: 'libertadores', nombre: 'Copa Libertadores', dir: 'copas/libertadores/', grupo: 'copas', copa: true, sigla: 'CL', porClub: false, sinGoleadores: true },
+    { clave: 'sudamericana', nombre: 'Copa Sudamericana', dir: 'copas/sudamericana/', grupo: 'copas', copa: true, sigla: 'CS', porClub: false, sinGoleadores: true },
     // Europa: solo tabla y partidos. `porClub: false` = no se filtran por el club elegido.
     // `sinGoleadores`: no tienen goleadores, así que no se pide scorers.json.
     ...[

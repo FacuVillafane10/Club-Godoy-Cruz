@@ -45,6 +45,9 @@ export const DATA_CONFIG = {
         competitionName: 'Liga Profesional',
         // Formato 2027: sin zonas, todos contra todos (15 fechas); los 16 primeros a octavos.
         nombreTabla: 'Tabla de posiciones',
+        // Desciende el último de la tabla anual, además del último de los promedios (reglamento
+        // 2027): Promiedos no trae esa franja. Revisar cada temporada; 0 = la anual no desciende.
+        descensoAnual: 1,
         zonas: [{ from: 1, to: 16, type: 'clasifica', label: 'Octavos de final' }],
         // Aviso arriba de la temporada, por año.
         avisos: {
@@ -101,13 +104,44 @@ export const DATA_CONFIG = {
     })),
   ].filter((l) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(l.clave)),
 
-  // Copas de un solo cruce que ESPN no tiene: se bajan de Promiedos (solo partidos, sin tabla ni
-  // goleadores). `promiedos` es la página de la copa. DATA_LIGAS=trofeo-campeones baja solo esa.
+  // Copas (sin goleadores). Con `espn` se bajan de ESPN (scripts/providers/espn-copa.mjs): partidos y,
+  // si hay fase de grupos, tablas; `zonas` son las franjas de cada grupo (revisarlas cada año).
+  // Con `promiedos` (la página de la copa), las de un solo cruce que ESPN no tiene: solo partidos.
+  // DATA_LIGAS=libertadores baja solo esa.
   copas: [
     {
       clave: 'trofeo-campeones',
       dir: 'data/copas/trofeo-de-campeones',
       promiedos: 'league/trofeo-de-campeones/hcif',
+    },
+    {
+      clave: 'copa-argentina',
+      dir: 'data/copas/copa-argentina',
+      espn: { league: 'arg.copa', competitionName: 'Copa Argentina' },
+    },
+    {
+      clave: 'libertadores',
+      dir: 'data/copas/libertadores',
+      espn: {
+        league: 'conmebol.libertadores',
+        competitionName: 'Copa Libertadores',
+        zonas: [
+          { from: 1, to: 2, type: 'clasifica', label: 'Octavos de final' },
+          { from: 3, to: 3, type: 'otro', label: 'Playoffs de la Sudamericana' },
+        ],
+      },
+    },
+    {
+      clave: 'sudamericana',
+      dir: 'data/copas/sudamericana',
+      espn: {
+        league: 'conmebol.sudamericana',
+        competitionName: 'Copa Sudamericana',
+        zonas: [
+          { from: 1, to: 1, type: 'clasifica', label: 'Octavos de final' },
+          { from: 2, to: 2, type: 'otro', label: 'Playoffs' },
+        ],
+      },
     },
   ].filter((c) => !process.env.DATA_LIGAS || process.env.DATA_LIGAS.split(',').includes(c.clave)),
 

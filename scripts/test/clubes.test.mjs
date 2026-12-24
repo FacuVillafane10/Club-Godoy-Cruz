@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { CLUBES, NEUTRO, PATRONES } from '../../JavaScript/lib/clubes.js';
+import { CLUBES, NEUTRO, PATRONES, SELECCION } from '../../JavaScript/lib/clubes.js';
 import { agruparClubes, clubesDeLaLista, clubesDescendidos, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
 import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
 import { clubesSinTema, informe, lineaClub } from '../clubes-sin-tema.mjs';
@@ -11,8 +11,10 @@ const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
 const SOBRE_OSCURO = '#c9d6ea'; // texto secundario del tablero (sass/partials/_main.scss)
 
 test('colores: legibles para cada club (AA) y patrón conocido', () => {
-  for (const [id, c] of Object.entries({ ...CLUBES, neutro: NEUTRO })) {
-    const { v, p } = tema(id === 'neutro' ? null : id);
+  // 'club-sin-tema' no está en la lista (tema neutro); sin club, la Selección.
+  for (const [id, c] of Object.entries({ ...CLUBES, 'club-sin-tema': NEUTRO, '': SELECCION })) {
+    const { v, p } = tema(id);
+    assert.equal(v['--club-primario'], c.primario, id);
     assert.ok(PATRONES.includes(p), `${id}: patrón ${p}`);
     // Texto blanco sobre el color del club (botones, encabezado) y el color como texto sobre blanco.
     assert.ok(contraste(v['--club-primario'], '#ffffff') >= 4.5, `${id}: primario vs blanco ${contraste(v['--club-primario'], '#ffffff').toFixed(2)}`);
@@ -24,6 +26,16 @@ test('colores: legibles para cada club (AA) y patrón conocido', () => {
     assert.ok(contraste(v['--club-claro'], v['--club-primario']) >= 4.5, `${id}: primario sobre claro ${contraste(v['--club-claro'], v['--club-primario']).toFixed(2)}`);
     for (const k of ['--club-c1', '--club-c2']) assert.match(v[k], /^#[0-9a-f]{6}$/i, `${id}: ${k}`);
   }
+});
+
+test('Selección: el CSS, las páginas y el manifiesto tienen los mismos colores de respaldo', () => {
+  const { v } = tema(null);
+  const scss = readFileSync('sass/partials/_variables.scss', 'utf8');
+  for (const k of ['--club-primario', '--club-oscuro', '--club-claro', '--club-c1']) assert.ok(scss.includes(`var(${k}, ${v[k]})`), `${k}: ${v[k]}`);
+  for (const f of ['index.html', '404.html', 'offline.html', 'html/partidos.html', 'html/prode.html']) {
+    assert.ok(readFileSync(f, 'utf8').includes(`name="theme-color" content="${v['--club-primario']}"`), f);
+  }
+  assert.equal(JSON.parse(readFileSync('manifest.webmanifest', 'utf8')).theme_color, v['--club-primario']);
 });
 
 test('clubes: todos los equipos de ESPN tienen tema y escudo', () => {

@@ -143,3 +143,51 @@ for (const pantalla of [CELULAR, ESCRITORIO]) {
     }
   });
 }
+
+// La ficha del partido, con respuestas armadas: ESPN rechaza al Chrome automatizado.
+const jugadores = (equipo) => ['G', 'CD', 'CD', 'LB', 'RB', 'CM', 'LM', 'RM', 'F', 'LF', 'RF', 'SUB'].map((abbreviation, i) => ({
+  starter: i < 11, jersey: String(i + 1), athlete: { displayName: `${equipo} ${i + 1}` }, position: { abbreviation }, subbedIn: i === 11, subbedOut: i === 10,
+}));
+const suceso = (type, id, ...nombres) => ({
+  type: { type }, team: { id }, clock: { displayValue: "90'+4'" }, scoringPlay: type === 'goal', participants: nombres.map((displayName) => ({ athlete: { displayName } })),
+});
+const ESPN = {
+  header: { competitions: [{
+    status: { type: { state: 'post', completed: true } },
+    competitors: [{ homeAway: 'home', team: { id: '1' }, score: '2' }, { homeAway: 'away', team: { id: '2' }, score: '1' }],
+  }] },
+  boxscore: { teams: ['home', 'away'].map((homeAway) => ({ homeAway, statistics: [{ name: 'totalShots', displayValue: '5' }] })) },
+  rosters: [['home', 'Local'], ['away', 'Visitante']].map(([homeAway, e]) => ({ homeAway, formation: '4-3-3', roster: jugadores(e) })),
+  keyEvents: [suceso('goal', '1', 'Local 9'), suceso('yellow-card', '2', 'Visitante 2'), suceso('red-card', '2', 'Visitante 3'), suceso('substitution', '1', 'Local 12', 'Local 11')],
+};
+
+for (const pantalla of [CELULAR, ESCRITORIO]) {
+  test(`Partidos: la ficha se abre, no tiene problemas y al cerrar devuelve el foco (${pantalla.width} px)`, { timeout: 60_000 }, async () => {
+    const contexto = await navegador.newContext({ viewport: pantalla, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    try {
+      await contexto.route('**/*', (ruta) => {
+        const url = new URL(ruta.request().url());
+        if (url.pathname.endsWith('/summary')) return ruta.fulfill({ json: ESPN });
+        return url.hostname === '127.0.0.1' || PERMITIDOS.includes(url.hostname) ? ruta.continue() : ruta.abort();
+      });
+      const page = await contexto.newPage();
+      await page.goto(new URL('html/partidos.html?equipo=#premier', servidor.url).href, { waitUntil: 'networkidle' });
+      // El primer partido del torneo: ya jugado, así pide las dos fuentes.
+      const campo = page.locator('.liga-buscar-campo:visible');
+      await campo.fill(await campo.getAttribute('min'));
+      const boton = page.locator('.abre-ficha:visible').first();
+      const id = await boton.getAttribute('data-ficha');
+      await boton.click();
+      const ficha = page.locator('dialog.fp');
+      await ficha.getByRole('heading', { name: 'Formaciones' }).waitFor();
+      const { violations } = await new AxeBuilder({ page }).include('dialog.fp').analyze();
+      const fallas = violations.filter(esFalla);
+      assert.equal(fallas.length, 0, resumen(fallas));
+      assert.equal(await ficha.evaluate((d) => d.scrollWidth - d.clientWidth), 0, 'no se desborda a lo ancho');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.evaluate(() => document.activeElement?.dataset.ficha), id);
+    } finally {
+      await contexto.close();
+    }
+  });
+}

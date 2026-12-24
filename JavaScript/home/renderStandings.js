@@ -11,7 +11,12 @@ const COLS = [
   ['points', 'PTS', 'Puntos', true],
 ];
 
-const zoneFor = (table, pos) => (table.zones ?? []).find((z) => pos >= z.from && pos <= z.to);
+// Franja de una fila. Un equipo que todavía no jugó no está en descenso: antes de la primera fecha
+// los últimos lugares son solo el orden alfabético (o, en los promedios, los recién ascendidos).
+export function zoneFor(table, row) {
+  const zona = (table.zones ?? []).find((z) => row.position >= z.from && row.position <= z.to);
+  return zona?.type === 'descenso' && !row.played ? undefined : zona;
+}
 
 // Última posición del bloque de zonas que arranca en el 1° sin huecos (1°, 2° a 8°… → 8).
 // Sin zona en el 1°, se cortan los primeros 8.
@@ -37,7 +42,7 @@ function averagesRows(table) {
     seasons.map((y) => el('th', { scope: 'col', class: 'text-center d-none d-md-table-cell' },
       el('abbr', { title: `Puntos ${y}` }, String(y)))));
   const body = table.rows.map((r) => {
-    const zone = zoneFor(table, r.position);
+    const zone = zoneFor(table, r);
     const propio = esClub(r.team);
     return el('tr', { class: [propio ? 'es-club' : '', zone ? `zona--${zone.type}` : ''].join(' ').trim() || null,
       'aria-current': propio ? 'true' : null },
@@ -61,8 +66,9 @@ function renderTable(table) {
   return wrapTable(table, head, body);
 }
 
-// En el celular se ven como mucho las primeras 8 (y el club elegido): el resto, con el botón.
-const visibles = (table) => Math.min(corteDe(table), 8);
+// En el celular se ven como mucho las primeras 8 (y el club elegido): el resto, con el botón. Una
+// tabla corta (los grupos de 4 de una copa) se ve entera.
+export const visibles = (table) => (table.rows.length <= 8 ? table.rows.length : Math.min(corteDe(table), 8));
 
 function standardRows(table) {
   const corte = visibles(table);
@@ -74,7 +80,7 @@ function standardRows(table) {
         el('abbr', { title }, abbr))));
 
   const body = table.rows.map((r) => {
-    const zone = zoneFor(table, r.position);
+    const zone = zoneFor(table, r);
     const propio = esClub(r.team);
     // En el celular se muestran los primeros (y el club elegido); el resto con "Ver tabla completa".
     const extra = !propio && r.position > corte;
@@ -93,6 +99,11 @@ function standardRows(table) {
 function wrapTable(table, head, body) {
   const legend = (table.zones ?? []).map((z) =>
     el('li', { class: `zona--${z.type}` }, `${z.from === z.to ? `${z.from}°` : `${z.from}° a ${z.to}°`}: ${z.label}`));
+
+  const enDescenso = (table.zones ?? []).filter((z) => z.type === 'descenso').flatMap((z) => table.rows.slice(z.from - 1, z.to));
+  if (enDescenso.some((r) => !r.played)) {
+    legend.push(el('li', { class: 'tabla-nota' }, 'El descenso se marca cuando el equipo ya jugó.'));
+  }
 
   const recortada = table.type !== 'promedios' && table.rows.some((r) => !esClub(r.team) && r.position > visibles(table));
   return el('div', { class: `tabla-posiciones${recortada ? ' recortada' : ''}` },

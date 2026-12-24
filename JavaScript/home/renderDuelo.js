@@ -5,6 +5,8 @@ import { CONFIG } from './config.js';
 import { el, escudo } from './dom.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { coloresDuelo, diasHasta, partidosDuelo, rondaInicial, vaGanando } from '../lib/duelo.js';
+import { abrirFicha, tieneFicha } from '../lib/abrir-ficha.js';
+import { competenciaDe, metaDe, rondaDe } from '../lib/copas.js';
 import { textoEnJuego } from '../lib/envivo.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agruparPorRonda } from '../lib/partidos-dia.js';
@@ -49,11 +51,12 @@ function datosPrevia(m) {
 }
 
 function pie(m) {
+  const ronda = rondaDe(m);
   if (m.status === 'en-juego') return el('span', { 'data-reloj': m.id }, textoEnJuego(m));
-  if (m.status === 'finalizado') return el('span', {}, m.detail ? `${m.round}. ${m.detail}` : `${m.round}, final`);
-  if (m.status === 'postergado') return el('span', {}, `${m.round}, postergado`);
+  if (m.status === 'finalizado') return el('span', {}, m.detail ? `${ronda}. ${m.detail}` : `${ronda}, final`);
+  if (m.status === 'postergado') return el('span', {}, `${ronda}, postergado`);
   const hora = horaAConfirmar(m.date) ? 'hora a confirmar' : `${horaFmt.format(new Date(m.date))} h`;
-  return el('span', {}, `${m.round}, ${hora}`, m.venue ? el('span', { class: 'duelo-cancha' }, m.venue) : null);
+  return el('span', {}, `${ronda}, ${hora}`, m.venue ? el('span', { class: 'duelo-cancha' }, m.venue) : null);
 }
 
 // Elección de la persona entre un dibujo y otro (el marcador en vivo vuelve a dibujar).
@@ -106,11 +109,18 @@ export function renderDuelo(container, meta, fixtures) {
     return texto ? el('p', { class: 'duelo-goles' }, texto) : null;
   };
   const porJugar = !conMarcador;
+  // La ficha: el botón principal si ya se juega o terminó; si falta, un link al lado de Agendar.
+  const botonFicha = (cls) => {
+    const b = el('button', { type: 'button', class: cls, 'data-vista': 'ficha' }, 'Ver ficha');
+    b.addEventListener('click', () => abrirFicha(m, metaDe(m, meta)));
+    return b;
+  };
+  const conFicha = tieneFicha(m, metaDe(m, meta));
   const accion = porJugar
     ? el('button', { type: 'button', class: 'duelo-boton', 'data-vista': 'agendar' }, 'Agendar')
-    : el('a', { class: 'duelo-boton', href: './html/partidos.html' }, 'Partidos');
+    : conFicha ? botonFicha('duelo-boton') : el('a', { class: 'duelo-boton', href: './html/partidos.html' }, 'Partidos');
   if (porJugar) {
-    const competencia = [meta?.competition?.name, meta?.competition?.phase].filter(Boolean).join(' ');
+    const competencia = competenciaDe(m, [meta?.competition?.name, meta?.competition?.phase].filter(Boolean).join(' '));
     accion.addEventListener('click', () => agendarPartido(m, competencia));
   }
 
@@ -133,7 +143,7 @@ export function renderDuelo(container, meta, fixtures) {
     pintarLado(el('div', { class: 'duelo-visita' },
       el('div', { class: 'duelo-fila' }, datoVisita, escudo(m.away, { grande: true }) ?? el('span')),
       el('div', { class: 'duelo-cabecera' }, nombre(m.away), golesDe('away')),
-      el('div', { class: 'duelo-pie' }, pie(m), accion)), visita));
+      el('div', { class: 'duelo-pie' }, pie(m), porJugar && conFicha ? botonFicha('duelo-ficha') : null, accion)), visita));
   container.classList.toggle('duelo--con-vistas', Boolean(opciones));
   if (opciones) container.append(opciones);
   for (const img of container.querySelectorAll('.escudo')) img.loading = 'eager';
@@ -221,7 +231,13 @@ export function renderFecha(container, fixtures, { prode = false } = {}) {
     pintar();
     acciones.push(b);
   }
-  if (prode) acciones.push(el('a', { href: './html/prode.html' }, 'Pronosticar en el Prode'));
+  // Mientras el fixture es provisorio (de Promiedos) el servidor no acepta pronósticos.
+  const sinAbrir = orden.every((m) => m.provisional);
+  if (prode) {
+    acciones.push(sinAbrir
+      ? el('p', { class: 'fecha-nota' }, 'El ', el('a', { href: './html/prode.html' }, 'Prode'), ' abre cuando se confirmen los horarios')
+      : el('a', { href: './html/prode.html' }, 'Pronosticar en el Prode'));
+  }
   if (acciones.length) container.append(el('div', { class: 'fecha-acciones' }, acciones));
   if (conFoco) container.querySelector(`[data-paso="${conFoco}"]`)?.focus({ preventScroll: true });
 }

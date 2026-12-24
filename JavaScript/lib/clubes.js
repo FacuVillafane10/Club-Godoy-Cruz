@@ -11,6 +11,7 @@
 //     banda     una banda diagonal, como River
 //     mitad     mitad y mitad, como Newell's
 //     liso      un solo color
+//     seleccion bastones con filete dorado: solo para SELECCION, abajo
 // - codigo: el del escudo en fotos/escudos/{codigo}.png (null = sin escudo propio: se usa el de ESPN).
 // - liga: 'primera' (si no se pone) o 'nacional' (los de la temporada 2027). Es solo el respaldo para armar el selector sin
 //   datos: cuando se pueden leer, manda la tabla de posiciones de cada liga (JavaScript/lib/club.js).
@@ -97,7 +98,12 @@ export const CLUBES = {
   'tristan-suarez': { nombre: 'Tristán Suárez', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones', liga: 'nacional' },
 };
 
-// Sin club elegido (o un club que no está en la lista): un tema neutro.
+// Sin club elegido: los colores de la Selección (celeste, blanco y el dorado del sol), con el emblema
+// de la AFA (fotos/afa.webp). Los mismos valores están como respaldo en sass/partials/_variables.scss
+// y en el theme-color de las páginas.
+export const SELECCION = { nombre: '', codigo: null, primario: '#14508c', camiseta: ['#74acdf', '#ffffff'], patron: 'seleccion' };
+
+// Un club que no está en la lista: un tema neutro.
 export const NEUTRO = { nombre: '', codigo: null, primario: '#2b3a55', camiseta: ['#2b3a55', '#ffffff'], patron: 'bastones' };
 
-export const PATRONES = ['bastones', 'franja', 'banda', 'mitad', 'liso'];
+export const PATRONES = ['bastones', 'franja', 'banda', 'mitad', 'liso', 'seleccion'];

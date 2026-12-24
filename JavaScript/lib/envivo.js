@@ -139,7 +139,9 @@ export function seguirEnVivo({ meta, fixtures, onCambio, fetchImpl = fetch, ahor
   const copa = copaDe(meta);
   if ((!liga && !copa) || !fixtures) return () => {};
 
-  const todos = [...(fixtures.matches ?? []), ...(fixtures.league?.matches ?? [])];
+  // Los partidos de otra copa sumados a los del club (lib/copas.js) los sigue su propia copa.
+  const todos = [...(fixtures.matches ?? []), ...(fixtures.league?.matches ?? [])]
+    .filter((m) => !m.copa || m.copa === meta.competition?.name);
   // Un partido del Tomba está en las dos listas (objetos distintos): se actualizan los dos.
   const porId = new Map();
   for (const m of todos) {
@@ -164,7 +166,7 @@ export function seguirEnVivo({ meta, fixtures, onCambio, fetchImpl = fetch, ahor
     // ESPN: un pedido por día de partido (la fecha de data/ ya está en hora argentina).
     // Promiedos: un solo pedido con los partidos actuales de la copa.
     const dias = [...new Set(enVentana.map((m) => m.date.slice(0, 10).replace(/-/g, '')))];
-    const urls = copa ? [`${PROMIEDOS}/league/games/${copa}/latest`] : dias.map((d) => `${SITE}/${liga}/scoreboard?dates=${d}`);
+    const urls = copa ? [`${PROMIEDOS}/league/games/${copa}/latest?country_id=AR`] : dias.map((d) => `${SITE}/${liga}/scoreboard?dates=${d}`);
     try {
       const bodies = await Promise.all(urls.map(async (url) => {
         const res = await fetchImpl(url, { cache: 'no-store' });

@@ -238,6 +238,21 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
 
   .duelo-cancha { display: block; font-weight: 400; }
 
+  // Link a la ficha, entre el dato del partido y Agendar.
+  .duelo-ficha {
+    flex: none;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .duelo-boton {
     flex: none;
     display: inline-flex;
@@ -405,6 +420,16 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
+    }
+
+    // "El Prode abre cuando…": el link va dentro de la frase.
+    .fecha-nota {
+      margin: 0;
+      color: $gris;
+      font-size: 0.85rem;
+      line-height: 44px;
+
+      a { min-height: 0; font-size: inherit; }
     }
   }
 

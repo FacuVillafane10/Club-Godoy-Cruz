@@ -7,14 +7,14 @@ import { CLUBES } from './clubes.js';
 import { olvidarLugares } from './lugar.js';
 import { agruparClubes, clubActual, clubesDeLaLista, clubesDescendidos, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
-export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png' };
+export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png', escudo: 'fotos/afa.webp' };
 
 const url = (ruta) => new URL(ruta, CONFIG.siteRoot).href;
 
 // Encabezado, pie y portada con el club elegido (o el nombre del sitio, sin club).
 export function pintarClub(club = clubActual()) {
   const nombre = club?.nombre ?? SITIO.nombre;
-  const logo = url(club?.logo ?? SITIO.icono);
+  const logo = url(club ? club.logo ?? SITIO.icono : SITIO.escudo);
   for (const img of document.querySelectorAll('.marca-escudo, .sitio-footer-escudo, .portada-escudo')) {
     // En el pie y la portada pasa los 150 px reales del escudo común (se veía pixelado): va el de
     // 500 px y, si ese no está, el común.
@@ -22,7 +22,7 @@ export function pintarClub(club = clubActual()) {
     img.onerror = src === logo ? null : () => { img.onerror = null; img.src = logo; };
     img.src = src;
     // La portada lo nombra; en el encabezado y el pie el nombre está al lado.
-    if (img.classList.contains('portada-escudo')) img.alt = club ? `Escudo de ${club.nombre}` : '';
+    if (img.classList.contains('portada-escudo')) img.alt = club ? `Escudo de ${club.nombre}` : 'Escudo de la AFA';
   }
   for (const n of document.querySelectorAll('.marca-nombre, .sitio-footer-nombre')) n.textContent = nombre;
   // Con el espacio después de "Primera": en escritorio las dos partes van en la misma línea

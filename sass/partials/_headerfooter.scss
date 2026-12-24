@@ -159,6 +159,13 @@ body > main {
   width: 48px;
   height: 48px;
   object-fit: contain;
+
+  // El emblema de la AFA es dorado: va en un círculo oscuro, como en la portada.
+  @include seleccion {
+    background: $azul-noche;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px $dorado;
+  }
 }
 
 .marca-nombre {

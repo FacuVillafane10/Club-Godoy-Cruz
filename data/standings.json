@@ -1060,6 +1060,12 @@
           "to": 9,
           "type": "otro",
           "label": "Copa Sudamericana (Group Stage)"
+        },
+        {
+          "from": 30,
+          "to": 30,
+          "type": "descenso",
+          "label": "Descenso"
         }
       ]
     },

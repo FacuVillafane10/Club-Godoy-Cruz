@@ -319,20 +319,18 @@ export async function fetchLeagueMatches(client, league, scoreboard, mapTeam, {
   // Fase regular: la instancia es solo el nombre del torneo (las eliminatorias llevan "· Semifinal", etc.).
   const regulares = matches.filter((m) => m.round === torneoActual);
   // Números de fecha de otra fuente (fechasDe: partidos → { id: fecha }, o null si no pudo).
-  // Se guardan en el caché y solo se vuelven a pedir si aparece un partido sin fecha.
-  let fechas = null;
+  // Pueden venir incompletos: los confirmados se guardan en el caché, los demás se calculan por
+  // orden de partidos y se vuelven a pedir en la próxima corrida.
+  asignarFechas(regulares);
   if (fechasDe && regulares.length) {
     const guardadas = vigente ? base.fechas ?? {} : {};
-    fechas = regulares.every((m) => guardadas[m.id]) ? guardadas : await fechasDe(regulares);
-  }
-  if (fechas) {
-    out.fechas = Object.fromEntries(regulares.map((m) => [m.id, fechas[m.id]]));
-    for (const m of regulares) {
+    const fechas = regulares.every((m) => guardadas[m.id]) ? guardadas : { ...guardadas, ...await fechasDe(regulares) };
+    const confirmados = regulares.filter((m) => fechas[m.id]);
+    if (confirmados.length) out.fechas = Object.fromEntries(confirmados.map((m) => [m.id, fechas[m.id]]));
+    for (const m of confirmados) {
       m.matchday = fechas[m.id];
-      m.round = [m.round, `Fecha ${m.matchday}`].filter(Boolean).join(' · ');
+      m.round = [torneoActual, `Fecha ${m.matchday}`].filter(Boolean).join(' · ');
     }
-  } else {
-    asignarFechas(regulares);
   }
   const nombre = anual ? nombreAnual : torneoActual;
   return { nombre: year ? `${nombre} ${year}`.trim() : nombre, matches, cache: out, pedidos };

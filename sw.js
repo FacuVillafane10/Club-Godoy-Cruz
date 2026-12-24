@@ -19,7 +19,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-f76b16f12f3d';
+const VERSION = 'primera-5b4fb6e40c44';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // El sitio completo. Rutas relativas a este archivo.
@@ -44,6 +44,7 @@ const BASE = [
   'fotos/ligas/ligue-1.webp',
   'fotos/ligas/trofeo-campeones.webp',
   'fotos/icono-192.png',
+  'fotos/afa.webp',
   'fotos/iconos.svg',
   'JavaScript/home/index.js',
   'JavaScript/home/config.js',
@@ -56,16 +57,19 @@ const BASE = [
   'JavaScript/home/renderScorers.js',
   'JavaScript/home/renderStandings.js',
   'JavaScript/home/renderTablero.js',
+  'JavaScript/lib/abrir-ficha.js',
   'JavaScript/lib/agendar.js',
   'JavaScript/lib/campania.js',
   'JavaScript/lib/club.js',
   'JavaScript/lib/clubes.js',
+  'JavaScript/lib/copas.js',
   'JavaScript/lib/cuotas.js',
   'JavaScript/lib/duelo.js',
   'JavaScript/lib/edad.js',
   'JavaScript/lib/envivo.js',
   'JavaScript/lib/promiedos-partido.js',
   'JavaScript/lib/espn-partido.js',
+  'JavaScript/lib/ficha.js',
   'JavaScript/lib/grupos-ligas.js',
   'JavaScript/lib/ics.js',
   'JavaScript/lib/partidos-dia.js',
@@ -78,6 +82,7 @@ const BASE = [
   'JavaScript/lib/prode.js',
   'JavaScript/prode/index.js',
   'JavaScript/prode/api.js',
+  'JavaScript/partidos/ficha.js',
   'JavaScript/partidos/index.js',
   'JavaScript/jugadores.js',
 ];
@@ -97,6 +102,15 @@ const DATOS = [
   'data/copas/trofeo-de-campeones/meta.json',
   'data/copas/trofeo-de-campeones/standings.json',
   'data/copas/trofeo-de-campeones/fixtures.json',
+  'data/copas/copa-argentina/meta.json',
+  'data/copas/copa-argentina/standings.json',
+  'data/copas/copa-argentina/fixtures.json',
+  'data/copas/libertadores/meta.json',
+  'data/copas/libertadores/standings.json',
+  'data/copas/libertadores/fixtures.json',
+  'data/copas/sudamericana/meta.json',
+  'data/copas/sudamericana/standings.json',
+  'data/copas/sudamericana/fixtures.json',
   'data/cuotas.json',
   'data/europa/premier/meta.json',
   'data/europa/premier/standings.json',
