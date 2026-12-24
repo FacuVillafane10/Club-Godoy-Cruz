@@ -57,6 +57,8 @@ try {
       deviceScaleFactor: 1.75,
       isMobile: true,
       hasTouch: true,
+      // El mismo teléfono que emula Lighthouse (Android): el sitio cambia algunas cosas en Android.
+      userAgent: 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36',
     });
     await contexto.route('**/*', (ruta) => {
       const host = new URL(ruta.request().url()).hostname;
