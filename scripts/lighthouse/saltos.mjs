@@ -25,6 +25,19 @@ function observar() {
   const caja = (r) => `y=${Math.round(r.y)} alto=${Math.round(r.height)}`;
   window.__saltos = [];
   window.__lcp = [];
+  window.__pos = [];
+  const t0 = performance.now();
+  const mirar = () => {
+    const f = document.querySelector('footer');
+    const c = document.querySelector('main');
+    const d = document.querySelector('dialog[open]');
+    if (f) {
+      const r = `pie=${Math.round(f.getBoundingClientRect().top)} main=${Math.round(c?.getBoundingClientRect().height ?? -1)} dialogo=${d ? 'abierto' : 'no'} scroll=${Math.round(scrollY)}`;
+      if (window.__pos.at(-1)?.r !== r) window.__pos.push({ ms: Math.round(performance.now() - t0), r });
+    }
+    if (performance.now() - t0 < 10000) requestAnimationFrame(mirar);
+  };
+  requestAnimationFrame(mirar);
   new PerformanceObserver((lista) => {
     for (const e of lista.getEntries()) {
       if (e.hadRecentInput) continue;
@@ -68,7 +81,8 @@ try {
     const p = await contexto.newPage();
     await p.goto(servidor.url + pagina.ruta, { waitUntil: 'load' });
     await p.waitForTimeout(12000);
-    const { saltos, lcp } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp }));
+    const { saltos, lcp, pos } = await p.evaluate(() => ({ saltos: window.__saltos, lcp: window.__lcp, pos: window.__pos }));
+    if (process.env.SALTOS_POSICIONES) for (const x of pos.slice(0, 40)) console.log(`  [${x.ms} ms] ${x.r}`);
     const total = saltos.reduce((s, x) => s + x.valor, 0);
     console.log(`\n## ${pagina.nombre}: CLS total ${total.toFixed(3)}`);
     for (const s of saltos.filter((x) => x.valor >= 0.001)) {
