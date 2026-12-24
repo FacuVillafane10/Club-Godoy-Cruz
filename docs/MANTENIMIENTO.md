@@ -108,13 +108,23 @@ npm run test:a11y      # scripts/a11y/, levanta un servidor local; necesita red 
 
 ### Rendimiento
 
-En cada PR, el trabajo `rendimiento` de `.github/workflows/ci.yml` mide Inicio y Partidos con [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (configuración en `lighthouserc.cjs`): celular con conexión lenta simulada, tres corridas por página, y toma la del medio. Falla si el puntaje de rendimiento queda por debajo de 90. El resumen de la corrida muestra una tabla con el puntaje y las métricas (primer dibujo, LCP, bloqueo, saltos) y, si una página no llega, una anotación con lo que más le resta; los informes completos quedan en el artefacto `lighthouse` durante 14 días. El marcador en vivo (ESPN y Promiedos) no se carga en la medición porque cambia según haya partidos. Para correrlo en la compu (necesita Chrome instalado):
+En cada PR, el trabajo `rendimiento` de `.github/workflows/ci.yml` mide Inicio y Partidos con [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (configuración en `lighthouserc.cjs`): celular con conexión lenta simulada, primera visita, tres corridas por página, y toma la del medio. Falla si el puntaje de rendimiento queda por debajo de 90. El resumen de la corrida muestra una tabla con el puntaje y las métricas (primer dibujo, LCP, bloqueo, saltos) y, si una página no llega, una anotación con la métrica que más le resta; los informes completos quedan en el artefacto `lighthouse` durante 14 días, y el paso "Detalle de saltos y dibujo principal" (`npm run saltos`) dice qué elemento salta, cuál es el dibujo principal y qué tareas largas hay. El marcador en vivo (ESPN y Promiedos) no se carga en la medición porque cambia según haya partidos. Para correrlo en la compu (necesita Chrome instalado):
 
 ```bash
 npm install
 npm run test:lighthouse              # informes en .lighthouseci/informes/
 node scripts/lighthouse/resumen.mjs  # tabla de puntajes
+npm run saltos                       # qué salta y qué tarda
 ```
+
+Lo que lo mantiene arriba de 90 (si se toca, volver a mirar el puntaje):
+
+- **Sin saltos al cargar.** En el Inicio del celular el duelo y la portada ocupan el mismo alto (`.portada-zona`, 440 px); sin club guardado arranca con la portada y el duelo aparece si hay partido. El renglón de los botones de liga de Temporada queda reservado. En Partidos la bajada, el interruptor de cuotas y la lista (una pantalla) reservan su lugar mientras cargan.
+- **Lo principal no arranca transparente.** Lo que entra con una animación desde opacidad 0 no cuenta como dibujado: la portada (`escudo-entra`, `sube`) y los paneles de Partidos (`asoma`) arrancan en 0,3.
+- **Módulos y datos de entrada.** `index.html` y `html/partidos.html` tienen un bloque `<link rel="modulepreload">` con todos los módulos que importan (y Partidos, los datos de la primera tanda). Lo arma `npm run precarga` (`scripts/precarga-modulos.mjs`) y `npm test` avisa si quedó viejo: correrlo al sumar o sacar un import.
+- **Partidos arma cada panel al mostrarlo**, no todas las ligas de entrada.
+- **El selector de la primera visita espera.** En Partidos (`<body data-espera-contenido>`) se abre después de que se dibujan los partidos (`contenidoDibujado()` en `JavaScript/lib/sitio.js`), así sus escudos no se bajan antes.
+- **Escudos de ESPN achicados.** Los de 500 px se piden a 80 px al servicio de imágenes de ESPN (`escudoChico` en `JavaScript/home/dom.js`); si no carga, se usa el original.
 
 ### Partidos y calendario
 

@@ -73,11 +73,6 @@ jobs:
       - name: Detalle de saltos y dibujo principal
         if: always()
         run: npm run saltos
-        env:
-          SALTOS_POSICIONES: '1'
-      - name: TEMPORAL diagnóstico
-        if: always()
-        run: node scripts/lighthouse/debug-tmp.mjs
       - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v4
