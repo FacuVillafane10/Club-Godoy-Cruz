@@ -11,7 +11,8 @@
 // navegador. Hoy los horarios salen de ESPN.
 
 import { withRanks } from '../lib/output.mjs';
-import { EQUIPOS_ESPN, slug } from './espn.mjs';
+import { EQUIPOS_ESPN, fechaLocal, slug } from './espn.mjs';
+import { estadoJuego } from '../../JavaScript/lib/promiedos-partido.js';
 
 const BASE = 'https://www.promiedos.com.ar';
 const API = 'https://api.promiedos.com.ar';
@@ -454,6 +455,67 @@ export async function fechasDePromiedos(client, ligaPath, partidos) {
   const juegos = [];
   for (const r of rondas) juegos.push(...juegosDeRonda(await client.api(`league/games/${id}/${r.key}`), r.fecha));
   return fechasPorPartido(partidos, juegos);
+}
+
+// ---------------------------------------------------------------------------
+// Fixture de respaldo: cuando ESPN todavía no cargó los partidos de un torneo que ya se sorteó
+// (pasa con el Apertura: la Liga publica el fixture en diciembre y ESPN lo carga más tarde), los
+// partidos salen de Promiedos, con los mismos equipos que la tabla de ESPN. Van marcados
+// `provisional: true` y con id "promiedos-…": cuando ESPN los publique se reemplazan por los de
+// ESPN (otro id), así que el prode no los ofrece (los pronósticos se guardan por id).
+// Promiedos pone la misma hora a todos los partidos de una fecha sin horarios: esa fecha queda
+// "hora a confirmar" (T00:00, como ESPN).
+// ---------------------------------------------------------------------------
+
+// rondas: [{ fecha, body }] (body: respuesta de league/games). equipos: Map id → equipo de la
+// tabla de ESPN. Error si un equipo de Promiedos no está en la tabla.
+export function partidosDeFechas(rondas, mapTeam, equipos) {
+  const faltan = new Set();
+  const equipo = (t) => {
+    const m = equipoDelSitio(t, mapTeam);
+    const deTabla = equipos.get(m.id);
+    if (!deTabla) faltan.add(t?.name ?? t?.url_name ?? '?');
+    return deTabla ?? m;
+  };
+  const matches = [];
+  for (const { fecha, body } of rondas) {
+    if (!Array.isArray(body?.games)) throw new Error(`Fecha ${fecha}: la API no trae games`);
+    const horas = new Set(body.games.map((g) => g.start_time));
+    const sinHorarios = body.games.length > 1 && horas.size === 1;
+    for (const g of body.games) {
+      const [local, visitante] = g.teams ?? [];
+      if (!g.id || !local || !visitante) throw new Error(`Fecha ${fecha}: partido ${g.id ?? '?'} sin equipos`);
+      const ms = horaDeServidor(g.start_time);
+      if (Number.isNaN(ms)) throw new Error(`Fecha ${fecha}: partido ${g.id} con hora ilegible (${g.start_time})`);
+      const home = equipo(local);
+      const away = equipo(visitante);
+      const { clock: _clock, ...estado } = estadoJuego(g, home, away);
+      matches.push({
+        id: `promiedos-${g.id}`,
+        round: `Fecha ${fecha}`,
+        matchday: fecha,
+        date: fechaLocal(new Date(ms).toISOString(), !sinHorarios),
+        home,
+        away,
+        venue: null,
+        ...estado,
+        provisional: true,
+      });
+    }
+  }
+  if (faltan.size) throw new Error(`equipos de Promiedos que no están en la tabla de ESPN: ${[...faltan].join(', ')}`);
+  return matches.sort((a, b) => new Date(a.date) - new Date(b.date) || a.matchday - b.matchday);
+}
+
+// Descarga: la página de la liga (sus fechas) y una consulta a la API por fecha.
+export async function fixtureDePromiedos(client, ligaPath, mapTeam, equipos) {
+  const id = String(ligaPath ?? '').split('/').pop();
+  if (!id) throw new Error('falta la página de la liga en Promiedos');
+  const fechas = rondasRegulares(await client.page(ligaPath));
+  if (!fechas.length) throw new Error('la liga no tiene fechas de fase regular');
+  const rondas = [];
+  for (const r of fechas) rondas.push({ fecha: r.fecha, body: await client.api(`league/games/${id}/${r.key}`) });
+  return partidosDeFechas(rondas, mapTeam, equipos);
 }
 
 // ---------------------------------------------------------------------------

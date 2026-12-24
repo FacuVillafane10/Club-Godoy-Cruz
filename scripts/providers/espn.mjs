@@ -366,7 +366,9 @@ export async function temporadaSiguiente(client, league, scoreboard, now = new D
 // Descarga completa: 4 consultas más los días de la liga que falten en el caché.
 // ---------------------------------------------------------------------------
 
-export async function fetchData(client, config, { now = new Date(), logos = new Set(), cache = null, fechasDe = null } = {}) {
+// fixtureDeRespaldo(mapTeam, equipos): partidos de otra fuente (Promiedos) para cuando ESPN no
+// tiene ninguno del torneo actual; null si tampoco hay. equipos: Map id → equipo de la tabla.
+export async function fetchData(client, config, { now = new Date(), logos = new Set(), cache = null, fechasDe = null, fixtureDeRespaldo = null } = {}) {
   const { league, teamId, zonas = [], avisos = {}, scorersLimit = 25 } = config.espn;
   const mapTeam = makeTeamMapper(logos);
 
@@ -408,6 +410,12 @@ export async function fetchData(client, config, { now = new Date(), logos = new 
   const liga = await fetchLeagueMatches(client, league, scoreboard, mapTeam, {
     cache, now, anual: Boolean(config.espn.anual), nombreAnual: config.espn.competitionName ?? '', fechasDe, sinFases: Boolean(config.espn.sinFases),
   });
+  // Torneo ya sorteado que ESPN todavía no cargó (tabla con los equipos, ningún partido).
+  if (!liga.matches.length && fixtureDeRespaldo && standings.tables.length) {
+    const equipos = new Map(standings.tables.flatMap((t) => t.rows.map((r) => [r.team.id, r.team])));
+    const respaldo = await fixtureDeRespaldo(mapTeam, equipos);
+    if (respaldo?.length) liga.matches = respaldo;
+  }
   // El fixture por equipo de ESPN tarda más que el de la liga: mientras tanto, salen de la liga.
   if (teamId && !matches.length) {
     matches = liga.matches.filter((m) => m.home.id === tomba.id || m.away.id === tomba.id).map((m) => ({ ...m }));
