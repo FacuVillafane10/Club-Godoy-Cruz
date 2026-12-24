@@ -4,7 +4,7 @@
 // #no-contarme al final de la dirección (otra vez, vuelve a contar).
 
 // Código del sitio en GoatCounter: xxxx en xxxx.goatcounter.com. Vacío = no se cuenta nada.
-export const CODIGO = '';
+export const CODIGO = 'hinchadeprimera';
 const DOMINIO = 'hinchadeprimera.netlify.app';
 const CLAVE = 'no-contarme';
 
