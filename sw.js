@@ -19,7 +19,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-283e8c79d562';
+const VERSION = 'primera-edfe90f3bf9c';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // El sitio completo. Rutas relativas a este archivo.
@@ -33,6 +33,7 @@ const BASE = [
   'html/jugadores.html',
   'html/simulador.html',
   'html/temporadas.html',
+  'html/avisos.html',
   'html/apoyar.html',
   'html/sugerencias.html',
   'css/estilos.css',
@@ -81,6 +82,7 @@ const BASE = [
   'JavaScript/lib/registrar-sw.js',
   'JavaScript/lib/simulador.js',
   'JavaScript/lib/temporadas.js',
+  'JavaScript/lib/avisos.js',
   'JavaScript/lib/sitio.js',
   'JavaScript/lib/sugerencias.js',
   'JavaScript/lib/prode.js',
@@ -90,6 +92,7 @@ const BASE = [
   'JavaScript/partidos/index.js',
   'JavaScript/simulador/index.js',
   'JavaScript/temporadas/index.js',
+  'JavaScript/avisos/index.js',
   'JavaScript/jugadores.js',
 ];
 
@@ -193,6 +196,29 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'calentar') event.waitUntil(calentar());
+});
+
+// Avisos (netlify/lib/avisos.mjs): { titulo, texto, tag, url }. Uno con el mismo tag reemplaza al anterior.
+self.addEventListener('push', (event) => {
+  let aviso = {};
+  try { aviso = event.data?.json() ?? {}; } catch { /* sin datos legibles */ }
+  // Siempre se muestra algo: el navegador da de baja al sitio que recibe un aviso y no lo muestra.
+  event.waitUntil(self.registration.showNotification(aviso.titulo ?? 'Primera', {
+    body: aviso.texto ?? 'Hay novedades en el sitio.', tag: aviso.tag, icon: absoluta('fotos/icono-192.png'), data: { url: aviso.url ?? './' },
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  // Solo páginas del sitio.
+  const pedida = absoluta(event.notification.data?.url ?? './');
+  const url = pedida.startsWith(self.registration.scope) ? pedida : absoluta('./');
+  event.waitUntil((async () => {
+    const [abierta] = await self.clients.matchAll({ type: 'window' });
+    if (!abierta) return self.clients.openWindow(url);
+    await abierta.focus();
+    return abierta.navigate(url).catch(() => self.clients.openWindow(url));
+  })());
 });
 
 // Baja los datos que falten o que ya no estén frescos.

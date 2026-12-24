@@ -22,6 +22,7 @@ const PAGINAS = [
   { nombre: 'Simulador', ruta: 'html/simulador.html' },
   { nombre: 'Plantel', ruta: 'html/jugadores.html' },
   { nombre: 'Temporadas', ruta: 'html/temporadas.html' },
+  { nombre: 'Avisos', ruta: 'html/avisos.html' },
 ];
 
 const CELULAR = { width: 390, height: 844 };

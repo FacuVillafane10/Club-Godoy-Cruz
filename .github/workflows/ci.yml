@@ -17,7 +17,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      # Los tests y el validador no tienen dependencias: no hace falta npm install.
+          cache: npm
+      # Los tests de los avisos usan web-push.
+      - name: Instalar dependencias
+        run: npm ci
       - name: Tests del adaptador de datos
         run: npm test
       - name: Validar la carga manual

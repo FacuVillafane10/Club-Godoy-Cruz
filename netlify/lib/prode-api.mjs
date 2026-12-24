@@ -28,11 +28,11 @@ import {
   limpiarApodo, limpiarNombre, pronosticosVisibles, resultadoFinal,
 } from '../../JavaScript/lib/prode.js';
 
-const json = (status, body) => new Response(JSON.stringify(body), {
+export const json = (status, body) => new Response(JSON.stringify(body), {
   status,
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });
-const error = (status, mensaje) => json(status, { error: mensaje });
+export const error = (status, mensaje) => json(status, { error: mensaje });
 
 const ALFABETO = 'abcdefghijkmnpqrstuvwxyz23456789'; // sin 0/o ni 1/l: se dictan sin confundir
 function aleatorio(largo) {
@@ -45,12 +45,12 @@ const nuevoIdJugador = () => aleatorio(6);
 const nuevaClave = () => aleatorio(24);
 const CLAVE = /^[a-z0-9]{24}$/;
 
-async function sha256(texto) {
+export async function sha256(texto) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function leerCuerpo(req) {
+export async function leerCuerpo(req) {
   try {
     const texto = await req.text();
     if (texto.length > 20_000) return null;
@@ -76,13 +76,13 @@ export async function partidosPublicados(req) {
 
 const claveDe = (req) => /^Bearer\s+([a-z0-9]{24})$/i.exec(req.headers.get('authorization') ?? '')?.[1]?.toLowerCase() ?? null;
 
-async function jugadorConClave(grupo, clave) {
+export async function jugadorConClave(grupo, clave) {
   if (!clave) return null;
   const hash = await sha256(clave);
   return grupo.miembros.find((m) => m.hash === hash) ?? null;
 }
 
-async function leerGrupo(s, id) {
+export async function leerGrupo(s, id) {
   const r = await s.getWithMetadata(`grupos/${id}`, { type: 'json' });
   return { grupo: r?.data ?? null, etag: r?.etag };
 }
@@ -141,17 +141,17 @@ const diaFmt = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Argentina/Mendoza', year: 'numeric', month: '2-digit', day: '2-digit',
 });
 
-// Suma un grupo al contador de la IP para hoy. true: hay cupo (o la IP es desconocida);
+// Suma un grupo (o lo que cuente `campo`) al contador de la IP para hoy. true: hay cupo (o la IP es desconocida);
 // false: llegó al tope; null: no se pudo escribir el contador (mucha concurrencia).
-async function reservarCupo(s, ip, t) {
+export async function reservarCupo(s, ip, t, { maximo = MAX_GRUPOS_POR_DIA, campo = 'grupos' } = {}) {
   if (typeof ip !== 'string' || !ip) return true;
   const dia = diaFmt.format(new Date(t));
   const clave = `limites/${dia}/${await sha256(`${dia}|${ip}`)}`;
   for (let intento = 0; intento < 5; intento += 1) {
     const r = await s.getWithMetadata(clave, { type: 'json' });
-    const usados = Number.isInteger(r?.data?.grupos) ? r.data.grupos : 0;
-    if (usados >= MAX_GRUPOS_POR_DIA) return false;
-    const { modified } = await s.setJSON(clave, { grupos: usados + 1 }, r ? { onlyIfMatch: r.etag } : { onlyIfNew: true });
+    const usados = Number.isInteger(r?.data?.[campo]) ? r.data[campo] : 0;
+    if (usados >= maximo) return false;
+    const { modified } = await s.setJSON(clave, { [campo]: usados + 1 }, r ? { onlyIfMatch: r.etag } : { onlyIfNew: true });
     if (modified) return true;
   }
   return null;
@@ -168,11 +168,12 @@ const ERROR_APODO = 'Tu apodo tiene que tener entre 2 y 20 caracteres.';
 // preview-server, dev o una rama con contexto propio como staging) usa uno propio, así un
 // fixtures.json de prueba no escribe resultados ni grupos de producción.
 // Sin contexto conocido se queda en el del sitio, como siempre.
-export function storeDelProde(context, { getStore, getDeployStore }) {
-  const opciones = { name: 'prode', consistency: 'strong' };
+export function storeDelSitio(name, context, { getStore, getDeployStore }) {
+  const opciones = { name, consistency: 'strong' };
   const contexto = context?.deploy?.context;
   return contexto && contexto !== 'production' ? getDeployStore(opciones) : getStore(opciones);
 }
+export const storeDelProde = (context, stores) => storeDelSitio('prode', context, stores);
 
 export function crearApi({ store, partidos = partidosPublicados, ahora = Date.now, ip = () => null }) {
   async function crearGrupo(req) {

@@ -62,7 +62,7 @@ function mostrarPasos() {
         crear('li', {}, 'Tocá ', crear('strong', {}, 'Compartir '), icono('arrow-up-from-bracket'),
           ' (abajo en Safari; arriba, en la barra de direcciones, en Chrome).'),
         crear('li', {}, 'Elegí ', crear('strong', {}, 'Agregar a inicio'), '. Si no aparece, bajá o tocá ', crear('strong', {}, 'Ver más'), '.'),
-        crear('li', {}, 'Tocá ', crear('strong', {}, 'Agregar'), '. El escudo del Tomba queda en tu pantalla de inicio.')),
+        crear('li', {}, 'Tocá ', crear('strong', {}, 'Agregar'), '. El sitio queda en tu pantalla de inicio.')),
       cerrar);
     cerrar.addEventListener('click', () => dialogo.close());
     // Tocar fuera del cuadro también lo cierra.
@@ -104,7 +104,7 @@ function tarjeta(cont) {
   cont.replaceChildren(
     crear('span', { class: 'instalar-icono', 'aria-hidden': 'true' }, icono('mobile-screen-button')),
     crear('div', { class: 'instalar-cuerpo' },
-      crear('h2', { id: 'instalar-titulo', class: 'instalar-titulo' }, 'Tené al Tomba en el celular'),
+      crear('h2', { id: 'instalar-titulo', class: 'instalar-titulo' }, 'Tené el sitio en el celular'),
       crear('p', { class: 'instalar-texto' }, 'Instalá el sitio como app: abre directo desde la pantalla de inicio y se ve aunque no tengas señal, con lo último que cargaste.'),
       crear('p', { class: 'instalar-acciones' }, boton, ahoraNo)));
 }

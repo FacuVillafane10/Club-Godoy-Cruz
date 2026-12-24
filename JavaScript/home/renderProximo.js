@@ -155,5 +155,6 @@ export function renderProximo(container, meta, fixtures, { omitirEnJuego = false
         ficha,
         el('a', { class: 'proximo-boton', href: './html/partidos.html' }, 'Todos los partidos')),
       agendar ? el('p', { class: 'proximo-nota' }, 'Agendar suma solo este partido. Para tenerlos todos y que los cambios de horario se actualicen solos, ',
-        el('a', { href: './html/partidos.html#calendario' }, 'suscribite al calendario'), '.') : null));
+        el('a', { href: './html/partidos.html#calendario' }, 'suscribite al calendario'), '. También te podemos ',
+        el('a', { href: './html/avisos.html' }, 'avisar una hora antes'), '.') : null));
 }
