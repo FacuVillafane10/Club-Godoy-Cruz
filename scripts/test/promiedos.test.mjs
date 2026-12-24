@@ -435,14 +435,14 @@ test('fechas incompletas: devuelve las confirmadas; con menos de la mitad, error
   await assert.rejects(fechasDePromiedos(c(), 'league/x/ebj', vieja, { espera: 0, intentos: 1 }), { otraTemporada: true });
 });
 
-test('marcarDescensos: franja en la anual y, si el último es el mismo en las dos, dos por promedios', () => {
+test('marcarDescensos: franja en la anual y, si el último es el mismo en las dos, dos por la anual', () => {
   const tablas = (ultimoAnual, played = 5) => [
     { id: 'tabla-anual', zones: [], rows: ['a', 'b', ultimoAnual].map((id) => ({ team: { id }, played })) },
     { id: 'promedios', zones: [{ from: 3, to: 3, type: 'descenso', label: 'Descenso' }], rows: ['x', 'y', 'z'].map((id) => ({ team: { id }, played })) },
   ];
   const franjas = (ts) => ts.map((t) => t.zones.map((z) => [z.from, z.to]));
   assert.deepEqual(franjas(marcarDescensos(tablas('w'), 1)), [[[3, 3]], [[3, 3]]]);
-  assert.deepEqual(franjas(marcarDescensos(tablas('z'), 1)), [[[3, 3]], [[2, 3]]]);
+  assert.deepEqual(franjas(marcarDescensos(tablas('z'), 1)), [[[2, 3]], [[3, 3]]]);
   assert.deepEqual(franjas(marcarDescensos(tablas('z', 0), 1)), [[[3, 3]], [[3, 3]]], 'sin jugar no se suma nada');
   assert.deepEqual(franjas(marcarDescensos(tablas('z'), 0)), [[], [[3, 3]]]);
 });
