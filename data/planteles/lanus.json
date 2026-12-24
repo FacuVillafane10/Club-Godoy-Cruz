@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Lanús",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Mauricio Pellegrino",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "franco-petroli",
+   "nombre": "Franco Petroli",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-06-11",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "nahuel-losada",
+   "nombre": "Nahuel Losada",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1993-04-17",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "luciano-romero",
+   "nombre": "Luciano Romero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-01-03",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "nicolas-morgantini",
+   "nombre": "Nicolás Morgantini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1994-09-11",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-perez",
+   "nombre": "Gonzalo Pérez",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-01-04",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "sasha-marcich",
+   "nombre": "Sasha Marcich",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-29",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "jose-canale",
+   "nombre": "José Canale",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-07-20",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "carlos-izquierdoz",
+   "nombre": "Carlos Izquierdoz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1988-11-03",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "tomas-guidara",
+   "nombre": "Tomas Guidara",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-03-13",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "ronaldo-dejesus",
+   "nombre": "Ronaldo Dejesús",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-04-21",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "felipe-pena-biafore",
+   "nombre": "Felipe Peña Biafore",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-04-05",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "franco-watson",
+   "nombre": "Franco Watson",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-07-25",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "marcelino-moreno",
+   "nombre": "Marcelino Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1995-06-25",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "raul-loaiza",
+   "nombre": "Raul Loaiza",
+   "nacionalidad": "Colombia",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1994-06-08",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "matias-sepulveda",
+   "nombre": "Matias Sepúlveda",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1999-03-12",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "agustin-medina",
+   "nombre": "Agustín Medina",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2006-10-24",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ramiro-carrera",
+   "nombre": "Ramiro Carrera",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1993-10-24",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "facundo-sanchez",
+   "nombre": "Facundo Sanchez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-08-07",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "agustin-cardozo",
+   "nombre": "Agustin Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-05-30",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "thiago-laplace",
+   "nombre": "Thiago Laplace",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2006-04-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "eduardo-salvio",
+   "nombre": "Eduardo Salvio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1990-07-13",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "yoshan-valois",
+   "nombre": "Yoshan Valois",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-10-04",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "allan-wlk",
+   "nombre": "Allan Wlk",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-03-01",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "benjamin-acosta",
+   "nombre": "Benjamín Acosta",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2006-02-08",
+   "altura": 1.63,
+   "foto": null
+  },
+  {
+   "id": "lucas-besozzi",
+   "nombre": "Lucas Besozzi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-01-22",
+   "altura": 1.76,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

@@ -1,0 +1,235 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Chacarita Juniors",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Sergio Rondina",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "enrique-bologna",
+   "nombre": "Enrique Bologna",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1982-02-13",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "federico-losas",
+   "nombre": "Federico Losas",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-03-28",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "gaston-fernandez",
+   "nombre": "Gastón Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-01-03",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "nicolas-chaves",
+   "nombre": "Nicolas Chaves",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-07-01",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "brian-calderara",
+   "nombre": "Brian Calderara",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-01-10",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "sergio-vittor",
+   "nombre": "Sergio Vittor",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-06-09",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "nicolas-pantaleone",
+   "nombre": "Nicolás Pantaleone",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-02-18",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "santiago-acosta",
+   "nombre": "Santiago Acosta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-10-24",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "francisco-facello",
+   "nombre": "Francisco Facello",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-01-11",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-dell-aquila",
+   "nombre": "Gonzalo Dell'Aquila",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-06-01",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "tomas-migliore",
+   "nombre": "Tomas Migliore",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-08-02",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "luciano-perdomo",
+   "nombre": "Luciano Perdomo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-09-10",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tomas-perez-serra",
+   "nombre": "Tomás Pérez Serra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-11-13",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alvaro-cuello",
+   "nombre": "Álvaro Cuello",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-06-15",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "lucas-bustos",
+   "nombre": "Lucas Bustos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-03-30",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "cristian-guanca",
+   "nombre": "Cristian Guanca",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-03-26",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "tomas-pizarro",
+   "nombre": "Tomás Pizarro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-01-01",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-melendez",
+   "nombre": "Maximiliano Meléndez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2004-05-07",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "misael-jaime",
+   "nombre": "Misael Jaime",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-01-13",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "alexis-dominguez",
+   "nombre": "Alexis Domínguez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-10-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "mauricio-cuero",
+   "nombre": "Mauricio Cuero",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1993-01-28",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "francisco-cristaldo",
+   "nombre": "Francisco Cristaldo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-05-23",
+   "altura": 1.81,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

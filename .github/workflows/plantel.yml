@@ -1,8 +1,8 @@
-name: Plantel desde Promiedos
+name: Planteles desde Promiedos
 
-# Baja el plantel del Tomba de Promiedos (página del equipo) a data/plantel.json, una vez por
-# día, y lo publica solo si cambió. Si Promiedos falla o cambió la página, queda el plantel ya
-# publicado y la corrida muestra un aviso (no falla).
+# Baja los planteles de Primera y de la Primera Nacional de Promiedos (página de cada equipo) a
+# data/planteles/{club}.json, una vez por día, y publica solo los que cambiaron. Si un club falla
+# o cambió la página, queda el plantel ya publicado y la corrida muestra un aviso (no falla).
 on:
   schedule:
     - cron: '41 9 * * *' # todos los días, 6:41 en Argentina
@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  plantel:
+  planteles:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -43,12 +43,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
-            git add data/plantel.json
+            git add data/planteles
             if git diff --cached --quiet; then
-              echo "Sin cambios en el plantel."
+              echo "Sin cambios en los planteles."
               exit 0
             fi
-            git commit -q -m "Actualizar plantel desde Promiedos"
+            git commit -q -m "Actualizar planteles desde Promiedos"
             git push && exit 0
             # Entró otro commit mientras tanto: se vuelve a generar sobre lo último de main.
             git fetch -q origin main

@@ -1,0 +1,370 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Platense",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Favio Orsi",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Sergio Gómez",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "nicolas-sumavil",
+   "nombre": "Nicolás Sumavil",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-11-20",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-cozzani",
+   "nombre": "Juan Pablo Cozzani",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-10-09",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "fabricio-lopez",
+   "nombre": "Fabricio López",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-11-21",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "tomas-silva",
+   "nombre": "Tomás Silva",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-03-08",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "agustin-lagos",
+   "nombre": "Agustin Lagos",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-10-09",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "eugenio-raggio",
+   "nombre": "Eugenio Raggio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-08-31",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ignacio-vazquez",
+   "nombre": "Ignacio Vázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-05-15",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "juan-ignacio-saborido",
+   "nombre": "Juan Ignacio Saborido",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-04-25",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "victor-cuesta",
+   "nombre": "Victor Cuesta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1988-11-19",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "santiago-quiros",
+   "nombre": "Santiago Quirós",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-03-04",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "mateo-mendia",
+   "nombre": "Mateo Mendia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-02-03",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "celias-ingenthron",
+   "nombre": "Celías Ingenthron",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2008-06-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-goni",
+   "nombre": "Gonzalo Goñi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-08-16",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "ivan-gomez",
+   "nombre": "Iván Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-02-28",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "franco-zapiola",
+   "nombre": "Franco Zapiola",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-02-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-amarfil",
+   "nombre": "Maximiliano Amarfil",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-11-03",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "felipe-bussio",
+   "nombre": "Felipe Bussio",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-06-16",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "leonardo-heredia",
+   "nombre": "Leonardo Heredia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1996-01-11",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "martin-barrios",
+   "nombre": "Martín Barrios",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-01-24",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "pablo-ferreira",
+   "nombre": "Pablo Ferreira",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-10-23",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "santiago-dalmasso",
+   "nombre": "Santiago Dalmasso",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-06-18",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "bruno-sepulveda",
+   "nombre": "Bruno Sepúlveda",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-09-17",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "guido-mainero",
+   "nombre": "Guido Mainero",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1995-03-23",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "tomas-nasif",
+   "nombre": "Tomas Nasif",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-01-02",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "nicolas-lopez",
+   "nombre": "Nicolás López",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1993-10-01",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gaston-togni",
+   "nombre": "Gaston Togni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-09-20",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "bautista-merlini",
+   "nombre": "Bautista Merlini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1995-07-04",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "hector-bobadilla",
+   "nombre": "Héctor Bobadilla",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-06-08",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "luciano-gimenez",
+   "nombre": "Luciano Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-02-18",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "augusto-lotti",
+   "nombre": "Augusto Lotti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-06-10",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "manuel-tucker",
+   "nombre": "Manuel Tucker",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-10-31",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "franco-minerva",
+   "nombre": "Franco Minerva",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2006-01-31",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "juan-carlos-gauto",
+   "nombre": "Juan Carlos Gauto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-06-02",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "nicolas-retamar",
+   "nombre": "Nicolas Retamar",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-02-06",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-lencina",
+   "nombre": "Gonzalo Lencina",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-10-18",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

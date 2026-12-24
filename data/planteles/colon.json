@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Colón",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Iván Delfino",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "tomas-gimenez",
+   "nombre": "Tomás Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-10-29",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-budino",
+   "nombre": "Matías Budiño",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-07-03",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "tomas-paredes",
+   "nombre": "Tomas Paredes",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-01-15",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "gabriel-risso-patron",
+   "nombre": "Gabriel Risso Patrón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-11-05",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "facundo-castet",
+   "nombre": "Facundo Castet",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-09-11",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "federico-rasmussen",
+   "nombre": "Federico Rasmussen",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-03-04",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "pier-barrios",
+   "nombre": "Pier Barrios",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-07-01",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "nicolas-thaller",
+   "nombre": "Nicolás Thaller",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-09-07",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "sebastian-olmedo",
+   "nombre": "Sebastián Olmedo",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-06-21",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "emanuel-beltran",
+   "nombre": "Emanuel Beltrán",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-01-23",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "mauro-peinipil",
+   "nombre": "Mauro Peinipil",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-04-03",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "federico-lertora",
+   "nombre": "Federico Lertora",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1990-07-05",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-munoz",
+   "nombre": "Matías Muñoz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-03-22",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "agustin-toledo",
+   "nombre": "Agustín Toledo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-03-01",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ignacio-antonio",
+   "nombre": "Ignacio Antonio",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1995-01-04",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "agustin-gimenez",
+   "nombre": "Agustin Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-06-19",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "ignacio-lago",
+   "nombre": "Ignacio Lago",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-08-05",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "leandro-zabala",
+   "nombre": "Leandro Zabala",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2003-01-08",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "leandro-garate",
+   "nombre": "Leandro Garate",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1993-09-02",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "alan-bonansea",
+   "nombre": "Alan Bonansea",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-06-05",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "matias-cordoba",
+   "nombre": "Matías Córdoba",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2007-04-10",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "julian-marcioni",
+   "nombre": "Julián Marcioni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1998-03-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "dario-sarmiento",
+   "nombre": "Darío Sarmiento",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-03-29",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "franco-garcia",
+   "nombre": "Franco García",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1997-06-04",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "conrado-ibarra",
+   "nombre": "Conrado Ibarra",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-10-27",
+   "altura": 1.75,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

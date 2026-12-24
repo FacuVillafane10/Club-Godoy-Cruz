@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Huracán",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Matías Biscay",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "hernan-galindez",
+   "nombre": "Hernán Galíndez",
+   "nacionalidad": null,
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1987-03-30",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "nazareno-duran",
+   "nombre": "Nazareno Duran",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-05-10",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "sebastian-meza",
+   "nombre": "Sebástian Meza",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-03-14",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lucas-blondel",
+   "nombre": "Lucas Blondel",
+   "nacionalidad": null,
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-09-14",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "federico-vera",
+   "nombre": "Federico Vera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-03-24",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "fabio-pereyra",
+   "nombre": "Fabio Pereyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-01-31",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "leandro-lescano",
+   "nombre": "Leandro Lescano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-03-03",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "hugo-nervo",
+   "nombre": "Hugo Nervo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-01-06",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "daniel-zabala",
+   "nombre": "Daniel Zabala",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-01-17",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "cesar-ibanez",
+   "nombre": "César Ibáñez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-06-17",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "ignacio-campo",
+   "nombre": "Ignacio Campo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-03-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "maximo-palazzo",
+   "nombre": "Maximo Palazzo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-06-06",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "santiago-lujan",
+   "nombre": "Santiago Luján",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2002-01-23",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-fernandez-cedres",
+   "nombre": "Rodrigo Fernández Cedrés",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-01-03",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "leonardo-gil",
+   "nombre": "Leonardo Gil",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1991-05-31",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "oscar-romero",
+   "nombre": "Oscar Romero",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1992-07-04",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "thaiel-peralta",
+   "nombre": "Thaiel Peralta",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2008-09-21",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "facundo-waller",
+   "nombre": "Facundo Waller",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1997-04-09",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "emmanuel-ojeda",
+   "nombre": "Emmanuel Ojeda",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-11-05",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lautaro-mora",
+   "nombre": "Lautaro Mora",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-02-25",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "facundo-kalinger",
+   "nombre": "Facundo Kalinger",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2005-01-30",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "jordy-caicedo",
+   "nombre": "Jordy Caicedo",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-11-18",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "oscar-cortes",
+   "nombre": "Oscar Cortés",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-12-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "juan-bisanz",
+   "nombre": "Juan Bisanz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-08-28",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ignacio-pussetto",
+   "nombre": "Ignacio Pussetto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-12-21",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "bruno-barticciotto",
+   "nombre": "Bruno Barticciotto",
+   "nacionalidad": "Chile",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-05-07",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "tomas-uribe",
+   "nombre": "Tomás Uribe",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2007-06-27",
+   "altura": 1.74,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

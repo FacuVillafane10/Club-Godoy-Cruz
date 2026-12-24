@@ -1,0 +1,275 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Deportivo Morón",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Walter Otta",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "julio-salva",
+   "nombre": "Julio Salvá",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1987-05-18",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "federico-diaz",
+   "nombre": "Federico Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1992-04-14",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "mariano-bittolo",
+   "nombre": "Mariano Bittolo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1990-04-24",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "ivan-vaquero",
+   "nombre": "Iván Vaquero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-03-14",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "braian-salvareschi",
+   "nombre": "Braian Salvareschi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-13",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "francisco-flores",
+   "nombre": "Francisco Flores",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-01-11",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "leonel-cardozo",
+   "nombre": "Leonel Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-09",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "emanuel-iniguez",
+   "nombre": "Emanuel Iñíguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-09-16",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "geronimo-ulibarri",
+   "nombre": "Gerónimo Ulibarri",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-08-02",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "leonel-ramirez",
+   "nombre": "Leonel Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-03-15",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "joaquin-livera",
+   "nombre": "Joaquin Livera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-09-02",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-gonzalez",
+   "nombre": "Maximiliano González",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-03-12",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "emiliano-franco",
+   "nombre": "Emiliano Franco",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-10-21",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "gaston-gonzalez",
+   "nombre": "Gastón González",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1988-02-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "mauro-burruchaga",
+   "nombre": "Mauro Burruchaga",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-06-27",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "juan-manuel-olivares",
+   "nombre": "Juan Manuel Olivares",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1988-07-14",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-berterame",
+   "nombre": "Gonzalo Berterame",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1996-07-11",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "santiago-kubiszyn",
+   "nombre": "Santiago Kubiszyn",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-09-22",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "tomas-ramirez",
+   "nombre": "Tomás Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-12-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-esquivel",
+   "nombre": "Juan Cruz Esquivel",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2000-08-22",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "mateo-levato",
+   "nombre": "Mateo Levato",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-06-07",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "franco-toloza",
+   "nombre": "Franco Toloza",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-05-09",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "matias-benitez",
+   "nombre": "Matias Benitez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-11-13",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "franco-fagundez",
+   "nombre": "Franco Fagundez",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-12-14",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "joaquin-zappacosta",
+   "nombre": "Joaquín Zappacosta",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-01-24",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "mauro-schonfeld",
+   "nombre": "Mauro Schonfeld",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-11-22",
+   "altura": 1.8,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

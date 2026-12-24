@@ -117,6 +117,27 @@ export function equipoDelSitio(p, mapTeam) {
   return espnId ? mapTeam({ id: espnId }) : mapTeam({ displayName: p?.name ?? '?' });
 }
 
+// Clubes de la Nacional que Promiedos y ESPN (la tabla del sitio) escriben distinto.
+const ID_DEL_SITIO = {
+  'arsenal-sarandi': 'arsenal-sarandi',
+  'estudiantes-buenos-aires': 'estudiantes-buenos-aires',
+  'gimnasia-jujuy': 'gimnasia-y-esgrima-jujuy',
+  'gimnasia-y-tiro': 'gimnasia-y-tiro-salta',
+  'mitre-sde': 'mitre-santiago-del-estero',
+  'racing-cordoba': 'racing-cordoba',
+};
+
+// Página de cada club de una liga. equipos: Map id → equipo de la tabla publicada. Devuelve
+// { paginas: Map id → { equipo, path }, faltan: [ids de la tabla sin página] }.
+export function paginasDeClubes(liga, mapTeam, equipos) {
+  const paginas = new Map();
+  for (const [idPromiedos, p] of equiposDeLiga(liga)) {
+    const id = ID_DEL_SITIO[p.url_name] ?? equipoDelSitio(p, mapTeam).id;
+    if (equipos.has(id)) paginas.set(id, { equipo: equipos.get(id), path: `team/${p.url_name}/${idPromiedos}` });
+  }
+  return { paginas, faltan: [...equipos.keys()].filter((id) => !paginas.has(id)) };
+}
+
 const tablaDeGoles = (tables, donde) => {
   const t = (tables ?? []).find((x) => x.columns?.some((c) => c.key === 'Goals'));
   if (!t) throw new Error(`Promiedos: ${donde} no tiene la tabla de goles (¿cambió la página?)`);
@@ -625,6 +646,13 @@ export function normalizarPlantel(props, { fotos = [] } = {}) {
 
   const jugadores = [];
   const cuerpoTecnico = [];
+  // Dos homónimos en un mismo plantel (pasa): el segundo lleva "-2".
+  const ids = new Map();
+  const idDe = (nombre) => {
+    const id = slug(nombre);
+    ids.set(id, (ids.get(id) ?? 0) + 1);
+    return ids.get(id) > 1 ? `${id}-${ids.get(id)}` : id;
+  };
   for (const g of grupos) {
     for (const r of g.rows ?? []) {
       const o = r.entity?.object;
@@ -637,7 +665,7 @@ export function normalizarPlantel(props, { fotos = [] } = {}) {
       const posicion = POSICIONES[g.name];
       if (!posicion) throw new Error(`Promiedos: posición desconocida en el plantel: "${g.name}"`);
       jugadores.push({
-        id: slug(o.name),
+        id: idDe(o.name),
         ...base,
         posicion,
         puesto: o.formation_position || null,

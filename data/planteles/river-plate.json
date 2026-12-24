@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "equipo": "River Plate",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Leonardo Ponzio",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "ezequiel-centurion",
+   "nombre": "Ezequiel Centurión",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-05-20",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "santiago-beltran",
+   "nombre": "Santiago Beltrán",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-10-04",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "tobias-ramirez",
+   "nombre": "Tobías Ramirez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-11-11",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "francisco-ortega",
+   "nombre": "Francisco Ortega",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-03-19",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "juan-carlos-portillo",
+   "nombre": "Juan Carlos Portillo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-18",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "lautaro-rivero",
+   "nombre": "Lautaro Rivero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-11-01",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "giovanni-gonzalez",
+   "nombre": "Giovanni González",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1994-09-20",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "marcos-acuna",
+   "nombre": "Marcos Acuña",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1991-10-28",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "lucas-martinez-quarta",
+   "nombre": "Lucas Martínez Quarta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-05-10",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-montiel",
+   "nombre": "Gonzalo Montiel",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-01-01",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nicolas-otamendi",
+   "nombre": "Nicolás Otamendi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1988-02-12",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "facundo-gonzalez",
+   "nombre": "Facundo Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-04-03",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "anibal-moreno",
+   "nombre": "Anibal Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1999-05-13",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "mauro-arambarri",
+   "nombre": "Mauro Arambarri",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1995-09-30",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "fausto-vera",
+   "nombre": "Fausto Vera",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-03-26",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "thiago-almada",
+   "nombre": "Thiago Almada",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-04-26",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-meza",
+   "nombre": "Juan Cruz Meza",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2008-03-14",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "lautaro-pereyra",
+   "nombre": "Lautaro Pereyra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2008-03-28",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "tomas-galvan",
+   "nombre": "Tomás Galván",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-04-11",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "santiago-espindola",
+   "nombre": "Santiago Espíndola",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2008-03-17",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "lucas-silva",
+   "nombre": "Lucas Silva",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2007-02-26",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "tobias-andrada",
+   "nombre": "Tobias Andrada",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2007-02-02",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "sebastian-driussi",
+   "nombre": "Sebastián Driussi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-02-09",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "angel-correa",
+   "nombre": "Angel Correa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "1995-03-09",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "lucas-beltran",
+   "nombre": "Lucas Beltrán",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-03-29",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "rafael-borre",
+   "nombre": "Rafael Borré",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-09-15",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "agustin-ruberto",
+   "nombre": "Agustín Ruberto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-01-14",
+   "altura": 1.83,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

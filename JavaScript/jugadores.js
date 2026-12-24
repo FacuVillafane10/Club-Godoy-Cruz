@@ -1,15 +1,15 @@
-// Plantel: lee data/plantel.json (lo genera el workflow "Plantel desde Promiedos") y arma las
-// tarjetas, con el filtro por posición. Los botones llevan data-position
+// Plantel del club elegido: lee data/planteles/{club}.json (los genera el workflow "Planteles desde
+// Promiedos") y arma las tarjetas, con el filtro por posición. Los botones llevan data-position
 // ("all", "arquero", "defensor", "mediocampista" o "delantero").
 import { loadJson } from './home/dataService.js';
 import { CONFIG } from './home/config.js';
-import { el, icono, message, timeAgo } from './home/dom.js';
+import { el, message, timeAgo } from './home/dom.js';
 import { edad } from './lib/edad.js';
 import { clubActual } from './lib/club.js';
-import { PLANTEL, clubListo } from './lib/sitio.js';
+import { abrirSelector, clubListo } from './lib/sitio.js';
 
 const POSICION = { arquero: 'Arquero', defensor: 'Defensor', mediocampista: 'Mediocampista', delantero: 'Delantero' };
-const ORDEN = Object.keys(POSICION);
+const PLURAL = { arquero: 'Arqueros', defensor: 'Defensores', mediocampista: 'Mediocampistas', delantero: 'Delanteros' };
 
 const grid = document.getElementById('playersGrid');
 const botones = document.querySelectorAll('.filter-btn[data-position]');
@@ -19,29 +19,30 @@ const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.timeZone }).form
 
 const iniciales = (nombre) => nombre.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
-function tarjeta(j) {
+function fila(j) {
   const anios = edad(j.nacimiento, hoy);
-  const imagen = j.foto
-    ? el('img', { src: new URL(j.foto, CONFIG.siteRoot).href, class: 'card-img-top', loading: 'lazy', alt: j.nombre })
-    : el('div', { class: 'player-sin-foto', 'aria-hidden': 'true' }, iniciales(j.nombre));
-  const dato = (nombre, texto) => (texto ? el('p', { class: 'mb-1' }, icono(nombre, 'me-1'), texto) : null);
-  return el('div', { class: 'col-lg-3 col-md-4 col-sm-6 player-item', 'data-position': j.posicion },
-    el('div', { class: 'card player-card' },
-      el('div', { class: 'position-relative' },
-        imagen,
-        el('span', { class: `position-badge position-${j.posicion}` }, POSICION[j.posicion])),
-      el('div', { class: 'card-body text-center' },
-        el('h3', { class: 'card-title h5' }, j.nombre),
-        el('div', { class: 'player-stats' },
-          dato('shirt', j.puesto && j.puesto !== POSICION[j.posicion] ? j.puesto : null),
-          dato('calendar', anios !== null ? `${anios} años` : null),
-          dato('ruler-vertical', j.altura ? `${j.altura.toFixed(2)} m` : null),
-          dato('flag', j.nacionalidad)))));
+  const datos = [
+    j.puesto && j.puesto !== POSICION[j.posicion] ? j.puesto : null,
+    anios !== null ? `${anios} años` : null,
+    j.altura ? `${j.altura.toFixed(2).replace('.', ',')} m` : null,
+    j.nacionalidad,
+  ].filter(Boolean);
+  return el('li', { class: 'jugador' },
+    j.foto
+      ? el('img', { src: new URL(j.foto, CONFIG.siteRoot).href, class: 'jugador-foto', loading: 'lazy', alt: '', width: 56, height: 56 })
+      : el('span', { class: 'jugador-foto', 'aria-hidden': 'true' }, iniciales(j.nombre)),
+    el('div', {},
+      el('p', { class: 'jugador-nombre' }, j.nombre),
+      datos.length ? el('p', { class: 'jugador-datos' }, datos.join(' · ')) : null));
 }
 
+const grupo = (posicion, jugadores) => el('section', { class: 'jugadores-grupo', 'data-position': posicion },
+  el('h2', { class: 'plantel-subtitulo' }, PLURAL[posicion]),
+  el('ul', { class: 'jugadores-lista' }, ...jugadores.map(fila)));
+
 function filtrar(posicion) {
-  for (const jugador of grid.querySelectorAll('.player-item')) {
-    jugador.hidden = !(posicion === 'all' || jugador.dataset.position === posicion);
+  for (const g of grid.querySelectorAll('.jugadores-grupo')) {
+    g.hidden = !(posicion === 'all' || g.dataset.position === posicion);
   }
   for (const b of botones) {
     const activo = b.dataset.position === posicion;
@@ -50,24 +51,38 @@ function filtrar(posicion) {
   }
 }
 
+// Sin plantel que mostrar: el mensaje, sin los filtros.
+function sinPlantel(...contenido) {
+  document.querySelector('.filter-section').hidden = true;
+  grid.replaceChildren(...contenido);
+  grid.setAttribute('aria-busy', 'false');
+}
+
 async function init() {
   await clubListo;
-  if (clubActual()?.id !== PLANTEL) {
-    grid.replaceChildren(message('El plantel solo está disponible para Godoy Cruz. Elegí ese club para verlo.', 'info'));
-    grid.setAttribute('aria-busy', 'false');
+  const club = clubActual();
+  if (!club) {
+    const b = el('button', { type: 'button', class: 'prode-boton' }, 'Elegir club');
+    b.addEventListener('click', abrirSelector);
+    sinPlantel(message('Elegí tu club para ver su plantel.', 'info'), el('p', { class: 'text-center' }, b));
+    return;
+  }
+  document.querySelector('.pagina-titulo').textContent = `Plantel de ${club.nombre}`;
+  document.title = `Plantel de ${club.nombre} · Primera`;
+  let plantel;
+  try {
+    plantel = await loadJson(`planteles/${encodeURIComponent(club.id)}.json`);
+  } catch (e) {
+    // 404: Promiedos no tiene el plantel de ese club, o el club no juega Primera ni Nacional.
+    sinPlantel(/HTTP 404/.test(e.message)
+      ? message(`Todavía no tenemos el plantel de ${club.nombre}.`, 'info')
+      : message('No se pudo cargar el plantel. Probá recargar la página.', 'error'));
     return;
   }
   for (const b of botones) b.addEventListener('click', () => filtrar(b.dataset.position));
-  let plantel;
-  try {
-    plantel = await loadJson('plantel.json');
-  } catch {
-    grid.replaceChildren(message('No se pudo cargar el plantel. Probá recargar la página.', 'error'));
-    grid.setAttribute('aria-busy', 'false');
-    return;
-  }
-  const jugadores = [...plantel.jugadores].sort((a, b) => ORDEN.indexOf(a.posicion) - ORDEN.indexOf(b.posicion));
-  grid.replaceChildren(...jugadores.map(tarjeta));
+  const { jugadores } = plantel;
+  const grupos = Object.keys(PLURAL).map((p) => [p, jugadores.filter((j) => j.posicion === p)]).filter(([, lista]) => lista.length);
+  grid.replaceChildren(...grupos.map(([p, lista]) => grupo(p, lista)));
   grid.setAttribute('aria-busy', 'false');
 
   const dt = plantel.cuerpoTecnico.find((c) => /entrenador/i.test(c.rol));

@@ -1,0 +1,225 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Defensores de Belgrano",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Ricardo Pancaldo",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "lautaro-bursich",
+   "nombre": "Lautaro Bursich",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-09-25",
+   "altura": 1.95,
+   "foto": null
+  },
+  {
+   "id": "fernando-rodriguez",
+   "nombre": "Fernando Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-10-05",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "ian-perez",
+   "nombre": "Ian Perez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-05-12",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "milton-leyendeker",
+   "nombre": "Milton Leyendeker",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-03-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "emilio-lazza",
+   "nombre": "Emilio Lazza",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-07-09",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "nicolas-morro",
+   "nombre": "Nicolás Morro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-08-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "benjamin-portillo",
+   "nombre": "Benjamín Portillo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-08-15",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "valentin-pisacreta",
+   "nombre": "Valentin Pisacreta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-02-21",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alan-luque",
+   "nombre": "Alan Luque",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-02-20",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "luis-jerez-silva",
+   "nombre": "Luis Jerez Silva",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1989-02-20",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "juan-de-tomaso",
+   "nombre": "Juan De Tomaso",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1993-06-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "leonardo-landriel",
+   "nombre": "Leonardo Landriel",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-07-14",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "agustin-benitez",
+   "nombre": "Agustín Benítez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-10-11",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nicolas-borsotti",
+   "nombre": "Nicolás Borsotti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-10-30",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "ignacio-gutierrez",
+   "nombre": "Ignacio Gutierrez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-05-23",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "brian-gomez",
+   "nombre": "Brian Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-02-15",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-aguirre",
+   "nombre": "Ezequiel Aguirre",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1992-01-10",
+   "altura": 1.55,
+   "foto": null
+  },
+  {
+   "id": "elias-contreras",
+   "nombre": "Elias Contreras",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1997-03-07",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "patricio-moyano",
+   "nombre": "Patricio Moyano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-07-04",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "enzo-gonzalez",
+   "nombre": "Enzo Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2000-09-25",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "francisco-tcherkaski",
+   "nombre": "Francisco Tcherkaski",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-09-20",
+   "altura": 1.84,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

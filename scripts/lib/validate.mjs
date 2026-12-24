@@ -147,18 +147,18 @@ export function validateData({ meta, standings, fixtures, scorers }) {
   return errors;
 }
 
-// data/plantel.json (plantel del Tomba, desde Promiedos).
+// data/planteles/{club}.json (desde Promiedos).
 export const POSICIONES_PLANTEL = ['arquero', 'defensor', 'mediocampista', 'delantero'];
 
 export function validatePlantel(p) {
   const errors = [];
   const check = (cond, msg) => { if (!cond) errors.push(msg); };
-  check(p && p.schemaVersion === SCHEMA_VERSION, `plantel.json: schemaVersion debe ser ${SCHEMA_VERSION}`);
-  check(Array.isArray(p?.jugadores) && p.jugadores.length > 0, 'plantel.json: jugadores debe ser una lista con jugadores');
-  check(Array.isArray(p?.cuerpoTecnico), 'plantel.json: cuerpoTecnico debe ser una lista');
+  check(p && p.schemaVersion === SCHEMA_VERSION, `plantel: schemaVersion debe ser ${SCHEMA_VERSION}`);
+  check(Array.isArray(p?.jugadores) && p.jugadores.length > 0, 'plantel: jugadores debe ser una lista con jugadores');
+  check(Array.isArray(p?.cuerpoTecnico), 'plantel: cuerpoTecnico debe ser una lista');
   const ids = new Set();
   for (const [i, j] of (p?.jugadores ?? []).entries()) {
-    const w = `plantel.json jugadores[${i}]`;
+    const w = `plantel jugadores[${i}]`;
     check(typeof j.nombre === 'string' && j.nombre !== '', `${w}: falta nombre`);
     check(typeof j.id === 'string' && j.id !== '' && !ids.has(j.id), `${w}: id vacío o repetido`);
     ids.add(j.id);
@@ -168,7 +168,7 @@ export function validatePlantel(p) {
     check(j.foto === null || /^fotos\/jugadores\/[\w.-]+$/.test(j.foto), `${w}: foto inválida`);
   }
   for (const [i, c] of (p?.cuerpoTecnico ?? []).entries()) {
-    check(typeof c.nombre === 'string' && c.nombre !== '' && typeof c.rol === 'string', `plantel.json cuerpoTecnico[${i}]: falta nombre o rol`);
+    check(typeof c.nombre === 'string' && c.nombre !== '' && typeof c.rol === 'string', `plantel cuerpoTecnico[${i}]: falta nombre o rol`);
   }
   return errors;
 }

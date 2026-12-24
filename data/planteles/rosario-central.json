@@ -1,0 +1,320 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Rosario Central",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Jorge Almirón",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Pablo Ricchetti",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "axel-werner",
+   "nombre": "Axel Werner",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-02-28",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "conan-ledesma",
+   "nombre": "Conan Ledesma",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1993-02-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "damian-fernandez",
+   "nombre": "Damian Fernandez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-04-28",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "sebastian-zaracho",
+   "nombre": "Sebastian Zaracho",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-01-20",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "agustin-sandez",
+   "nombre": "Agustín Sández",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-01-16",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "ulises-ciccioli",
+   "nombre": "Ulises Ciccioli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-07-02",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "juan-komar",
+   "nombre": "Juan Komar",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-08-13",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "gaston-avila",
+   "nombre": "Gastón Ávila",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-09-30",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "facundo-mallo",
+   "nombre": "Facundo Mallo",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-01-16",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "juan-gimenez",
+   "nombre": "Juan Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-04-27",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "emanuel-coronel",
+   "nombre": "Emanuel Coronel",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-02-01",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "alexis-soto",
+   "nombre": "Alexis Soto",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-10-20",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "elias-veron",
+   "nombre": "Elías Verón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2007-03-07",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "ignacio-ovando",
+   "nombre": "Ignacio Ovando",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2007-06-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "luca-raffin",
+   "nombre": "Luca Raffin",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-01-13",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "franco-ibarra",
+   "nombre": "Franco Ibarra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-04-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "santiago-segovia",
+   "nombre": "Santiago Segovia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2007-03-26",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "vicente-pizarro",
+   "nombre": "Vicente Pizarro",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-11-05",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "pol-fernandez",
+   "nombre": "Pol Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1991-10-11",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "federico-navarro",
+   "nombre": "Federico Navarro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-03-09",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "alan-rodriguez",
+   "nombre": "Alan Rodriguez",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-01-25",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "jaminton-campaz",
+   "nombre": "Jáminton Campaz",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2000-05-24",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "marco-ruben",
+   "nombre": "Marco Ruben",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1986-10-26",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "franco-cervi",
+   "nombre": "Franco Cervi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-05-26",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "angel-di-maria",
+   "nombre": "Ángel Di María",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1988-02-14",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "tomas-badaloni",
+   "nombre": "Tomás Badaloni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-05-02",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "julian-fernandez",
+   "nombre": "Julián Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-01-30",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "enzo-copetti",
+   "nombre": "Enzo Copetti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-01-16",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "giovanni-cantizano",
+   "nombre": "Giovanni Cantizano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2007-03-21",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "gaspar-duarte",
+   "nombre": "Gaspar Duarte",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-01-06",
+   "altura": 1.75,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

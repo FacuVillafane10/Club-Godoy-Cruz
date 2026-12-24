@@ -56,7 +56,7 @@ La página lee `data/*.json` (Primera) y `data/nacional/*.json` (Primera Naciona
 - **Club elegido**: no hay equipo propio en los datos. El navegador filtra de `fixtures.league.matches` los partidos del club elegido (`JavaScript/lib/club.js`, `vistaDelClub`) y de ahí salen su próximo partido, el tablero con la racha, la campaña, el fixture y sus goleadores. Godoy Cruz conserva además los goleadores de Promiedos en la liga en la que juega.
 - **Calendarios**: cada corrida de ESPN genera `data/calendarios/{club}.ics` para todos los clubes (y `data/partidos.ics`, el de siempre, para Godoy Cruz).
 - **En vivo**: mientras se juega un partido de cualquiera de las ligas, el navegador consulta el marcador cada 30 segundos.
-- **Plantel**: solo para Godoy Cruz (los datos son de Promiedos). Historia, estadio y contacto del Tomba están archivados en `archivo/tomba/`.
+- **Plantel**: el del club elegido, de Primera o de la Primera Nacional (`data/planteles/`, de Promiedos). Con fotos, solo Godoy Cruz. Historia, estadio y contacto del Tomba están archivados en `archivo/tomba/`.
 - **Cuotas** (solo informativas): en Partidos, el interruptor "Ver cuotas" (apagado por defecto) muestra 1 X 2 de los partidos de Primera y Europa (en los ya empezados o jugados, las de antes del inicio). Las baja el workflow *Cuotas* cada 3 horas de [The Odds API](https://the-odds-api.com/) (plan gratis, secreto `ODDS_API_KEY`) y guarda la mediana entre casas en `data/cuotas.json`, sin nombrar casas ni poner links (`scripts/fetch-cuotas.mjs`).
 
 ## Prode

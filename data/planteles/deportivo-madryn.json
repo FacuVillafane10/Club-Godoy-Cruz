@@ -1,0 +1,335 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Deportivo Madryn",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Luis Garcia",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "yair-bonnin",
+   "nombre": "Yair Bonnín",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1990-09-20",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "mauricio-nievas",
+   "nombre": "Mauricio Nievas",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-04-14",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "roberto-leon",
+   "nombre": "Roberto León",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-08-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-montero",
+   "nombre": "Matías Montero",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-01-15",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "lucas-toffoletti",
+   "nombre": "Lucas Toffoletti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-11-18",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "claudio-corvalan",
+   "nombre": "Claudio Corvalan",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1989-03-23",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "lucas-diarte",
+   "nombre": "Lucas Diarte",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-06-04",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "diego-martinez",
+   "nombre": "Diego Martinez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1992-07-05",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "fernando-bersano",
+   "nombre": "Fernando Bersano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-01-03",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "victor-cabrera",
+   "nombre": "Victor Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-02-07",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "nicolas-ortiz",
+   "nombre": "Nicolás Ortiz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-03-04",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "franco-godoy",
+   "nombre": "Franco Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-06-28",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "facundo-giacopuzzi",
+   "nombre": "Facundo Giacopuzzi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-04-26",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "alejandro-gutierrez",
+   "nombre": "Alejandro Gutierrez",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-01-02",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "thiago-yossen",
+   "nombre": "Thiago Yossen",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-07-09",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "joaquin-obdrzalek",
+   "nombre": "Joaquín Obdrzalek",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-10-21",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "agustin-sosa",
+   "nombre": "Agustín Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-08-29",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "alvaro-dionisio",
+   "nombre": "Álvaro Dionisio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-04-27",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "federico-recalde",
+   "nombre": "Federico Recalde",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-08-11",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "marcelo-meli",
+   "nombre": "Marcelo Meli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1992-06-20",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "facundo-ospitaleche",
+   "nombre": "Facundo Ospitaleche",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-04-11",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "julian-cosi",
+   "nombre": "Julian Cosi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-09-08",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nazareno-solis",
+   "nombre": "Nazareno Solís",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-04-22",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-montagna",
+   "nombre": "Ezequiel Montagna",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-06-08",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "estanislao-jara",
+   "nombre": "Estanislao Jara",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1999-08-26",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "nicolas-servetto",
+   "nombre": "Nicolás Servetto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-03-27",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "luis-silba",
+   "nombre": "Luis Silba",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1990-02-05",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "juan-peinipil",
+   "nombre": "Juan Peinipil",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-15",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "gabriel-gudino",
+   "nombre": "Gabriel Gudiño",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1992-03-16",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "leonardo-marinucci",
+   "nombre": "Leonardo Marinucci",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1993-02-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "camilo-machado",
+   "nombre": "Camilo Machado",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-02-01",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "yamil-garcia",
+   "nombre": "Yamil García",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-10-03",
+   "altura": 1.73,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

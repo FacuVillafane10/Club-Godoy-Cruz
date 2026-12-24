@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Estudiantes (RC)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Gerardo Acuña",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "brian-olivera",
+   "nombre": "Brian Olivera",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1993-12-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "lautaro-herrera",
+   "nombre": "Lautaro Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2005-07-06",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "francisco-gualtieri",
+   "nombre": "Francisco Gualtieri",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-03-17",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "agustin-lastra",
+   "nombre": "Agustín Lastra",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-01-02",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-maffini",
+   "nombre": "Gonzalo Maffini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-01-17",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "lucas-banos",
+   "nombre": "Lucas Baños",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-05-09",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "valentin-fenoglio",
+   "nombre": "Valentin Fenoglio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-09-26",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "juan-antonini",
+   "nombre": "Juan Antonini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-03-04",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-gonzalez",
+   "nombre": "Gonzalo Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-04-15",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "matias-ruiz-diaz",
+   "nombre": "Matias Ruiz Diaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-09-09",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "facundo-cobos",
+   "nombre": "Facundo Cobos",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-02-19",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "agustin-quiroga",
+   "nombre": "Agustin Quiroga",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-04-06",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "sergio-ojeda",
+   "nombre": "Sergio Ojeda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-01-04",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "matias-valenti",
+   "nombre": "Matías Valenti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-09-03",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "raul-lozano",
+   "nombre": "Raúl Lozano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-09-02",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "alejandro-cabrera",
+   "nombre": "Alejandro Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-09-30",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "tomas-gonzalez",
+   "nombre": "Tomas Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1998-11-01",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "gabriel-alanis",
+   "nombre": "Gabriel Alanís",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1994-03-16",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "francesco-lo-celso",
+   "nombre": "Francesco Lo Celso",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-03-05",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "javier-ferreira",
+   "nombre": "Javier Ferreira",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-02-15",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "mauro-valiente",
+   "nombre": "Mauro Valiente",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2000-01-26",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "mateo-bajamich",
+   "nombre": "Mateo Bajamich",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-08-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ibrahim-hesar",
+   "nombre": "Ibrahim Hesar",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1993-11-15",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "juan-chala",
+   "nombre": "Juan Chalá",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-03-04",
+   "altura": 1.86,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

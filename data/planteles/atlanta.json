@@ -1,0 +1,325 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Atlanta",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Juan Sara",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "lautaro-lopez",
+   "nombre": "Lautaro López",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-01-24",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "francisco-rago",
+   "nombre": "Francisco Rago",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1988-10-31",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "rocco-pasquale",
+   "nombre": "Rocco Pasquale",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2005-02-26",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-sosa",
+   "nombre": "Rodrigo Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-07-21",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "leonel-galeano",
+   "nombre": "Leonel Galeano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-08-02",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-moreira",
+   "nombre": "Rodrigo Moreira",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-07-15",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "patricio-ostachuk",
+   "nombre": "Patricio Ostachuk",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-05",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "santino-pasini",
+   "nombre": "Santino Pasini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-11-29",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "martin-garcia",
+   "nombre": "Martín García",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-08-25",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "tomas-rojas",
+   "nombre": "Tomás Rojas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-05-21",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "roman-herrera",
+   "nombre": "Román Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-02-01",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "dylan-arguello",
+   "nombre": "Dylan Arguello",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2004-04-14",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "nicolas-previtali",
+   "nombre": "Nicolás Previtali",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-07-07",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "gustavo-mendoza",
+   "nombre": "Gustavo Mendoza",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-04-24",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "kevin-benitez",
+   "nombre": "Kevin Benítez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-01-05",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "braian-rivero",
+   "nombre": "Braian Rivero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-02-22",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tomas-castro-ponce",
+   "nombre": "Tomás Castro Ponce",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2001-03-03",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alejo-dramisino",
+   "nombre": "Alejo Dramisino",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2000-04-19",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "federico-bisanz",
+   "nombre": "Federico Bisanz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-08-28",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "jeremias-puch",
+   "nombre": "Jeremías Puch",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-05-15",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "julian-aquino",
+   "nombre": "Julian Aquino",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-02-27",
+   "altura": 1.6,
+   "foto": null
+  },
+  {
+   "id": "francisco-romero",
+   "nombre": "Francisco Romero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-03-08",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nahuel-urtasun",
+   "nombre": "Nahuel Urtasun",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-05-15",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "franco-caceres",
+   "nombre": "Franco Caceres",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-01-06",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "mateo-araujo",
+   "nombre": "Mateo Araujo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-05-17",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "federico-castro",
+   "nombre": "Federico Castro",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1993-08-24",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "nacho-rodriguez",
+   "nombre": "Nacho Rodríguez",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-11-10",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "christian-bernardi",
+   "nombre": "Christian Bernardi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1990-03-10",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "agustin-morales",
+   "nombre": "Agustín Morales",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-02-14",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "lautaro-fedele",
+   "nombre": "Lautaro Fedele",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-07-14",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "federico-alvarez",
+   "nombre": "Federico Álvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-04-05",
+   "altura": 1.81,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

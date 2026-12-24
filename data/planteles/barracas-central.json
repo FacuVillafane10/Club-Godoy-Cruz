@@ -1,0 +1,355 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Barracas Central",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Damian Ayude",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "juan-espinola",
+   "nombre": "Juan Espinola",
+   "nacionalidad": "Paraguay",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1994-11-02",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "marcelo-mino",
+   "nombre": "Marcelo Miño",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-08-21",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-insua",
+   "nombre": "Juan Pablo Insúa",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2005-01-04",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "nicolas-capraro",
+   "nombre": "Nicolas Capraro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-03-03",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "damian-martinez",
+   "nombre": "Damián Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1990-01-31",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-insua",
+   "nombre": "Rodrigo Insúa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1997-12-16",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "rafael-barrios",
+   "nombre": "Rafael Barrios",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1993-05-23",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "kevin-jappert",
+   "nombre": "Kevin Jappert",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-02-25",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "yonatthan-rak",
+   "nombre": "Yonatthan Rak",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-08-18",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "elias-pereyra",
+   "nombre": "Elias Pereyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-02-15",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nicolas-demartini",
+   "nombre": "Nicolás Demartini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-11-04",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "fernando-tobio",
+   "nombre": "Fernando Tobio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-10-18",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "gaston-campi",
+   "nombre": "Gaston Campi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-04-06",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "dardo-miloc",
+   "nombre": "Dardo Miloc",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1990-10-16",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "tomas-porra",
+   "nombre": "Tomás Porra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-01-09",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "ivan-tapia",
+   "nombre": "Iván Tapia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1998-11-23",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "ivan-guaraz",
+   "nombre": "Ivan Guaraz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-03-11",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "manuel-duarte",
+   "nombre": "Manuel Duarte",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-08-23",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "carlos-arce",
+   "nombre": "Carlos Arce",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1990-09-16",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "yeison-gordillo",
+   "nombre": "Yeison Gordillo",
+   "nacionalidad": "Colombia",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-06-25",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-bogarin",
+   "nombre": "Rodrigo Bogarín",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1997-05-24",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-maroni",
+   "nombre": "Gonzalo Maroni",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-03-18",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "esteban-rolon",
+   "nombre": "Esteban Rolón",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-03-25",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "tomas-lavezzi",
+   "nombre": "Tomás Lavezzi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-05-10",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-puig",
+   "nombre": "Maximiliano Puig",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-09-18",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "juan-barbieri",
+   "nombre": "Juan Barbieri",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-09-17",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-morales",
+   "nombre": "Gonzalo Morales",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-03-04",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "norberto-briasco",
+   "nombre": "Norberto Briasco",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1996-02-29",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "jhonatan-candia",
+   "nombre": "Jhonatan Candia",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-03-15",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "lucas-gamba",
+   "nombre": "Lucas Gamba",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1987-06-24",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "wilfredo-rivera",
+   "nombre": "Wilfredo Rivera",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-10-14",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "enzo-taborda",
+   "nombre": "Enzo Taborda",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-05-20",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "nicolas-orsini",
+   "nombre": "Nicolas Orsini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-09-12",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "facundo-bruera",
+   "nombre": "Facundo Bruera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-09-23",
+   "altura": 1.94,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

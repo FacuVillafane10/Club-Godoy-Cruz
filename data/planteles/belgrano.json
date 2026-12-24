@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Belgrano",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Ricardo Zielinski",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "manuel-vicentini",
+   "nombre": "Manuel Vicentini",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1990-04-19",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "thiago-cardozo",
+   "nombre": "Thiago Cardozo",
+   "nacionalidad": "Uruguay",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-07-31",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "matias-daniele",
+   "nombre": "Matias Daniele",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-01-02",
+   "altura": 1.95,
+   "foto": null
+  },
+  {
+   "id": "alexis-maldonado",
+   "nombre": "Alexis Maldonado",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-09-02",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "adrian-sporle",
+   "nombre": "Adrián Sporle",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-07-13",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "alvaro-ocampo",
+   "nombre": "Alvaro Ocampo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-07-12",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "leonardo-morales",
+   "nombre": "Leonardo Morales",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-04-11",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "federico-ricca",
+   "nombre": "Federico Ricca",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-12-01",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "lisandro-lopez",
+   "nombre": "Lisandro López",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-09-01",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "alcides-benitez",
+   "nombre": "Alcides Benítez",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-06-28",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "agustin-falcon",
+   "nombre": "Agustín Falcón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-01-21",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "santiago-longo",
+   "nombre": "Santiago Longo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-04-12",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "lucas-zelarayan",
+   "nombre": "Lucas Zelarayán",
+   "nacionalidad": null,
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1992-06-20",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "francisco-gonzalez-metilli",
+   "nombre": "Francisco González Metilli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1997-03-29",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ramiro-tulian",
+   "nombre": "Ramiro Tulian",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2008-01-19",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "franco-vazquez",
+   "nombre": "Franco Vazquez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1989-02-22",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "adrian-sanchez",
+   "nombre": "Adrián Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-05-14",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-zelarayan",
+   "nombre": "Gonzalo Zelarayán",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-04-28",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "ramiro-hernandes",
+   "nombre": "Ramiro Hernandes",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-11-19",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "juan-velazquez",
+   "nombre": "Juan Velazquez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2004-11-19",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "lucas-passerini",
+   "nombre": "Lucas Passerini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-07-16",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "nicolas-fernandez",
+   "nombre": "Nicolás Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-02-08",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "emiliano-rigoni",
+   "nombre": "Emiliano Rigoni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1993-02-04",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "agustin-melano",
+   "nombre": "Agustin Melano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-08-26",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "lautaro-gutierrez",
+   "nombre": "Lautaro Gutierrez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-02-05",
+   "altura": 1.85,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

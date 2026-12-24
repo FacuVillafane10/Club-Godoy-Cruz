@@ -1,0 +1,240 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Sarmiento",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Facundo Sava",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Maximiliano Serafinovich",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "ivan-arboleda",
+   "nombre": "Ivan Arboleda",
+   "nacionalidad": "Colombia",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-04-21",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "thyago-ayala",
+   "nombre": "Thyago Ayala",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-09-07",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "mauro-luque",
+   "nombre": "Mauro Luque",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-05-27",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "jeremias-vallejos",
+   "nombre": "Jeremias Vallejos",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-03-14",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "juan-manuel-insaurralde",
+   "nombre": "Juan Manuel Insaurralde",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1984-10-03",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "ulises-gimenez",
+   "nombre": "Ulises Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-01-01",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gabriel-diaz",
+   "nombre": "Gabriel Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-04-19",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "agustin-seyral",
+   "nombre": "Agustin Seyral",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-01-31",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "joel-godoy",
+   "nombre": "Joel Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-02-20",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "manuel-garcia",
+   "nombre": "Manuel Garcia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1999-06-11",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "cristian-zabala",
+   "nombre": "Cristian Zabala",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-03-04",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "agustin-nadruz",
+   "nombre": "Agustin Nadruz",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-06-29",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "osmar-gimenez",
+   "nombre": "Osmar Giménez",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2007-03-25",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "julian-mavilla",
+   "nombre": "Julian Mavilla",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-04-27",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "elian-gimenez",
+   "nombre": "Elián Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-03-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "carlos-villalba",
+   "nombre": "Carlos Villalba",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-07-19",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "tomas-fernandez",
+   "nombre": "Tomás Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1998-02-11",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "jhon-renteria",
+   "nombre": "Jhon Renteria",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-10-24",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "gaston-gonzalez",
+   "nombre": "Gastón González",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2001-06-27",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "jonathan-herrera",
+   "nombre": "Jonathan Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1991-09-16",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "junior-marabel",
+   "nombre": "Junior Marabel",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-03-26",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "brandon-marquez",
+   "nombre": "Brandon Márquez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-02-22",
+   "altura": 1.84,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

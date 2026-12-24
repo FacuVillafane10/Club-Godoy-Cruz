@@ -1,0 +1,360 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Newell's Old Boys",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Eduardo Berizzo",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Federico Hernández",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "gabriel-arias",
+   "nombre": "Gabriel Arias",
+   "nacionalidad": "Chile",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1987-09-13",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "josue-reinatti",
+   "nombre": "Josue Reinatti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-06-02",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "saul-salcedo",
+   "nombre": "Saúl Salcedo",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-08-29",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "ian-glavinovich",
+   "nombre": "Ian Glavinovich",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-10-27",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "martin-luciano",
+   "nombre": "Martín Luciano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-08-12",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "alejo-montero",
+   "nombre": "Alejo Montero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-05-05",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "martin-ortega",
+   "nombre": "Martín Ortega",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-08-20",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "lucas-carrizo",
+   "nombre": "Lucas Carrizo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-05-20",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lautaro-giannetti",
+   "nombre": "Lautaro Giannetti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-11-13",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "oscar-salomon",
+   "nombre": "Oscar Salomón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-03-22",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "nicolas-goitea",
+   "nombre": "Nicolás Goitea",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-06-11",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "franco-escobar",
+   "nombre": "Franco Escobar",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1995-02-21",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "bruno-cabrera",
+   "nombre": "Bruno Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-04-28",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "jeronimo-russo",
+   "nombre": "Jerónimo Russo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-05-30",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "lorenzo-faravelli",
+   "nombre": "Lorenzo Faravelli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-03-29",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "fabricio-tirado",
+   "nombre": "Fabricio Tirado",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-09-18",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "luca-regiardo",
+   "nombre": "Luca Regiardo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2006-10-23",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "david-sotelo",
+   "nombre": "David Sotelo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-07-30",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "valentino-acuna",
+   "nombre": "Valentino Acuña",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2006-01-27",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "alan-sonora",
+   "nombre": "Alan Soñora",
+   "nacionalidad": "EEUU",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1998-08-03",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "jeronimo-gomez-mattar",
+   "nombre": "Jerónimo Gómez Mattar",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2008-08-07",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "facundo-guch",
+   "nombre": "Facundo Guch",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2007-01-20",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-herrera",
+   "nombre": "Rodrigo Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-08-02",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "lucas-gomez",
+   "nombre": "Lucas Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-06-17",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "marcelo-esponda",
+   "nombre": "Marcelo Esponda",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2003-01-14",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "walter-mazzantti",
+   "nombre": "Walter Mazzantti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1996-09-05",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "julian-contrera",
+   "nombre": "Julián Contrera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-05-10",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "matias-coccaro",
+   "nombre": "Matias Cóccaro",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-11-15",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "mateo-garcia",
+   "nombre": "Mateo García",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1996-09-10",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "santiago-solari",
+   "nombre": "Santiago Solari",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1998-01-19",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "walter-nunez",
+   "nombre": "Walter Nuñez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-02-13",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "francisco-scarpeccio",
+   "nombre": "Francisco Scarpeccio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-01-22",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "thomas-rios",
+   "nombre": "Thomas Rios",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2006-09-22",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "ignacio-ramirez",
+   "nombre": "Ignacio Ramírez",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-02-01",
+   "altura": 1.8,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

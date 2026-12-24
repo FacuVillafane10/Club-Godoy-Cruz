@@ -1,0 +1,305 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Independiente Rivadavia",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Alfredo Berti",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "ramiro-macagno",
+   "nombre": "Ramiro Macagno",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-03-18",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "emmanuel-gomez-riga",
+   "nombre": "Emmanuel Gómez Riga",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-09-14",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "nicolas-bolcato",
+   "nombre": "Nicolás Bolcato",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-05-06",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "leonard-costa",
+   "nombre": "Leonard Costa",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-08-24",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "juan-elordi",
+   "nombre": "Juan Elordi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-08-21",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "santiago-cena",
+   "nombre": "Santiago Cena",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-03-16",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alejo-osella",
+   "nombre": "Alejo Osella",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-09-30",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "luciano-gomez",
+   "nombre": "Luciano Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-03-22",
+   "altura": 1.64,
+   "foto": null
+  },
+  {
+   "id": "alex-vigo",
+   "nombre": "Alex Vigo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-04-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-bonifacio",
+   "nombre": "Ezequiel Bonifacio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1994-05-09",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "ivan-villalba",
+   "nombre": "Ivan Villalba",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-01-19",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "sheyko-studer",
+   "nombre": "Sheyko Studer",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-11-12",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "tomas-bottari",
+   "nombre": "Tomas Bottari",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-04-26",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "leonel-bucca",
+   "nombre": "Leonel Bucca",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1999-03-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "matias-fernandez",
+   "nombre": "Matías Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-06-23",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-rios",
+   "nombre": "Gonzalo Rios",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-01-27",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "jose-florentin",
+   "nombre": "Jose Florentín",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-07-05",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "kevin-vazquez",
+   "nombre": "Kevin Vazquez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-03-19",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "stefano-moreyra",
+   "nombre": "Stéfano Moreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-09-19",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "luis-sequeira",
+   "nombre": "Luis Sequeira",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-01-08",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "matias-reali",
+   "nombre": "Matías Reali",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1997-11-14",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "victorio-ramis",
+   "nombre": "Victorio Ramis",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-07-07",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "alex-arce",
+   "nombre": "Álex Arce",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-06-16",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-salas",
+   "nombre": "Maximiliano Salas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-12-01",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-atencio",
+   "nombre": "Rodrigo Atencio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-06-30",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "alessandro-riep",
+   "nombre": "Alessandro Riep",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-07-03",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "luis-diaz",
+   "nombre": "Luis Díaz",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-04-24",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "diego-crego",
+   "nombre": "Diego Crego",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-06-19",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "fabrizio-sartori",
+   "nombre": "Fabrizio Sartori",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-07-15",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

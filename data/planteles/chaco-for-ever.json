@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Chaco For Ever",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Daniel Cravero",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "gaston-canuto",
+   "nombre": "Gastón Canuto",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1988-07-28",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nicolas-caprio",
+   "nombre": "Nicolás Caprio",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1989-05-26",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "leonel-garcete",
+   "nombre": "Leonel Garcete",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-05-12",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "lucas-pruzzo",
+   "nombre": "Lucas Pruzzo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-07-06",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "agustin-ojeda",
+   "nombre": "Agustín Ojeda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-07-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "david-valdez",
+   "nombre": "David Valdez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-04-06",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "ricardo-garay",
+   "nombre": "Ricardo Garay",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-03-07",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "jorge-zules-caicedo",
+   "nombre": "Jorge Zules Caicedo",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-02-14",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "mathias-silvera",
+   "nombre": "Mathias Silvera",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-03-20",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lucas-mihovilcevich",
+   "nombre": "Lucas Mihovilcevich",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "federico-moreno",
+   "nombre": "Federico Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-02-23",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "joaquin-jara",
+   "nombre": "Joaquín Jara",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-02-16",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "tiago-chamorro",
+   "nombre": "Tiago Chamorro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-06-28",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "brian-nievas",
+   "nombre": "Brian Nievas",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-04-28",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "juan-carrizo",
+   "nombre": "Juan Carrizo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-11-29",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-melgarejo",
+   "nombre": "Gonzalo Melgarejo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2001-04-25",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "santiago-valenzuela",
+   "nombre": "Santiago Valenzuela",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-09-23",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "bahiano-garcia",
+   "nombre": "Bahiano Garcia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-12-10",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "enzo-gaggi",
+   "nombre": "Enzo Gaggi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1998-01-14",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "andres-lioi",
+   "nombre": "Andrés Lioi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1997-03-07",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "brian-guerra",
+   "nombre": "Brian Guerra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1996-02-08",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "leandro-fernandez",
+   "nombre": "Leandro Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1995-01-23",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "matias-romero",
+   "nombre": "Matías Romero",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-06-06",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "mateo-diaz-chaves",
+   "nombre": "Mateo Diaz Chaves",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-09-18",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "mauricio-tevez",
+   "nombre": "Mauricio Tevez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1996-07-31",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-cerrudo",
+   "nombre": "Juan Cruz Cerrudo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-01-20",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-pacheco",
+   "nombre": "Ezequiel Pacheco",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-12-16",
+   "altura": 1.9,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Central Norte",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Alexis Matteo",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "fabricio-hass",
+   "nombre": "Fabricio Hass",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-03-27",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "enzo-vazquez",
+   "nombre": "Enzo Vazquez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-09-07",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "agustin-aleo",
+   "nombre": "Agustín Aleo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-20",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "arian-pucheta",
+   "nombre": "Arian Pucheta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-03-08",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-padilla",
+   "nombre": "Maximiliano Padilla",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-08-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "elias-calderon",
+   "nombre": "Elias Calderón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-02-04",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "agustin-lamosa",
+   "nombre": "Agustín Lamosa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-10-17",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "leonardo-felissia",
+   "nombre": "Leonardo Felissia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-07-27",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "ramiro-enriquez",
+   "nombre": "Ramiro Enriquez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-03-18",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "mauricio-rosales",
+   "nombre": "Mauricio Rosales",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1992-03-10",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "pedro-sanz",
+   "nombre": "Pedro Sanz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-06-04",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-castilla",
+   "nombre": "Gonzalo Castilla",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-01-24",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "matias-villarreal",
+   "nombre": "Matias Villarreal",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-01-16",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "gianluca-mancuso",
+   "nombre": "Gianluca Mancuso",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-02-03",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-ribero",
+   "nombre": "Maximiliano Ribero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1997-12-22",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "tomas-castro",
+   "nombre": "Tomás Castro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-09-03",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "agustin-bustinduy",
+   "nombre": "Agustín Bustinduy",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-04-08",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "sergio-quiroga",
+   "nombre": "Sergio Quiroga",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1994-06-07",
+   "altura": 1.62,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-alvez",
+   "nombre": "Gonzalo Alvez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-11-23",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "matias-moravec",
+   "nombre": "Matias Moravec",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-04-12",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "kevin-isa-luna",
+   "nombre": "Kevin Isa Luna",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2001-04-18",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "joaquin-mateo",
+   "nombre": "Joaquin Mateo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "1997-08-05",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "ramiro-costa",
+   "nombre": "Ramiro Costa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-08-21",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "erik-bodencer",
+   "nombre": "Erik Bodencer",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-03-08",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "francisco-borda",
+   "nombre": "Francisco Borda",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-12-09",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "patricio-vidal",
+   "nombre": "Patricio Vidal",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1992-04-08",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "franco-vedoya",
+   "nombre": "Franco Vedoya",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-04-08",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tiago-taobas",
+   "nombre": "Tiago Taobas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-04-10",
+   "altura": 1.82,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

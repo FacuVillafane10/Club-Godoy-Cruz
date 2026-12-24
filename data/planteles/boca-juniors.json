@@ -1,0 +1,335 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Boca Juniors",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Rodolfo Arruabarrena",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "agustin-marchesin",
+   "nombre": "Agustín Marchesín",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1988-03-16",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "alvaro-montero",
+   "nombre": "Álvaro Montero",
+   "nacionalidad": "Colombia",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-03-29",
+   "altura": 2.01,
+   "foto": null
+  },
+  {
+   "id": "leandro-brey",
+   "nombre": "Leandro Brey",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-09-21",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "javier-garcia",
+   "nombre": "Javier García",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1987-01-29",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lautaro-di-lollo",
+   "nombre": "Lautaro Di Lollo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-03-10",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "lautaro-blanco",
+   "nombre": "Lautaro Blanco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-02-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "nicolas-figal",
+   "nombre": "Nicolás Figal",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-04-03",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "leandro-lozano",
+   "nombre": "Leandro Lozano",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-12-19",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "dylan-gorosito",
+   "nombre": "Dylan Gorosito",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2006-02-03",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "marco-pellegrino",
+   "nombre": "Marco Pellegrino",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-07-18",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "malcom-braida",
+   "nombre": "Malcom Braida",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1997-05-17",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ayrton-costa",
+   "nombre": "Ayrton Costa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-07-12",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "facundo-herrera",
+   "nombre": "Facundo Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-07-11",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "matias-satas",
+   "nombre": "Matías Satas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2008-02-28",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "juan-ramirez",
+   "nombre": "Juan Ramirez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-05-25",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "leandro-paredes",
+   "nombre": "Leandro Paredes",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1994-06-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-battaglia",
+   "nombre": "Rodrigo Battaglia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1991-07-12",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "carlos-palacios",
+   "nombre": "Carlos Palacios",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-07-20",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "tomas-belmonte",
+   "nombre": "Tomás Belmonte",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-05-27",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "tomas-aranda",
+   "nombre": "Tomás Aranda",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2007-05-09",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "williams-alarcon",
+   "nombre": "Williams Alarcón",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-11-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "milton-delgado",
+   "nombre": "Milton Delgado",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-06-16",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "camilo-rey-domenech",
+   "nombre": "Camilo Rey Domenech",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2006-03-10",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "santiago-ascacibar",
+   "nombre": "Santiago Ascacibar",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-02-25",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "milton-gimenez",
+   "nombre": "Milton Giménez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-08-12",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "angel-romero",
+   "nombre": "Angel Romero",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1992-07-04",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "enner-valencia",
+   "nombre": "Enner Valencia",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1989-11-04",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "miguel-merentiel",
+   "nombre": "Miguel Merentiel",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-02-24",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "leonel-flores",
+   "nombre": "Leonel Flores",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2007-02-06",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "alan-velasco",
+   "nombre": "Alan Velasco",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-07-27",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "sebastian-villa",
+   "nombre": "Sebastián Villa",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1996-05-19",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "adam-bareiro",
+   "nombre": "Adam Bareiro",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-07-26",
+   "altura": 1.8,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

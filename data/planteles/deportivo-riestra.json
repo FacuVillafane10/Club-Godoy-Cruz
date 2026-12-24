@@ -1,0 +1,325 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Deportivo Riestra",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Gustavo Benítez",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "ignacio-arce",
+   "nombre": "Ignacio Arce",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1992-02-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "ivan-lopez",
+   "nombre": "Iván López",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-02-17",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "marino-arzamendia",
+   "nombre": "Marino Arzamendia",
+   "nacionalidad": "Paraguay",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-01-19",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "hernan-zuliani",
+   "nombre": "Hernán Zuliani",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-12-01",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "carlos-quintana",
+   "nombre": "Carlos Quintana",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1988-02-11",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "eric-tovo",
+   "nombre": "Eric Tovo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-03-06",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "yeison-murillo",
+   "nombre": "Yeison Murillo",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-11-15",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "pedro-ramirez",
+   "nombre": "Pedro Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-04-04",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ignacio-gariglio",
+   "nombre": "Ignacio Gariglio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-04-25",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-gallo",
+   "nombre": "Rodrigo Gallo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-11-04",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nicolas-sansotre",
+   "nombre": "Nicolás Sansotre",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1993-09-08",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "juan-randazzo",
+   "nombre": "Juan Randazzo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-10-11",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "cristian-paz",
+   "nombre": "Cristian Paz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-04-24",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "facundo-mino",
+   "nombre": "Facundo Miño",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-10-16",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "mariano-bracamonte",
+   "nombre": "Mariano Bracamonte",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-04-24",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-bravo",
+   "nombre": "Gonzalo Bravo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1990-05-18",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "milton-celiz",
+   "nombre": "Milton Celiz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1992-07-25",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "braian-sanchez",
+   "nombre": "Braian Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-06-11",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "pablo-monje",
+   "nombre": "Pablo Monje",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1997-02-06",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "nicolas-watson",
+   "nombre": "Nicólas Watson",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-05-22",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "thiago-lauro",
+   "nombre": "Thiago Lauro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-05-24",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "yonatan-goitia",
+   "nombre": "Yonatan Goitía",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1994-02-08",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "mauro-smarra",
+   "nombre": "Mauro Smarra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-04-30",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "antony-alonso",
+   "nombre": "Antony Alonso",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-05-11",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "nicolas-benegas",
+   "nombre": "Nicolás Benegas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-03-01",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alexander-diaz",
+   "nombre": "Alexander Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-03-22",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "angel-almada",
+   "nombre": "Ángel Almada",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2000-09-21",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "tomas-gonzalez",
+   "nombre": "Tomás González",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-05-18",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "agustin-graneros",
+   "nombre": "Agustin Graneros",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-04-28",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "angel-stringa",
+   "nombre": "Ángel Stringa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1996-04-06",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "gabriel-obredor",
+   "nombre": "Gabriel Obredor",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1997-01-06",
+   "altura": 1.93,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

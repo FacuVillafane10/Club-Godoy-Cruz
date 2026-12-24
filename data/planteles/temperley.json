@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Temperley",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Nicolas Domingo",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "ezequiel-mastrolia",
+   "nombre": "Ezequiel Mastrolia",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1991-03-25",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "valentin-diaz",
+   "nombre": "Valentín Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2005-05-19",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "jeronimo-pourtau",
+   "nombre": "Jerónimo Pourtau",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-01-23",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-mazur",
+   "nombre": "Rodrigo Mazur",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1992-01-03",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "pedro-souto",
+   "nombre": "Pedro Souto",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-05-05",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "lucas-angelini",
+   "nombre": "Lucas Angelini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-01-28",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "iago-iriarte",
+   "nombre": "Iago Iriarte",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-29",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "oswaldo-pacheco",
+   "nombre": "Oswaldo Pacheco",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-10-29",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "valentino-werro",
+   "nombre": "Valentino Werro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-01-06",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "valentin-aguinagalde",
+   "nombre": "Valentin Aguiñagalde",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-10-26",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lorenzo-monti",
+   "nombre": "Lorenzo Monti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-03-02",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "adrian-arregui",
+   "nombre": "Adrián Arregui",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-08-12",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "geronimo-tomasetti",
+   "nombre": "Gerónimo Tomasetti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-05-12",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "franco-diaz",
+   "nombre": "Franco Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-08-28",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "lucas-richarte",
+   "nombre": "Lucas Richarte",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-11-08",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "luciano-nieto",
+   "nombre": "Luciano Nieto",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1991-01-19",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gabriel-hauche",
+   "nombre": "Gabriel Hauche",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1986-11-27",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "marcos-echeverria",
+   "nombre": "Marcos Echeverría",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-07-16",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "facundo-kruger",
+   "nombre": "Facundo Kruger",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-06-05",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "fernando-brandan",
+   "nombre": "Fernando Brandán",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1990-03-27",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "franco-benitez",
+   "nombre": "Franco Benitez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-03-19",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "julian-carrasco",
+   "nombre": "Julián Carrasco",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-03-13",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "alejandro-melo",
+   "nombre": "Alejandro Melo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1996-01-11",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "francisco-silva",
+   "nombre": "Francisco Silva",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-04-29",
+   "altura": null,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

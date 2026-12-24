@@ -1,0 +1,259 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Unión",
+ "cuerpoTecnico": [],
+ "jugadores": [
+  {
+   "id": "matias-mansilla",
+   "nombre": "Matías Mansilla",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-01-15",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "federico-gomes-gerth",
+   "nombre": "Federico Gomes Gerth",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-03-05",
+   "altura": 1.95,
+   "foto": null
+  },
+  {
+   "id": "lucas-meuli",
+   "nombre": "Lucas Meuli",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-06-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gaston-arturia",
+   "nombre": "Gaston Arturia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-10-29",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "tobias-rubio",
+   "nombre": "Tobías Rubio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2004-07-27",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "matias-rocha",
+   "nombre": "Matías Rocha",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-02-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "bruno-pitton",
+   "nombre": "Bruno Pittón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-02-01",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "juan-pintado",
+   "nombre": "Juan Pintado",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-07-28",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "lucas-ayala",
+   "nombre": "Lucas Ayala",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2007-02-11",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-luduena",
+   "nombre": "Juan Pablo Ludueña",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-02-11",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lautaro-vargas",
+   "nombre": "Lautaro Vargas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-02-01",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "tomas-fagioli",
+   "nombre": "Tomas Fagioli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-08-22",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lucas-menossi",
+   "nombre": "Lucas Menossi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1992-07-11",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "emilio-giaccone",
+   "nombre": "Emilio Giaccone",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-01-14",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "mauro-luna-diale",
+   "nombre": "Mauro Luna Diale",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-04-26",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "joaquin-mosqueira",
+   "nombre": "Joaquín Mosqueira",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-11-01",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "brahian-cuello",
+   "nombre": "Brahian Cuello",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1997-09-30",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "augusto-solari",
+   "nombre": "Augusto Solari",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1992-01-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "santiago-grella",
+   "nombre": "Santiago Grella",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-03-16",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "franco-fragapane",
+   "nombre": "Franco Fragapane",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1993-02-06",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "marcelo-estigarribia",
+   "nombre": "Marcelo Estigarribia",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-04-10",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "cristian-tarragona",
+   "nombre": "Cristian Tarragona",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1991-04-09",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "misael-aguirre",
+   "nombre": "Misael Aguirre",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2007-10-29",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "valentin-cerrudo",
+   "nombre": "Valentin Cerrudo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-03-17",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "eric-ramirez",
+   "nombre": "Eric Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-09-21",
+   "altura": 1.7,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

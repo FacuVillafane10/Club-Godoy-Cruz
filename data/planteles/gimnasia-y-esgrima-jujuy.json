@@ -1,0 +1,325 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Gimnasia y Esgrima (Jujuy)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Leandro Romagnoli",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "milton-alvarez",
+   "nombre": "Milton Alvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1989-01-26",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-gomez",
+   "nombre": "Gonzalo Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1986-03-25",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "brian-bustos",
+   "nombre": "Brian Bustos",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-08-22",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-ramos-mingo",
+   "nombre": "Matías Ramos Mingo",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-08-04",
+   "altura": 1.95,
+   "foto": null
+  },
+  {
+   "id": "nicolas-dematei",
+   "nombre": "Nicolas Dematei",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1987-11-19",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "emiliano-endrizzi",
+   "nombre": "Emiliano Endrizzi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-03-07",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "thomas-ortega",
+   "nombre": "Thomas Ortega",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-12-06",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "martin-lazarte",
+   "nombre": "Martin Lazarte",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-09-19",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "guillermo-cosaro",
+   "nombre": "Guillermo Cosaro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-03-07",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "sebastian-sanchez",
+   "nombre": "Sebastian Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1988-09-20",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "joaquin-varela",
+   "nombre": "Joaquin Varela",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-03-25",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "jorge-benitez",
+   "nombre": "Jorge Benítez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-06-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-villarreal",
+   "nombre": "Gonzalo Villarreal",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-03-18",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "diego-lopez",
+   "nombre": "Diego López",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1992-05-19",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "franco-camargo",
+   "nombre": "Franco Camargo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-09-23",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "delfor-minervino",
+   "nombre": "Delfor Minervino",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-04-10",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "claudio-pombo",
+   "nombre": "Claudio Pombo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1994-04-28",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "francisco-molina",
+   "nombre": "Francisco Molina",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1990-10-08",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "hugo-soria",
+   "nombre": "Hugo Soria",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1990-02-16",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "federico-paradela",
+   "nombre": "Federico Paradela",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-07-03",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "francisco-maidana",
+   "nombre": "Francisco Maidana",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-12-29",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-cordoba",
+   "nombre": "Juan Pablo Córdoba",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2003-06-26",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "david-gallardo",
+   "nombre": "David Gallardo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-02-28",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "agustin-alonso",
+   "nombre": "Agustín Alonso",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2001-01-23",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "cristian-menendez",
+   "nombre": "Cristian Menéndez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1988-04-02",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-franzoni",
+   "nombre": "Juan Cruz Franzoni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-10-17",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "abel-arganaraz",
+   "nombre": "Abel Argañaraz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-07-21",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "octavio-bianchi",
+   "nombre": "Octavio Bianchi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-10-05",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "manuel-severich",
+   "nombre": "Manuel Severich",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-06-08",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-casa",
+   "nombre": "Maximiliano Casa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1993-02-18",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "mauro-cachi",
+   "nombre": "Mauro Cachi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1998-08-22",
+   "altura": 1.66,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}
