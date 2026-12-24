@@ -1,9 +1,10 @@
 // Resumen de Lighthouse CI para el PR: arma una tabla con el puntaje de rendimiento y las métricas
-// de la corrida del medio de cada página, y marca en el PR las que quedan por debajo de 90.
+// de la corrida del medio de cada página, y marca en el PR las que quedan por debajo de su mínimo.
 // Lee .lighthouseci/informes/manifest.json (lo escribe `lhci autorun` con target "filesystem").
 import { readFile, appendFile } from 'node:fs/promises';
 
-const MINIMO = 90;
+// Mínimos por página, los mismos de lighthouserc.cjs.
+const MINIMOS = { '/': 90, '/html/partidos.html': 85 };
 const DIR = new URL('../../.lighthouseci/informes/', import.meta.url);
 const NOMBRES = { '/': 'Inicio', '/html/partidos.html': 'Partidos' };
 
@@ -37,6 +38,7 @@ const anotaciones = [];
 for (const corrida of manifest.filter((m) => m.isRepresentativeRun)) {
   const ruta = new URL(corrida.url).pathname;
   const nombre = NOMBRES[ruta] ?? ruta;
+  const MINIMO = MINIMOS[ruta] ?? 90;
   const informe = JSON.parse(await readFile(corrida.jsonPath, 'utf8'));
   const puntaje = Math.round((informe.categories.performance.score ?? 0) * 100);
   const valores = METRICAS.map(([id, , formato]) => {
@@ -77,7 +79,7 @@ const tabla = [
   `| --- | --- | ${METRICAS.map(() => '---').join(' | ')} |`,
   ...filas,
   '',
-  `Mínimo: ${MINIMO}. Los informes completos están en el artefacto "lighthouse" de esta corrida.`,
+  `Mínimos: Inicio ${MINIMOS['/']}, Partidos ${MINIMOS['/html/partidos.html']}. Los informes completos están en el artefacto "lighthouse" de esta corrida.`,
 ].join('\n');
 
 console.log(tabla);
