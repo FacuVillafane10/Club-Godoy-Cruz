@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  agregarPenales, createClient, cruzarEquipos, datosDePagina, fechasDePromiedos, fechasPorPartido, fetchPromiedos, horaDeServidor,
+  agregarPenales, createClient, cruzarEquipos, datosDePagina, descargarRondas, fechasDePromiedos, fechasPorPartido, fetchPromiedos, horaDePromiedos,
   juegosDeRonda, marcarDescensos, normalizarGoleadores, rondasRegulares, tablaAnual, tablaPromedios,
 } from '../providers/promiedos.mjs';
 import { makeTeamMapper } from '../providers/espn.mjs';
@@ -323,20 +323,20 @@ test('edad: cumplida al día', () => {
 
 const club = (id) => ({ id, name: id });
 const partido = (id, date, home, away) => ({ id, date, home: club(home), away: club(away) });
-// Promiedos: start_time en hora del servidor (3 horas menos que la de Argentina).
+// Promiedos: start_time en hora de Argentina (country_id=AR).
 const juego = (local, visitante, start_time) => ({ teams: [{ url_name: local }, { url_name: visitante }], start_time });
 
-test('fechas: rondas de la fase regular y hora del servidor', () => {
+test('fechas: rondas de la fase regular y hora de Argentina', () => {
   const liga = { games: { filters: [
     { name: 'Partidos actuales', key: 'latest' }, { name: 'Fecha 1', key: '419_46_1_1' }, { name: 'Fecha 2', key: '419_46_1_2' },
     { name: 'Reducido - Primera Fase', key: 'x' }, { name: 'Final', key: 'y' },
   ] } };
   assert.deepEqual(rondasRegulares(liga), [{ fecha: 1, key: '419_46_1_1' }, { fecha: 2, key: '419_46_1_2' }]);
   assert.throws(() => rondasRegulares({}), /games.filters/);
-  // 16:00 del servidor = 19:00 de Argentina = 22:00 UTC.
-  assert.equal(new Date(horaDeServidor('12-12-2026 16:00')).toISOString(), '2026-12-12T22:00:00.000Z');
-  assert.ok(Number.isNaN(horaDeServidor('mañana')));
-  assert.deepEqual(juegosDeRonda({ games: [juego('a', 'b', '12-12-2026 16:00')] }, 4),
+  // 19:00 de Argentina = 22:00 UTC.
+  assert.equal(new Date(horaDePromiedos('12-12-2026 19:00')).toISOString(), '2026-12-12T22:00:00.000Z');
+  assert.ok(Number.isNaN(horaDePromiedos('mañana')));
+  assert.deepEqual(juegosDeRonda({ games: [juego('a', 'b', '12-12-2026 19:00')] }, 4),
     [{ fecha: 4, local: 'a', visitante: 'b', hora: Date.parse('2026-12-12T22:00:00Z') }]);
   assert.throws(() => juegosDeRonda({}, 4), /Fecha 4/);
 });
@@ -355,7 +355,7 @@ const FIXTURE = [
 ];
 const partidosEspn = FIXTURE.map(([, h, a, d], i) => partido(`e${i}`, `${d}T19:00:00-03:00`, ESPN_NOMBRE[h], ESPN_NOMBRE[a]));
 const [dd, mm, yy] = [(d) => d.slice(8, 10), (d) => d.slice(5, 7), (d) => d.slice(0, 4)];
-const juegosProm = FIXTURE.map(([f, h, a, d]) => ({ fecha: f, local: PROM_NOMBRE[h], visitante: PROM_NOMBRE[a], hora: horaDeServidor(`${dd(d)}-${mm(d)}-${yy(d)} 16:00`) }));
+const juegosProm = FIXTURE.map(([f, h, a, d]) => ({ fecha: f, local: PROM_NOMBRE[h], visitante: PROM_NOMBRE[a], hora: horaDePromiedos(`${dd(d)}-${mm(d)}-${yy(d)} 19:00`) }));
 
 test('fechas: cruza equipos con otro nombre por los partidos', () => {
   const cruce = cruzarEquipos(partidosEspn, juegosProm);
@@ -381,8 +381,8 @@ test('fechas: descarga la página de la liga y una consulta por fecha', async ()
     fetchImpl: async (url) => {
       pedidos.push(url);
       if (url.includes('www.')) return { ok: true, text: async () => pagina(liga) };
-      const r = url.endsWith('k1') ? 1 : 2;
-      const js = juegosProm.filter((j) => j.fecha === r).map((j) => juego(j.local, j.visitante, FIXTURE.find(([f, h, a]) => f === r && PROM_NOMBRE[h] === j.local && PROM_NOMBRE[a] === j.visitante).at(3).split('-').reverse().join('-') + ' 16:00'));
+      const r = url.includes('/k1') ? 1 : 2;
+      const js = juegosProm.filter((j) => j.fecha === r).map((j) => juego(j.local, j.visitante, FIXTURE.find(([f, h, a]) => f === r && PROM_NOMBRE[h] === j.local && PROM_NOMBRE[a] === j.visitante).at(3).split('-').reverse().join('-') + ' 19:00'));
       return { ok: true, json: async () => ({ games: js }) };
     },
   });
@@ -390,9 +390,49 @@ test('fechas: descarga la página de la liga y una consulta por fecha', async ()
   assert.deepEqual(Object.values(fechas), [1, 1, 2, 2]);
   assert.deepEqual(pedidos, [
     'https://www.promiedos.com.ar/league/primera-nacional/ebj',
-    'https://api.promiedos.com.ar/league/games/ebj/k1',
-    'https://api.promiedos.com.ar/league/games/ebj/k2',
+    'https://api.promiedos.com.ar/league/games/ebj/k1?country_id=AR',
+    'https://api.promiedos.com.ar/league/games/ebj/k2?country_id=AR',
   ]);
+});
+
+// Promiedos contesta por momentos con fechas vacías o a medias. respuestas: por vuelta.
+const clienteInestable = (vueltas) => {
+  let v = -1;
+  const pedidos = [];
+  return {
+    pedidos,
+    page: async () => { v += 1; return { games: { filters: vueltas[v].lista.map((n) => ({ name: `Fecha ${n}`, key: `k${n}` })) } }; },
+    api: async (path) => {
+      const n = Number(/k(\d+)/.exec(path)[1]);
+      pedidos.push(`${v}:k${n}`);
+      return { games: juegosProm.filter((j) => j.fecha === n).slice(0, vueltas[v][n] ?? 2).map((j, i) => {
+        const [y, m, d] = new Date(j.hora).toISOString().slice(0, 10).split('-');
+        return { id: `${n}-${i}`, ...juego(j.local, j.visitante, `${d}-${m}-${y} 19:00`) };
+      }) };
+    },
+  };
+};
+
+test('rondas incompletas: junta varias vueltas y vuelve a pedir solo lo que falta', async () => {
+  const c = clienteInestable([{ lista: [1, 2], 2: 0 }, { lista: [1, 2, 3], 2: 1 }, { lista: [1, 2, 3] }]);
+  const { rondas, completo } = await descargarRondas(c, 'league/x/ebj', { espera: 0 });
+  assert.equal(completo, true);
+  assert.deepEqual(rondas.map((r) => [r.fecha, r.body.games.length]), [[1, 2], [2, 2], [3, 2]]);
+  assert.deepEqual(c.pedidos, ['0:k1', '0:k2', '1:k2', '1:k3', '2:k2']);
+  // La lista de fechas cortada se nota por el total.
+  const corta = clienteInestable([{ lista: [1] }, { lista: [1] }]);
+  assert.equal((await descargarRondas(corta, 'league/x/ebj', { espera: 0, intentos: 2, total: 4 })).completo, false);
+});
+
+test('fechas incompletas: devuelve las confirmadas; con menos de la mitad, error', async () => {
+  const c = () => clienteInestable([{ lista: [1, 2, 3, 4, 5, 6], 6: 1 }]);
+  const fechas = await fechasDePromiedos(c(), 'league/x/ebj', partidosEspn, { espera: 0, intentos: 1 });
+  assert.equal(Object.keys(fechas).length, partidosEspn.length - 1);
+  const vacio = clienteInestable([{ lista: [1, 2, 3, 4, 5, 6], 1: 2, 2: 2, 3: 0, 4: 0, 5: 0, 6: 0 }]);
+  await assert.rejects(fechasDePromiedos(vacio, 'league/x/ebj', partidosEspn, { espera: 0, intentos: 1 }), /no trae|sin cruzar/);
+  // Una temporada que Promiedos ya no muestra.
+  const vieja = partidosEspn.map((m) => ({ ...m, date: m.date.replace('2026', '2025') }));
+  await assert.rejects(fechasDePromiedos(c(), 'league/x/ebj', vieja, { espera: 0, intentos: 1 }), { otraTemporada: true });
 });
 
 test('marcarDescensos: franja en la anual y, si el último es el mismo en las dos, dos por promedios', () => {

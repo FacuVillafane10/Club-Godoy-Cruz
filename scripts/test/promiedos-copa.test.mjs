@@ -15,7 +15,7 @@ const PAGINA = {
   brackets: { stages: [{ name: 'Final', groups: [{ games: [{ id: 'ejcbefb' }] }] }] },
   games: { filters: [{ name: 'Partidos actuales', key: 'latest' }] },
 };
-const programado = { id: 'ejcbefb', teams: [RIVER, BELGRANO], status: { enum: 1, name: 'Prog.' }, start_time: '19-12-2026 16:30' };
+const programado = { id: 'ejcbefb', teams: [RIVER, BELGRANO], status: { enum: 1, name: 'Prog.' }, start_time: '19-12-2026 19:30' };
 
 test('estadoDe: programado, terminado, en juego, aplazado', () => {
   assert.equal(estadoDe({ enum: 1, name: 'Prog.' }), 'programado');
@@ -32,7 +32,7 @@ test('mapTeam: mismo id y escudo que las ligas', () => {
   assert.equal(nuevo.logo, null);
 });
 
-test('la hora del servidor se pasa a la argentina (+3 h)', () => {
+test('la hora viene en la de Argentina (country_id=AR)', () => {
   const m = juegoAPartido(programado, mapTeam, 'Final');
   assert.equal(m.date, '2026-12-19T19:30:00-03:00');
   assert.equal(m.score, null);

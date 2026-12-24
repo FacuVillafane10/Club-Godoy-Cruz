@@ -166,7 +166,7 @@ export function seguirEnVivo({ meta, fixtures, onCambio, fetchImpl = fetch, ahor
     // ESPN: un pedido por día de partido (la fecha de data/ ya está en hora argentina).
     // Promiedos: un solo pedido con los partidos actuales de la copa.
     const dias = [...new Set(enVentana.map((m) => m.date.slice(0, 10).replace(/-/g, '')))];
-    const urls = copa ? [`${PROMIEDOS}/league/games/${copa}/latest`] : dias.map((d) => `${SITE}/${liga}/scoreboard?dates=${d}`);
+    const urls = copa ? [`${PROMIEDOS}/league/games/${copa}/latest?country_id=AR`] : dias.map((d) => `${SITE}/${liga}/scoreboard?dates=${d}`);
     try {
       const bodies = await Promise.all(urls.map(async (url) => {
         const res = await fetchImpl(url, { cache: 'no-store' });

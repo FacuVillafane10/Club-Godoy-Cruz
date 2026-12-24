@@ -228,10 +228,10 @@ async function dePromiedos(m, meta, fetchImpl) {
     const liga = LIGAS_PROMIEDOS[ligaDe(meta)];
     if (!liga) return null;
     const dia = m.date.slice(0, 10).split('-').reverse().join('-');
-    id = buscarJuego(await pedir(fetchImpl, `${PROMIEDOS}/games/${dia}`, ENCABEZADO), m, liga);
+    id = buscarJuego(await pedir(fetchImpl, `${PROMIEDOS}/games/${dia}?country_id=AR`, ENCABEZADO), m, liga);
     if (!id) return null;
   }
-  return fichaDePromiedos(await pedir(fetchImpl, `${PROMIEDOS}/gamecenter/${id}`, ENCABEZADO));
+  return fichaDePromiedos(await pedir(fetchImpl, `${PROMIEDOS}/gamecenter/${id}?country_id=AR`, ENCABEZADO));
 }
 
 // La ficha completa. `previa`: lo de Promiedos ya bajado, para no volver a pedirlo en cada

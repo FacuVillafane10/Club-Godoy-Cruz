@@ -351,6 +351,14 @@ test('liga anual: números de fecha de otra fuente, guardados en el caché', asy
   assert.equal(llamadas.length, 1);
   assert.equal(otra.matches[1].matchday, 5);
 
+  // Si vienen a medias, el resto se calcula por orden, no va al caché y se vuelve a pedir.
+  const media = await fetchLeagueMatches(clienteNacional([]), 'arg.2', nacionalScoreboard, mapTeam, { now, anual: true, fechasDe: async () => ({ r2: 5 }) });
+  assert.deepEqual(media.matches.filter((m) => m.matchday).map((m) => [m.round, m.matchday]), [['Fecha 1', 1], ['Fecha 5', 5]]);
+  assert.deepEqual(media.cache.fechas, { r2: 5 });
+  const sigue = await fetchLeagueMatches(clienteNacional([]), 'arg.2', nacionalScoreboard, mapTeam,
+    { now, anual: true, fechasDe: async () => ({ r1: 3 }), cache: JSON.parse(JSON.stringify(media.cache)) });
+  assert.deepEqual(sigue.cache.fechas, { r1: 3, r2: 5 });
+
   // Si la fuente no puede (null), se calculan por orden de partidos.
   const sin = await fetchLeagueMatches(clienteNacional([]), 'arg.2', nacionalScoreboard, mapTeam, { now, anual: true, fechasDe: async () => null });
   assert.deepEqual(sin.matches.filter((m) => m.matchday).map((m) => m.matchday), [1, 2]);

@@ -24,9 +24,9 @@ const juego = (id, local, visitante, start_time) => ({ id, teams: [local, visita
 test('partidos de Promiedos con los equipos de la tabla de ESPN', () => {
   const ms = partidosDeFechas([
     // Fecha sin horarios: Promiedos les pone a todos la misma hora.
-    { fecha: 1, body: { games: [juego('a1', RAC, GOD, '24-01-2027 11:00'), juego('a2', RIV, BOC, '24-01-2027 11:00')] } },
+    { fecha: 1, body: { games: [juego('a1', RAC, GOD, '24-01-2027 14:00'), juego('a2', RIV, BOC, '24-01-2027 14:00')] } },
     // Fecha con horarios.
-    { fecha: 2, body: { games: [juego('b1', GOD, RIV, '31-01-2027 18:00'), juego('b2', BOC, RAC, '30-01-2027 16:30')] } },
+    { fecha: 2, body: { games: [juego('b1', GOD, RIV, '31-01-2027 21:00'), juego('b2', BOC, RAC, '30-01-2027 19:30')] } },
   ], mapTeam, EQUIPOS);
   assert.deepEqual(ms.map((m) => [m.id, m.round, m.matchday, m.date]), [
     ['promiedos-a1', 'Fecha 1', 1, '2027-01-24T00:00:00-03:00'],
@@ -46,7 +46,7 @@ test('partidos de Promiedos con los equipos de la tabla de ESPN', () => {
 
 test('un equipo de Promiedos que no está en la tabla de ESPN frena el respaldo', () => {
   assert.throws(() => partidosDeFechas([
-    { fecha: 1, body: { games: [juego('a1', RAC, pm('club-raro', 'Club Raro'), '24-01-2027 11:00')] } },
+    { fecha: 1, body: { games: [juego('a1', RAC, pm('club-raro', 'Club Raro'), '24-01-2027 14:00')] } },
   ], mapTeam, EQUIPOS), /Club Raro/);
   assert.throws(() => partidosDeFechas([{ fecha: 1, body: {} }], mapTeam, EQUIPOS), /no trae games/);
 });
@@ -64,11 +64,20 @@ const clientePromiedos = (respuestas) => promiedosClient({
 test('descarga: una consulta por fecha de la fase regular (no "Partidos actuales" ni "Clausura")', async () => {
   const client = clientePromiedos({
     'league/liga-profesional/hc': { games: { filters: [{ name: 'Partidos actuales', key: 'x' }, { name: 'Fecha 1', key: 'f1' }, { name: 'Clausura', key: 'c' }] } },
-    'league/games/hc/f1': { games: [juego('a1', RAC, GOD, '24-01-2027 11:00')] },
+    'league/games/hc/f1': { games: [juego('a1', RAC, GOD, '24-01-2027 14:00')] },
   });
   const ms = await fixtureDePromiedos(client, 'league/liga-profesional/hc', mapTeam, EQUIPOS);
   assert.deepEqual(ms.map((m) => m.id), ['promiedos-a1']);
   assert.equal(client.stats().calls, 2);
+});
+
+test('fechas incompletas: el respaldo avisa en vez de publicar un fixture cortado', async () => {
+  const client = clientePromiedos({
+    'league/liga-profesional/hc': { games: { filters: [{ name: 'Fecha 1', key: 'f1' }, { name: 'Fecha 2', key: 'f2' }] } },
+    'league/games/hc/f1': { games: [juego('a1', RAC, GOD, '24-01-2027 14:00')] },
+    'league/games/hc/f2': { games: [] },
+  });
+  await assert.rejects(fixtureDePromiedos(client, 'league/liga-profesional/hc', mapTeam, EQUIPOS, { espera: 0, intentos: 2 }), { incompleto: true });
 });
 
 // ESPN con la tabla del torneo y ningún partido (el Apertura ya sorteado, sin cargar en ESPN).
@@ -95,7 +104,7 @@ test('ESPN sin partidos: el torneo sale del respaldo y el Tomba juega', async ()
     now: new Date('2026-12-24T12:00:00Z'),
     fixtureDeRespaldo: async (mt, equipos) => {
       pedido = [...equipos.keys()];
-      return partidosDeFechas([{ fecha: 1, body: { games: [juego('a1', RAC, GOD, '24-01-2027 11:00')] } }], mt, equipos);
+      return partidosDeFechas([{ fecha: 1, body: { games: [juego('a1', RAC, GOD, '24-01-2027 14:00')] } }], mt, equipos);
     },
   });
   assert.deepEqual(pedido, ['godoy-cruz', 'racing-club']);

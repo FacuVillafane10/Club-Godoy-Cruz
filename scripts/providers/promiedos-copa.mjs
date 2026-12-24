@@ -4,12 +4,12 @@
 //
 // La página de la copa (www.promiedos.com.ar/league/…) trae las fases en `brackets` y la API
 // (api.promiedos.com.ar/league/games/{id}/{clave}) los partidos de cada ronda. Los horarios
-// vienen en la hora del servidor (3 horas menos que la argentina): ver horaDeServidor.
+// vienen en la hora de Argentina: ver horaDePromiedos.
 //
 // Solo este archivo y promiedos.mjs conocen la forma de las respuestas de Promiedos.
 
 import { EQUIPOS_ESPN, fechaLocal, slug } from './espn.mjs';
-import { EQUIPOS_PROMIEDOS, horaDeServidor } from './promiedos.mjs';
+import { EQUIPOS_PROMIEDOS, horaDePromiedos } from './promiedos.mjs';
 import { seasonStatus } from '../lib/output.mjs';
 import { estadoDe, estadoJuego } from '../../JavaScript/lib/promiedos-partido.js';
 
@@ -38,7 +38,7 @@ export function makeMapperPromiedos(logos = new Set()) {
 export function juegoAPartido(g, mapTeam, ronda = '') {
   const [local, visitante] = g.teams ?? [];
   if (!local || !visitante || !g.id) throw new Error(`partido ${g.id ?? '?'} sin equipos`);
-  const ms = horaDeServidor(g.start_time);
+  const ms = horaDePromiedos(g.start_time);
   if (Number.isNaN(ms)) throw new Error(`partido ${g.id}: hora ilegible (${g.start_time})`);
   const home = mapTeam(local);
   const away = mapTeam(visitante);
