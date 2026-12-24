@@ -4,3 +4,5 @@ node_modules/
 Thumbs.db
 *.whl
 .lighthouseci/
+clave.pem
+cert.pem

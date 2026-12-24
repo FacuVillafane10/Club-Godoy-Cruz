@@ -108,11 +108,12 @@ npm run test:a11y      # scripts/a11y/, levanta un servidor local; necesita red 
 
 ### Rendimiento
 
-En cada PR, el trabajo `rendimiento` de `.github/workflows/ci.yml` mide Inicio y Partidos con [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (configuración en `lighthouserc.cjs`): celular con conexión lenta simulada, con "Sin club" elegido (`?equipo=`, así no se abre el selector de la primera visita, que hacía variar el puntaje), cinco corridas por página, y toma la del medio. Falla si el puntaje de rendimiento queda por debajo de 90. El resumen de la corrida muestra una tabla con el puntaje y las métricas (primer dibujo, LCP, bloqueo, saltos) y, si una página no llega, una anotación con la métrica que más le resta; los informes completos quedan en el artefacto `lighthouse` durante 14 días, y el paso "Detalle de saltos y dibujo principal" (`npm run saltos`) dice qué elemento salta, cuál es el dibujo principal y qué tareas largas hay. El marcador en vivo (ESPN y Promiedos) no se carga en la medición porque cambia según haya partidos. Para correrlo en la compu (necesita Chrome instalado):
+En cada PR, el trabajo `rendimiento` de `.github/workflows/ci.yml` mide Inicio y Partidos con [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (configuración en `lighthouserc.cjs`): celular con conexión lenta simulada, con "Sin club" elegido (`?equipo=`, así no se abre el selector de la primera visita, que hacía variar el puntaje), cinco corridas por página, y toma la del medio. Falla si el puntaje de rendimiento queda por debajo de 90. El resumen de la corrida muestra una tabla con el puntaje y las métricas (primer dibujo, LCP, bloqueo, saltos) y, si una página no llega, una anotación con la métrica que más le resta; los informes completos quedan en el artefacto `lighthouse` durante 14 días, y el paso "Detalle de saltos y dibujo principal" (`npm run saltos`) dice qué elemento salta, cuál es el dibujo principal y qué tareas largas hay. El marcador en vivo (ESPN y Promiedos) no se carga en la medición porque cambia según haya partidos. Las páginas se sirven con `scripts/lighthouse/servidor.mjs`, que como Netlify usa HTTP/2 y comprime (con el servidor común de HTTP/1.1 los ~50 pedidos de Partidos hacían cola y el puntaje medía eso). Para correrlo en la compu (necesita Chrome instalado):
 
 ```bash
 npm install
-npm run test:lighthouse              # informes en .lighthouseci/informes/
+openssl req -x509 -newkey rsa:2048 -nodes -keyout clave.pem -out cert.pem -days 1 -subj /CN=localhost
+LH_CLAVE=clave.pem LH_CERT=cert.pem npm run test:lighthouse   # informes en .lighthouseci/informes/
 node scripts/lighthouse/resumen.mjs  # tabla de puntajes
 npm run saltos                       # qué salta y qué tarda
 ```

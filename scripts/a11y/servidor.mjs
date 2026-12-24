@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 export const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
 
-const TIPOS = {
+export const TIPOS = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
@@ -26,7 +26,7 @@ const TIPOS = {
   '.xml': 'application/xml',
 };
 
-async function archivo(ruta) {
+export async function archivo(ruta) {
   let destino = normalize(join(RAIZ, decodeURIComponent(ruta)));
   if (destino !== RAIZ && !destino.startsWith(RAIZ.endsWith(sep) ? RAIZ : RAIZ + sep)) return null;
   try {
