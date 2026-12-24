@@ -1,0 +1,229 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Gimnasia y Tiro (Salta)",
+ "cuerpoTecnico": [],
+ "jugadores": [
+  {
+   "id": "joaquin-papaleo",
+   "nombre": "Joaquín Papaleo",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1994-03-23",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "federico-cosentino",
+   "nombre": "Federico Cosentino",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1987-09-01",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "santiago-nogales",
+   "nombre": "Santiago Nogales",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-12-27",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "lautaro-montoya",
+   "nombre": "Lautaro Montoya",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-10-07",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gabriel-diaz",
+   "nombre": "Gabriel Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-10-17",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-soto",
+   "nombre": "Gonzalo Soto",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-04-03",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "adolfo-tallura",
+   "nombre": "Adolfo Tallura",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1987-04-10",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ivo-chaves",
+   "nombre": "Ivo Cháves",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1993-06-30",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "juan-galetto",
+   "nombre": "Juan Galetto",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-09-21",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "matias-birge",
+   "nombre": "Matías Birge",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1989-01-15",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "ruben-villarreal",
+   "nombre": "Ruben Villarreal",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1991-02-23",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "walter-montoya",
+   "nombre": "Walter Montoya",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-07-21",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "nicolas-rinaldi",
+   "nombre": "Nicolas Rinaldi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-08-23",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "franco-sivetti",
+   "nombre": "Franco Sivetti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-05-30",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "tiago-banega",
+   "nombre": "Tiago Banega",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-07-01",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "jonas-aguirre",
+   "nombre": "Jonas Aguirre",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1992-03-05",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "nicolas-contin",
+   "nombre": "Nicolás Contin",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-12-07",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "lautaro-gordillo",
+   "nombre": "Lautaro Gordillo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-04-06",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "juan-turletti",
+   "nombre": "Juan Turletti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-02-23",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "juan-rocca",
+   "nombre": "Juan Rocca",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-04-14",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "juan-ignacio-capano",
+   "nombre": "Juan Ignacio Capano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-10-22",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "fabricio-rojas",
+   "nombre": "Fabricio Rojas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-11-10",
+   "altura": 1.67,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

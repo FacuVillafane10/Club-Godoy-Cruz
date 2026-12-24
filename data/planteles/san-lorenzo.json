@@ -1,0 +1,345 @@
+{
+ "schemaVersion": 1,
+ "equipo": "San Lorenzo",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Rubén Darío Insúa",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "mateo-clemente",
+   "nombre": "Mateo Clemente",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-06-12",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "facundo-altamirano",
+   "nombre": "Facundo Altamirano",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-03-21",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "jose-devecchi",
+   "nombre": "José Devecchi",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-07-09",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "danilo-arboleda",
+   "nombre": "Danilo Arboleda",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-05-16",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "teo-pagano",
+   "nombre": "Teo Pagano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-10-12",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "mathias-de-ritis",
+   "nombre": "Mathías De Ritis",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-01-31",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "guzman-corujo",
+   "nombre": "Guzman Corujo",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-08-02",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "emiliano-amor",
+   "nombre": "Emiliano Amor",
+   "nacionalidad": null,
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-05-16",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "gaston-hernandez",
+   "nombre": "Gastón Hernández",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-01-19",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "nahuel-arias",
+   "nombre": "Nahuel Arias",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-01-02",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-herrera",
+   "nombre": "Ezequiel Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-01-22",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "alejo-cordoba",
+   "nombre": "Alejo Córdoba",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-05-17",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "daniel-herrera",
+   "nombre": "Daniel Herrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-02-06",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "franco-lorenzon",
+   "nombre": "Franco Lorenzon",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-03-19",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "ignacio-perruzzi",
+   "nombre": "Ignacio Perruzzi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-03-22",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "manuel-insaurralde",
+   "nombre": "Manuel Insaurralde",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-01-31",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "facundo-gulli",
+   "nombre": "Facundo Gulli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-09-25",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-rattalino",
+   "nombre": "Juan Cruz Rattalino",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-06-23",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "mauricio-cardillo",
+   "nombre": "Mauricio Cardillo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-03-11",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "nicolas-tripichio",
+   "nombre": "Nicolas Tripichio",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-01-05",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-abrego",
+   "nombre": "Gonzalo Abrego",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-01-07",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "martin-rio",
+   "nombre": "Martín Río",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-03-14",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "facundo-farias",
+   "nombre": "Facundo Farías",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-08-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-alassia",
+   "nombre": "Gonzalo Alassia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-02-13",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "branco-salinardi",
+   "nombre": "Branco Salinardi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2007-04-26",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-cerutti",
+   "nombre": "Ezequiel Cerutti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1992-01-17",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "alexis-cuello",
+   "nombre": "Alexis Cuello",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-02-18",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "agustin-ladstatter",
+   "nombre": "Agustin Ladstatter",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-06-05",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "diego-herazo",
+   "nombre": "Diego Herazo",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-04-14",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "gustavo-del-prete",
+   "nombre": "Gustavo Del Prete",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-06-12",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-alvarez",
+   "nombre": "Juan Pablo Álvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1996-02-10",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nahuel-barrios",
+   "nombre": "Nahuel Barrios",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1998-05-07",
+   "altura": 1.56,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-auzmendi",
+   "nombre": "Rodrigo Auzmendi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-01-02",
+   "altura": 1.91,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

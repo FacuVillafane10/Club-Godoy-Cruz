@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Tristán Suárez",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Jose Maria Martinez",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "daniel-monllor",
+   "nombre": "Daniel Monllor",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1984-07-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "joaquin-mendive",
+   "nombre": "Joaquín Mendive",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-08-08",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "joaquin-bigo",
+   "nombre": "Joaquin Bigo",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-07-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "marcos-funes",
+   "nombre": "Marcos Funes",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-02-11",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "nicolas-fernandez",
+   "nombre": "Nicolás Fernandez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-06-20",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ayrton-sanchez",
+   "nombre": "Ayrton Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-03-06",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "mauricio-guzman",
+   "nombre": "Mauricio Guzmán",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-09-16",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "agustin-baldi",
+   "nombre": "Agustín Baldi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-05-11",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "brian-aguilar",
+   "nombre": "Brian Aguilar",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-04-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "diego-mastrangelo",
+   "nombre": "Diego Mastrángelo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-11-07",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "alejandro-molina",
+   "nombre": "Alejandro Molina",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-08-10",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "manuel-guillen",
+   "nombre": "Manuel Guillén",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-09-06",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "matias-olguin",
+   "nombre": "Matías Olguín",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-03-07",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "diego-becker",
+   "nombre": "Diego Becker",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1997-11-24",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "marcos-enrique",
+   "nombre": "Marcos Enrique",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-12-30",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "maximo-ferulano",
+   "nombre": "Máximo Ferulano",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-10-03",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "santiago-magnotta",
+   "nombre": "Santiago Magnotta",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2003-07-04",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "nicolas-sanchez",
+   "nombre": "Nicolas Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1992-02-21",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-luayza",
+   "nombre": "Maximiliano Luayza",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-04-15",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "fernando-alvarez",
+   "nombre": "Fernando Alvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-06-26",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "kevin-colli",
+   "nombre": "Kevin Colli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-05-19",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-alvarez",
+   "nombre": "Maximiliano Álvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-10-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "agustin-gallo",
+   "nombre": "Agustín Gallo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-02-02",
+   "altura": 1.98,
+   "foto": null
+  },
+  {
+   "id": "sebastian-ramirez",
+   "nombre": "Sebastian Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-09-04",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "augusto-berrondo",
+   "nombre": "Augusto Berrondo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-01-28",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "renzo-conechny",
+   "nombre": "Renzo Conechny",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-03-03",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "jonathan-beron",
+   "nombre": "Jonathan Berón",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-06-09",
+   "altura": 1.73,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

@@ -1,0 +1,300 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Racing (Córdoba)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Gustavo Coleoni",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Pablo Motta",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "gonzalo-laborda",
+   "nombre": "Gonzalo Laborda",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-01-13",
+   "altura": 1.94,
+   "foto": null
+  },
+  {
+   "id": "lucas-soto",
+   "nombre": "Lucas Soto",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-09-07",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "valentin-dutruel",
+   "nombre": "Valentín Dutruel",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-09-03",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "jonathan-bay",
+   "nombre": "Jonathan Bay",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-02-01",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "emanuel-diaz",
+   "nombre": "Emanuel Diaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-05-04",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "rebola",
+   "nombre": "Rébola",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1988-07-24",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gabriel-aranda",
+   "nombre": "Gabriel Aranda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-04-16",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "tomas-kummer",
+   "nombre": "Tomás Kummer",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-11-10",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "matias-sanchez",
+   "nombre": "Matías Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-05-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "marcio-gomez",
+   "nombre": "Marcio Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-17",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "nicolas-canela",
+   "nombre": "Nicolás Canela",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-03-16",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "santiago-rinaudo",
+   "nombre": "Santiago Rinaudo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-04-14",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "fabrizio-ghiggia",
+   "nombre": "Fabrizio Ghiggia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-12-13",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "lucas-flores",
+   "nombre": "Lucas Flores",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-04-26",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "francisco-martin",
+   "nombre": "Francisco Martín",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-01-01",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "cristian-vega",
+   "nombre": "Cristian Vega",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1993-09-17",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gaspar-vega",
+   "nombre": "Gaspar Vega",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-06-19",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "abel-bustos",
+   "nombre": "Abel Bustos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1999-05-18",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "alan-olinick",
+   "nombre": "Alan Olinick",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-07-29",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "matias-machado",
+   "nombre": "Matías Machado",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2001-06-06",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "francisco-monticelli",
+   "nombre": "Francisco Monticelli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-01-01",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "roman-achaval",
+   "nombre": "Roman Achaval",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-10-23",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "ricardo-centurion",
+   "nombre": "Ricardo Centurión",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1993-01-19",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "luciano-viano",
+   "nombre": "Luciano Viano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-01-21",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "pablo-chavarria",
+   "nombre": "Pablo Chavarria",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1988-01-02",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "ignacio-valsangiacomo",
+   "nombre": "Ignacio Valsangiácomo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-08-05",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "facundo-taborda",
+   "nombre": "Facundo Taborda",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-01-16",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "sergio-gonzalez",
+   "nombre": "Sergio Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-04-05",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Aldosivi",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Javier Sanguinetti",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "sebastian-moyano",
+   "nombre": "Sebastián Moyano",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1990-08-26",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "lucas-acosta",
+   "nombre": "Lucas Acosta",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-03-12",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "braian-cufre",
+   "nombre": "Braian Cufré",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1996-12-15",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "leonardo-sigali",
+   "nombre": "Leonardo Sigali",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1987-05-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-gonzalez",
+   "nombre": "Rodrigo Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-04-14",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "elias-lopez",
+   "nombre": "Elias López",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-07-08",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "lucas-rodriguez",
+   "nombre": "Lucas Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-09-27",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "nestor-breitenbruch",
+   "nombre": "Néstor Breitenbruch",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-09-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "santiago-moya",
+   "nombre": "Santiago Moya",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-06-13",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "joaquin-pombo",
+   "nombre": "Joaquín Pombo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-03-18",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "nicolas-zalazar",
+   "nombre": "Nicolás Zalazar",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-01-29",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "mateo-vales",
+   "nombre": "Mateo Vales",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2007-01-05",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "federico-laurelli",
+   "nombre": "Federico Laurelli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-07-10",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "martin-garcia",
+   "nombre": "Martín García",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-08-06",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "nico-gaitan",
+   "nombre": "Nico Gaitán",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1988-02-23",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "federico-gino",
+   "nombre": "Federico Gino",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-02-26",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "francisco-perruzzi",
+   "nombre": "Francisco Perruzzi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-02-09",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "lucas-castro",
+   "nombre": "Lucas Castro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1989-04-09",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "lautaro-chavez",
+   "nombre": "Lautaro Chávez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-01-17",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "andres-chavez",
+   "nombre": "Andrés Chávez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1991-03-21",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "natanael-guzman",
+   "nombre": "Natanael Guzmán",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-08-11",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "nicolas-cordero",
+   "nombre": "Nicolás Cordero",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-04-11",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "agustin-palavecino",
+   "nombre": "Agustín Palavecino",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-03-09",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "bautista-dadin",
+   "nombre": "Bautista Dadín",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-05-20",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "matias-godoy",
+   "nombre": "Matías Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-01-10",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "alan-sosa",
+   "nombre": "Alan Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-05-05",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "felipe-anso",
+   "nombre": "Felipe Anso",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2007-03-08",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "andres-vombergar",
+   "nombre": "Andres Vombergar",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-11-20",
+   "altura": 1.88,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

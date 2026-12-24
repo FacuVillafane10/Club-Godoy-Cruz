@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Arsenal Sarandi",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Fabián Lisa",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "nahuel-pezzini",
+   "nombre": "Nahuel Pezzini",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-11-13",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "julian-lobelos",
+   "nombre": "Julián Lobelos",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-06-28",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "juan-ignacio-cautela",
+   "nombre": "Juan Ignacio Cautela",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-03-10",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "damian-perez",
+   "nombre": "Damian Perez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1988-12-22",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "jeremias-goncebat",
+   "nombre": "Jeremias Goncebat",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2006-08-26",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "thiago-schiavulli",
+   "nombre": "Thiago Schiavulli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-09-19",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "alexis-payes",
+   "nombre": "Alexis Payes",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-02-03",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "ivan-peralta",
+   "nombre": "Iván Peralta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-04-25",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "lautaro-brienzo",
+   "nombre": "Lautaro Brienzo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-11-05",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "ramiro-caceres",
+   "nombre": "Ramiro Cáceres",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-05-02",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "mariano-del-col",
+   "nombre": "Mariano Del Col",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1993-01-07",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ivan-cabrera",
+   "nombre": "Iván Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-02-17",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "julian-vila",
+   "nombre": "Julian Vila",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-08-30",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "alejo-antilef",
+   "nombre": "Alejo Antilef",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-07-20",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "matteo-trombini",
+   "nombre": "Matteo Trombini",
+   "nacionalidad": "Italia",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-04-25",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "talo-colletta",
+   "nombre": "Talo Colletta",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-04-29",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "alexis-vega",
+   "nombre": "Alexis Vega",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1993-05-01",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "joaquin-ochoa",
+   "nombre": "Joaquín Ochoa",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1996-09-01",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "luciano-mino",
+   "nombre": "Luciano Miño",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-09-19",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "matias-lucero",
+   "nombre": "Matias Lucero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2004-04-23",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "nahuel-frascone",
+   "nombre": "Nahuel Frascone",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-04-24",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "luca-franco",
+   "nombre": "Luca Franco",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-11-26",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "ivo-kestler",
+   "nombre": "Ivo Kestler",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-06-12",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "dylan-cabral",
+   "nombre": "Dylan Cabral",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-01-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "matias-sosa",
+   "nombre": "Matías Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-08-18",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "uriel-la-roza",
+   "nombre": "Uriel La Roza",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-02-27",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "enzo-wrubel",
+   "nombre": "Enzo Wrubel",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2008-10-15",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "luca-duarte",
+   "nombre": "Luca Duarte",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-04-26",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

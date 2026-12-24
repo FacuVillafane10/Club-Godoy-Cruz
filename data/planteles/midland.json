@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Midland",
+ "cuerpoTecnico": [],
+ "jugadores": [
+  {
+   "id": "mauro-leguiza",
+   "nombre": "Mauro Leguiza",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1993-08-14",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "lucas-escobar",
+   "nombre": "Lucas Escobar",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-05-16",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "santiago-garcia",
+   "nombre": "Santiago García",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-11-11",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "mariano-penepil",
+   "nombre": "Mariano Penepil",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-07-29",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "luciano-recalde",
+   "nombre": "Luciano Recalde",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-08-12",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "pablo-casarico",
+   "nombre": "Pablo Casarico",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-04-25",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "genaro-cepeda",
+   "nombre": "Genaro Cepeda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-08-10",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "joel-canalda",
+   "nombre": "Joel Canalda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-03-14",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "isaias-andrada",
+   "nombre": "Isaias Andrada",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-02-12",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "pedro-castorani",
+   "nombre": "Pedro Castorani",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-04-24",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "tomas-muia",
+   "nombre": "Tomás Muia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-21",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "jesus-camano",
+   "nombre": "Jesus Camaño",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-02-22",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "nicolas-violini",
+   "nombre": "Nicolás Violini",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-06-24",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "ramiro-luna",
+   "nombre": "Ramiro Luna",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1995-07-21",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "dylan-aguilar",
+   "nombre": "Dylan Aguilar",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-02-23",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "matias-flores",
+   "nombre": "Matías Flores",
+   "nacionalidad": "Mexico",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-08-25",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "marcos-roseti",
+   "nombre": "Marcos Roseti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1997-08-03",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "uriel-guzman",
+   "nombre": "Uriel Guzmán",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-10-12",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-cao",
+   "nombre": "Rodrigo Cao",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-02-22",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "matteo-cucinotta",
+   "nombre": "Matteo Cucinotta",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-09-02",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-bulacio",
+   "nombre": "Ezequiel Bulacio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-12",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "facundo-marin",
+   "nombre": "Facundo Marin",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-10-20",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "jeremias-perales",
+   "nombre": "Jeremias Perales",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-11-10",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "valentino-madalon",
+   "nombre": "Valentino Madalón",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-05-11",
+   "altura": 1.9,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

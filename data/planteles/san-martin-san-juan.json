@@ -1,0 +1,335 @@
+{
+ "schemaVersion": 1,
+ "equipo": "San Martín (San Juan)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Alejandro Schiapparelli",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "sebastian-diaz-robles",
+   "nombre": "Sebastián Díaz Robles",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-11-01",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lautaro-garzon",
+   "nombre": "Lautaro Garzón",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-07-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "federico-bonansea",
+   "nombre": "Federico Bonansea",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-03-13",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-velazco",
+   "nombre": "Maximiliano Velazco",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-03-08",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "emanuel-aguilera",
+   "nombre": "Emanuel Aguilera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-06-11",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "mauro-osores",
+   "nombre": "Mauro Osores",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-02-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "nicolas-paz",
+   "nombre": "Nicolás Paz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-10-16",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "manuel-cocca",
+   "nombre": "Manuel Cocca",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-11-08",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "victor-salazar",
+   "nombre": "Victor Salazar",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1993-05-26",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "facundo-nadalin",
+   "nombre": "Facundo Nadalín",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-08-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "federico-murillo",
+   "nombre": "Federico Murillo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-01-04",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "julian-marchio",
+   "nombre": "Julian Marchio",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-10-14",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-lucero",
+   "nombre": "Gonzalo Lucero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-11-29",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "diego-mercado",
+   "nombre": "Diego Mercado",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-01-03",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "roberto-bochi",
+   "nombre": "Roberto Bochi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1987-07-06",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "guillermo-acosta",
+   "nombre": "Guillermo Acosta",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1988-07-01",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "leonardo-monje",
+   "nombre": "Leonardo Monje",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2002-03-26",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gabriel-hachen",
+   "nombre": "Gabriel Hachen",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1990-10-16",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "ramiro-rumbolo",
+   "nombre": "Ramiro Rumbolo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-11-12",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "dante-alvarez",
+   "nombre": "Dante Álvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1996-03-25",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "nicolas-pelaitay",
+   "nombre": "Nicolas Pelaitay",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-12-27",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "sebastian-gonzalez",
+   "nombre": "Sebastián González",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1992-03-04",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "lucas-acosta",
+   "nombre": "Lucas Acosta",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-04-19",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "sebastian-jaurena",
+   "nombre": "Sebastián Jaurena",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-07-22",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nicolas-iachetti",
+   "nombre": "Nicolas Iachetti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-04-21",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "carlo-lattanzio",
+   "nombre": "Carlo Lattanzio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-07-25",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "luciano-ferreyra",
+   "nombre": "Luciano Ferreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-02-19",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "bruno-juncos",
+   "nombre": "Bruno Juncos",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-01-21",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nazareno-funez",
+   "nombre": "Nazareno Funez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-06-02",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "genaro-rossi",
+   "nombre": "Genaro Rossi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-07-02",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lautaro-aguero",
+   "nombre": "Lautaro Aguero",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-07-14",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "luciano-riveros",
+   "nombre": "Luciano Riveros",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-05-06",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

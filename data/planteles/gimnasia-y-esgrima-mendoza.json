@@ -1,0 +1,345 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Gimnasia y Esgrima (Mendoza)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Luca Marcogiuseppe",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "cesar-rigamonti",
+   "nombre": "César Rigamonti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1987-04-07",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "lautaro-petruchi",
+   "nombre": "Lautaro Petruchi",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-09-01",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "luciano-paredes",
+   "nombre": "Luciano Paredes",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-09-09",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "diego-mondino",
+   "nombre": "Diego Mondino",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-11-14",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "matias-recalde",
+   "nombre": "Matías Recalde",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1997-07-09",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-munoz",
+   "nombre": "Ezequiel Munoz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-10-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "imanol-gonzalez",
+   "nombre": "Imanol González",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-01-06",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "german-guiffrey",
+   "nombre": "Germán Guiffrey",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-12-31",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "juan-franco",
+   "nombre": "Juan Franco",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1992-02-10",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "franco-saavedra",
+   "nombre": "Franco Saavedra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-09-02",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ismael-cortez",
+   "nombre": "Ismael Cortez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-06-26",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "geronimo-patritti",
+   "nombre": "Geronimo Patritti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-01-14",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lautaro-carrera",
+   "nombre": "Lautaro Carrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-30",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "mirko-bonfigli",
+   "nombre": "Mirko Bonfigli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-05-13",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "esteban-fernandez",
+   "nombre": "Esteban Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-01-06",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "nahuel-barboza",
+   "nombre": "Nahuel Barboza",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-09-16",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "julian-ceballos",
+   "nombre": "Julián Ceballos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-09-13",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "tomas-ortiz",
+   "nombre": "Tomás Ortiz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-03-10",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "fermin-antonini",
+   "nombre": "Fermín Antonini",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-07-02",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "martin-ubeda",
+   "nombre": "Martin Ubeda",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-06-06",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "tomas-o-connor",
+   "nombre": "Tomas O'Connor",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-03-25",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "leandro-ciccolini",
+   "nombre": "Leandro Ciccolini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1995-04-22",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "luciano-cingolani",
+   "nombre": "Luciano Cingolani",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-04-06",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "matias-vargas",
+   "nombre": "Matias Vargas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-05-08",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "nicolas-romano",
+   "nombre": "Nicolás Romano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "1999-11-05",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "santiago-rodriguez",
+   "nombre": "Santiago Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-08-23",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "ulises-sanchez",
+   "nombre": "Ulises Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1998-06-26",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "ignacio-sabatini",
+   "nombre": "Ignacio Sabatini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-06-21",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "facundo-lencioni",
+   "nombre": "Facundo Lencioni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2001-02-14",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "blas-armoa",
+   "nombre": "Blas Armoa",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2000-02-03",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "agustin-modica",
+   "nombre": "Agustin Modica",
+   "nacionalidad": "Italia",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-01-12",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "brian-andrada",
+   "nombre": "Brian Andrada",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-06-22",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "valentino-simoni",
+   "nombre": "Valentino Simoni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-04-30",
+   "altura": 1.84,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

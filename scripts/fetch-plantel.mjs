@@ -1,53 +1,83 @@
-// Plantel del Tomba desde Promiedos → data/plantel.json (lo usa html/jugadores.html).
+// Planteles de Primera y de la Primera Nacional desde Promiedos → data/planteles/{club}.json (los usa
+// html/jugadores.html).
 //
 // Uso:
-//   node scripts/fetch-plantel.mjs            descarga y escribe data/plantel.json (solo si cambió)
+//   node scripts/fetch-plantel.mjs            descarga y escribe los que cambiaron
 //   node scripts/fetch-plantel.mjs --dry-run  descarga y valida, pero no escribe
 //
-// Si Promiedos falla o cambió la página, queda el plantel ya publicado y se muestra un aviso
-// en Actions (la corrida no falla). Con --dry-run (prueba de los PR) el error sí la hace fallar.
+// Lo que falle (una liga, un club, una página distinta) deja lo ya publicado y se avisa en Actions; la
+// corrida no falla. Con --dry-run (prueba de los PR) sí falla si no salen al menos la mitad de los clubes.
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA_CONFIG } from './config.mjs';
-import { createClient, normalizarPlantel } from './providers/promiedos.mjs';
+import { makeTeamMapper } from './providers/espn.mjs';
+import { createClient, normalizarPlantel, paginasDeClubes } from './providers/promiedos.mjs';
 import { validatePlantel } from './lib/validate.mjs';
 
-const ARCHIVO = 'data/plantel.json';
 const FOTOS = 'fotos/jugadores';
+// Las fotos de fotos/jugadores/ son de este club: en otro, un mismo apellido sería otra persona.
+const CLUB_CON_FOTOS = 'godoy-cruz';
+const A_LA_VEZ = 4;
 
 // Igual si solo cambió la hora de actualización.
 const sinFecha = (p) => JSON.stringify({ ...p, actualizado: null });
+const leer = (archivo) => (existsSync(archivo) ? JSON.parse(readFileSync(archivo, 'utf8')) : null);
 
-export async function main({ dryRun = process.argv.includes('--dry-run'), client = createClient(), now = new Date() } = {}) {
-  try {
-    const props = await client.props(DATA_CONFIG.promiedos.equipo);
-    const fotos = existsSync(FOTOS) ? readdirSync(FOTOS) : [];
-    const plantel = { ...normalizarPlantel(props, { fotos }), fuente: 'promiedos', actualizado: now.toISOString() };
-    const errors = validatePlantel(plantel);
-    if (errors.length) throw new Error(`el plantel no pasa la validación: ${errors.slice(0, 5).join('; ')}`);
+// Equipos de la tabla publicada de una liga: id → equipo.
+const equiposPublicados = (dir) => new Map((leer(join(dir, 'standings.json'))?.tables ?? []).flatMap((t) => t.rows.map((r) => [r.team.id, r.team])));
 
-    const conFoto = plantel.jugadores.filter((j) => j.foto).map((j) => j.nombre);
-    console.log(`Plantel: ${plantel.jugadores.length} jugadores, ${plantel.cuerpoTecnico.length} del cuerpo técnico. Con foto: ${conFoto.join(', ') || 'ninguno'}.`);
-    if (dryRun) {
-      console.log('--dry-run: no se escribe data/plantel.json.');
-      return;
+export async function main({
+  dryRun = process.argv.includes('--dry-run'), client = createClient({ log: () => {} }), now = new Date(),
+  ligas = DATA_CONFIG.ligas.filter((l) => l.promiedos), salida = 'data/planteles', equiposDe = equiposPublicados,
+} = {}) {
+  const avisos = [];
+  const clubes = new Map(); // id del sitio → { equipo, path }
+  for (const liga of ligas) {
+    try {
+      const { paginas, faltan } = paginasDeClubes(await client.page(liga.promiedos), makeTeamMapper(), equiposDe(liga.dir));
+      for (const [id, p] of paginas) clubes.set(id, p);
+      if (faltan.length) avisos.push(`${liga.clave}: sin página para ${faltan.join(', ')}`);
+    } catch (e) {
+      avisos.push(`${liga.clave}: ${e.message}`);
     }
-    const anterior = existsSync(ARCHIVO) ? JSON.parse(readFileSync(ARCHIVO, 'utf8')) : null;
-    if (anterior && sinFecha(anterior) === sinFecha(plantel)) {
-      console.log('Sin cambios respecto de data/plantel.json.');
-      return;
-    }
-    writeFileSync(ARCHIVO, JSON.stringify(plantel, null, 2) + '\n');
-    console.log(`✓ ${ARCHIVO} actualizado.`);
-  } catch (e) {
-    if (dryRun) {
-      console.error(`✗ ${e.message}`);
-      process.exitCode = 1;
-      return;
-    }
-    console.log(`::warning title=Plantel de Promiedos::${e.message}. Queda el plantel ya publicado.`);
   }
+
+  const fotos = existsSync(FOTOS) ? readdirSync(FOTOS) : [];
+  let bien = 0;
+  let cambios = 0;
+  const cola = [...clubes];
+  async function trabajar() {
+    for (let club = cola.shift(); club; club = cola.shift()) {
+      const [id, { equipo, path }] = club;
+      try {
+        const props = await client.props(path);
+        const plantel = { ...normalizarPlantel(props, { fotos: id === CLUB_CON_FOTOS ? fotos : [] }), equipo: equipo.name, fuente: 'promiedos', actualizado: now.toISOString() };
+        const errors = validatePlantel(plantel);
+        if (errors.length) throw new Error(errors.slice(0, 3).join('; '));
+        const archivo = join(salida, `${id}.json`);
+        const anterior = leer(archivo);
+        // Promiedos contesta por momentos a medias: un plantel que se achica a menos de la mitad no se publica.
+        if (anterior && plantel.jugadores.length < anterior.jugadores.length / 2) {
+          throw new Error(`trae ${plantel.jugadores.length} jugadores y había ${anterior.jugadores.length}`);
+        }
+        bien += 1;
+        if (dryRun || (anterior && sinFecha(anterior) === sinFecha(plantel))) continue;
+        mkdirSync(salida, { recursive: true });
+        writeFileSync(archivo, `${JSON.stringify(plantel, null, 1)}\n`);
+        cambios += 1;
+      } catch (e) {
+        avisos.push(`${id}: ${e.message}`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: A_LA_VEZ }, trabajar));
+
+  console.log(`Planteles: ${bien} de ${clubes.size} clubes${dryRun ? ' (--dry-run: no se escribe)' : `, ${cambios} con cambios`}.`);
+  if (avisos.length) console.log(`::warning title=Planteles de Promiedos::${avisos.join(' | ')}. Queda lo ya publicado.`);
+  if (dryRun && (!bien || bien < clubes.size / 2)) process.exitCode = 1;
+  return { bien, cambios, avisos };
 }
 
 // Solo corre al ejecutarlo directamente, no al importarlo.

@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Gimnasia y Esgrima (LP)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Ariel Pereyra",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "harlen-castillo",
+   "nombre": "Harlen Castillo",
+   "nacionalidad": "Colombia",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1993-08-17",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "nelson-insfran",
+   "nombre": "Nelson Insfrán",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-05-24",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "julian-kadijevic",
+   "nombre": "Julian Kadijevic",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-01-27",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "renzo-giampaoli",
+   "nombre": "Renzo Giampaoli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-01-07",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "german-conti",
+   "nombre": "Germán Conti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-06-03",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-errecalde",
+   "nombre": "Gonzalo Errecalde",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-03-30",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "enzo-martinez",
+   "nombre": "Enzo Martínez",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-04-29",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "matias-melluso",
+   "nombre": "Matías Melluso",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-06-09",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "pedro-silva-torrejon",
+   "nombre": "Pedro Silva Torrejón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1997-01-25",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "alexis-steimbach",
+   "nombre": "Alexis Steimbach",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-07-25",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "fabricio-corbalan",
+   "nombre": "Fabricio Corbalán",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-09-29",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "bautista-barros-schelotto",
+   "nombre": "Bautista Barros Schelotto",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-01-13",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "juan-cortazzo",
+   "nombre": "Juan Cortazzo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-10-18",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "ignacio-miramon",
+   "nombre": "Ignacio Miramon",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2003-06-12",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "nacho-fernandez",
+   "nombre": "Nacho Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1990-01-12",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "nicolas-barros-schelotto",
+   "nombre": "Nicolás Barros Schelotto",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2006-09-22",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "mateo-seoane",
+   "nombre": "Mateo Seoane",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-02-09",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "juan-perez",
+   "nombre": "Juan Pérez",
+   "nacionalidad": "Colombia",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-07-25",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "pablo-aguiar",
+   "nombre": "Pablo Aguiar",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2006-03-18",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "leandro-mamut",
+   "nombre": "Leandro Mamut",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-12-31",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "facundo-di-biasi",
+   "nombre": "Facundo Di Biasi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-06-22",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "santiago-villarreal",
+   "nombre": "Santiago Villarreal",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-11-20",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "manuel-panaro",
+   "nombre": "Manuel Panaro",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-12-28",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "jeremias-merlo",
+   "nombre": "Jeremias Merlo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2006-06-20",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "lucas-janson",
+   "nombre": "Lucas Janson",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-08-16",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "agustin-colazo",
+   "nombre": "Agustín Colazo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-11-15",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "franco-torres",
+   "nombre": "Franco Torres",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-05-25",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "agustin-auzmendi",
+   "nombre": "Agustín Auzmendi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-02-01",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "marcelo-torres",
+   "nombre": "Marcelo Torres",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-11-06",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-zalazar",
+   "nombre": "Maximiliano Zalazar",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-03-08",
+   "altura": 1.75,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

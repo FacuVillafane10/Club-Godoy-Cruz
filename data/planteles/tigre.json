@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Tigre",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Nelson Vivas",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "felipe-zenobio",
+   "nombre": "Felipe Zenobio",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-05-22",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "lautaro-morales",
+   "nombre": "Lautaro Morales",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-12-16",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "joaquin-laso",
+   "nombre": "Joaquin Laso",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-07-04",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "valentin-moreno",
+   "nombre": "Valentin Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-02-19",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "martin-garay",
+   "nombre": "Martín Garay",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-06-12",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "angelo-marchese",
+   "nombre": "Ángelo Marchese",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2004-08-02",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "guillermo-soto",
+   "nombre": "Guillermo Soto",
+   "nacionalidad": "Chile",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1994-01-19",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "alan-barrionuevo",
+   "nombre": "Alan Barrionuevo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-01-02",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-requena",
+   "nombre": "Gonzalo Requena",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-03-04",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "federico-alvarez",
+   "nombre": "Federico Alvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-08-07",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "juan-villalba",
+   "nombre": "Juan Villalba",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2006-03-15",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "tomas-fernandez",
+   "nombre": "Tomás Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-07",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "luciano-minniti",
+   "nombre": "Luciano Minniti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-09-23",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ramon-arias",
+   "nombre": "Ramón Arias",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-07-27",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "bruno-leyes",
+   "nombre": "Bruno Leyes",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-10-30",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "simon-rivero",
+   "nombre": "Simón Rivero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-04-16",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "jabes-saralegui",
+   "nombre": "Jabes Saralegui",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-04-12",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "tiago-serrago",
+   "nombre": "Tiago Serrago",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-02-05",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nicolas-dubersarsky",
+   "nombre": "Nicolás Dubersarsky",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-12-21",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "sebastian-medina",
+   "nombre": "Sebastián Medina",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2000-03-15",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "santiago-gonzalez",
+   "nombre": "Santiago González",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-05-03",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-martinez",
+   "nombre": "Gonzalo Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-06-13",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "ignacio-peluffo",
+   "nombre": "Ignacio Peluffo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2006-08-28",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "santiago-lopez",
+   "nombre": "Santiago Lopéz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2006-02-09",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "jeronimo-domina",
+   "nombre": "Jerónimo Domina",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-10-17",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "manuel-fernandez",
+   "nombre": "Manuel Fernandez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-10-08",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "alfio-oviedo",
+   "nombre": "Alfio Oviedo",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-12-18",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "ian-subiabre",
+   "nombre": "Ian Subiabre",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2007-01-01",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "ignacio-russo",
+   "nombre": "Ignacio Russo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-12-13",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "mauro-mendez",
+   "nombre": "Mauro Méndez",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-01-17",
+   "altura": 1.76,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

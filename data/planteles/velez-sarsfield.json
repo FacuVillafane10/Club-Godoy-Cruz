@@ -1,0 +1,290 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Vélez Sarsfield",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Gustavo Quinteros",
+   "nacionalidad": null,
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Gustavo Barros Schelotto",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "tomas-marchiori",
+   "nombre": "Tomás Marchiori",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-06-20",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "facundo-sanguinetti",
+   "nombre": "Facundo Sanguinetti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-03-01",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "franco-villalba",
+   "nombre": "Franco Villalba",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2006-02-03",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "alvaro-busso",
+   "nombre": "Alvaro Busso",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2006-10-11",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "agustin-cortez",
+   "nombre": "Agustín Cortez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2007-03-15",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "joaquin-vaquero",
+   "nombre": "Joaquin Vaquero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-04-01",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "emanuel-mammana",
+   "nombre": "Emanuel Mammana",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-02-10",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "elias-gomez",
+   "nombre": "Elias Gomez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-06-09",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "joaquin-garcia",
+   "nombre": "Joaquin García",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-08-20",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "lisandro-magallan",
+   "nombre": "Lisandro Magallan",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-09-27",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "simon-escobar",
+   "nombre": "Simón Escobar",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2009-07-17",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "leo-cristaldo",
+   "nombre": "Leo Cristaldo",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2009-01-12",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "jano-gordon",
+   "nombre": "Jano Gordon",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2004-06-16",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "thiago-silvero",
+   "nombre": "Thiago Silvero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-04-18",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "claudio-baeza",
+   "nombre": "Claudio Baeza",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1993-12-23",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "lucas-robertone",
+   "nombre": "Lucas Robertone",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1997-03-18",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "manuel-lanzini",
+   "nombre": "Manuel Lanzini",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-02-15",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-aliendro",
+   "nombre": "Rodrigo Aliendro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1991-02-16",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "matias-arias",
+   "nombre": "Matias Arias",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2007-05-08",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "luca-feler",
+   "nombre": "Luca Feler",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2008-01-26",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ronaldo-martinez",
+   "nombre": "Ronaldo Martínez",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-04-25",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "matias-pellegrini",
+   "nombre": "Matias Pellegrini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-03-11",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "dilan-godoy",
+   "nombre": "Dilan Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-02-05",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "alex-veron",
+   "nombre": "Alex Veron",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2008-10-24",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "simon-prima",
+   "nombre": "Simón Prima",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2008-02-18",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-policella",
+   "nombre": "Juan Cruz Policella",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2009-08-03",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "thiago-aguirre",
+   "nombre": "Thiago Aguirre",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2009-02-14",
+   "altura": 1.88,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

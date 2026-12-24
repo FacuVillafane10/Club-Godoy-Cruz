@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Plantel · Godoy Cruz</title>
-    <meta name="description" content="Plantel profesional de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
+    <title>Plantel de tu club · Primera</title>
+    <meta name="description" content="Plantel de cada club de Primera y de la Primera Nacional: arqueros, defensores, mediocampistas y delanteros." />
     <meta name="author" content="Un hincha" />
     <meta name="theme-color" content="#14508c" />
     <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
@@ -15,8 +15,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="Primera · Sitio de un hincha" />
-    <meta property="og:title" content="Plantel · Godoy Cruz" />
-    <meta property="og:description" content="Plantel profesional de Godoy Cruz Antonio Tomba: arqueros, defensores, mediocampistas y delanteros." />
+    <meta property="og:title" content="Plantel de tu club · Primera" />
+    <meta property="og:description" content="Plantel de cada club de Primera y de la Primera Nacional: arqueros, defensores, mediocampistas y delanteros." />
     <meta property="og:url" content="https://hinchadeprimera.netlify.app/html/jugadores.html" />
     <meta property="og:image" content="https://hinchadeprimera.netlify.app/fotos/compartir.png" />
     <meta property="og:image:width" content="1200" />
@@ -65,15 +65,13 @@
     <main id="contenido" tabindex="-1" class="jugadores">
       <div class="pagina-cabecera">
         <div class="container">
-          <h1 class="pagina-titulo">Plantel profesional</h1>
+          <h1 class="pagina-titulo">Plantel</h1>
           <div id="plantel-info" class="plantel-info"></div>
         </div>
       </div>
 
-      <!-- Nueva sección: Plantel completo -->
+      <!-- Plantel, por puesto -->
       <div class="container">
-        <h2 class="plantel-subtitulo">Plantel completo</h2>
-
         <!-- Filtros -->
         <div class="filter-section" role="group" aria-label="Filtrar por posición">
           <div class="container text-center">
@@ -121,8 +119,8 @@
           </div>
         </div>
 
-        <!-- Grid de jugadores -->
-        <div class="row g-4" id="playersGrid" aria-live="polite" aria-busy="true">
+        <!-- Jugadores -->
+        <div id="playersGrid" aria-live="polite" aria-busy="true">
           <p class="visually-hidden">Cargando el plantel…</p>
         </div>
         <noscript><p class="datos-mensaje">Activá JavaScript para ver el plantel.</p></noscript>

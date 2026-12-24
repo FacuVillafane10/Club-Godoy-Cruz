@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Almagro",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Carlos Mayor",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "sebastian-anchoverri",
+   "nombre": "Sebastian Anchoverri",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1991-04-26",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "emiliano-gonzalez",
+   "nombre": "Emiliano González",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-05-29",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "franco-mangudo",
+   "nombre": "Franco Mangudo",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2005-07-27",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "enzo-silcan",
+   "nombre": "Enzo Silcan",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-05-27",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "nicolas-tolosa",
+   "nombre": "Nicolas Tolosa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-05-31",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "matias-cortave",
+   "nombre": "Matías Cortave",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-06-27",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "brian-negro",
+   "nombre": "Brian Negro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-09-08",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "francisco-marco",
+   "nombre": "Francisco Marco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-06-27",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "aldo-rimbelitti",
+   "nombre": "Aldo Rimbelitti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-10",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "santiago-chamorro",
+   "nombre": "Santiago Chamorro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-asis",
+   "nombre": "Gonzalo Asis",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-03-28",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "matias-laba",
+   "nombre": "Matias Laba",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1991-12-11",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "juan-fernandes-pinto",
+   "nombre": "Juan Fernándes Pinto",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-07-07",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "jeremias-bustos",
+   "nombre": "Jeremias Bustos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2003-07-18",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "julian-marchioni",
+   "nombre": "Julián Marchioni",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-03-11",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "julian-vitale",
+   "nombre": "Julián Vitale",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1995-06-21",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "franco-bustamante",
+   "nombre": "Franco Bustamante",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1999-03-15",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "tobias-macies",
+   "nombre": "Tobías Macies",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-10-29",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "enzo-martinez",
+   "nombre": "Enzo Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "1996-09-09",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "facundo-de-la-vega",
+   "nombre": "Facundo De La Vega",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-04-15",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "claudio-salto",
+   "nombre": "Claudio Salto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1995-01-04",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "thiago-lopez",
+   "nombre": "Thiago López",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-07-14",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "tiziano-dornell",
+   "nombre": "Tiziano Dornell",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-06-23",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "joel-orlando",
+   "nombre": "Joel Orlando",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-10-27",
+   "altura": 1.88,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

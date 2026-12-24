@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Racing Club",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Guillermo Barros Schelotto",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "facundo-cambeses",
+   "nombre": "Facundo Cambeses",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-04-09",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "matias-tagliamonte",
+   "nombre": "Matías Tagliamonte",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-02-19",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "matias-perez",
+   "nombre": "Matías Pérez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-03-03",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "marco-di-cesare",
+   "nombre": "Marco Di Cesare",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-01-30",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-cannavo",
+   "nombre": "Ezequiel Cannavo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-06-12",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "juan-barinaga",
+   "nombre": "Juan Barinaga",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-10-10",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "alfonso-espino",
+   "nombre": "Alfonso Espino",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1992-01-05",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "nazareno-colombo",
+   "nombre": "Nazareno Colombo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-03-20",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "mateo-martinez",
+   "nombre": "Mateo Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2008-04-27",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-escudero",
+   "nombre": "Gonzalo Escudero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2007-04-01",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "matias-kranevitter",
+   "nombre": "Matias Kranevitter",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1993-05-21",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "alan-forneris",
+   "nombre": "Alan Forneris",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-01-28",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "matko-miljevic",
+   "nombre": "Matko Miljevic",
+   "nacionalidad": "EEUU",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-05-09",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "matias-zaracho",
+   "nombre": "Matias Zaracho",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1998-03-10",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "ulises-ortegoza",
+   "nombre": "Ulises Ortegoza",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-04-19",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ignacio-rodriguez",
+   "nombre": "Ignacio Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2002-02-22",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "gaston-lodico",
+   "nombre": "Gastón Lodico",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-05-28",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "valentin-carboni",
+   "nombre": "Valentín Carboni",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-03-05",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "adrian-fernandez",
+   "nombre": "Adrian Fernandez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-05-20",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "leonel-perez",
+   "nombre": "Leonel Perez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-08-09",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alejandro-tello",
+   "nombre": "Alejandro Tello",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2008-02-08",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "hector-fertoli",
+   "nombre": "Hector Fértoli",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-12-03",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "duvan-vergara",
+   "nombre": "Duván Vergara",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1996-09-09",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "adrian-martinez",
+   "nombre": "Adrian Martinez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-07-07",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "tomas-conechny",
+   "nombre": "Tomas Conechny",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1998-03-30",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "elias-torres",
+   "nombre": "Elias Torres",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-03-02",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "leandro-cordoba",
+   "nombre": "Leandro Córdoba",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-05-12",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "lautaro-diaz",
+   "nombre": "Lautaro Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-05-21",
+   "altura": 1.81,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

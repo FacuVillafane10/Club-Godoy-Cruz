@@ -1,6 +1,6 @@
 @use './variables' as *;
 
-// Plantel: foto grupal, filtro por posición y tarjetas de jugadores.
+// Plantel: foto grupal, filtro por posición y lista de jugadores.
 
 .plantel-foto {
   display: block;
@@ -45,83 +45,54 @@
   }
 }
 
-// Tarjetas
-.player-card {
-  height: 100%;
-  border: 1px solid $borde;
-  border-radius: 0;
-  border-top: 6px solid $azul;
+// Lista por puesto
+.jugadores-grupo { margin-bottom: 2.5rem; }
 
-  .card-img-top {
-    height: 280px;
-    width: 100%;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 0;
-  }
-
-  .card-body { padding: 1.25rem; }
-
-  .card-title {
-    color: $azul;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
+.jugadores-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  column-gap: 2rem;
+  border-top: 3px solid $azul;
 }
 
-// Número de camiseta: tipografía estampada sobre bastones
-.player-number {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  min-width: 3.25rem;
-  padding: 0.2rem 0.6rem;
-  background: $azul;
-  color: #fff;
-  font-family: $titulos;
-  font-weight: 700;
-  font-size: 1.6rem;
-  line-height: 1.2;
-  text-align: center;
+.jugador {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid $borde;
+
+  p { margin: 0; }
 }
 
-.position-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  background: #fff;
-  color: $azul;
-  font-size: 0.8rem;
-  font-weight: 700;
-  border: 1px solid $azul;
-}
-
-.player-stats {
-  font-size: 0.9rem;
-  color: $gris;
-}
-
-@media (max-width: 576px) {
-  .player-card .card-img-top { height: 250px; }
-}
-
-// Jugador sin foto: iniciales sobre bastones azules, del mismo alto que una foto.
-.player-sin-foto {
-  height: 280px;
+// Foto o, si no hay, iniciales.
+.jugador-foto {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: repeating-linear-gradient(90deg, $azul 0 2.5rem, #09468f 2.5rem 5rem);
+  object-fit: cover;
+  object-position: center top;
+  background: $azul;
   color: #fff;
   font-family: $titulos;
   font-weight: 800;
-  font-size: 4.5rem;
-  letter-spacing: 0.04em;
+  font-size: 1.15rem;
 }
 
-@media (max-width: 576px) {
-  .player-sin-foto { height: 250px; }
+.jugador-nombre {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.jugador-datos {
+  font-size: 0.9rem;
+  color: $gris;
 }
 
 // Entrenador y fuente de los datos, debajo del título.

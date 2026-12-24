@@ -1,0 +1,305 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Excursionistas",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Rodrigo Bilbao",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "nicolas-rodriguez",
+   "nombre": "Nicolás Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1993-05-12",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "matias-blengio",
+   "nombre": "Matías Blengio",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-04-14",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "mariano-arango",
+   "nombre": "Mariano Arango",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-03",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "geronimo-rodriguez",
+   "nombre": "Geronimo Rodriguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-05-25",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "matias-alaniz",
+   "nombre": "Matias Alaniz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-07-03",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "lucas-mulazzi",
+   "nombre": "Lucas Mulazzi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-09-27",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "david-ledesma",
+   "nombre": "David Ledesma",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-03-08",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "hector-igarzabal",
+   "nombre": "Hector Igarzábal",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-31",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-pedrosa",
+   "nombre": "Gonzalo Pedrosa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-01-12",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "antonio-paulides",
+   "nombre": "Antonio Paulides",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-12-16",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "ignacio-maizarez",
+   "nombre": "Ignacio Maizarez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-03-19",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "matias-fernandez",
+   "nombre": "Matías Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-11-09",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "alberth-valenzuela",
+   "nombre": "Alberth Valenzuela",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2004-09-26",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "alejandro-avalos",
+   "nombre": "Alejandro Ávalos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1992-05-07",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "francesco-celeste",
+   "nombre": "Francesco Celeste",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1994-05-03",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "lucas-chambi",
+   "nombre": "Lucas Chambi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-08-09",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "miguel-lopez",
+   "nombre": "Miguel López",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1988-06-09",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gian-zoratti",
+   "nombre": "Gian Zoratti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-01-01",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-scaramuzzi",
+   "nombre": "Ezequiel Scaramuzzi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-08-19",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ivan-arbello",
+   "nombre": "Ivan Arbello",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1995-08-18",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "thiago-airala",
+   "nombre": "Thiago Airala",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-03-25",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "juan-pereyra",
+   "nombre": "Juan Pereyra",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2001-01-05",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "gabriel-tellas",
+   "nombre": "Gabriel Tellas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-08-10",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-polvera",
+   "nombre": "Matias Pólvera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-12-13",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "willian-gimenez",
+   "nombre": "Willian Giménez",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-04-12",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "alan-espeche",
+   "nombre": "Alan Espeche",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-09-04",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "mateo-cardozo",
+   "nombre": "Mateo Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-06-26",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "maximo-blanco",
+   "nombre": "Maximo Blanco",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-05-04",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "nicolas-damiolini",
+   "nombre": "Nicolas Damiolini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2003-07-27",
+   "altura": 1.66,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

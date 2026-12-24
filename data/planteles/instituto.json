@@ -1,0 +1,290 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Instituto",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Diego Flores",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Daniel Ángel Jiménez",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "marcos-ledesma",
+   "nombre": "Marcos Ledesma",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-09-15",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "emanuel-sittaro",
+   "nombre": "Emanuel Sittaro",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-10-15",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "leonel-mosevich",
+   "nombre": "Leonel Mosevich",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-02-04",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "hernan-de-la-fuente",
+   "nombre": "Hernán de la Fuente",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-01-07",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "diego-sosa",
+   "nombre": "Diego Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1997-07-28",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "fernando-alarcon",
+   "nombre": "Fernando Alarcón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-06-16",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "agustin-massaccesi",
+   "nombre": "Agustin Massaccesi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-09-17",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "andres-meli",
+   "nombre": "Andrés Meli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-09-01",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "jonatan-galvan",
+   "nombre": "Jonatan Galvan",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-06-25",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "agustin-bravo",
+   "nombre": "Agustín Bravo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-05-11",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "giuliano-cerato",
+   "nombre": "Giuliano Cerato",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-06-10",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "franco-moyano",
+   "nombre": "Franco Moyano",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1997-09-13",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "alex-luna",
+   "nombre": "Alex Luna",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-03-31",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "juan-ignacio-mendez",
+   "nombre": "Juan Ignacio Méndez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-04-28",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "wilder-viera",
+   "nombre": "Wilder Viera",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-03-04",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "matias-gallardo",
+   "nombre": "Matias Gallardo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-11-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "jeremias-lazaro",
+   "nombre": "Jeremías Lázaro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-06-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gustavo-abregu",
+   "nombre": "Gustavo Abregú",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-07-04",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "joaquin-medina",
+   "nombre": "Joaquín Medina",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2005-03-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nicolas-guerra",
+   "nombre": "Nicolas Guerra",
+   "nacionalidad": "Chile",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-01-09",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "jonas-acevedo",
+   "nombre": "Jonás Acevedo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-02-06",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "facundo-suarez",
+   "nombre": "Facundo Suárez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-07-01",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "matias-fonseca",
+   "nombre": "Matías Fonseca",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-03-12",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "matias-tissera",
+   "nombre": "Matías Tissera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-09-06",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "lucas-sanseviero",
+   "nombre": "Lucas Sanseviero",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-08-05",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "jhon-cordoba",
+   "nombre": "Jhon Cordoba",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-07-15",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "luca-rafaelli",
+   "nombre": "Luca Rafaelli",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2008-08-21",
+   "altura": 1.68,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

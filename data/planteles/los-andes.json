@@ -1,0 +1,279 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Los Andes",
+ "cuerpoTecnico": [],
+ "jugadores": [
+  {
+   "id": "javier-bustillos",
+   "nombre": "Javier Bustillos",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-03-05",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "sebastian-lopez",
+   "nombre": "Sebastián López",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1985-09-14",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "ivan-grance",
+   "nombre": "Iván Grance",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-12-16",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "alexis-gonzalez",
+   "nombre": "Alexis González",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-01-04",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "daniel-franco",
+   "nombre": "Daniel Franco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-07-15",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "julian-rodriguez",
+   "nombre": "Julián Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-03-01",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "brian-leizza",
+   "nombre": "Brian Leizza",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-04-28",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "gabriel-carrasco",
+   "nombre": "Gabriel Carrasco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-03-07",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "julian-navas",
+   "nombre": "Julián Navas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1993-11-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "nazareno-fernandez-colombo",
+   "nombre": "Nazareno Fernández Colombo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1997-01-12",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "aaron-sandoval",
+   "nombre": "Aaron Sandoval",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-08-10",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "juan-manuel-vazquez",
+   "nombre": "Juan Manuel Vázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-07-25",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "tomas-diaz",
+   "nombre": "Tomas Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-05-01",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "sergio-ortiz",
+   "nombre": "Sergio Ortiz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-02-23",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "matias-gomez",
+   "nombre": "Matias Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-09-23",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gabriel-canete",
+   "nombre": "Gabriel Cañete",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-02-23",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "franco-rodriguez",
+   "nombre": "Franco Rodriguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-09-25",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-cozzoni",
+   "nombre": "Gonzalo Cozzoni",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1988-06-25",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "alex-valdez-chamorro",
+   "nombre": "Alex Valdez Chamorro",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2006-06-13",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "mauricio-asenjo",
+   "nombre": "Mauricio Asenjo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-07-23",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "tomas-blanco",
+   "nombre": "Tomás Blanco",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-03-17",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "franco-tisera",
+   "nombre": "Franco Tisera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1989-10-07",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "mario-galeano",
+   "nombre": "Mario Galeano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-02-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "camilo-viganoni",
+   "nombre": "Camilo Viganoni",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-12-10",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "matias-gonzalez",
+   "nombre": "Matias Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-07-02",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "facundo-villarreal",
+   "nombre": "Facundo Villarreal",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-03-09",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "facundo-echevarria",
+   "nombre": "Facundo Echevarria",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-07-31",
+   "altura": 1.79,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

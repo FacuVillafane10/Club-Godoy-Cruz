@@ -50,15 +50,13 @@ export function pintarClub(club = clubActual()) {
     img.addEventListener('error', () => img.replaceWith(icono('shield-halved')), { once: true });
     botonClub.querySelector('.icono, .nav-escudo')?.replaceWith(img);
   }
-  plantelSoloDelTomba(club);
+  linkAlPlantel(club);
 }
 
-// El plantel sale de Promiedos y solo se cargó para Godoy Cruz: el link aparece solo con ese club.
-export const PLANTEL = 'godoy-cruz';
-
-function plantelSoloDelTomba(club) {
+// El plantel es del club elegido: sin club no hay link.
+function linkAlPlantel(club) {
   for (const a of document.querySelectorAll('[data-plantel]')) a.closest('li')?.remove();
-  if (club?.id !== PLANTEL) return;
+  if (!club) return;
   const href = url('html/jugadores.html');
   const actual = location.pathname.endsWith('/jugadores.html');
   const sumar = (ul, html) => {

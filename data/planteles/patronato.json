@@ -1,0 +1,305 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Patronato",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Marcelo Fuentes",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "alan-sosa",
+   "nombre": "Alan Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-04-27",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "franco-rivasseau",
+   "nombre": "Franco Rivasseau",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-07-10",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "richard-peralta",
+   "nombre": "Richard Peralta",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-06-01",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "nahuel-genez",
+   "nombre": "Nahuel Genez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-06-18",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "fernando-evangelista",
+   "nombre": "Fernando Evangelista",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-10-21",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "franco-meritello",
+   "nombre": "Franco Meritello",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-03-12",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "fernando-moreyra",
+   "nombre": "Fernando Moreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-08-09",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "santiago-piccioni",
+   "nombre": "Santiago Piccioni",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-02-12",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "facundo-diaz",
+   "nombre": "Facundo Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-06-15",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "walter-rueda",
+   "nombre": "Walter Rueda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-12-02",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "gabriel-diaz",
+   "nombre": "Gabriel Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-25",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "facundo-heredia",
+   "nombre": "Facundo Heredia",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1999-04-06",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "federico-bravo",
+   "nombre": "Federico Bravo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-10-05",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "juan-salas",
+   "nombre": "Juan Salas",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1998-04-07",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "brandon-cortes",
+   "nombre": "Brandon Cortés",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-06-26",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-salega",
+   "nombre": "Gonzalo Salega",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-07-02",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-barinaga",
+   "nombre": "Juan Pablo Barinaga",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-06-13",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "luciano-pacco",
+   "nombre": "Luciano Pacco",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-10-14",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "augusto-picco",
+   "nombre": "Augusto Picco",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2003-08-27",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "valentin-villarreal",
+   "nombre": "Valentín Villarreal",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-11-23",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "franco-soldano",
+   "nombre": "Franco Soldano",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-09-14",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "tomas-attis",
+   "nombre": " Tomás Attis",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-10-02",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "renzo-reynaga",
+   "nombre": "Renzo Reynaga",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-06-02",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "hernan-rivero",
+   "nombre": "Hernán Rivero",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-09-12",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-10",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "joaquin-barolin",
+   "nombre": "Joaquín Barolín",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-05-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "benjamin-bravo",
+   "nombre": "Benjamín Bravo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-06-01",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "alejo-miro",
+   "nombre": "Alejo Miró",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-02-18",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "valentin-pereyra",
+   "nombre": "Valentín Pereyra",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-04-18",
+   "altura": 1.67,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

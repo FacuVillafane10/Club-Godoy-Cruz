@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "equipo": "San Telmo",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Aníbal Biggeri",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "joaquin-enrico",
+   "nombre": "Joaquín Enrico",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-08-22",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-rial",
+   "nombre": "Juan Pablo Rial",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-05-31",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "patricio-romero",
+   "nombre": "Patricio Romero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1993-03-24",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "gabriel-paredes",
+   "nombre": "Gabriel Paredes",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-12-12",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-dinocco",
+   "nombre": "Rodrigo Dinocco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-01-26",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "facundo-roncaglia",
+   "nombre": "Facundo Roncaglia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1987-02-10",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "emanuel-diaz",
+   "nombre": "Emanuel Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-11-10",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "evan-alvarez",
+   "nombre": "Evan Alvarez",
+   "nacionalidad": "EEUU",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-08-10",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "martin-gonzalez",
+   "nombre": "Martin Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-01-13",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "juan-ignacio-motroni",
+   "nombre": "Juan Ignacio Motroni",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-12-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "leonel-pollacchi",
+   "nombre": "Leonel Pollacchi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-09",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "elias-britez",
+   "nombre": "Elias Britez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-03-21",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "matias-ledesma",
+   "nombre": "Matías Ledesma",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1999-03-30",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "valentin-matlis",
+   "nombre": "Valentin Matlis",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-06-13",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "elias-britez-2",
+   "nombre": "Elias Britez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-03-11",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ian-pardo",
+   "nombre": "Ian Pardo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2003-10-01",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "juan-yangali",
+   "nombre": "Juan Yangali",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-03-03",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "nicolas-ortiz",
+   "nombre": "Nicolas Ortiz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-01-05",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "javier-iritier",
+   "nombre": "Javier Iritier",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1994-12-20",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "roman-gamarra",
+   "nombre": "Roman Gamarra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-01-24",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "renzo-uriburu",
+   "nombre": "Renzo Uriburu",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2003-06-18",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "jeronimo-porto",
+   "nombre": "Jeronimo Porto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2001-04-03",
+   "altura": 1.65,
+   "foto": null
+  },
+  {
+   "id": "martin-batallini",
+   "nombre": "Martín Batallini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1991-08-19",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-zurbriggen",
+   "nombre": "Juan Cruz Zurbriggen",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-05-12",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "nicolas-molina",
+   "nombre": "Nicolas Molina",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-01-28",
+   "altura": 1.94,
+   "foto": null
+  },
+  {
+   "id": "facundo-baez",
+   "nombre": "Facundo Báez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-03-03",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "cristian-nunez",
+   "nombre": "Cristian Núñez",
+   "nacionalidad": "Paraguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-08-12",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "inaki-larthirigoyen",
+   "nombre": "Iñaki Larthirigoyen",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-01-14",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "joel-gonzalez",
+   "nombre": "Joel Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2002-08-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "matias-salerno",
+   "nombre": "Matias Salerno",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-11-27",
+   "altura": 1.7,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

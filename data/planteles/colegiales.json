@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Colegiales",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Leonardo Fernández",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "emilio-di-fulvio",
+   "nombre": "Emilio Di Fulvio",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-05-17",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "augusto-alcorcel",
+   "nombre": "Augusto Alcorcel",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-08-14",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "gustavo-calderari",
+   "nombre": "Gustavo Calderari",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-02-16",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "emanuel-insua",
+   "nombre": "Emanuel Insua",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1991-04-10",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "franco-hanashiro",
+   "nombre": "Franco Hanashiro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-08-10",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "facundo-rivero",
+   "nombre": "Facundo Rivero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-08-07",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "leandro-martinez-montagnoli",
+   "nombre": "Leandro Martínez Montagnoli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1987-04-21",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "franco-malagueno",
+   "nombre": "Franco Malagueño",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-10-10",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "leonel-ortiz",
+   "nombre": "Leonel Ortíz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-02-23",
+   "altura": 1.95,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-aguirre",
+   "nombre": "Ezequiel Aguirre",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-09-24",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "fernando-miranda",
+   "nombre": "Fernando Miranda",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-10-14",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "federico-marin",
+   "nombre": "Federico Marin",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-03-24",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "enzo-trinidad",
+   "nombre": "Enzo Trinidad",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1996-09-19",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "franco-zicarelli",
+   "nombre": "Franco Zicarelli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2002-03-27",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "mateo-ramirez",
+   "nombre": "Mateo Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1995-01-18",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "elias-ocampo",
+   "nombre": "Elias Ocampo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2004-02-26",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "tomas-almada",
+   "nombre": "Tomas Almada",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-06-09",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "tomas-buenrostro",
+   "nombre": "Tomas Buenrostro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-02-23",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "facundo-montiel",
+   "nombre": "Facundo Montiel",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-10-21",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "lucio-castillo",
+   "nombre": "Lucio Castillo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2002-01-11",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "mauro-albertengo",
+   "nombre": "Mauro Albertengo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1990-01-04",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "nicolas-toloza",
+   "nombre": "Nicolás Toloza",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-08-06",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-monserrat",
+   "nombre": "Rodrigo Monserrat",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-12-02",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "mateo-mamani",
+   "nombre": "Mateo Mamani",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-06-06",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "leonardo-gonzalez",
+   "nombre": "Leonardo González",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-04-03",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "lucas-juarez",
+   "nombre": "Lucas Juárez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-12-23",
+   "altura": 1.62,
+   "foto": null
+  },
+  {
+   "id": "lucas-ricciotti",
+   "nombre": "Lucas Ricciotti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-04-15",
+   "altura": 1.8,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

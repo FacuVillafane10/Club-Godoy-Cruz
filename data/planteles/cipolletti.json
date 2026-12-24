@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Cipolletti",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Fabián Alberto Enriquez",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "facundo-crespo",
+   "nombre": "Facundo Crespo",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1991-01-01",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "alex-veron",
+   "nombre": "Alex Veron",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-08-09",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "carlos-traiman",
+   "nombre": "Carlos Traiman",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1990-12-04",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "nehuen-garcia",
+   "nombre": "Nehuen Garcia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-06-26",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "cristian-gonzalez",
+   "nombre": "Cristian González",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-01-13",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "juan-huichulef",
+   "nombre": "Juan Huichulef",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-02-06",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "victor-manchafico",
+   "nombre": "Victor Manchafico",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1986-04-11",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "yago-piro",
+   "nombre": "Yago Piro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-12-06",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "nicolas-trejo",
+   "nombre": "Nicolas Trejo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-06-10",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "benjamin-garcia",
+   "nombre": "Benjamin Garcia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-12-16",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "tomas-paez",
+   "nombre": "Tomas Paez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-04-01",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "cesar-gomez",
+   "nombre": "Cesar Gomez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1990-07-07",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-lucero",
+   "nombre": "Gonzalo Lucero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1992-04-02",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-lopez",
+   "nombre": "Maximiliano López",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1993-03-11",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "ulises-romero",
+   "nombre": "Ulises Romero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1998-11-22",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "marcos-perez",
+   "nombre": "Marcos Pérez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-05-10",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "fernando-pettineroli",
+   "nombre": "Fernando Pettineroli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1995-04-26",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "brandon-obregon",
+   "nombre": "Brandon Obregón",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1996-05-23",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "martin-peralta",
+   "nombre": "Martin Peralta",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-04-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "sebastian-jeldres",
+   "nombre": "Sebastian Jeldres",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-11-21",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "federico-acevedo",
+   "nombre": "Federico Acevedo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-12-01",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "andres-almiron",
+   "nombre": "Andres Almiron",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1997-09-14",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "enzo-vallejos",
+   "nombre": "Enzo Vallejos",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-01-01",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "inaki-marcos",
+   "nombre": "Iñaki Marcos",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-03-09",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "mario-dominguez",
+   "nombre": "Mario Dominguez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-07-27",
+   "altura": 1.82,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

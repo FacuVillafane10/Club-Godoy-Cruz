@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Ferro Carril Oeste",
+ "cuerpoTecnico": [],
+ "jugadores": [
+  {
+   "id": "fernando-monetti",
+   "nombre": "Fernando Monetti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1989-02-21",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "ignacio-chicco",
+   "nombre": "Ignacio Chicco",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-06-30",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "lucas-ruiz",
+   "nombre": "Lucas Ruiz",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-07-22",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gustavo-canto",
+   "nombre": "Gustavo Canto",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-02-25",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "juan-orellana",
+   "nombre": "Juan Orellana",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-05-01",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "leandro-pena-biafore",
+   "nombre": "Leandro Peña Biafore",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-07",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "federico-tevez",
+   "nombre": "Federico Tévez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-08-12",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "matias-zubowicz",
+   "nombre": "Matías Zubowicz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-03-18",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "fernando-torrent",
+   "nombre": "Fernando Torrent",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1991-10-02",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "nazareno-kihm",
+   "nombre": "Nazareno Kihm",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-06-05",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "gino-olguin",
+   "nombre": "Gino Olguín",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-03-13",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "emiliano-ozuna",
+   "nombre": "Emiliano Ozuna",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "1996-02-09",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-castellani",
+   "nombre": "Gonzalo Castellani",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1987-08-10",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-kabalin",
+   "nombre": "Matías Kabalin",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-10-26",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "nicolas-gomez",
+   "nombre": "Nicolás Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-02-25",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "santiago-garcia",
+   "nombre": "Santiago García",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2002-07-03",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "enzo-hoyos",
+   "nombre": "Enzo Hoyos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-05-10",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "martin-campos",
+   "nombre": "Martín Campos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-05-06",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "laureano-marra",
+   "nombre": "Laureano Marra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-03-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "sebastian-flores",
+   "nombre": "Sebastián Flores",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2005-11-16",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "jonathan-menendez",
+   "nombre": "Jonathan Menéndez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1994-03-05",
+   "altura": 1.64,
+   "foto": null
+  },
+  {
+   "id": "nicolas-reniero",
+   "nombre": "Nicolas Reniero",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-03-18",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "lautaro-parisi",
+   "nombre": "Lautaro Parisi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-03-22",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "franco-garcia",
+   "nombre": "Franco García",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-05-30",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

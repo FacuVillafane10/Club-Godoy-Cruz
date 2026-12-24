@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Mitre (Santiago del Estero)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Christian Salandin",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "ignacio-pietrobono",
+   "nombre": "Ignacio Pietrobono",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1991-06-29",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "joaquin-ledesma",
+   "nombre": "Joaquín Ledesma",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1989-06-07",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "gaston-unrein",
+   "nombre": "Gastón Unrein",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-07-13",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "franco-ferrari",
+   "nombre": "Franco Ferrari",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1992-05-09",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-valdivia",
+   "nombre": "Gonzalo Valdivia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-04-05",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "luciano-correa",
+   "nombre": "Luciano Correa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-06-29",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "pablo-minissale",
+   "nombre": "Pablo Minissale",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-01-14",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "daniel-abello",
+   "nombre": "Daniel Abello",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-08-08",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "gianfranco-lillo-herdt",
+   "nombre": "Gianfranco Lillo Herdt",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-06-02",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-romero",
+   "nombre": "Maximiliano Romero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-11-25",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "matias-godoy",
+   "nombre": "Matias Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-02-11",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "segundo-rodriguez",
+   "nombre": "Segundo Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-12-24",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "mieres",
+   "nombre": "Mieres",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1995-07-28",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "yonathan-cabral",
+   "nombre": "Yonathan Cabral",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-05-10",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "ramiro-centurion",
+   "nombre": "Ramiro Centurión",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-04-05",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "martin-vazquez",
+   "nombre": "Martín Vázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-01-30",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "juan-alesandroni",
+   "nombre": "Juan Alesandroni",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1988-12-26",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "alan-lopez",
+   "nombre": "Alan López",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-05-16",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "oscar-garrido",
+   "nombre": "Oscar Garrido",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1997-08-20",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "matias-ferrari",
+   "nombre": "Matias Ferrari",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-08-05",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "mateo-montenegro",
+   "nombre": "Mateo Montenegro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1998-08-28",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "enzo-avaro",
+   "nombre": "Enzo Avaro",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1999-05-18",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "agustin-ramirez",
+   "nombre": "Agustín Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2000-05-02",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "felipe-gorla",
+   "nombre": "Felipe Gorla",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2005-05-31",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-zarate",
+   "nombre": "Juan Pablo Zárate",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1991-02-17",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "favio-cabral",
+   "nombre": "Favio Cabral",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-02-05",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-gonzalez",
+   "nombre": "Rodrigo González",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-07-18",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "santiago-rosales",
+   "nombre": "Santiago Rosales",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1995-03-22",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lautaro-mendoza",
+   "nombre": "Lautaro Mendoza",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-12-20",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "marcos-machado",
+   "nombre": "Marcos Machado",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-05-18",
+   "altura": 1.77,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

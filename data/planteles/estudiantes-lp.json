@@ -1,0 +1,320 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Estudiantes (LP)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Alexander Medina",
+   "nacionalidad": "Uruguay",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Fernando Machado",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "fabricio-iacovich",
+   "nombre": "Fabricio Iacovich",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-01-29",
+   "altura": 1.98,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-borzone",
+   "nombre": "Rodrigo Borzone",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-10-21",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "santiago-nunez",
+   "nombre": "Santiago Núñez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-04-29",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "marcos-rojo",
+   "nombre": "Marcos Rojo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-03-20",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "gaston-benedetti",
+   "nombre": "Gastón Benedetti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-03-29",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "leandro-gonzalez-pirez",
+   "nombre": "Leandro Gonzalez Pirez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-02-26",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "santiago-arzamendia",
+   "nombre": "Santiago Arzamendia",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-05",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "eric-meza",
+   "nombre": "Eric Meza",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-04-08",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "tomas-palacios",
+   "nombre": "Tomás Palacios",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-04-28",
+   "altura": 1.96,
+   "foto": null
+  },
+  {
+   "id": "ramiro-funes-mori",
+   "nombre": "Ramiro Funes Mori",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-03-05",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "valente-pierani",
+   "nombre": "Valente Pierani",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2006-02-22",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "joaquin-pereyra",
+   "nombre": "Joaquin Pereyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-06-16",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "eros-mancuso",
+   "nombre": "Eros Mancuso",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-04-17",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "jose-sosa",
+   "nombre": "José Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1985-06-19",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "gabriel-neves",
+   "nombre": "Gabriel Neves",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-08-11",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-piovi",
+   "nombre": "Ezequiel Piovi",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1992-08-20",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "alexis-castro",
+   "nombre": "Alexis Castro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-10-18",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "baltasar-rodriguez",
+   "nombre": "Baltasar Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-07-09",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "miguel-monsalve",
+   "nombre": "Miguel Monsalve",
+   "nacionalidad": "Colombia",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-02-27",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "jalil-elias",
+   "nombre": "Jalil Elias",
+   "nacionalidad": null,
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-04-25",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "bautista-kociubinski",
+   "nombre": "Bautista Kociubinski",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-04-26",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "guido-carrillo",
+   "nombre": "Guido Carrillo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1991-05-25",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "tiago-palacios",
+   "nombre": "Tiago Palacios",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-03-28",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "joaquin-tobio-burgos",
+   "nombre": "Joaquín Tobio Burgos",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-12-14",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "edwuin-cetre",
+   "nombre": "Edwuin Cetré",
+   "nacionalidad": "Colombia",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1998-01-01",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "adolfo-gaich",
+   "nombre": "Adolfo Gaich",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-02-26",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "lucas-alario",
+   "nombre": "Lucas Alario",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-10-08",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "brian-aguirre",
+   "nombre": "Brian Aguirre",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2003-01-06",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "fabricio-perez",
+   "nombre": "Fabricio Pérez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2005-12-07",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "joaquin-correa",
+   "nombre": "Joaquin Correa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "1994-08-13",
+   "altura": 1.88,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

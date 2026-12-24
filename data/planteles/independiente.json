@@ -1,0 +1,290 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Independiente",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Jádson Viera",
+   "nacionalidad": "Brasil",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Gustavo Álvarez",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "joaquin-blazquez",
+   "nombre": "Joaquin Blázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-01-28",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "santiago-mele",
+   "nombre": "Santiago Mele",
+   "nacionalidad": "Uruguay",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-09-06",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "franco-calderon",
+   "nombre": "Franco Calderón",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-05-13",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "jonathan-de-irastorza",
+   "nombre": "Jonathan De Irastorza",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-08-05",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "santiago-arias",
+   "nombre": "Santiago Arias",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1992-01-13",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "nahuel-banegas",
+   "nombre": "Nahuel Banegas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1996-10-06",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "juan-fedorco",
+   "nombre": "Juan Fedorco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-11-28",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "facundo-zabala",
+   "nombre": "Facundo Zabala",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1999-01-02",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "leonardo-godoy",
+   "nombre": "Leonardo Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1995-04-28",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "juan-miguel-arrayago",
+   "nombre": "Juan Miguel Arrayago",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2008-11-17",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "sebastian-valdez",
+   "nombre": "Sebastián Valdez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-11-06",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "santiago-salle",
+   "nombre": "Santiago Salle",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2004-06-04",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "luciano-cabral",
+   "nombre": "Luciano Cabral",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1995-04-26",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "lautaro-millan",
+   "nombre": "Lautaro Millán",
+   "nacionalidad": "Chile",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-08-16",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "mateo-perez",
+   "nombre": "Mateo Pérez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2006-01-24",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "ivan-marcone",
+   "nombre": "Ivan Marcone",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1990-06-03",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "josias-palais",
+   "nombre": "Josias Palais",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2006-04-11",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "david-martinez",
+   "nombre": "David Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-06-14",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "joel-medina",
+   "nombre": "Joel Medina",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2007-07-07",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-marquez",
+   "nombre": "Rodrigo Márquez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-02-15",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "chimy-avila",
+   "nombre": "Chimy Ávila",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-02-06",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "santiago-montiel",
+   "nombre": "Santiago Montiel",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-11-22",
+   "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-meza",
+   "nombre": "Maximiliano Meza",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1992-12-15",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "ivan-morales",
+   "nombre": "Iván Morales",
+   "nacionalidad": "Chile",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-07-29",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "imanol-machuca",
+   "nombre": "Imanol Machuca",
+   "nacionalidad": null,
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-01-15",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "matias-abaldo",
+   "nombre": "Matías Abaldo",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-04-03",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "felipe-tempone",
+   "nombre": "Felipe Tempone",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-02-03",
+   "altura": 1.84,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

@@ -1,10 +1,10 @@
 // Valida los JSON de data/ contra el formato que espera la página principal.
 // Uso: node scripts/validate-data.mjs [carpeta...]
-//   sin carpetas: data/ y, si existen, data/nacional/ (la Primera Nacional), data/europa/*/ y data/copas/*/.
+//   sin carpetas: data/ y, si existen, data/nacional/ (la Primera Nacional), data/europa/*/, data/copas/*/ y data/planteles/.
 // Sale con código 1 si encuentra errores.
 
-import { existsSync, readdirSync } from 'node:fs';
-import { loadDir, validateData } from './lib/validate.mjs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { loadDir, validateData, validatePlantel } from './lib/validate.mjs';
 
 const europa = existsSync('data/europa') ? readdirSync('data/europa', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `data/europa/${d.name}`).sort() : [];
 const subdirs = (base) => (existsSync(base) ? readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${base}/${d.name}`).sort() : []);
@@ -20,6 +20,18 @@ for (const dir of dirs) {
     for (const e of errors) console.error('  - ' + e);
   } else {
     console.log(`✓ ${dir}/ válido`);
+  }
+}
+// Planteles (data/planteles/{club}.json).
+if (process.argv.length === 2 && existsSync('data/planteles')) {
+  const archivos = readdirSync('data/planteles');
+  const errors = archivos.flatMap((f) => validatePlantel(JSON.parse(readFileSync(`data/planteles/${f}`, 'utf8'))).map((e) => `${f}: ${e}`));
+  if (errors.length) {
+    fallas += 1;
+    console.error(`✗ ${errors.length} error(es) en data/planteles/:`);
+    for (const e of errors) console.error('  - ' + e);
+  } else {
+    console.log(`✓ data/planteles/ válido (${archivos.length} clubes)`);
   }
 }
 if (fallas) process.exit(1);

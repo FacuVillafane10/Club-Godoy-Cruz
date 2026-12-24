@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Deportivo Maipú",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Mariano Echeverría",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "luciano-peraggini",
+   "nombre": "Luciano Peraggini",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-02-13",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "nahuel-galardi",
+   "nombre": "Nahuel Galardi",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2002-05-15",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "nicolas-fernandez",
+   "nombre": "Nicolás Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-02-11",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "lucas-faggioli",
+   "nombre": "Lucas Faggioli",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-02-11",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "aaron-aguero",
+   "nombre": "Áaron Agüero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-12-28",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "luciano-arnijas",
+   "nombre": "Luciano Arnijas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-03-20",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "tiago-ferreyra",
+   "nombre": "Tiago Ferreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-04-17",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "mateo-ortale",
+   "nombre": "Mateo Ortale",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2002-03-19",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-de-la-reta",
+   "nombre": "Juan Pablo De la Reta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-05-02",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "agustin-leiva",
+   "nombre": "Agustín Leiva",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-05-20",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "enzo-perez",
+   "nombre": "Enzo Pérez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1986-02-22",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "fausto-montero",
+   "nombre": "Fausto Montero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1988-10-22",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-gobetto",
+   "nombre": "Juan Pablo Gobetto",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-04-21",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "gaston-mansilla",
+   "nombre": "Gastón Mansilla",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1997-05-30",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "santiago-paulini",
+   "nombre": "Santiago Paulini",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-03-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "julian-vera",
+   "nombre": "Julian Vera",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-05-02",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-arno",
+   "nombre": "Juan Cruz Arno",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-01-01",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "brian-orosco",
+   "nombre": "Brian Orosco",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1998-02-28",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "luca-landriel",
+   "nombre": "Luca Landriel",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-05-18",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tomas-silva",
+   "nombre": "Tomas Silva",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2001-01-12",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "matias-viguet",
+   "nombre": "Matías Viguet",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1998-05-30",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "agustin-gaitan",
+   "nombre": "Agustín Gaitán",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2005-05-12",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lisandro-cabrera",
+   "nombre": "Lisandro Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-01-04",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "juan-cruz-giacone",
+   "nombre": "Juan Cruz Giacone",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-01-09",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "franco-saccone",
+   "nombre": "Franco Saccone",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-12-19",
+   "altura": 1.7,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

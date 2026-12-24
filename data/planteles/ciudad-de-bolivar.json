@@ -1,0 +1,335 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Ciudad de Bolívar",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Diego Funes",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "agustin-rufinetti",
+   "nombre": "Agustín Rufinetti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-01-27",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "enzo-alvarez",
+   "nombre": "Enzo Álvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-05-26",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "leonel-ruiz",
+   "nombre": "Leonel Ruiz",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2004-06-19",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "nicolas-ihitz",
+   "nombre": "Nicolás Ihitz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-07-24",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-valderrama",
+   "nombre": "Gonzalo Valderrama",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-09-12",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-gonzalez",
+   "nombre": "Ezequiel González",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-09-02",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "axel-carrion",
+   "nombre": "Axel Carrión",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-05-17",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "federico-peralta",
+   "nombre": "Federico Peralta",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-12-03",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "joel-ledesma",
+   "nombre": "Joel Ledesma",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-07-07",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "agustin-paredes",
+   "nombre": "Agustín Paredes",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-09-06",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "facundo-mucignat",
+   "nombre": "Facundo Mucignat",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1999-06-03",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-navarro",
+   "nombre": "Ezequiel Navarro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-07-06",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "elias-martinez",
+   "nombre": "Elías Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-05-16",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "brian-quintana",
+   "nombre": "Brian Quintana",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-07-08",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "mateo-gridel",
+   "nombre": "Mateo Gridel",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Izquierdo",
+   "nacimiento": "2000-08-17",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "tomas-alegre",
+   "nombre": "Tomás Alegre",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-02-25",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tobias-fernandez",
+   "nombre": "Tobías Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2001-03-15",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "alex-diaz",
+   "nombre": "Alex Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-07-14",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-gutierrez",
+   "nombre": "Maximiliano Gutiérrez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1997-01-04",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tomas-guiacobini",
+   "nombre": "Tomas Guiacobini",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-05-19",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nahuel-yeri",
+   "nombre": "Nahuel Yeri",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1991-11-12",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "arnaldo-gonzalez",
+   "nombre": "Arnaldo González",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1989-05-13",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "agustin-rodriguez",
+   "nombre": "Agustín Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-08-08",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "tomas-rambert",
+   "nombre": "Tomás Rambert",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2004-01-03",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "khalil-caraballo",
+   "nombre": "Khalil Caraballo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-01-03",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "jonathan-maciel",
+   "nombre": "Jonathan Maciel",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-02-25",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "lautaro-villegas",
+   "nombre": "Lautaro Villegas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-09-06",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "facundo-beretta",
+   "nombre": "Facundo Beretta",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-04-06",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "guillermo-sanchez",
+   "nombre": "Guillermo Sánchez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1995-03-14",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "brian-duarte",
+   "nombre": "Brian Duarte",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-06-15",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "francisco-ilarregui",
+   "nombre": "Francisco Ilarregui",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1997-05-06",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "agustin-diaz",
+   "nombre": "Agustin Diaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-01-22",
+   "altura": 1.62,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

@@ -4042,83 +4042,57 @@ main .temporada .nav-pills .nav-link.active {
   color: var(--club-primario, #14508c);
 }
 
-.player-card {
-  height: 100%;
-  border: 1px solid #d5dce7;
-  border-radius: 0;
-  border-top: 6px solid var(--club-primario, #14508c);
-}
-.player-card .card-img-top {
-  height: 280px;
-  width: 100%;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 0;
-}
-.player-card .card-body {
-  padding: 1.25rem;
-}
-.player-card .card-title {
-  color: var(--club-primario, #14508c);
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+.jugadores-grupo {
+  margin-bottom: 2.5rem;
 }
 
-.player-number {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  min-width: 3.25rem;
-  padding: 0.2rem 0.6rem;
+.jugadores-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  column-gap: 2rem;
+  border-top: 3px solid var(--club-primario, #14508c);
+}
+
+.jugador {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #d5dce7;
+}
+.jugador p {
+  margin: 0;
+}
+
+.jugador-foto {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  object-position: center top;
   background: var(--club-primario, #14508c);
   color: #fff;
   font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
-  font-weight: 700;
-  font-size: 1.6rem;
-  line-height: 1.2;
-  text-align: center;
+  font-weight: 800;
+  font-size: 1.15rem;
 }
 
-.position-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  background: #fff;
-  color: var(--club-primario, #14508c);
-  font-size: 0.8rem;
+.jugador-nombre {
   font-weight: 700;
-  border: 1px solid var(--club-primario, #14508c);
+  line-height: 1.25;
 }
 
-.player-stats {
+.jugador-datos {
   font-size: 0.9rem;
   color: #56627a;
 }
 
-@media (max-width: 576px) {
-  .player-card .card-img-top {
-    height: 250px;
-  }
-}
-.player-sin-foto {
-  height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: repeating-linear-gradient(90deg, var(--club-primario, #14508c) 0 2.5rem, #09468f 2.5rem 5rem);
-  color: #fff;
-  font-family: var(--fuente-titulos, "Barlow", "Merriweather Sans", sans-serif);
-  font-weight: 800;
-  font-size: 4.5rem;
-  letter-spacing: 0.04em;
-}
-
-@media (max-width: 576px) {
-  .player-sin-foto {
-    height: 250px;
-  }
-}
 .plantel-info p {
   margin: 0.25rem 0 0;
 }

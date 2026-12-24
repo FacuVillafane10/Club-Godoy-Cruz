@@ -1,0 +1,385 @@
+{
+ "schemaVersion": 1,
+ "equipo": "San Martín (Tucumán)",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Alejandro Orfila",
+   "nacionalidad": "Uruguay",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "juan-jaime",
+   "nombre": "Juan Jaime",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-01-02",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "dario-sand",
+   "nombre": "Dario Sand",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1988-02-04",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "nahuel-manganelli",
+   "nombre": "Nahuel Manganelli",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-02-19",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "rodrigo-ayala",
+   "nombre": "Rodrigo Ayala",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1994-08-11",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "nahuel-gallardo",
+   "nombre": "Nahuel Gallardo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-09",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-parnisari",
+   "nombre": "Ezequiel Parnisari",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-06-01",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "nicolas-ferreyra",
+   "nombre": "Nicolas Ferreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-03-30",
+   "altura": 1.94,
+   "foto": null
+  },
+  {
+   "id": "christian-moreno",
+   "nombre": "Christian Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-04-27",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "guillermo-rodriguez",
+   "nombre": "Guillermo Rodriguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-07-04",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "jose-murga",
+   "nombre": "Jose Murga",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-08-05",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "anibal-paz",
+   "nombre": "Anibal Paz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-10-08",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "matias-garcia",
+   "nombre": "Matías García",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-11-11",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "santiago-brinone",
+   "nombre": "Santiago Briñone",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-12-28",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "milton-rios",
+   "nombre": "Milton Ríos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-04-15",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "laureano-rodriguez",
+   "nombre": "Laureano Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-11-23",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "nicolas-castro",
+   "nombre": "Nicolás Castro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1990-05-11",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "augusto-max",
+   "nombre": "Augusto Max",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1992-08-10",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "leonardo-monroy",
+   "nombre": "Leonardo Monroy",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-02-10",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "kevin-lopez",
+   "nombre": "Kevin López",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-12-28",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "jorge-juarez",
+   "nombre": "Jorge Juarez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1996-03-06",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gabriel-carabajal",
+   "nombre": "Gabriel Carabajal",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1990-12-09",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "alan-cisnero",
+   "nombre": "Alan Cisnero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-03-31",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "roberto-acevedo",
+   "nombre": "Roberto Acevedo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-06-20",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "agustin-graneros",
+   "nombre": "Agustín Graneros",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-05-31",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "santiago-chavez",
+   "nombre": "Santiago Chávez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-11-14",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "matias-ignacio-garcia",
+   "nombre": "Matías Ignacio García",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1991-10-22",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "diego-diellos",
+   "nombre": "Diego Diellos",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1993-09-24",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "alejandro-quintana",
+   "nombre": "Alejandro Quintana",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-02-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "lucas-gonzalez",
+   "nombre": "Lucas González",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-07-27",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "alvaro-veliez",
+   "nombre": "Álvaro Veliez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-05-06",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "nicolas-moreno",
+   "nombre": "Nicolás Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-03-08",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "lautaro-ovando",
+   "nombre": "Lautaro Ovando",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-02-10",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "mauro-veron",
+   "nombre": "Mauro Verón",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-01-29",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "bruno-cabrera",
+   "nombre": "Bruno Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-06-21",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "tadeo-polli",
+   "nombre": "Tadeo Polli",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-04-01",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-rodriguez",
+   "nombre": "Gonzalo Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1990-09-18",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "luca-arfaras",
+   "nombre": "Luca Arfaras",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2006-02-09",
+   "altura": 1.79,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

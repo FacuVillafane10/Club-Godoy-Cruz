@@ -1,0 +1,355 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Central Córdoba",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Juan Azconzábal",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "alan-aguerre",
+   "nombre": "Alan Aguerre",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1990-08-23",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "javier-vallejos",
+   "nombre": "Javier Vallejos",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-01-03",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "mateo-maldonado",
+   "nombre": "Mateo Maldonado",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-08-17",
+   "altura": 1.6,
+   "foto": null
+  },
+  {
+   "id": "fabian-noguera",
+   "nombre": "Fabian Noguera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-03-20",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "alejandro-maciel",
+   "nombre": "Alejandro Maciel",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-04-22",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "leonardo-marchi",
+   "nombre": "Leonardo Marchi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1996-09-17",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "facundo-mansilla",
+   "nombre": "Facundo Mansilla",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-02-27",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "jose-gomez",
+   "nombre": "José Gómez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-03-06",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "yuri-casermeiro",
+   "nombre": "Yuri Casermeiro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2002-03-12",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "fernando-martinez",
+   "nombre": "Fernando Martinez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-07-27",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "felipe-aguilar",
+   "nombre": "Felipe Aguilar",
+   "nacionalidad": "Colombia",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-01-20",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "dario-caceres",
+   "nombre": "Darío Cáceres",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-01-26",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "lucas-bernabeu",
+   "nombre": "Lucas Bernabéu",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-07",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "nicolas-garrido",
+   "nombre": "Nicolás Garrido",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2005-07-28",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "santiago-moyano",
+   "nombre": "Santiago Moyano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-09-23",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "juan-pablo-pignani",
+   "nombre": "Juan Pablo Pignani",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-07-02",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "mauricio-martinez",
+   "nombre": "Mauricio Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1993-02-20",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "tiago-cravero",
+   "nombre": "Tiago Cravero",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-10-03",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "fernando-juarez",
+   "nombre": "Fernando Juárez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-08-23",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "marco-iacobellis",
+   "nombre": "Marco Iacobellis",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-12-27",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "lucas-gonzalez",
+   "nombre": "Lucas Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-06-03",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "matias-vera",
+   "nombre": "Matias Vera",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-10-26",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tiziano-ramirez",
+   "nombre": "Tiziano Ramirez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2008-06-09",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "juan-cardozo",
+   "nombre": "Juan Cardozo",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2004-02-24",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "diego-barrera",
+   "nombre": "Diego Barrera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-06-22",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "lucas-varaldo",
+   "nombre": "Lucas Varaldo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-02-24",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "horacio-tijanovich",
+   "nombre": "Horacio Tijanovich",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1996-02-28",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "lautaro-amarelle",
+   "nombre": "Lautaro Amarelle",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2007-03-14",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-naya",
+   "nombre": "Ezequiel Naya",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2001-08-04",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "michael-santos",
+   "nombre": "Michael Santos",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1993-03-13",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "leonardo-sequeira",
+   "nombre": "Leonardo Sequeira",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1995-04-26",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "joaquin-flores",
+   "nombre": "Joaquín Flores",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2005-05-28",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "alan-daian-laprida",
+   "nombre": "Alan Daian Laprida",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-09-30",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "martin-cuitino",
+   "nombre": "Martin Cuitiño",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-05-19",
+   "altura": 1.83,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

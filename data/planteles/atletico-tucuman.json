@@ -1,0 +1,340 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Atlético Tucumán",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Pedro Troglio",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  },
+  {
+   "nombre": "Omar Piccoli",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "luis-ingolotti",
+   "nombre": "Luis Ingolotti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-01-14",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "patricio-albornoz",
+   "nombre": "Patricio Albornoz",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-04-04",
+   "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "tomas-durso",
+   "nombre": "Tomás Durso",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-02-26",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "ramiro-paunero",
+   "nombre": "Ramiro Paunero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-03-14",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "maximiliano-villa",
+   "nombre": "Maximiliano Villa",
+   "nacionalidad": "Uruguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-03-03",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "gianluca-ferrari",
+   "nombre": "Gianluca Ferrari",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-06-30",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "moises-brandan",
+   "nombre": "Moisés Brandán",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-08-26",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "juan-gabriel-rodriguez",
+   "nombre": "Juan Gabriel Rodriguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-02-28",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
+   "id": "gaston-suso",
+   "nombre": "Gastón Suso",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-03-12",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "ignacio-galvan",
+   "nombre": "Ignacio Galván",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-09-06",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "leonel-di-placido",
+   "nombre": "Leonel Di Placido",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1994-01-28",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "clever-ferreira",
+   "nombre": "Clever Ferreira",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-02-20",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "juan-infante",
+   "nombre": "Juan Infante",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1996-01-07",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "luciano-vallejo",
+   "nombre": "Luciano Vallejo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-05-29",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "julian-fernandez",
+   "nombre": "Julián Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-03-22",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "martin-benitez",
+   "nombre": "Martín Benítez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1994-06-17",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-ham",
+   "nombre": "Ezequiel Ham",
+   "nacionalidad": null,
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-03-10",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "renzo-tesuri",
+   "nombre": "Renzo Tesuri",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1996-06-07",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "leonel-vega",
+   "nombre": "Leonel Vega",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-01-08",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "gabriel-compagnucci",
+   "nombre": "Gabriel Compagnucci",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "1991-08-29",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "lautaro-godoy",
+   "nombre": "Lautaro Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-03-15",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-godoy",
+   "nombre": "Ezequiel Godoy",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-10-09",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "kevin-ortiz",
+   "nombre": "Kevin Ortíz",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-09-18",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-carneiro",
+   "nombre": "Gonzalo Carneiro",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-09-12",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "leandro-diaz",
+   "nombre": "Leandro Diaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-06-06",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "franco-nicola",
+   "nombre": "Franco Nicola",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-04-18",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "alexis-canelo",
+   "nombre": "Alexis Canelo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-02-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "ramiro-ruiz",
+   "nombre": "Ramiro Ruiz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-03-21",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "facundo-pimienta",
+   "nombre": "Facundo Pimienta",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-07-17",
+   "altura": 1.63,
+   "foto": null
+  },
+  {
+   "id": "nicolas-lamendola",
+   "nombre": "Nicolás Laméndola",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1998-12-12",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "manuel-brondo",
+   "nombre": "Manuel Brondo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-02-25",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gabriel-abeldano",
+   "nombre": "Gabriel Abeldaño",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-04-09",
+   "altura": 1.78,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}

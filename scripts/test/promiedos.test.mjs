@@ -248,7 +248,11 @@ test('tablas extra: sin tabla en la página no hay tabla; datos rotos fallan con
 });
 
 // Plantel: página del equipo como la real (menú con países y plantel por grupos).
-import { normalizarPlantel, paisesDelMenu } from '../providers/promiedos.mjs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { main as plantelMain } from '../fetch-plantel.mjs';
+import { normalizarPlantel, paginasDeClubes, paisesDelMenu } from '../providers/promiedos.mjs';
 import { validatePlantel } from '../lib/validate.mjs';
 import { edad } from '../../JavaScript/lib/edad.js';
 
@@ -303,9 +307,54 @@ test('normalizarPlantel: falla con mensaje claro si cambió la página', () => {
   assert.throws(() => normalizarPlantel(raro), /posición desconocida/);
 });
 
+test('normalizarPlantel: dos homónimos quedan con ids distintos', () => {
+  const props = structuredClone(PROPS_EQUIPO);
+  props.data.squad.groups[3].rows.push(persona('Lucas Arce', { birthdate: '01/01/2001' }));
+  const p = normalizarPlantel(props);
+  assert.deepEqual(p.jugadores.map((j) => j.id), ['nicolas-claa', 'lucas-arce', 'vicente-poggi', 'lucas-arce-2', 'martin-pino']);
+  assert.deepEqual(validatePlantel(p), []);
+});
+
+const ligaCon = (...clubes) => ({ tables_groups: [{ tables: [{ table: { rows: clubes.map(([id, name, url]) => equipoTabla(id, name, url)) } }] }] });
+const enTabla = (...ids) => new Map(ids.map((id) => [id, { id, name: id }]));
+
+test('paginasDeClubes: la página de cada club de la tabla, también los que se escriben distinto', () => {
+  const liga = ligaCon(['a1', 'Godoy Cruz', 'godoy-cruz'], ['a2', 'Mitre (SdE)', 'mitre-sde'], ['a3', 'Otro', 'otro']);
+  const { paginas, faltan } = paginasDeClubes(liga, mapTeam, enTabla('godoy-cruz', 'mitre-santiago-del-estero', 'quilmes'));
+  assert.deepEqual([...paginas].map(([id, p]) => [id, p.path]), [['godoy-cruz', 'team/godoy-cruz/a1'], ['mitre-santiago-del-estero', 'team/mitre-sde/a2']]);
+  assert.deepEqual(faltan, ['quilmes']);
+});
+
+test('fetch-plantel: un club que falla o llega a medias no toca lo publicado, y las fotos son solo del club que las tiene', async (t) => {
+  const salida = mkdtempSync(join(tmpdir(), 'planteles-'));
+  t.after(() => rmSync(salida, { recursive: true }));
+  t.mock.method(console, 'log', () => {});
+  const conPlantel = (jugadores) => ({ menuData: {}, data: { squad: { groups: [{ name: 'Arqueros', rows: jugadores.map((n) => persona(n)) }] } } });
+  let respuesta = conPlantel(['Nicolas Claa', 'Juan Uno', 'Juan Dos', 'Juan Tres']);
+  const client = {
+    page: async () => ligaCon(['a1', 'Godoy Cruz', 'godoy-cruz'], ['a2', 'Lanús', 'lanus'], ['a3', 'Tigre', 'tigre']),
+    props: async (path) => { if (path.includes('tigre')) throw new Error('HTTP 500'); return respuesta; },
+  };
+  const correr = () => plantelMain({ dryRun: false, client, salida, ligas: [{ clave: 'x', dir: 'x', promiedos: 'x' }], equiposDe: () => enTabla('godoy-cruz', 'lanus', 'tigre') });
+  const de = (id) => JSON.parse(readFileSync(join(salida, `${id}.json`), 'utf8'));
+
+  const uno = await correr();
+  assert.deepEqual([uno.bien, uno.cambios], [2, 2]);
+  assert.match(uno.avisos.join(), /tigre: HTTP 500/);
+  assert.equal(de('godoy-cruz').jugadores[0].foto, 'fotos/jugadores/claa.jpg');
+  assert.equal(de('lanus').jugadores[0].foto, null);
+
+  assert.equal((await correr()).cambios, 0);
+  respuesta = conPlantel(['Nicolas Claa']);
+  const dos = await correr();
+  assert.equal(dos.cambios, 0);
+  assert.match(dos.avisos.join(), /trae 1 jugadores y había 4/);
+  assert.equal(de('lanus').jugadores.length, 4);
+});
+
 test('validatePlantel: detecta datos inválidos', () => {
   const p = normalizarPlantel(PROPS_EQUIPO);
-  assert.deepEqual(validatePlantel({ ...p, jugadores: [] }), ['plantel.json: jugadores debe ser una lista con jugadores']);
+  assert.deepEqual(validatePlantel({ ...p, jugadores: [] }), ['plantel: jugadores debe ser una lista con jugadores']);
   const malo = { ...p, jugadores: [{ ...p.jugadores[0], posicion: 'líbero', nacimiento: '20/05/2004' }, p.jugadores[0]] };
   const errores = validatePlantel(malo);
   assert.ok(errores.some((e) => /posicion/.test(e)) && errores.some((e) => /nacimiento/.test(e)) && errores.some((e) => /repetido/.test(e)));

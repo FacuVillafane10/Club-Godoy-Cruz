@@ -1,0 +1,345 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Almirante Brown",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Andrés Montenegro",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "bruno-galvan",
+   "nombre": "Bruno Galvan",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1994-05-08",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "augusto-bottini",
+   "nombre": "Augusto Bottini",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-10-26",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "alexis-martinez",
+   "nombre": "Alexis Martínez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2005-02-03",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "tomas-villoldo",
+   "nombre": "Tomás Villoldo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-02-28",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gustavo-cabral",
+   "nombre": "Gustavo Cabral",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1985-10-14",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "gerardo-alegre-rojas",
+   "nombre": "Gerardo Alegre Rojas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-18",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "agustin-dattola",
+   "nombre": "Agustín Dattola",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-20",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "giovanni-ferraina",
+   "nombre": "Giovanni Ferraina",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-02",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "leonardo-jara",
+   "nombre": "Leonardo Jara",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1991-05-20",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "pedro-velurtas",
+   "nombre": "Pedro Velurtas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-08-28",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "enzo-cardozo",
+   "nombre": "Enzo Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2005-10-04",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ulises-abreliano",
+   "nombre": "Ulises Abreliano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-04-09",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "ramiro-fernandez",
+   "nombre": "Ramiro Fernández",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-11-12",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "maximo-levi",
+   "nombre": "Máximo Levi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-01-08",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "facundo-quignon",
+   "nombre": "Facundo Quignón",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1993-05-02",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gabriel-altamirano",
+   "nombre": "Gabriel Altamirano",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2001-06-20",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "santiago-gauna",
+   "nombre": "Santiago Gauna",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2003-04-05",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "mariano-santiago",
+   "nombre": "Mariano Santiago",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-05-31",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "joaquin-borja-velazquez",
+   "nombre": "Joaquín Borja Velázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-01-23",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "tobias-zarate",
+   "nombre": "Tobías Zárate",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2000-07-07",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gaston-moreyra",
+   "nombre": "Gastón Moreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1999-12-15",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "luciano-pascual",
+   "nombre": "Luciano Pascual",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-06-23",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "santiago-villalba",
+   "nombre": "Santiago Villalba",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Segundo Delantero",
+   "nacimiento": "2004-02-18",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-flores",
+   "nombre": "Gonzalo Flores",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-02-22",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "ramon-gonzalez",
+   "nombre": "Ramón González",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-03-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "javier-martinez",
+   "nombre": "Javier Martinez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-11-21",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "milton-zanotti",
+   "nombre": "Milton Zanotti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-07-29",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "julian-lopez",
+   "nombre": "Julián Lopez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1997-06-11",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "joaquin-ibanez",
+   "nombre": "Joaquin Ibañez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-06-23",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "facundo-garcia",
+   "nombre": "Facundo Garcia",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2005-02-07",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "tobias-quinteros",
+   "nombre": "Tobias Quinteros",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2005-03-17",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "tomas-almada",
+   "nombre": "Tomas Almada",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-01-31",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "lucas-vega",
+   "nombre": "Lucas Vega",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-05-19",
+   "altura": 1.87,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-24T19:11:31.010Z"
+}
