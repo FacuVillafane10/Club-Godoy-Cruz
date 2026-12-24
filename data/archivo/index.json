@@ -1,0 +1,428 @@
+{
+ "schemaVersion": 1,
+ "temporadas": [
+  {
+   "liga": "primera",
+   "anio": 2026,
+   "campeones": [
+    {
+     "torneo": "Apertura",
+     "equipo": {
+      "id": "belgrano",
+      "name": "Belgrano",
+      "logo": "fotos/escudos/BEL.png"
+     }
+    },
+    {
+     "torneo": "Clausura",
+     "equipo": {
+      "id": "river-plate",
+      "name": "River Plate",
+      "logo": "fotos/escudos/RIV.png"
+     }
+    }
+   ],
+   "clubes": [
+    "aldosivi",
+    "argentinos-juniors",
+    "atletico-tucuman",
+    "banfield",
+    "barracas-central",
+    "belgrano",
+    "boca-juniors",
+    "central-cordoba",
+    "defensa-y-justicia",
+    "deportivo-riestra",
+    "estudiantes-lp",
+    "estudiantes-rc",
+    "gimnasia-y-esgrima-lp",
+    "gimnasia-y-esgrima-mendoza",
+    "huracan",
+    "independiente",
+    "independiente-rivadavia",
+    "instituto",
+    "lanus",
+    "newell-s-old-boys",
+    "platense",
+    "racing-club",
+    "river-plate",
+    "rosario-central",
+    "san-lorenzo",
+    "sarmiento",
+    "talleres",
+    "tigre",
+    "union",
+    "velez-sarsfield"
+   ]
+  },
+  {
+   "liga": "nacional",
+   "anio": 2026,
+   "campeones": [
+    {
+     "torneo": "Primera Nacional",
+     "equipo": {
+      "id": "godoy-cruz",
+      "name": "Godoy Cruz",
+      "logo": "fotos/escudos/GOD.png"
+     }
+    }
+   ],
+   "clubes": [
+    "acassuso",
+    "agropecuario",
+    "all-boys",
+    "almagro",
+    "almirante-brown",
+    "atlanta",
+    "atletico-rafaela",
+    "central-norte",
+    "chacarita-juniors",
+    "chaco-for-ever",
+    "ciudad-de-bolivar",
+    "colegiales",
+    "colon",
+    "defensores-de-belgrano",
+    "deportivo-madryn",
+    "deportivo-maipu",
+    "deportivo-moron",
+    "estudiantes-buenos-aires",
+    "ferro-carril-oeste",
+    "gimnasia-y-esgrima-jujuy",
+    "gimnasia-y-tiro-salta",
+    "godoy-cruz",
+    "guemes",
+    "los-andes",
+    "midland",
+    "mitre-santiago-del-estero",
+    "nueva-chicago",
+    "patronato",
+    "quilmes",
+    "racing-cordoba",
+    "san-martin-san-juan",
+    "san-martin-tucuman",
+    "san-miguel",
+    "san-telmo",
+    "temperley",
+    "tristan-suarez"
+   ]
+  },
+  {
+   "liga": "primera",
+   "anio": 2025,
+   "campeones": [
+    {
+     "torneo": "Apertura",
+     "equipo": {
+      "id": "platense",
+      "name": "Platense",
+      "logo": "fotos/escudos/PLA.png"
+     }
+    },
+    {
+     "torneo": "Clausura",
+     "equipo": {
+      "id": "estudiantes-lp",
+      "name": "Estudiantes (LP)",
+      "logo": "fotos/escudos/EST.png"
+     }
+    }
+   ],
+   "clubes": [
+    "aldosivi",
+    "argentinos-juniors",
+    "atletico-tucuman",
+    "banfield",
+    "barracas-central",
+    "belgrano",
+    "boca-juniors",
+    "central-cordoba",
+    "defensa-y-justicia",
+    "deportivo-riestra",
+    "estudiantes-lp",
+    "gimnasia-y-esgrima-lp",
+    "godoy-cruz",
+    "huracan",
+    "independiente",
+    "independiente-rivadavia",
+    "instituto",
+    "lanus",
+    "newell-s-old-boys",
+    "platense",
+    "racing-club",
+    "river-plate",
+    "rosario-central",
+    "san-lorenzo",
+    "san-martin-san-juan",
+    "sarmiento",
+    "talleres",
+    "tigre",
+    "union",
+    "velez-sarsfield"
+   ]
+  },
+  {
+   "liga": "nacional",
+   "anio": 2025,
+   "campeones": [
+    {
+     "torneo": "Primera Nacional",
+     "equipo": {
+      "id": "gimnasia-y-esgrima-mendoza",
+      "name": "Gimnasia y Esgrima (Mendoza)",
+      "logo": "fotos/escudos/GMZ.png"
+     }
+    }
+   ],
+   "clubes": [
+    "agropecuario",
+    "all-boys",
+    "almagro",
+    "almirante-brown",
+    "alvarado-mar-del-plata",
+    "arsenal-sarandi",
+    "atlanta",
+    "central-norte",
+    "chacarita-juniors",
+    "chaco-for-ever",
+    "colegiales",
+    "colon",
+    "defensores-de-belgrano",
+    "defensores-unidos",
+    "deportivo-madryn",
+    "deportivo-maipu",
+    "deportivo-moron",
+    "estudiantes-buenos-aires",
+    "estudiantes-rc",
+    "ferro-carril-oeste",
+    "gimnasia-y-esgrima-jujuy",
+    "gimnasia-y-esgrima-mendoza",
+    "gimnasia-y-tiro-salta",
+    "guemes",
+    "los-andes",
+    "mitre-santiago-del-estero",
+    "nueva-chicago",
+    "patronato",
+    "quilmes",
+    "racing-cordoba",
+    "san-martin-tucuman",
+    "san-miguel",
+    "san-telmo",
+    "talleres-de-remedios",
+    "temperley",
+    "tristan-suarez"
+   ]
+  },
+  {
+   "liga": "primera",
+   "anio": 2024,
+   "campeones": [
+    {
+     "torneo": "Copa de la Liga",
+     "equipo": {
+      "id": "estudiantes-lp",
+      "name": "Estudiantes (LP)",
+      "logo": "fotos/escudos/EST.png"
+     }
+    },
+    {
+     "torneo": "Liga Profesional",
+     "equipo": {
+      "id": "velez-sarsfield",
+      "name": "Vélez Sarsfield",
+      "logo": "fotos/escudos/VEL.png"
+     }
+    }
+   ],
+   "clubes": [
+    "argentinos-juniors",
+    "atletico-tucuman",
+    "banfield",
+    "barracas-central",
+    "belgrano",
+    "boca-juniors",
+    "central-cordoba",
+    "defensa-y-justicia",
+    "deportivo-riestra",
+    "estudiantes-lp",
+    "gimnasia-y-esgrima-lp",
+    "godoy-cruz",
+    "huracan",
+    "independiente",
+    "independiente-rivadavia",
+    "instituto",
+    "lanus",
+    "newell-s-old-boys",
+    "platense",
+    "racing-club",
+    "river-plate",
+    "rosario-central",
+    "san-lorenzo",
+    "sarmiento",
+    "talleres",
+    "tigre",
+    "union",
+    "velez-sarsfield"
+   ]
+  },
+  {
+   "liga": "nacional",
+   "anio": 2024,
+   "campeones": [
+    {
+     "torneo": "Primera Nacional",
+     "equipo": {
+      "id": "aldosivi",
+      "name": "Aldosivi",
+      "logo": "fotos/escudos/ALD.png"
+     }
+    }
+   ],
+   "clubes": [
+    "agropecuario",
+    "aldosivi",
+    "all-boys",
+    "almagro",
+    "almirante-brown",
+    "alvarado-mar-del-plata",
+    "arsenal-sarandi",
+    "atlanta",
+    "atletico-rafaela",
+    "brown-de-adrogue",
+    "chacarita-juniors",
+    "chaco-for-ever",
+    "colon",
+    "defensores-de-belgrano",
+    "defensores-unidos",
+    "deportivo-madryn",
+    "deportivo-maipu",
+    "deportivo-moron",
+    "estudiantes-buenos-aires",
+    "estudiantes-rc",
+    "ferro-carril-oeste",
+    "gimnasia-y-esgrima-jujuy",
+    "gimnasia-y-esgrima-mendoza",
+    "gimnasia-y-tiro-salta",
+    "guemes",
+    "guillermo-brown",
+    "mitre-santiago-del-estero",
+    "nueva-chicago",
+    "patronato",
+    "quilmes",
+    "racing-cordoba",
+    "san-martin-san-juan",
+    "san-martin-tucuman",
+    "san-miguel",
+    "san-telmo",
+    "talleres-de-remedios",
+    "temperley",
+    "tristan-suarez"
+   ]
+  },
+  {
+   "liga": "primera",
+   "anio": 2023,
+   "campeones": [
+    {
+     "torneo": "Liga Profesional",
+     "equipo": {
+      "id": "river-plate",
+      "name": "River Plate",
+      "logo": "fotos/escudos/RIV.png"
+     }
+    },
+    {
+     "torneo": "Copa de la Liga",
+     "equipo": {
+      "id": "rosario-central",
+      "name": "Rosario Central",
+      "logo": "fotos/escudos/CEN.png"
+     }
+    }
+   ],
+   "clubes": [
+    "argentinos-juniors",
+    "arsenal-sarandi",
+    "atletico-tucuman",
+    "banfield",
+    "barracas-central",
+    "belgrano",
+    "boca-juniors",
+    "central-cordoba",
+    "colon",
+    "defensa-y-justicia",
+    "estudiantes-lp",
+    "gimnasia-y-esgrima-lp",
+    "godoy-cruz",
+    "huracan",
+    "independiente",
+    "instituto",
+    "lanus",
+    "newell-s-old-boys",
+    "platense",
+    "racing-club",
+    "river-plate",
+    "rosario-central",
+    "san-lorenzo",
+    "sarmiento",
+    "talleres",
+    "tigre",
+    "union",
+    "velez-sarsfield"
+   ]
+  },
+  {
+   "liga": "nacional",
+   "anio": 2023,
+   "campeones": [
+    {
+     "torneo": "Primera Nacional",
+     "equipo": {
+      "id": "independiente-rivadavia",
+      "name": "Independiente Rivadavia",
+      "logo": "fotos/escudos/IRV.png"
+     }
+    }
+   ],
+   "clubes": [
+    "agropecuario",
+    "aldosivi",
+    "all-boys",
+    "almagro",
+    "almirante-brown",
+    "alvarado-mar-del-plata",
+    "atlanta",
+    "atletico-rafaela",
+    "brown-de-adrogue",
+    "chacarita-juniors",
+    "chaco-for-ever",
+    "defensores-de-belgrano",
+    "defensores-unidos",
+    "deportivo-madryn",
+    "deportivo-maipu",
+    "deportivo-moron",
+    "deportivo-riestra",
+    "estudiantes-buenos-aires",
+    "estudiantes-rc",
+    "ferro-carril-oeste",
+    "flandria",
+    "gimnasia-y-esgrima-jujuy",
+    "gimnasia-y-esgrima-mendoza",
+    "guemes",
+    "guillermo-brown",
+    "independiente-rivadavia",
+    "mitre-santiago-del-estero",
+    "nueva-chicago",
+    "patronato",
+    "quilmes",
+    "racing-cordoba",
+    "san-martin-san-juan",
+    "san-martin-tucuman",
+    "san-telmo",
+    "temperley",
+    "tristan-suarez",
+    "villa-dalmine"
+   ]
+  }
+ ]
+}

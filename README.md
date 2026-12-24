@@ -13,6 +13,7 @@ Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de 
 - **Partidos**: pestaña del club (fixture de la temporada con sus partidos de Copa Argentina, Libertadores y Sudamericana, campaña y suscripción al calendario) y pestaña *Primera* (todos los partidos del torneo actual, por fecha, con goleadores).
 - **Prode**: grupos de amigos que pronostican los partidos de Primera (exacto 3 pts, ganador/empate 1 pt) y comparten una tabla. Aparte de los datos reales. Ver *Prode* más abajo.
 - **Simulador** (`html/simulador.html`): qué necesita el club para entrar a octavos, ir a las copas o salvarse, y cómo quedan la tabla, la anual y los promedios con los resultados que se elijan. Los cálculos están en `JavaScript/lib/simulador.js`; las fechas del torneo y del año (`FECHAS`) se revisan cada temporada.
+- **Temporadas anteriores** (`html/temporadas.html`): campeones, tablas, eliminatorias, goleadores y resultados de Primera y de la Primera Nacional desde 2023, con el año del club elegido. Cada partido abre su ficha.
 - **Apoyá el sitio**: donación por Mercado Pago para quien hace el sitio (el link está en `html/apoyar.html`).
 
 ## Club elegido

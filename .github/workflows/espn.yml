@@ -52,6 +52,11 @@ jobs:
           DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.mode == 'dry-run') && '--dry-run' || '' }}
         run: node scripts/fetch-data.mjs $DRY_RUN
 
+      # Cuando cambia el año, la temporada que terminó pasa a data/archivo/ (una sola vez; después no hace nada).
+      - name: Archivar la temporada terminada
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
+        run: node scripts/archivar-temporadas.mjs
+
       # Solo en PRs: el camino con el Tomba (fixture, goleadores, calendario) contra datos reales,
       # con la Primera Nacional 2026, donde jugó.
       - name: Prueba con el Tomba (Primera Nacional 2026)
