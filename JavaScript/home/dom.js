@@ -51,39 +51,19 @@ export function escudoChico(href, px = 80) {
   return `https://a.espncdn.com/combiner/i?img=${u.pathname}&w=${px}&h=${px}`;
 }
 
-// Los escudos se piden recién después de que el navegador pinta lo que se acaba de agregar: así
-// los textos (la lista de partidos, la tabla) salen primero y no esperan a decenas de imágenes.
-// El lugar ya está reservado (width y height), así que no salta nada al llegar.
-let pendientes = null;
-function pedirDespuesDePintar(img, src) {
-  if (typeof requestAnimationFrame !== 'function') {
-    img.src = src;
-    return;
-  }
-  if (!pendientes) {
-    pendientes = [];
-    requestAnimationFrame(() => setTimeout(() => {
-      const lista = pendientes;
-      pendientes = null;
-      for (const [i, s] of lista) i.src = s;
-    }, 0));
-  }
-  pendientes.push([img, src]);
-}
-
 // <img> de un escudo que, si la versión pedida (achicada o grande) no carga, prueba con la
 // original, y si tampoco, se quita sin dejar el ícono de imagen rota.
 export function imagenEscudo(original, pedido, attrs) {
-  const img = el('img', attrs);
+  const img = el('img', { ...attrs, src: pedido });
   const quitar = () => img.addEventListener('error', () => img.remove(), { once: true });
-  if (pedido === original) quitar();
-  else {
-    img.addEventListener('error', () => {
-      quitar();
-      img.src = original;
-    }, { once: true });
+  if (pedido === original) {
+    quitar();
+    return img;
   }
-  pedirDespuesDePintar(img, pedido);
+  img.addEventListener('error', () => {
+    quitar();
+    img.src = original;
+  }, { once: true });
   return img;
 }
 
