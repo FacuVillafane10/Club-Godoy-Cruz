@@ -4,6 +4,14 @@ Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de 
 
 **Ver sitio:** https://hinchadeprimera.netlify.app/
 
+<p align="center">
+  <img src="docs/captura-escritorio.png" alt="Inicio en una computadora, con Godoy Cruz elegido: escudo, accesos y el próximo partido contra Racing" width="64%" />
+  <img src="docs/captura-celular.png" alt="Inicio en un celular: el próximo partido del club con la cuenta regresiva y la fecha 1 del torneo" width="17%" />
+  <img src="docs/captura-partidos.png" alt="Partidos en un celular: selector de liga, día con flechas y los partidos de cada liga" width="17%" />
+</p>
+
+<p align="center"><sub>Capturas con Godoy Cruz elegido. Cada visitante ve el sitio con los colores de su club.</sub></p>
+
 > Proyecto personal de aprendizaje, **sin relación oficial con los clubes ni con la Liga**. Los nombres, escudos y colores pertenecen a sus respectivos dueños.
 
 ## Páginas
@@ -32,7 +40,7 @@ Sitio web hecho como práctica de maquetación: tabla, partidos y goleadores de 
 - **Bootstrap 5** para la grilla y los componentes.
 - **JavaScript** sin frameworks (módulos ES).
 - Diseño adaptable con media queries.
-- Publicado con GitHub Pages.
+- Publicado en **Netlify** (sitio estático, más una función para el Prode).
 
 ## Cómo correrlo
 
@@ -42,7 +50,7 @@ La página principal lee los datos de `data/*.json` con `fetch`, que no funciona
 python3 -m http.server 8000   # y abrir http://localhost:8000
 ```
 
-También sirve la extensión *Live Server* de VS Code. En GitHub Pages funciona sin cambios.
+También sirve la extensión *Live Server* de VS Code. El Prode usa una función de Netlify (ver *Prode* más abajo), que un servidor local como este no corre.
 
 Para modificar los estilos hay que compilar Sass:
 
