@@ -84,14 +84,18 @@ test('escalar: mantiene la forma y entra en la caja', () => {
   assert.ok(Math.abs(e.rgba[(75 * 300 + 150) * 4 + 3] - 1) < 1e-6);
 });
 
-test('página del club: etiquetas para la vista previa y vuelta al sitio con el club', () => {
+test('página del club: etiquetas para la vista previa y vuelta al sitio con el club si llega con ?equipo=', () => {
   const html = paginaClub('newell-s-old-boys', CLUBES['newell-s-old-boys'], { sitio: 'https://ejemplo.netlify.app', version: 'abc123' });
   assert.ok(html.includes('<meta property="og:title" content="Newell\'s Old Boys · Sitio de un hincha" />'));
   assert.ok(html.includes('<meta property="og:url" content="https://ejemplo.netlify.app/club/newell-s-old-boys/" />'));
   assert.ok(html.includes('<meta property="og:image" content="https://ejemplo.netlify.app/fotos/vista-previa/newell-s-old-boys.png?v=abc123" />'));
-  assert.ok(html.includes('url=../../#equipo=newell-s-old-boys'));
-  assert.ok(html.includes('location.replace("../../#equipo=newell-s-old-boys")'));
-  assert.ok(html.includes('noindex'));
+  assert.ok(html.includes('<link rel="canonical" href="https://ejemplo.netlify.app/club/newell-s-old-boys/" />'));
+  // Solo los links ?equipo= abren el sitio enseguida; entrando directo (Google) la página se queda.
+  assert.ok(html.includes('<script>if (/[?&]equipo=/.test(location.search)) location.replace("../../#equipo=newell-s-old-boys")</script>'));
+  assert.ok(!html.includes('http-equiv="refresh"') && !html.includes('noindex'));
+  assert.ok(html.includes('<a class="boton" href="../../#equipo=newell-s-old-boys">Ver el sitio con Newell\'s Old Boys</a>'));
+  // Sin partido: lo dice y no lleva datos estructurados.
+  assert.ok(html.includes('Todavía no hay un próximo partido cargado.') && !html.includes('ld+json'));
   assert.throws(() => paginaClub('a b', CLUBES.quilmes, { sitio: 'https://x', version: '1' }), /inválido/);
   const raro = paginaClub('club', { ...CLUBES.quilmes, nombre: 'A & "B" <C>' }, { sitio: 'https://x', version: '1' });
   assert.ok(raro.includes('A &amp; &quot;B&quot; &lt;C&gt;') && !raro.includes('<C>'));
@@ -105,8 +109,8 @@ test('dirección del sitio: la del canonical del inicio', () => {
 test('reglas de Netlify: ?equipo= en el inicio va a la página del club, sin tocar otras reglas', () => {
   const r = reglas(['boca-juniors']);
   assert.equal(r.length, 2);
-  assert.match(r[0], /^\/\s+equipo=boca-juniors\s+\/club\/boca-juniors\/\s+302!$/);
-  assert.match(r[1], /^\/index\.html\s+equipo=boca-juniors\s+\/club\/boca-juniors\/\s+302!$/);
+  assert.match(r[0], /^\/\s+equipo=boca-juniors\s+\/club\/boca-juniors\/\?equipo=boca-juniors\s+302!$/);
+  assert.match(r[1], /^\/index\.html\s+equipo=boca-juniors\s+\/club\/boca-juniors\/\?equipo=boca-juniors\s+302!$/);
 
   const primera = conBloque('', r);
   assert.ok(primera.endsWith('302!\n# --- fin: vista previa por club ---\n'));
@@ -137,7 +141,7 @@ test('club elegido desde la dirección: ?equipo= y #equipo=, y la dirección que
   assert.equal(pedidoDeLaDireccion('https://s.app/'), null);
 });
 
-test('repo: cada regla de _redirects lleva a una página que existe, con su imagen', () => {
+test('repo: cada regla de _redirects lleva a una página que existe, con su imagen; sitemap.xml al día', () => {
   const { errores, desactualizados } = revisar();
   assert.deepEqual(errores, []);
   // Desactualizado no rompe nada (lo arregla el workflow en main), pero en el repo tiene que estar al día.

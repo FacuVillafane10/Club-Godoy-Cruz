@@ -1,11 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Generado por scripts/build-compartir.mjs: no editar a mano. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hinchadeprimera.netlify.app/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/html/apoyar.html</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/html/avisos.html</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/html/jugadores.html</loc></url>
   <url><loc>https://hinchadeprimera.netlify.app/html/partidos.html</loc></url>
   <url><loc>https://hinchadeprimera.netlify.app/html/prode.html</loc></url>
   <url><loc>https://hinchadeprimera.netlify.app/html/simulador.html</loc></url>
-  <url><loc>https://hinchadeprimera.netlify.app/html/temporadas.html</loc></url>
-  <url><loc>https://hinchadeprimera.netlify.app/html/avisos.html</loc></url>
-  <url><loc>https://hinchadeprimera.netlify.app/html/apoyar.html</loc></url>
   <url><loc>https://hinchadeprimera.netlify.app/html/sugerencias.html</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/html/temporadas.html</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/acassuso/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/agropecuario/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/aldosivi/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/all-boys/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/almagro/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/almirante-brown/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/argentinos-juniors/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/arsenal-sarandi/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/atlanta/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/atletico-rafaela/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/atletico-tucuman/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/banfield/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/barracas-central/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/belgrano/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/boca-juniors/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/central-cordoba/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/central-norte/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/chacarita-juniors/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/chaco-for-ever/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/cipolletti/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/ciudad-de-bolivar/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/colegiales/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/colon/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/defensa-y-justicia/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/defensores-de-belgrano/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/deportivo-madryn/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/deportivo-maipu/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/deportivo-moron/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/deportivo-riestra/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/estudiantes-buenos-aires/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/estudiantes-lp/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/estudiantes-rc/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/excursionistas/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/ferro-carril-oeste/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/gimnasia-y-esgrima-jujuy/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/gimnasia-y-esgrima-lp/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/gimnasia-y-esgrima-mendoza/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/gimnasia-y-tiro-salta/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/godoy-cruz/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/guemes/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/huracan/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/independiente/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/independiente-rivadavia/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/instituto/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/lanus/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/los-andes/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/midland/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/mitre-santiago-del-estero/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/newell-s-old-boys/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/nueva-chicago/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/patronato/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/platense/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/quilmes/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/racing-club/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/racing-cordoba/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/river-plate/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/rosario-central/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/san-lorenzo/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/san-martin-de-formosa/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/san-martin-san-juan/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/san-martin-tucuman/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/san-miguel/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/san-telmo/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/sarmiento/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/talleres/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/temperley/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/tigre/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/tristan-suarez/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/union/</loc></url>
+  <url><loc>https://hinchadeprimera.netlify.app/club/velez-sarsfield/</loc></url>
 </urlset>

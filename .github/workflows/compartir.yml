@@ -1,8 +1,9 @@
 name: Vista previa por club
 
-# Arma la página chica de cada club (club/{id}/), su imagen para WhatsApp y redes
-# (fotos/vista-previa/) y las reglas de _redirects para los links ?equipo=.
-# Corre al cambiar en main los clubes, los escudos o el generador, y a mano desde Actions.
+# Arma la página de cada club (club/{id}/, con su próximo partido para Google), su imagen para
+# WhatsApp y redes (fotos/vista-previa/), las reglas de _redirects para los links ?equipo= y
+# sitemap.xml. Corre al cambiar en main los clubes, los escudos, las secciones o el generador, y a
+# mano desde Actions. Con datos nuevos lo corre la corrida de datos de cada hora (espn.yml).
 # Baja de ESPN los escudos de los clubes que no tienen uno propio en fotos/escudos/.
 on:
   push:
@@ -11,7 +12,10 @@ on:
       - 'JavaScript/lib/clubes.js'
       - 'fotos/escudos/**'
       - 'index.html'
+      - 'html/*.html'
       - 'scripts/build-compartir.mjs'
+      - 'scripts/lib/proximo-club.mjs'
+      - 'scripts/lib/sitemap.mjs'
       - 'scripts/lib/png.mjs'
       - 'scripts/lib/tarjeta-club.mjs'
       - '.github/workflows/compartir.yml'
@@ -45,7 +49,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
-            git add club fotos/vista-previa _redirects
+            git add club fotos/vista-previa _redirects sitemap.xml
             if git diff --cached --quiet; then
               echo "Sin cambios."
               exit 0
