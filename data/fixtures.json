@@ -535,28 +535,6 @@
         "provisional": true
       },
       {
-        "id": "promiedos-ejcigfb",
-        "round": "Fecha 1",
-        "matchday": 1,
-        "date": "2027-01-24T00:00:00-03:00",
-        "home": {
-          "id": "estudiantes-lp",
-          "name": "Estudiantes (LP)",
-          "shortName": "EST",
-          "logo": "fotos/escudos/EST.png"
-        },
-        "away": {
-          "id": "boca-juniors",
-          "name": "Boca Juniors",
-          "shortName": "BOC",
-          "logo": "fotos/escudos/BOC.png"
-        },
-        "venue": null,
-        "status": "programado",
-        "score": null,
-        "provisional": true
-      },
-      {
         "id": "promiedos-ejcigfc",
         "round": "Fecha 1",
         "matchday": 1,
@@ -660,6 +638,28 @@
           "name": "Vélez Sarsfield",
           "shortName": "VEL",
           "logo": "fotos/escudos/VEL.png"
+        },
+        "venue": null,
+        "status": "programado",
+        "score": null,
+        "provisional": true
+      },
+      {
+        "id": "promiedos-ejcigfb",
+        "round": "Fecha 1",
+        "matchday": 1,
+        "date": "2027-01-24T00:00:00-03:00",
+        "home": {
+          "id": "estudiantes-lp",
+          "name": "Estudiantes (LP)",
+          "shortName": "EST",
+          "logo": "fotos/escudos/EST.png"
+        },
+        "away": {
+          "id": "boca-juniors",
+          "name": "Boca Juniors",
+          "shortName": "BOC",
+          "logo": "fotos/escudos/BOC.png"
         },
         "venue": null,
         "status": "programado",
