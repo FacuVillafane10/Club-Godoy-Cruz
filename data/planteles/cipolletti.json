@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "juan-huichulef",
-   "nombre": "Juan Huichulef",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1995-02-06",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "victor-manchafico",
    "nombre": "Victor Manchafico",
    "nacionalidad": "Argentina",
@@ -77,6 +67,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1986-04-11",
    "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "juan-huichulef",
+   "nombre": "Juan Huichulef",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-02-06",
+   "altura": 1.85,
    "foto": null
   },
   {
@@ -200,16 +200,6 @@
    "foto": null
   },
   {
-   "id": "sebastian-jeldres",
-   "nombre": "Sebastian Jeldres",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1995-11-21",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
    "id": "federico-acevedo",
    "nombre": "Federico Acevedo",
    "nacionalidad": "Argentina",
@@ -217,6 +207,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "2003-12-01",
    "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "sebastian-jeldres",
+   "nombre": "Sebastian Jeldres",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1995-11-21",
+   "altura": 1.8,
    "foto": null
   },
   {
@@ -261,5 +261,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

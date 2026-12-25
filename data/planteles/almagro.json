@@ -90,16 +90,6 @@
    "foto": null
   },
   {
-   "id": "aldo-rimbelitti",
-   "nombre": "Aldo Rimbelitti",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2004-01-10",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "santiago-chamorro",
    "nombre": "Santiago Chamorro",
    "nacionalidad": "Argentina",
@@ -107,6 +97,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-05-30",
    "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "aldo-rimbelitti",
+   "nombre": "Aldo Rimbelitti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-10",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -251,5 +251,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

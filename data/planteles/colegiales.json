@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "facundo-rivero",
-   "nombre": "Facundo Rivero",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1993-08-07",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "leandro-martinez-montagnoli",
    "nombre": "Leandro Martínez Montagnoli",
    "nacionalidad": "Argentina",
@@ -77,6 +67,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1987-04-21",
    "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "facundo-rivero",
+   "nombre": "Facundo Rivero",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1993-08-07",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -281,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

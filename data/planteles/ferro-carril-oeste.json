@@ -174,16 +174,6 @@
    "foto": null
   },
   {
-   "id": "martin-campos",
-   "nombre": "Martín Campos",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "2002-05-06",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
    "id": "laureano-marra",
    "nombre": "Laureano Marra",
    "nacionalidad": "Argentina",
@@ -191,6 +181,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2003-03-20",
    "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "martin-campos",
+   "nombre": "Martín Campos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-05-06",
+   "altura": 1.7,
    "foto": null
   },
   {
@@ -245,5 +245,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

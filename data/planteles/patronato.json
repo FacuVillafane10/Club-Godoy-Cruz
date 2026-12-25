@@ -80,16 +80,6 @@
    "foto": null
   },
   {
-   "id": "santiago-piccioni",
-   "nombre": "Santiago Piccioni",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-02-12",
-   "altura": 1.93,
-   "foto": null
-  },
-  {
    "id": "facundo-diaz",
    "nombre": "Facundo Díaz",
    "nacionalidad": "Argentina",
@@ -97,6 +87,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2001-06-15",
    "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "santiago-piccioni",
+   "nombre": "Santiago Piccioni",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-02-12",
+   "altura": 1.93,
    "foto": null
   },
   {
@@ -250,16 +250,6 @@
    "foto": null
   },
   {
-   "id": "diego-armando-diaz",
-   "nombre": "Diego Armando Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-10",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "joaquin-barolin",
    "nombre": "Joaquín Barolín",
    "nacionalidad": "Argentina",
@@ -270,13 +260,13 @@
    "foto": null
   },
   {
-   "id": "benjamin-bravo",
-   "nombre": "Benjamín Bravo",
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
    "nacionalidad": "Argentina",
    "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2003-06-01",
-   "altura": null,
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-10",
+   "altura": 1.76,
    "foto": null
   },
   {
@@ -286,6 +276,16 @@
    "posicion": "delantero",
    "puesto": "Delantero Derecho",
    "nacimiento": "2005-02-18",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "benjamin-bravo",
+   "nombre": "Benjamín Bravo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-06-01",
    "altura": null,
    "foto": null
   },
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

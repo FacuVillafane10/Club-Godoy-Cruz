@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "gonzalez",
-   "nombre": "González",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1995-07-06",
-   "altura": 1.78,
-   "foto": null
-  },
-  {
    "id": "oscar-piris",
    "nombre": "Oscar Piris",
    "nacionalidad": "Argentina",
@@ -97,6 +87,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1995-02-12",
    "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "gonzalez",
+   "nombre": "González",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-07-06",
+   "altura": 1.78,
    "foto": null
   },
   {
@@ -160,16 +160,6 @@
    "foto": null
   },
   {
-   "id": "braian-aquino",
-   "nombre": "Braian Aquino",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1993-03-16",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
    "id": "ramiro-alderete",
    "nombre": "Ramiro Alderete",
    "nacionalidad": "Argentina",
@@ -197,16 +187,6 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1996-07-13",
    "altura": 1.74,
-   "foto": null
-  },
-  {
-   "id": "ivan-navarro",
-   "nombre": "Ivan Navarro",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2000-01-19",
-   "altura": null,
    "foto": null
   },
   {
@@ -246,6 +226,26 @@
    "posicion": "mediocampista",
    "puesto": "Mediocampista Central",
    "nacimiento": "2003-11-01",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "braian-aquino",
+   "nombre": "Braian Aquino",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1993-03-16",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "ivan-navarro",
+   "nombre": "Ivan Navarro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-01-19",
    "altura": null,
    "foto": null
   },
@@ -351,5 +351,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

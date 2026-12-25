@@ -6,6 +6,11 @@
    "nombre": "Guillermo Barros Schelotto",
    "nacionalidad": "Argentina",
    "rol": "Entrenador"
+  },
+  {
+   "nombre": "Gustavo Barros Schelotto",
+   "nacionalidad": "Argentina",
+   "rol": "Asistente tecnico"
   }
  ],
  "jugadores": [
@@ -291,5 +296,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

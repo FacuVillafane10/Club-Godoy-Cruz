@@ -90,16 +90,6 @@
    "foto": null
   },
   {
-   "id": "yuri-casermeiro",
-   "nombre": "Yuri Casermeiro",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2002-03-12",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "fernando-martinez",
    "nombre": "Fernando Martinez",
    "nacionalidad": "Argentina",
@@ -351,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }

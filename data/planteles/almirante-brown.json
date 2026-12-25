@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "gerardo-alegre-rojas",
-   "nombre": "Gerardo Alegre Rojas",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-04-18",
-   "altura": 1.91,
-   "foto": null
-  },
-  {
    "id": "agustin-dattola",
    "nombre": "Agustín Dattola",
    "nacionalidad": "Argentina",
@@ -77,6 +67,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-04-20",
    "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "gerardo-alegre-rojas",
+   "nombre": "Gerardo Alegre Rojas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-18",
+   "altura": 1.91,
    "foto": null
   },
   {
@@ -100,6 +100,16 @@
    "foto": null
   },
   {
+   "id": "ulises-abreliano",
+   "nombre": "Ulises Abreliano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-04-09",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
    "id": "pedro-velurtas",
    "nombre": "Pedro Velurtas",
    "nacionalidad": "Argentina",
@@ -117,16 +127,6 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "2005-10-04",
    "altura": 1.75,
-   "foto": null
-  },
-  {
-   "id": "ulises-abreliano",
-   "nombre": "Ulises Abreliano",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1998-04-09",
-   "altura": 1.72,
    "foto": null
   },
   {
@@ -341,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-25T16:49:34.810Z"
 }
