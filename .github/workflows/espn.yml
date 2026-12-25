@@ -67,8 +67,9 @@ jobs:
         run: node scripts/fetch-data.mjs --dry-run
 
       # También si falló una liga: se publica la otra (el job queda en rojo y GitHub avisa).
-      # La vista previa por club se regenera en el mismo commit: usa los escudos de ESPN de las
-      # tablas, y un push del bot no dispara el workflow "Vista previa por club".
+      # Las páginas por club se regeneran en el mismo commit: usan los escudos de ESPN de las
+      # tablas y el próximo partido de cada club (datos para Google), y un push del bot no dispara
+      # el workflow "Vista previa por club". sitemap.xml sale del mismo script.
       - name: Publicar cambios
         if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
         run: |
@@ -77,7 +78,7 @@ jobs:
           for i in 1 2 3; do
             node scripts/build-agenda.mjs || echo "::warning::No se pudo regenerar la agenda de los avisos"
             node scripts/build-compartir.mjs || echo "::warning::No se pudo regenerar la vista previa por club"
-            git add data club fotos/vista-previa _redirects
+            git add data club fotos/vista-previa _redirects sitemap.xml
             if git diff --cached --quiet; then
               echo "Sin cambios en data/."
               exit 0

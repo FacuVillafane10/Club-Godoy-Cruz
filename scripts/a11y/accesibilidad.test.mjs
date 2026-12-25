@@ -1,4 +1,4 @@
-// Control automático de accesibilidad con axe-core sobre Inicio, Partidos y Prode, en un
+// Control automático de accesibilidad con axe-core sobre las secciones y la página de un club, en un
 // Chromium real (Playwright), en celular y escritorio, sin club, con club y en la primera visita
 // (con el selector "¿De qué club sos?" abierto).
 //
@@ -127,6 +127,26 @@ for (const pagina of PAGINAS) {
     if (pagina.nombre === 'Prode' && escenario.equipo === undefined) continue;
     test(`${pagina.nombre}: ${escenario.nombre}`, { timeout: 60_000 }, () => revisar(pagina, escenario));
   }
+}
+
+// Página de un club (club/{id}/, generada por scripts/build-compartir.mjs) entrando directo, como
+// desde Google: muestra el próximo partido y el botón al sitio (sin ?equipo= no redirige).
+for (const pantalla of [CELULAR, ESCRITORIO]) {
+  test(`Página del club: Godoy Cruz (${pantalla.width} px)`, { timeout: 60_000 }, async () => {
+    const contexto = await navegador.newContext({ viewport: pantalla, locale: 'es-AR', serviceWorkers: 'block' });
+    try {
+      await contexto.route('**/*', (ruta) => (new URL(ruta.request().url()).hostname === '127.0.0.1' ? ruta.continue() : ruta.abort()));
+      const page = await contexto.newPage();
+      await page.goto(new URL('club/godoy-cruz/', servidor.url).href, { waitUntil: 'networkidle' });
+      assert.equal(new URL(page.url()).pathname, '/club/godoy-cruz/', 'entrando directo, la página se queda');
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      const fallas = violations.filter(esFalla);
+      for (const v of fallas) await anotar('error', 'Página del club', v);
+      assert.equal(fallas.length, 0, `Problemas de accesibilidad (WCAG A/AA) en la página del club:\n${resumen(fallas)}`);
+    } finally {
+      await contexto.close();
+    }
+  });
 }
 
 // axe no controla espacios entre palabras: el título de la portada se leía "PrimeraLiga Profesional"

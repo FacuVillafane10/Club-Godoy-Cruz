@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Estudiantes (RC) · Sitio de un hincha</title>
     <meta name="description" content="Próximo partido, campaña y goleadores de Estudiantes (RC), con los colores del club. Sitio no oficial hecho por un hincha." />
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://hinchadeprimera.netlify.app/club/estudiantes-rc/" />
     <meta name="theme-color" content="#1d5f99" />
     <link rel="icon" href="../../fotos/icono-192.png" type="image/png" />
 
@@ -23,11 +23,76 @@
     <meta property="og:image:alt" content="Escudo de Estudiantes (RC) con los colores de su camiseta" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Abre el sitio con el club elegido (lo lee JavaScript/lib/club.js) -->
-    <meta http-equiv="refresh" content="0; url=../../#equipo=estudiantes-rc" />
-    <script>location.replace("../../#equipo=estudiantes-rc")</script>
+    <!-- Quien llega con un link ?equipo= (la regla de _redirects lo conserva) va directo al sitio con
+         el club elegido (lo lee JavaScript/lib/club.js). Entrando directo, la página se queda. -->
+    <script>if (/[?&]equipo=/.test(location.search)) location.replace("../../#equipo=estudiantes-rc")</script>
+
+    <!-- Próximo partido para Google (datos estructurados, https://schema.org/SportsEvent) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsEvent",
+  "name": "Estudiantes (RC) vs Defensores de Belgrano",
+  "description": "Estudiantes (RC) vs Defensores de Belgrano, Primera Nacional · Fecha 1.",
+  "sport": "Fútbol",
+  "startDate": "2027-02-13",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "homeTeam": {
+    "@type": "SportsTeam",
+    "name": "Estudiantes (RC)"
+  },
+  "awayTeam": {
+    "@type": "SportsTeam",
+    "name": "Defensores de Belgrano"
+  },
+  "url": "https://hinchadeprimera.netlify.app/club/estudiantes-rc/",
+  "image": [
+    "https://hinchadeprimera.netlify.app/fotos/vista-previa/estudiantes-rc.png?v=8a39fc24c180"
+  ],
+  "location": {
+    "@type": "Place",
+    "name": "Ciudad de Río Cuarto Antonio Candini",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "AR"
+    }
+  }
+}
+    </script>
+
+    <style>
+      body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; line-height: 1.5; }
+      header { background: #1d5f99; color: #fff; padding: 1.5rem 1rem; }
+      header p { margin: 0; font-size: .875rem; }
+      h1 { margin: .25rem 0 0; font-size: 2rem; line-height: 1.2; }
+      main, footer { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+      main img { height: 96px; width: auto; }
+      h2 { margin: 1rem 0 .5rem; font-size: 1.25rem; }
+      main p { margin: .25rem 0; }
+      .rivales { font-size: 1.25rem; font-weight: 700; }
+      .aviso { color: #555; font-size: .875rem; }
+      .boton { display: inline-block; margin-top: 1.25rem; padding: .75rem 1.25rem; border-radius: .5rem; background: #1d5f99; color: #fff; font-weight: 700; text-decoration: none; }
+      .boton:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
+      footer { color: #555; font-size: .875rem; }
+    </style>
   </head>
   <body>
-    <p><a href="../../#equipo=estudiantes-rc">Ver el sitio con Estudiantes (RC)</a></p>
+    <header>
+      <p>Primera · Sitio de un hincha</p>
+      <h1>Estudiantes (RC)</h1>
+    </header>
+    <main>
+      <img src="../../fotos/escudos/ERC.png" alt="Escudo de Estudiantes (RC)" width="96" height="96" />
+      <h2>Próximo partido</h2>
+      <p class="rivales">Estudiantes (RC) vs Defensores de Belgrano</p>
+      <p>sábado, 13 de febrero de 2027 · hora a confirmar</p>
+      <p>Primera Nacional · Fecha 1</p>
+      <p>Cancha: Ciudad de Río Cuarto Antonio Candini</p>
+      <p><a class="boton" href="../../#equipo=estudiantes-rc">Ver el sitio con Estudiantes (RC)</a></p>
+    </main>
+    <footer>
+      <p>Sitio no oficial hecho por un hincha, sin relación con el club ni con la Liga. Datos de ESPN y Promiedos.</p>
+    </footer>
   </body>
 </html>
