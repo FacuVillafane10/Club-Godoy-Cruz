@@ -6498,7 +6498,7 @@
         "id": "401879197",
         "round": "Fecha 17",
         "date": "2026-12-26T12:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "everton",
           "name": "Everton",
@@ -6513,7 +6513,7 @@
         },
         "score": {
           "home": 0,
-          "away": 1
+          "away": 2
         },
         "venue": "Hill Dickinson Stadium",
         "goals": [
@@ -6521,6 +6521,11 @@
             "team": "away",
             "player": "N. Angulo",
             "minute": "41'"
+          },
+          {
+            "team": "away",
+            "player": "N. Sadiki",
+            "minute": "70'"
           }
         ],
         "matchday": 17
@@ -6529,7 +6534,7 @@
         "id": "401878734",
         "round": "Fecha 17",
         "date": "2026-12-26T12:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "fulham",
           "name": "Fulham",
@@ -6544,7 +6549,7 @@
         },
         "score": {
           "home": 0,
-          "away": 1
+          "away": 4
         },
         "venue": "Craven Cottage",
         "goals": [
@@ -6552,6 +6557,21 @@
             "team": "away",
             "player": "J. Hinshelwood",
             "minute": "6'"
+          },
+          {
+            "team": "away",
+            "player": "J. Hinshelwood",
+            "minute": "50'"
+          },
+          {
+            "team": "away",
+            "player": "C. Kostoulas",
+            "minute": "57'"
+          },
+          {
+            "team": "away",
+            "player": "Y. Ayari",
+            "minute": "90'"
           }
         ],
         "matchday": 17
@@ -6560,7 +6580,7 @@
         "id": "401879196",
         "round": "Fecha 17",
         "date": "2026-12-26T12:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "ipswich-town",
           "name": "Ipswich Town",
@@ -6584,7 +6604,7 @@
         "id": "401878731",
         "round": "Fecha 17",
         "date": "2026-12-26T12:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "tottenham-hotspur",
           "name": "Tottenham Hotspur",
@@ -6615,7 +6635,7 @@
         "id": "401878733",
         "round": "Fecha 17",
         "date": "2026-12-26T14:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "hull-city",
           "name": "Hull City",
@@ -6628,15 +6648,30 @@
           "shortName": "LIV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "The MKM Stadium",
+        "goals": [
+          {
+            "team": "away",
+            "player": "A. Mac Allister",
+            "minute": "45'+1'"
+          },
+          {
+            "team": "home",
+            "player": "J. Egan",
+            "minute": "60'"
+          }
+        ],
         "matchday": 17
       },
       {
         "id": "401878732",
         "round": "Fecha 17",
         "date": "2026-12-26T17:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "newcastle-united",
           "name": "Newcastle United",
@@ -6649,7 +6684,10 @@
           "shortName": "MNC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "St. James' Park",
         "matchday": 17
       },
