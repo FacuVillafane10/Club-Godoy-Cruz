@@ -77,22 +77,39 @@
         {
           "position": 5,
           "team": {
+            "id": "aston-villa",
+            "name": "Aston Villa",
+            "shortName": "AVL",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+          },
+          "played": 17,
+          "won": 7,
+          "drawn": 7,
+          "lost": 3,
+          "goalsFor": 31,
+          "goalsAgainst": 23,
+          "goalDiff": 8,
+          "points": 28
+        },
+        {
+          "position": 6,
+          "team": {
             "id": "leeds-united",
             "name": "Leeds United",
             "shortName": "LEE",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 7,
           "drawn": 6,
-          "lost": 3,
+          "lost": 4,
           "goalsFor": 22,
-          "goalsAgainst": 12,
-          "goalDiff": 10,
+          "goalsAgainst": 14,
+          "goalDiff": 8,
           "points": 27
         },
         {
-          "position": 6,
+          "position": 7,
           "team": {
             "id": "brentford",
             "name": "Brentford",
@@ -106,23 +123,6 @@
           "goalsFor": 29,
           "goalsAgainst": 17,
           "goalDiff": 12,
-          "points": 25
-        },
-        {
-          "position": 7,
-          "team": {
-            "id": "aston-villa",
-            "name": "Aston Villa",
-            "shortName": "AVL",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
-          },
-          "played": 16,
-          "won": 6,
-          "drawn": 7,
-          "lost": 3,
-          "goalsFor": 29,
-          "goalsAgainst": 23,
-          "goalDiff": 6,
           "points": 25
         },
         {
