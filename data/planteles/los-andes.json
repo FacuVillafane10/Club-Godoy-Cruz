@@ -74,16 +74,6 @@
    "foto": null
   },
   {
-   "id": "gabriel-carrasco",
-   "nombre": "Gabriel Carrasco",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1997-03-07",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "julian-navas",
    "nombre": "Julián Navas",
    "nacionalidad": "Argentina",
@@ -91,6 +81,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "1993-11-30",
    "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "gabriel-carrasco",
+   "nombre": "Gabriel Carrasco",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1997-03-07",
+   "altura": 1.75,
    "foto": null
   },
   {
@@ -194,16 +194,6 @@
    "foto": null
   },
   {
-   "id": "mauricio-asenjo",
-   "nombre": "Mauricio Asenjo",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1994-07-23",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "tomas-blanco",
    "nombre": "Tomás Blanco",
    "nacionalidad": "Argentina",
@@ -244,6 +234,16 @@
    "foto": null
   },
   {
+   "id": "mauricio-asenjo",
+   "nombre": "Mauricio Asenjo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1994-07-23",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
    "id": "matias-gonzalez",
    "nombre": "Matias Gonzalez",
    "nacionalidad": "Argentina",
@@ -275,5 +275,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

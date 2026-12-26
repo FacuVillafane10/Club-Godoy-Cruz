@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "lucas-mulazzi",
-   "nombre": "Lucas Mulazzi",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-09-27",
-   "altura": 1.87,
-   "foto": null
-  },
-  {
    "id": "david-ledesma",
    "nombre": "David Ledesma",
    "nacionalidad": "Argentina",
@@ -77,16 +67,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-03-08",
    "altura": 1.83,
-   "foto": null
-  },
-  {
-   "id": "hector-igarzabal",
-   "nombre": "Hector Igarzábal",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2000-05-31",
-   "altura": 1.9,
    "foto": null
   },
   {
@@ -116,6 +96,26 @@
    "posicion": "defensor",
    "puesto": "Defensa Central",
    "nacimiento": "2002-03-19",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "lucas-mulazzi",
+   "nombre": "Lucas Mulazzi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-09-27",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "hector-igarzabal",
+   "nombre": "Hector Igarzábal",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-31",
    "altura": 1.9,
    "foto": null
   },
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

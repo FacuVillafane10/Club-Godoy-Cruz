@@ -60,6 +60,16 @@
    "foto": null
   },
   {
+   "id": "gonzalez",
+   "nombre": "González",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1995-07-06",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
    "id": "oscar-piris",
    "nombre": "Oscar Piris",
    "nacionalidad": "Argentina",
@@ -87,16 +97,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "1995-02-12",
    "altura": 1.77,
-   "foto": null
-  },
-  {
-   "id": "gonzalez",
-   "nombre": "González",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1995-07-06",
-   "altura": 1.78,
    "foto": null
   },
   {
@@ -160,23 +160,13 @@
    "foto": null
   },
   {
-   "id": "ramiro-alderete",
-   "nombre": "Ramiro Alderete",
+   "id": "braian-aquino",
+   "nombre": "Braian Aquino",
    "nacionalidad": "Argentina",
    "posicion": "mediocampista",
    "puesto": "Mediocampista Central",
-   "nacimiento": "1997-12-16",
-   "altura": null,
-   "foto": null
-  },
-  {
-   "id": "gonzalo-casazza",
-   "nombre": "Gonzalo Casazza",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1999-02-23",
-   "altura": 1.82,
+   "nacimiento": "1993-03-16",
+   "altura": 1.7,
    "foto": null
   },
   {
@@ -230,13 +220,23 @@
    "foto": null
   },
   {
-   "id": "braian-aquino",
-   "nombre": "Braian Aquino",
+   "id": "ramiro-alderete",
+   "nombre": "Ramiro Alderete",
    "nacionalidad": "Argentina",
    "posicion": "mediocampista",
    "puesto": "Mediocampista Central",
-   "nacimiento": "1993-03-16",
-   "altura": 1.7,
+   "nacimiento": "1997-12-16",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-casazza",
+   "nombre": "Gonzalo Casazza",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-02-23",
+   "altura": 1.82,
    "foto": null
   },
   {
@@ -351,5 +351,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-25T16:49:34.810Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

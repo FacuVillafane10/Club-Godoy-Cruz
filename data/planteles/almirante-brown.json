@@ -100,16 +100,6 @@
    "foto": null
   },
   {
-   "id": "ulises-abreliano",
-   "nombre": "Ulises Abreliano",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1998-04-09",
-   "altura": 1.72,
-   "foto": null
-  },
-  {
    "id": "pedro-velurtas",
    "nombre": "Pedro Velurtas",
    "nacionalidad": "Argentina",
@@ -117,6 +107,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "2001-08-28",
    "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "ulises-abreliano",
+   "nombre": "Ulises Abreliano",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-04-09",
+   "altura": 1.72,
    "foto": null
   },
   {
@@ -270,16 +270,6 @@
    "foto": null
   },
   {
-   "id": "milton-zanotti",
-   "nombre": "Milton Zanotti",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2003-07-29",
-   "altura": 1.81,
-   "foto": null
-  },
-  {
    "id": "julian-lopez",
    "nombre": "Julián Lopez",
    "nacionalidad": "Argentina",
@@ -287,6 +277,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1997-06-11",
    "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "milton-zanotti",
+   "nombre": "Milton Zanotti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-07-29",
+   "altura": 1.81,
    "foto": null
   },
   {
@@ -341,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-25T16:49:34.810Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

@@ -15,16 +15,6 @@
  ],
  "jugadores": [
   {
-   "id": "roberto-ramirez",
-   "nombre": "Roberto Ramírez",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1996-07-07",
-   "altura": 1.88,
-   "foto": null
-  },
-  {
    "id": "juan-strumia",
    "nombre": "Juan Strumia",
    "nacionalidad": "Argentina",
@@ -32,6 +22,16 @@
    "puesto": "Arquero",
    "nacimiento": "1999-10-14",
    "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "roberto-ramirez",
+   "nombre": "Roberto Ramírez",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-07-07",
+   "altura": 1.88,
    "foto": null
   },
   {
@@ -55,16 +55,6 @@
    "foto": null
   },
   {
-   "id": "diego-viera",
-   "nombre": "Diego Viera",
-   "nacionalidad": "Paraguay",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1991-04-30",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "esteban-burgos",
    "nombre": "Esteban Burgos",
    "nacionalidad": "Argentina",
@@ -75,16 +65,6 @@
    "foto": null
   },
   {
-   "id": "nahuel-brunet",
-   "nombre": "Nahuel Brunet",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2000-07-11",
-   "altura": 1.84,
-   "foto": null
-  },
-  {
    "id": "camilo-alessandria",
    "nombre": "Camilo Alessandría",
    "nacionalidad": "Argentina",
@@ -92,6 +72,26 @@
    "puesto": "Defensa Central",
    "nacimiento": "2000-04-19",
    "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "diego-viera",
+   "nombre": "Diego Viera",
+   "nacionalidad": "Paraguay",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1991-04-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "nahuel-brunet",
+   "nombre": "Nahuel Brunet",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-07-11",
+   "altura": 1.84,
    "foto": null
   },
   {
@@ -155,16 +155,6 @@
    "foto": null
   },
   {
-   "id": "juan-andrada",
-   "nombre": "Juan Andrada",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1995-01-04",
-   "altura": 1.89,
-   "foto": null
-  },
-  {
    "id": "benjamin-schamine",
    "nombre": "Benjamin Schamine",
    "nacionalidad": "Argentina",
@@ -172,6 +162,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "2003-10-24",
    "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "juan-andrada",
+   "nombre": "Juan Andrada",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1995-01-04",
+   "altura": 1.89,
    "foto": null
   },
   {
@@ -195,16 +195,6 @@
    "foto": null
   },
   {
-   "id": "bautista-cejas",
-   "nombre": "Bautista Cejas",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "1998-03-06",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "santiago-martinez",
    "nombre": "Santiago Martinez",
    "nacionalidad": "Argentina",
@@ -212,6 +202,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2004-01-01",
    "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "bautista-cejas",
+   "nombre": "Bautista Cejas",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1998-03-06",
+   "altura": 1.76,
    "foto": null
   },
   {
@@ -336,5 +336,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

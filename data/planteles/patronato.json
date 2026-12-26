@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "alan-sosa",
-   "nombre": "Alan Sosa",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1996-04-27",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "franco-rivasseau",
    "nombre": "Franco Rivasseau",
    "nacionalidad": "Argentina",
@@ -27,6 +17,16 @@
    "puesto": "Arquero",
    "nacimiento": "1998-07-10",
    "altura": 1.89,
+   "foto": null
+  },
+  {
+   "id": "alan-sosa",
+   "nombre": "Alan Sosa",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1996-04-27",
+   "altura": 1.83,
    "foto": null
   },
   {
@@ -80,16 +80,6 @@
    "foto": null
   },
   {
-   "id": "facundo-diaz",
-   "nombre": "Facundo Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-06-15",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "santiago-piccioni",
    "nombre": "Santiago Piccioni",
    "nacionalidad": "Argentina",
@@ -97,6 +87,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-02-12",
    "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "facundo-diaz",
+   "nombre": "Facundo Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-06-15",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -240,6 +240,16 @@
    "foto": null
   },
   {
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-10",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
    "id": "hernan-rivero",
    "nombre": "Hernán Rivero",
    "nacionalidad": "Argentina",
@@ -256,16 +266,6 @@
    "posicion": "delantero",
    "puesto": "Centro Delantero",
    "nacimiento": "2003-05-19",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
-   "id": "diego-armando-diaz",
-   "nombre": "Diego Armando Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-10",
    "altura": 1.76,
    "foto": null
   },
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-25T16:49:34.810Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

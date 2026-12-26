@@ -54,16 +54,6 @@
    "foto": null
   },
   {
-   "id": "pablo-casarico",
-   "nombre": "Pablo Casarico",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-04-25",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "genaro-cepeda",
    "nombre": "Genaro Cepeda",
    "nacionalidad": "Argentina",
@@ -71,6 +61,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2000-08-10",
    "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "pablo-casarico",
+   "nombre": "Pablo Casarico",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-04-25",
+   "altura": 1.83,
    "foto": null
   },
   {
@@ -121,6 +121,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "2002-02-22",
    "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "agustin-stancato",
+   "nombre": "Agustín Stancato",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-04-23",
+   "altura": 1.82,
    "foto": null
   },
   {
@@ -184,6 +194,16 @@
    "foto": null
   },
   {
+   "id": "ezequiel-bulacio",
+   "nombre": "Ezequiel Bulacio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-12",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
    "id": "rodrigo-cao",
    "nombre": "Rodrigo Cao",
    "nacionalidad": "Argentina",
@@ -201,16 +221,6 @@
    "puesto": "Centro Delantero",
    "nacimiento": "2004-09-02",
    "altura": 1.81,
-   "foto": null
-  },
-  {
-   "id": "ezequiel-bulacio",
-   "nombre": "Ezequiel Bulacio",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-12",
-   "altura": 1.92,
    "foto": null
   },
   {
@@ -245,5 +255,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }

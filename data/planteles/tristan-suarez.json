@@ -10,6 +10,16 @@
  ],
  "jugadores": [
   {
+   "id": "joaquin-bigo",
+   "nombre": "Joaquin Bigo",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-07-13",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
    "id": "daniel-monllor",
    "nombre": "Daniel Monllor",
    "nacionalidad": "Argentina",
@@ -30,16 +40,6 @@
    "foto": null
   },
   {
-   "id": "joaquin-bigo",
-   "nombre": "Joaquin Bigo",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1998-07-13",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "marcos-funes",
    "nombre": "Marcos Funes",
    "nacionalidad": "Argentina",
@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "nicolas-fernandez",
-   "nombre": "Nicolás Fernandez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1995-06-20",
-   "altura": 1.78,
-   "foto": null
-  },
-  {
    "id": "ayrton-sanchez",
    "nombre": "Ayrton Sánchez",
    "nacionalidad": "Argentina",
@@ -67,6 +57,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2000-03-06",
    "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "nicolas-fernandez",
+   "nombre": "Nicolás Fernandez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-06-20",
+   "altura": 1.78,
    "foto": null
   },
   {
@@ -120,22 +120,22 @@
    "foto": null
   },
   {
-   "id": "manuel-guillen",
-   "nombre": "Manuel Guillén",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "2001-09-06",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
    "id": "matias-olguin",
    "nombre": "Matías Olguín",
    "nacionalidad": "Argentina",
    "posicion": "defensor",
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "2001-03-07",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "manuel-guillen",
+   "nombre": "Manuel Guillén",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-09-06",
    "altura": 1.8,
    "foto": null
   },
@@ -200,16 +200,6 @@
    "foto": null
   },
   {
-   "id": "fernando-alvarez",
-   "nombre": "Fernando Alvarez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "2004-06-26",
-   "altura": 1.74,
-   "foto": null
-  },
-  {
    "id": "kevin-colli",
    "nombre": "Kevin Colli",
    "nacionalidad": "Argentina",
@@ -220,13 +210,13 @@
    "foto": null
   },
   {
-   "id": "maximiliano-alvarez",
-   "nombre": "Maximiliano Álvarez",
+   "id": "fernando-alvarez",
+   "nombre": "Fernando Alvarez",
    "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1996-10-03",
-   "altura": 1.78,
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2004-06-26",
+   "altura": 1.74,
    "foto": null
   },
   {
@@ -240,6 +230,16 @@
    "foto": null
   },
   {
+   "id": "maximiliano-alvarez",
+   "nombre": "Maximiliano Álvarez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-10-03",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
    "id": "sebastian-ramirez",
    "nombre": "Sebastian Ramírez",
    "nacionalidad": "Argentina",
@@ -250,16 +250,6 @@
    "foto": null
   },
   {
-   "id": "augusto-berrondo",
-   "nombre": "Augusto Berrondo",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2000-01-28",
-   "altura": 1.87,
-   "foto": null
-  },
-  {
    "id": "renzo-conechny",
    "nombre": "Renzo Conechny",
    "nacionalidad": "Argentina",
@@ -267,6 +257,16 @@
    "puesto": "Delantero Derecho",
    "nacimiento": "2001-03-03",
    "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "augusto-berrondo",
+   "nombre": "Augusto Berrondo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2000-01-28",
+   "altura": 1.87,
    "foto": null
   },
   {
@@ -281,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-26T15:52:40.936Z"
 }
