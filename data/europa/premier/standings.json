@@ -26,6 +26,23 @@
         {
           "position": 2,
           "team": {
+            "id": "manchester-city",
+            "name": "Manchester City",
+            "shortName": "MNC",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+          },
+          "played": 17,
+          "won": 10,
+          "drawn": 4,
+          "lost": 3,
+          "goalsFor": 34,
+          "goalsAgainst": 22,
+          "goalDiff": 12,
+          "points": 34
+        },
+        {
+          "position": 3,
+          "team": {
             "id": "brighton-hove-albion",
             "name": "Brighton & Hove Albion",
             "shortName": "BHA",
@@ -39,23 +56,6 @@
           "goalsAgainst": 11,
           "goalDiff": 25,
           "points": 33
-        },
-        {
-          "position": 3,
-          "team": {
-            "id": "manchester-city",
-            "name": "Manchester City",
-            "shortName": "MNC",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
-          },
-          "played": 16,
-          "won": 9,
-          "drawn": 4,
-          "lost": 3,
-          "goalsFor": 32,
-          "goalsAgainst": 21,
-          "goalDiff": 11,
-          "points": 31
         },
         {
           "position": 4,
@@ -150,13 +150,13 @@
             "shortName": "NEW",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 7,
           "drawn": 4,
-          "lost": 5,
-          "goalsFor": 25,
-          "goalsAgainst": 21,
-          "goalDiff": 4,
+          "lost": 6,
+          "goalsFor": 26,
+          "goalsAgainst": 23,
+          "goalDiff": 3,
           "points": 25
         },
         {

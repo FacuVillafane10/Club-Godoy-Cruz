@@ -6671,7 +6671,7 @@
         "id": "401878732",
         "round": "Fecha 17",
         "date": "2026-12-26T17:00:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "newcastle-united",
           "name": "Newcastle United",
@@ -6685,10 +6685,27 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
         },
         "score": {
-          "home": 0,
-          "away": 0
+          "home": 1,
+          "away": 2
         },
         "venue": "St. James' Park",
+        "goals": [
+          {
+            "team": "away",
+            "player": "E. Haaland",
+            "minute": "17'"
+          },
+          {
+            "team": "home",
+            "player": "J. Murphy",
+            "minute": "41'"
+          },
+          {
+            "team": "away",
+            "player": "J. Doku",
+            "minute": "44'"
+          }
+        ],
         "matchday": 17
       },
       {
