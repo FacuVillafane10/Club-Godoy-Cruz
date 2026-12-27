@@ -30,16 +30,6 @@
    "foto": null
   },
   {
-   "id": "mariano-arango",
-   "nombre": "Mariano Arango",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1998-05-03",
-   "altura": 1.68,
-   "foto": null
-  },
-  {
    "id": "geronimo-rodriguez",
    "nombre": "Geronimo Rodriguez",
    "nacionalidad": "Argentina",
@@ -57,6 +47,26 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "1999-07-03",
    "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "mariano-arango",
+   "nombre": "Mariano Arango",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-03",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
+   "id": "lucas-mulazzi",
+   "nombre": "Lucas Mulazzi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-09-27",
+   "altura": 1.87,
    "foto": null
   },
   {
@@ -97,16 +107,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "2002-03-19",
    "altura": 1.9,
-   "foto": null
-  },
-  {
-   "id": "lucas-mulazzi",
-   "nombre": "Lucas Mulazzi",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-09-27",
-   "altura": 1.87,
    "foto": null
   },
   {
@@ -270,16 +270,6 @@
    "foto": null
   },
   {
-   "id": "mateo-cardozo",
-   "nombre": "Mateo Cardozo",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2003-06-26",
-   "altura": 1.65,
-   "foto": null
-  },
-  {
    "id": "maximo-blanco",
    "nombre": "Maximo Blanco",
    "nacionalidad": "Argentina",
@@ -287,6 +277,16 @@
    "puesto": "Delantero Derecho",
    "nacimiento": "2003-05-04",
    "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "mateo-cardozo",
+   "nombre": "Mateo Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-06-26",
+   "altura": 1.65,
    "foto": null
   },
   {
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

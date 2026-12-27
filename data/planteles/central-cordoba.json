@@ -90,16 +90,6 @@
    "foto": null
   },
   {
-   "id": "fernando-martinez",
-   "nombre": "Fernando Martinez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "2000-07-27",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "felipe-aguilar",
    "nombre": "Felipe Aguilar",
    "nacionalidad": "Colombia",
@@ -341,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-25T16:49:34.810Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

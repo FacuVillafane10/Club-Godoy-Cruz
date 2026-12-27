@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "gonzalo-valdivia",
-   "nombre": "Gonzalo Valdivia",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2001-04-05",
-   "altura": 1.78,
-   "foto": null
-  },
-  {
    "id": "luciano-correa",
    "nombre": "Luciano Correa",
    "nacionalidad": "Argentina",
@@ -70,6 +60,16 @@
    "foto": null
   },
   {
+   "id": "gonzalo-valdivia",
+   "nombre": "Gonzalo Valdivia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-04-05",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
    "id": "pablo-minissale",
    "nombre": "Pablo Minissale",
    "nacionalidad": "Argentina",
@@ -77,6 +77,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2001-01-14",
    "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "daniel-abello",
+   "nombre": "Daniel Abello",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1994-08-08",
+   "altura": 1.84,
    "foto": null
   },
   {
@@ -100,13 +110,13 @@
    "foto": null
   },
   {
-   "id": "daniel-abello",
-   "nombre": "Daniel Abello",
+   "id": "segundo-rodriguez",
+   "nombre": "Segundo Rodríguez",
    "nacionalidad": "Argentina",
    "posicion": "defensor",
    "puesto": "Defensa Central",
-   "nacimiento": "1994-08-08",
-   "altura": 1.84,
+   "nacimiento": "2003-12-24",
+   "altura": 1.83,
    "foto": null
   },
   {
@@ -117,16 +127,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "2005-02-11",
    "altura": 1.92,
-   "foto": null
-  },
-  {
-   "id": "segundo-rodriguez",
-   "nombre": "Segundo Rodríguez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-12-24",
-   "altura": 1.83,
    "foto": null
   },
   {
@@ -311,5 +311,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "franco-rivasseau",
-   "nombre": "Franco Rivasseau",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1998-07-10",
-   "altura": 1.89,
-   "foto": null
-  },
-  {
    "id": "alan-sosa",
    "nombre": "Alan Sosa",
    "nacionalidad": "Argentina",
@@ -27,6 +17,16 @@
    "puesto": "Arquero",
    "nacimiento": "1996-04-27",
    "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "franco-rivasseau",
+   "nombre": "Franco Rivasseau",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1998-07-10",
+   "altura": 1.89,
    "foto": null
   },
   {
@@ -240,16 +240,6 @@
    "foto": null
   },
   {
-   "id": "diego-armando-diaz",
-   "nombre": "Diego Armando Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-10",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "hernan-rivero",
    "nombre": "Hernán Rivero",
    "nacionalidad": "Argentina",
@@ -266,6 +256,16 @@
    "posicion": "delantero",
    "puesto": "Centro Delantero",
    "nacimiento": "2003-05-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-10",
    "altura": 1.76,
    "foto": null
   },
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

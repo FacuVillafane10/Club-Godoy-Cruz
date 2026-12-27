@@ -45,6 +45,16 @@
    "foto": null
   },
   {
+   "id": "fernando-martinez",
+   "nombre": "Fernando Martinez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-07-27",
+   "altura": 1.73,
+   "foto": null
+  },
+  {
    "id": "juan-manuel-cabrera",
    "nombre": "Juan Manuel Cabrera",
    "nacionalidad": "Argentina",
@@ -366,5 +376,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

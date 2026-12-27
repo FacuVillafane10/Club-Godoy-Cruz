@@ -160,16 +160,6 @@
    "foto": null
   },
   {
-   "id": "santiago-kubiszyn",
-   "nombre": "Santiago Kubiszyn",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "2002-09-22",
-   "altura": 1.79,
-   "foto": null
-  },
-  {
    "id": "juan-manuel-olivares",
    "nombre": "Juan Manuel Olivares",
    "nacionalidad": "Argentina",
@@ -187,6 +177,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "1996-07-11",
    "altura": 1.66,
+   "foto": null
+  },
+  {
+   "id": "santiago-kubiszyn",
+   "nombre": "Santiago Kubiszyn",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-09-22",
+   "altura": 1.79,
    "foto": null
   },
   {
@@ -271,5 +271,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

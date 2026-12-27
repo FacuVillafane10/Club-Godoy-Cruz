@@ -154,6 +154,16 @@
    "foto": null
   },
   {
+   "id": "matias-esquivel",
+   "nombre": "Matías Esquivel",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-03-23",
+   "altura": 1.64,
+   "foto": null
+  },
+  {
    "id": "santiago-garcia",
    "nombre": "Santiago García",
    "nacionalidad": "Argentina",
@@ -245,5 +255,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

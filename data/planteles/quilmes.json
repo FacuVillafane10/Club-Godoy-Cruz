@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "equipo": "Quilmes",
+ "cuerpoTecnico": [
+  {
+   "nombre": "Joaquín Iturrería",
+   "nacionalidad": "Argentina",
+   "rol": "Entrenador"
+  }
+ ],
+ "jugadores": [
+  {
+   "id": "joaquin-canadell",
+   "nombre": "Joaquín Canadell",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2003-04-18",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "nicolas-colazo",
+   "nombre": "Nicolas Colazo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1990-07-08",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "agustin-bindella",
+   "nombre": "Agustín Bindella",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-03-05",
+   "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "manuel-guanini",
+   "nombre": "Manuel Guanini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1996-02-14",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "joaquin-novillo",
+   "nombre": "Joaquin Novillo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1998-02-19",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "lucas-romeo",
+   "nombre": "Lucas Romeo",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-05-14",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "nicolas-del-priore",
+   "nombre": "Nicolás Del Priore",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1996-08-14",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "ramiro-martinez",
+   "nombre": "Ramiro Martinez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Volante Derecho",
+   "nacimiento": "2003-09-27",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "axel-batista",
+   "nombre": "Axel Batista",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-05-09",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "martin-cauteruccio",
+   "nombre": "Martin Cauteruccio",
+   "nacionalidad": "Uruguay",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1987-04-14",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "agustin-lavezzi",
+   "nombre": "Agustín Lavezzi",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1996-01-15",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "franco-coronel",
+   "nombre": "Franco Coronel",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1993-07-08",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "aaron-spetale",
+   "nombre": "Aarón Spetale",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-05-28",
+   "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "gabriel-vazquez",
+   "nombre": "Gabriel Vázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2008-04-21",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "jano-coronel",
+   "nombre": "Jano Coronel",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2004-02-05",
+   "altura": 1.73,
+   "foto": null
+  }
+ ],
+ "fuente": "promiedos",
+ "actualizado": "2026-12-27T16:36:42.928Z"
+}

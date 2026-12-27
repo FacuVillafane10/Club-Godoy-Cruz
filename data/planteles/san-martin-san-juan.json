@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "mauro-osores",
-   "nombre": "Mauro Osores",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1997-02-20",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "emanuel-aguilera",
    "nombre": "Emanuel Aguilera",
    "nacionalidad": "Argentina",
@@ -67,6 +57,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1989-06-11",
    "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "mauro-osores",
+   "nombre": "Mauro Osores",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-02-20",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -260,16 +260,6 @@
    "foto": null
   },
   {
-   "id": "luciano-ferreyra",
-   "nombre": "Luciano Ferreyra",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Izquierdo",
-   "nacimiento": "2002-02-19",
-   "altura": 1.68,
-   "foto": null
-  },
-  {
    "id": "carlo-lattanzio",
    "nombre": "Carlo Lattanzio",
    "nacionalidad": "Argentina",
@@ -277,6 +267,16 @@
    "puesto": "Delantero Izquierdo",
    "nacimiento": "1997-07-25",
    "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "luciano-ferreyra",
+   "nombre": "Luciano Ferreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "2002-02-19",
+   "altura": 1.68,
    "foto": null
   },
   {
@@ -331,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

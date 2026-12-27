@@ -54,16 +54,6 @@
    "foto": null
   },
   {
-   "id": "genaro-cepeda",
-   "nombre": "Genaro Cepeda",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2000-08-10",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "pablo-casarico",
    "nombre": "Pablo Casarico",
    "nacionalidad": "Argentina",
@@ -71,6 +61,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2001-04-25",
    "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "genaro-cepeda",
+   "nombre": "Genaro Cepeda",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-08-10",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -134,6 +134,16 @@
    "foto": null
   },
   {
+   "id": "conrado-puigdellivol",
+   "nombre": "Conrado Puigdellivol",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-04-11",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
    "id": "nicolas-violini",
    "nombre": "Nicolás Violini",
    "nacionalidad": "Argentina",
@@ -194,16 +204,6 @@
    "foto": null
   },
   {
-   "id": "ezequiel-bulacio",
-   "nombre": "Ezequiel Bulacio",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-12",
-   "altura": 1.92,
-   "foto": null
-  },
-  {
    "id": "rodrigo-cao",
    "nombre": "Rodrigo Cao",
    "nacionalidad": "Argentina",
@@ -211,6 +211,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "2001-02-22",
    "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-bulacio",
+   "nombre": "Ezequiel Bulacio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-12",
+   "altura": 1.92,
    "foto": null
   },
   {
@@ -255,5 +265,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

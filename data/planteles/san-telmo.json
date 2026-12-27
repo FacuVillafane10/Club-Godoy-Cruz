@@ -140,16 +140,6 @@
    "foto": null
   },
   {
-   "id": "valentin-matlis",
-   "nombre": "Valentin Matlis",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "2000-06-13",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "elias-britez-2",
    "nombre": "Elias Britez",
    "nacionalidad": "Argentina",
@@ -167,6 +157,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "2003-10-01",
    "altura": null,
+   "foto": null
+  },
+  {
+   "id": "valentin-matlis",
+   "nombre": "Valentin Matlis",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-06-13",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -311,5 +311,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

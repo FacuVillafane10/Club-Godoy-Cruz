@@ -250,6 +250,16 @@
    "foto": null
   },
   {
+   "id": "carlos-valenzuela",
+   "nombre": "Carlos Valenzuela",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Izquierdo",
+   "nacimiento": "1997-04-22",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
    "id": "estanislao-jara",
    "nombre": "Estanislao Jara",
    "nacionalidad": "Argentina",
@@ -331,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

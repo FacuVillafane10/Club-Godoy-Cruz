@@ -30,6 +30,16 @@
    "foto": null
   },
   {
+   "id": "damian-tello",
+   "nombre": "Damián Tello",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1995-09-23",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
    "id": "franco-mangudo",
    "nombre": "Franco Mangudo",
    "nacionalidad": "Argentina",
@@ -57,16 +67,6 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2001-05-31",
    "altura": 1.76,
-   "foto": null
-  },
-  {
-   "id": "matias-cortave",
-   "nombre": "Matías Cortave",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1992-06-27",
-   "altura": 1.89,
    "foto": null
   },
   {
@@ -107,6 +107,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-05-30",
    "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "matias-cortave",
+   "nombre": "Matías Cortave",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-06-27",
+   "altura": 1.89,
    "foto": null
   },
   {
@@ -251,5 +261,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

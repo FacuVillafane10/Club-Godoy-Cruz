@@ -40,16 +40,6 @@
    "foto": null
   },
   {
-   "id": "nicolas-chaves",
-   "nombre": "Nicolas Chaves",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2001-07-01",
-   "altura": 1.72,
-   "foto": null
-  },
-  {
    "id": "brian-calderara",
    "nombre": "Brian Calderara",
    "nacionalidad": "Argentina",
@@ -57,6 +47,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "1998-01-10",
    "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "nicolas-chaves",
+   "nombre": "Nicolas Chaves",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2001-07-01",
+   "altura": 1.72,
    "foto": null
   },
   {
@@ -231,5 +231,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }

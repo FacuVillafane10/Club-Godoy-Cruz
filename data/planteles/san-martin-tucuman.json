@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "nahuel-manganelli",
-   "nombre": "Nahuel Manganelli",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "2001-02-19",
-   "altura": 1.84,
-   "foto": null
-  },
-  {
    "id": "juan-jaime",
    "nombre": "Juan Jaime",
    "nacionalidad": "Argentina",
@@ -27,6 +17,16 @@
    "puesto": "Arquero",
    "nacimiento": "1998-01-02",
    "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "nahuel-manganelli",
+   "nombre": "Nahuel Manganelli",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-02-19",
+   "altura": 1.84,
    "foto": null
   },
   {
@@ -110,26 +110,6 @@
    "foto": null
   },
   {
-   "id": "santiago-brinone",
-   "nombre": "Santiago Briñone",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1996-12-28",
-   "altura": 1.78,
-   "foto": null
-  },
-  {
-   "id": "laureano-rodriguez",
-   "nombre": "Laureano Rodríguez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "2002-11-23",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "matias-garcia",
    "nombre": "Matías García",
    "nacionalidad": "Argentina",
@@ -137,6 +117,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "1995-11-11",
    "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "santiago-brinone",
+   "nombre": "Santiago Briñone",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-12-28",
+   "altura": 1.78,
    "foto": null
   },
   {
@@ -150,23 +140,13 @@
    "foto": null
   },
   {
-   "id": "augusto-max",
-   "nombre": "Augusto Max",
+   "id": "laureano-rodriguez",
+   "nombre": "Laureano Rodríguez",
    "nacionalidad": "Argentina",
    "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1992-08-10",
-   "altura": 1.68,
-   "foto": null
-  },
-  {
-   "id": "kevin-lopez",
-   "nombre": "Kevin López",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2001-12-28",
-   "altura": 1.7,
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-11-23",
+   "altura": 1.83,
    "foto": null
   },
   {
@@ -180,6 +160,16 @@
    "foto": null
   },
   {
+   "id": "augusto-max",
+   "nombre": "Augusto Max",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1992-08-10",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
    "id": "leonardo-monroy",
    "nombre": "Leonardo Monroy",
    "nacionalidad": "Argentina",
@@ -187,6 +177,16 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "2000-02-10",
    "altura": null,
+   "foto": null
+  },
+  {
+   "id": "kevin-lopez",
+   "nombre": "Kevin López",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-12-28",
+   "altura": 1.7,
    "foto": null
   },
   {
@@ -260,26 +260,6 @@
    "foto": null
   },
   {
-   "id": "lautaro-ovando",
-   "nombre": "Lautaro Ovando",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2003-02-10",
-   "altura": 1.72,
-   "foto": null
-  },
-  {
-   "id": "bruno-cabrera",
-   "nombre": "Bruno Cabrera",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2003-06-21",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "diego-diellos",
    "nombre": "Diego Diellos",
    "nacionalidad": "Argentina",
@@ -330,6 +310,16 @@
    "foto": null
   },
   {
+   "id": "lautaro-ovando",
+   "nombre": "Lautaro Ovando",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-02-10",
+   "altura": 1.72,
+   "foto": null
+  },
+  {
    "id": "mauro-veron",
    "nombre": "Mauro Verón",
    "nacionalidad": "Argentina",
@@ -337,6 +327,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1999-01-29",
    "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "bruno-cabrera",
+   "nombre": "Bruno Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-06-21",
+   "altura": 1.75,
    "foto": null
   },
   {
@@ -371,5 +371,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-26T15:52:40.936Z"
+ "actualizado": "2026-12-27T16:36:42.928Z"
 }
