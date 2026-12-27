@@ -6794,7 +6794,7 @@
         "id": "401878735",
         "round": "Fecha 17",
         "date": "2026-12-27T16:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "crystal-palace",
           "name": "Crystal Palace",
@@ -6807,8 +6807,23 @@
           "shortName": "ARS",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "Selhurst Park",
+        "goals": [
+          {
+            "team": "away",
+            "player": "K. Havertz",
+            "minute": "71'"
+          },
+          {
+            "team": "home",
+            "player": "A. Disasi",
+            "minute": "80'"
+          }
+        ],
         "matchday": 17
       },
       {

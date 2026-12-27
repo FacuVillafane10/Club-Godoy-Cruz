@@ -14,14 +14,14 @@
             "shortName": "ARS",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
           },
-          "played": 16,
+          "played": 17,
           "won": 11,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 1,
-          "goalsFor": 28,
-          "goalsAgainst": 14,
+          "goalsFor": 29,
+          "goalsAgainst": 15,
           "goalDiff": 14,
-          "points": 37
+          "points": 38
         },
         {
           "position": 2,
@@ -315,6 +315,23 @@
         {
           "position": 19,
           "team": {
+            "id": "crystal-palace",
+            "name": "Crystal Palace",
+            "shortName": "CRY",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+          },
+          "played": 17,
+          "won": 3,
+          "drawn": 4,
+          "lost": 10,
+          "goalsFor": 23,
+          "goalsAgainst": 39,
+          "goalDiff": -16,
+          "points": 13
+        },
+        {
+          "position": 20,
+          "team": {
             "id": "ipswich-town",
             "name": "Ipswich Town",
             "shortName": "IPS",
@@ -328,23 +345,6 @@
           "goalsAgainst": 35,
           "goalDiff": -17,
           "points": 13
-        },
-        {
-          "position": 20,
-          "team": {
-            "id": "crystal-palace",
-            "name": "Crystal Palace",
-            "shortName": "CRY",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
-          },
-          "played": 16,
-          "won": 3,
-          "drawn": 3,
-          "lost": 10,
-          "goalsFor": 22,
-          "goalsAgainst": 38,
-          "goalDiff": -16,
-          "points": 12
         }
       ],
       "zones": []
