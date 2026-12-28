@@ -210,16 +210,6 @@
    "foto": null
   },
   {
-   "id": "nicolas-toloza",
-   "nombre": "Nicolás Toloza",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1998-08-06",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "mauro-albertengo",
    "nombre": "Mauro Albertengo",
    "nacionalidad": "Argentina",
@@ -227,6 +217,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1990-01-04",
    "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "nicolas-toloza",
+   "nombre": "Nicolás Toloza",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1998-08-06",
+   "altura": 1.75,
    "foto": null
   },
   {
@@ -281,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

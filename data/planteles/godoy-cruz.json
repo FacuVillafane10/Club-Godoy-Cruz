@@ -315,16 +315,6 @@
    "foto": null
   },
   {
-   "id": "misael-sosa",
-   "nombre": "Misael Sosa",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Segundo Delantero",
-   "nacimiento": "2002-01-28",
-   "altura": 1.72,
-   "foto": null
-  },
-  {
    "id": "willian-riquelme",
    "nombre": "Willian Riquelme",
    "nacionalidad": "Paraguay",
@@ -336,5 +326,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

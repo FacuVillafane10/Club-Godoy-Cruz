@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "luciano-correa",
-   "nombre": "Luciano Correa",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2002-06-29",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "gonzalo-valdivia",
    "nombre": "Gonzalo Valdivia",
    "nacionalidad": "Argentina",
@@ -67,6 +57,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2001-04-05",
    "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "luciano-correa",
+   "nombre": "Luciano Correa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-06-29",
+   "altura": 1.75,
    "foto": null
   },
   {
@@ -110,16 +110,6 @@
    "foto": null
   },
   {
-   "id": "segundo-rodriguez",
-   "nombre": "Segundo Rodríguez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-12-24",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "matias-godoy",
    "nombre": "Matias Godoy",
    "nacionalidad": "Argentina",
@@ -127,6 +117,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2005-02-11",
    "altura": 1.92,
+   "foto": null
+  },
+  {
+   "id": "segundo-rodriguez",
+   "nombre": "Segundo Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-12-24",
+   "altura": 1.83,
    "foto": null
   },
   {
@@ -311,5 +311,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

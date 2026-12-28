@@ -30,6 +30,16 @@
    "foto": null
   },
   {
+   "id": "mariano-arango",
+   "nombre": "Mariano Arango",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-05-03",
+   "altura": 1.68,
+   "foto": null
+  },
+  {
    "id": "geronimo-rodriguez",
    "nombre": "Geronimo Rodriguez",
    "nacionalidad": "Argentina",
@@ -50,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "mariano-arango",
-   "nombre": "Mariano Arango",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1998-05-03",
-   "altura": 1.68,
-   "foto": null
-  },
-  {
    "id": "lucas-mulazzi",
    "nombre": "Lucas Mulazzi",
    "nacionalidad": "Argentina",
@@ -77,6 +77,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-03-08",
    "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "hector-igarzabal",
+   "nombre": "Hector Igarzábal",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2000-05-31",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -106,16 +116,6 @@
    "posicion": "defensor",
    "puesto": "Defensa Central",
    "nacimiento": "2002-03-19",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
-   "id": "hector-igarzabal",
-   "nombre": "Hector Igarzábal",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2000-05-31",
    "altura": 1.9,
    "foto": null
   },
@@ -230,16 +230,6 @@
    "foto": null
   },
   {
-   "id": "gabriel-tellas",
-   "nombre": "Gabriel Tellas",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1992-08-10",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "matias-polvera",
    "nombre": "Matias Pólvera",
    "nacionalidad": "Argentina",
@@ -250,6 +240,16 @@
    "foto": null
   },
   {
+   "id": "gabriel-tellas",
+   "nombre": "Gabriel Tellas",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-08-10",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
    "id": "willian-gimenez",
    "nombre": "Willian Giménez",
    "nacionalidad": "Paraguay",
@@ -257,6 +257,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1996-04-12",
    "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "mateo-cardozo",
+   "nombre": "Mateo Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-06-26",
+   "altura": 1.65,
    "foto": null
   },
   {
@@ -280,16 +290,6 @@
    "foto": null
   },
   {
-   "id": "mateo-cardozo",
-   "nombre": "Mateo Cardozo",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2003-06-26",
-   "altura": 1.65,
-   "foto": null
-  },
-  {
    "id": "nicolas-damiolini",
    "nombre": "Nicolas Damiolini",
    "nacionalidad": "Argentina",
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

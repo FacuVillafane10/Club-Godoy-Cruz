@@ -214,16 +214,6 @@
    "foto": null
   },
   {
-   "id": "ezequiel-bulacio",
-   "nombre": "Ezequiel Bulacio",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-12",
-   "altura": 1.92,
-   "foto": null
-  },
-  {
    "id": "matteo-cucinotta",
    "nombre": "Matteo Cucinotta",
    "nacionalidad": "Argentina",
@@ -231,6 +221,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "2004-09-02",
    "altura": 1.81,
+   "foto": null
+  },
+  {
+   "id": "ezequiel-bulacio",
+   "nombre": "Ezequiel Bulacio",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-12",
+   "altura": 1.92,
    "foto": null
   },
   {
@@ -265,5 +265,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

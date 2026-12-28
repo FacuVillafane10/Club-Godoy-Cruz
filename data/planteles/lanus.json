@@ -170,16 +170,6 @@
    "foto": null
   },
   {
-   "id": "ramiro-carrera",
-   "nombre": "Ramiro Carrera",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Volante Derecho",
-   "nacimiento": "1993-10-24",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "facundo-sanchez",
    "nombre": "Facundo Sanchez",
    "nacionalidad": "Argentina",
@@ -261,5 +251,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

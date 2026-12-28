@@ -115,6 +115,16 @@
    "foto": null
   },
   {
+   "id": "patricio-tanda",
+   "nombre": "Patricio Tanda",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2002-04-05",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
    "id": "matias-kranevitter",
    "nombre": "Matias Kranevitter",
    "nacionalidad": "Argentina",
@@ -296,5 +306,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-25T16:49:34.810Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

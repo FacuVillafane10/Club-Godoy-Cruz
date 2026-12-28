@@ -40,16 +40,6 @@
    "foto": null
   },
   {
-   "id": "brian-calderara",
-   "nombre": "Brian Calderara",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1998-01-10",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "nicolas-chaves",
    "nombre": "Nicolas Chaves",
    "nacionalidad": "Argentina",
@@ -57,6 +47,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2001-07-01",
    "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "brian-calderara",
+   "nombre": "Brian Calderara",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1998-01-10",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -120,16 +120,6 @@
    "foto": null
   },
   {
-   "id": "tomas-perez-serra",
-   "nombre": "Tomás Pérez Serra",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1998-11-13",
-   "altura": 1.86,
-   "foto": null
-  },
-  {
    "id": "luciano-perdomo",
    "nombre": "Luciano Perdomo",
    "nacionalidad": "Argentina",
@@ -137,6 +127,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "1996-09-10",
    "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "tomas-perez-serra",
+   "nombre": "Tomás Pérez Serra",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-11-13",
+   "altura": 1.86,
    "foto": null
   },
   {
@@ -231,5 +231,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

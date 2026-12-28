@@ -210,16 +210,6 @@
    "foto": null
   },
   {
-   "id": "lucas-cano",
-   "nombre": "Lucas Cano",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1995-05-09",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "santiago-apa",
    "nombre": "Santiago Apa",
    "nacionalidad": "Argentina",
@@ -291,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }

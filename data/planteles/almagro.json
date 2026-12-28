@@ -70,6 +70,16 @@
    "foto": null
   },
   {
+   "id": "matias-cortave",
+   "nombre": "Matías Cortave",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1992-06-27",
+   "altura": 1.89,
+   "foto": null
+  },
+  {
    "id": "brian-negro",
    "nombre": "Brian Negro",
    "nacionalidad": "Argentina",
@@ -107,16 +117,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-05-30",
    "altura": 1.85,
-   "foto": null
-  },
-  {
-   "id": "matias-cortave",
-   "nombre": "Matías Cortave",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1992-06-27",
-   "altura": 1.89,
    "foto": null
   },
   {
@@ -261,5 +261,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-28T20:18:19.226Z"
 }
