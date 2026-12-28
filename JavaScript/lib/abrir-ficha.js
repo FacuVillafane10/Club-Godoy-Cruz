@@ -14,11 +14,11 @@ export function idPromiedos(m, meta) {
 // Un cruce sin día no tiene nada para mostrar; los cargados a mano no están en las fuentes.
 export const tieneFicha = (m, meta) => Boolean(m?.date && (idPromiedos(m, meta) || ligaDe(meta)));
 
-// meta: la de la liga o copa del partido.
-export async function abrirFicha(m, meta) {
+// meta: la de la liga o copa del partido. opciones.desdeDireccion: se abre por un link ?partido=….
+export async function abrirFicha(m, meta, opciones) {
   try {
     const { mostrarFicha } = await import('../partidos/ficha.js');
-    mostrarFicha(m, meta);
+    mostrarFicha(m, meta, opciones);
     contar('ficha');
   } catch (err) {
     console.warn('Ficha del partido:', err.message);

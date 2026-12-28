@@ -11,6 +11,7 @@ import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { abrirFicha, tieneFicha } from '../lib/abrir-ficha.js';
+import { buscarPartido, partidoPedido, sinPartido } from '../lib/link-ficha.js';
 import { competenciaDe, rondaDe, soloLiga, sumarCopas } from '../lib/copas.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
 import {
@@ -49,6 +50,14 @@ function anotarMetas(ligas) {
   for (const { data: { meta, fixtures } } of ligas) {
     for (const m of [...fixtures.matches, ...(fixtures.league?.matches ?? [])]) metas.set(m.id, meta);
   }
+}
+
+// Link de una ficha (?partido=…): se abre sobre la página. Si el partido ya no está en los datos
+// (o el link está mal), se saca de la dirección y queda la página de Partidos.
+function abrirPedido(ligas, id) {
+  const m = buscarPartido(ligas, id);
+  if (m && tieneFicha(m, metas.get(m.id))) abrirFicha(m, metas.get(m.id), { desdeDireccion: true });
+  else history.replaceState(history.state, '', sinPartido(location.href));
 }
 
 // El marcador (o la hora) de una fila. Si el partido tiene ficha es un botón que la abre, y toda la
@@ -887,7 +896,9 @@ async function init() {
   // Si se abre en "Todas" (sin nada en la dirección) se espera a todas las ligas: dibujar primero
   // solo Argentina mostraba "no hay partidos" con la fecha equivocada y redibujaba todo al llegar
   // Europa. Los archivos ya vienen pedidos desde el <head> (npm run precarga).
-  const enTodas = ['', '#todas'].includes(location.hash);
+  // Con el link de una ficha (?partido=…) también: el partido puede ser de cualquier liga.
+  const pedido = partidoPedido(location.href);
+  const enTodas = ['', '#todas'].includes(location.hash) || Boolean(pedido);
   const { inicial, resto } = enTodas ? { inicial: CONFIG.ligas, resto: [] } : dividirCarga(CONFIG.ligas, location.hash);
   const [cargadas, cuotasCargadas] = await Promise.all([loadLigas({ lista: inicial }), loadJson('cuotas.json').catch(() => null), clubListo]);
   if (Object.keys(cuotasCargadas?.partidos ?? {}).length) {
@@ -957,6 +968,7 @@ async function init() {
   if (irAlCalendario) $('calendario')?.scrollIntoView();
   recordarLugar(() => ({ vista: location.hash, filtroJugados, etapaElegida, modoLiga, diaElegido }));
   volverAlLugar();
+  if (pedido) abrirPedido(crudas, pedido);
 
   // Mientras se juega un partido, el marcador se actualiza sin esperar a data/. Si se está
   // eligiendo una fecha (menú abierto), el redibujo espera a la próxima consulta.

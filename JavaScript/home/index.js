@@ -13,6 +13,7 @@ import { clubActual, completarClub, vistaDelClub } from '../lib/club.js';
 import { sumarCopas } from '../lib/copas.js';
 import { clubListo, pintarClub } from '../lib/sitio.js';
 import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
+import { destinoDeLink } from '../lib/link-ficha.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -103,9 +104,13 @@ function repetirElegido({ tabla = -1, enteras = [] }) {
   for (const id of enteras) $(id)?.querySelector('.recortada:not(.abierta) .tabla-mas')?.click();
 }
 
+// El link de una ficha (?partido=…) que quedó en la dirección del Inicio se abre en Partidos.
+const destinoFicha = destinoDeLink(location.href, CONFIG.siteRoot);
+if (destinoFicha) location.replace(destinoFicha);
+
 async function init() {
   const root = $('temporada');
-  if (!root) return;
+  if (!root || destinoFicha) return;
 
   // 1. Tablas de las ligas argentinas y la liga candidata entera: con eso se pinta todo.
   //    Las otras ligas se bajan después, sin apuro, para el selector Primera / Nacional.

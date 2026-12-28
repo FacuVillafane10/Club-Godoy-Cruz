@@ -4,6 +4,7 @@ import { loadJson } from '../home/dataService.js';
 import { el, escudo, esClub, message } from '../home/dom.js';
 import { renderStandings } from '../home/renderStandings.js';
 import { abrirFicha } from '../lib/abrir-ficha.js';
+import { partidoPedido, sinPartido } from '../lib/link-ficha.js';
 import { resumenCampania, resultadoDe } from '../lib/campania.js';
 import { clubActual } from '../lib/club.js';
 import { clubListo } from '../lib/sitio.js';
@@ -29,11 +30,17 @@ function partido(m, t, { ronda = false } = {}) {
     el('span', { class: 'temporadas-cruce' }, equipo(m.home), el('strong', { class: 'temporadas-marcador' }, marcador), equipo(m.away)),
     m.detail ? el('span', { class: 'temporadas-info' }, m.detail) : null,
     res && ronda ? el('span', { class: 'visually-hidden' }, RESULTADO[res]) : null);
-  b.addEventListener('click', () => abrirFicha(m, {
-    source: 'espn', competition: { id: `espn-${t.torneos[m.torneo].espn}`, name: `${t.nombre} ${t.anio}` },
-  }));
+  b.addEventListener('click', () => {
+    // El link de la ficha lleva la temporada: si entró sin ?liga=&anio=, se suman ahora.
+    guardarEnDireccion(actual);
+    abrirFicha(m, metaFicha(t, m));
+  });
   return el('li', {}, b);
 }
+
+const metaFicha = (t, m) => ({
+  source: 'espn', competition: { id: `espn-${t.torneos[m.torneo].espn}`, name: `${t.nombre} ${t.anio}` },
+});
 
 const lista = (partidos, t, opciones) => el('ul', { class: 'temporadas-partidos' }, partidos.map((m) => partido(m, t, opciones)));
 
@@ -128,7 +135,7 @@ async function mostrar(resumen) {
     }
     return;
   }
-  if (actual !== resumen) return; // mientras bajaba se eligió otra
+  if (actual !== resumen) return null; // mientras bajaba se eligió otra
   const t = bajadas.get(nombre);
   $('temporada-error').replaceChildren();
   $('temporada-contenido').hidden = false;
@@ -136,6 +143,7 @@ async function mostrar(resumen) {
   document.title = `${LIGA[t.liga]} ${t.anio}: campeones, tablas y resultados · Primera`;
   for (const pintar of [pintarResumen, pintarClub, pintarTablas, pintarLlaves, pintarGoleadores]) pintar(t);
   seccion.setAttribute('aria-busy', 'false');
+  return t;
 }
 
 function grupo(etiqueta, opciones) {
@@ -159,16 +167,18 @@ function pintarSelector() {
   if (foco) [...caja.querySelectorAll('button')].find((b) => b.textContent === foco)?.focus();
 }
 
+function guardarEnDireccion(resumen) {
+  const url = new URL(location.href);
+  url.searchParams.set('liga', resumen.liga);
+  url.searchParams.set('anio', resumen.anio);
+  history.replaceState(history.state, '', url);
+}
+
 function elegir(resumen, { guardar = true } = {}) {
   actual = resumen;
-  if (guardar) {
-    const url = new URL(location.href);
-    url.searchParams.set('liga', resumen.liga);
-    url.searchParams.set('anio', resumen.anio);
-    history.replaceState(history.state, '', url);
-  }
+  if (guardar) guardarEnDireccion(resumen);
   pintarSelector();
-  mostrar(resumen);
+  return mostrar(resumen);
 }
 
 // Todos los campeones, con lo que ya trae el índice.
@@ -190,7 +200,13 @@ async function init() {
     return;
   }
   pintarCampeones();
-  elegir(inicial, { guardar: false });
+  const t = await elegir(inicial, { guardar: false });
+  // Link de una ficha (?partido=…, con la liga y el año): se abre sobre la temporada.
+  const pedido = partidoPedido(location.href);
+  if (!pedido) return;
+  const m = t?.partidos.find((x) => String(x.id) === pedido);
+  if (m) abrirFicha(m, metaFicha(t, m), { desdeDireccion: true });
+  else history.replaceState(history.state, '', sinPartido(location.href));
 }
 
 init();

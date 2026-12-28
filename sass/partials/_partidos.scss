@@ -1298,6 +1298,31 @@
 
 .fp-torneo { font-size: 0.9rem; font-weight: 700; color: $gris; }
 
+// Compartir (link de la ficha) y cerrar, a la derecha de la cabecera.
+.fp-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.fp-compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid $azul;
+  border-radius: 999px;
+  background: #fff;
+  color: $azul;
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+
+  &:hover { background: $azul; color: #fff; }
+}
+
 .fp-marcador {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
