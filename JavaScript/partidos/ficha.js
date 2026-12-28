@@ -274,7 +274,11 @@ export function mostrarFicha(m, meta, { desdeDireccion = false } = {}) {
   ultima = { m, meta };
   marcarDireccion(m, desdeDireccion);
   dibujar(abierta);
-  if (!dialogo.open) dialogo.showModal();
+  if (!dialogo.open) {
+    dialogo.showModal();
+    // El foco arranca en Cerrar, como antes de sumar Compartir (Enter no abre el menú de compartir).
+    dialogo.querySelector('.club-cerrar').focus({ preventScroll: true });
+  }
   dialogo.scrollTop = 0;
   actualizar(abierta);
 }
