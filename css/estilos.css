@@ -3830,6 +3830,32 @@ main .temporada .nav-pills .nav-link.active {
   color: #56627a;
 }
 
+.fp-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.fp-compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--club-primario, #14508c);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--club-primario, #14508c);
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.fp-compartir:hover {
+  background: var(--club-primario, #14508c);
+  color: #fff;
+}
+
 .fp-marcador {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

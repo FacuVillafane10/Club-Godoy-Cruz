@@ -1,11 +1,16 @@
 // Ventana con la ficha de un partido: marcador, canal, cancha, árbitro, incidencias, estadísticas,
 // formaciones e historial. La abren Partidos e Inicio (lib/abrir-ficha.js); los datos salen de
 // lib/ficha.js. Mientras el partido se juega, se actualiza sola. Clases con prefijo fp-: .ficha es de Plantel.
+// Abierta, la dirección lleva ?partido=… (lib/link-ficha.js): Atrás la cierra y el link se puede pasar.
 import { CONFIG } from '../home/config.js';
 import { el, escudo, esClub, icono } from '../home/dom.js';
 import { cargarFicha } from '../lib/ficha.js';
 import { textoEnJuego } from '../lib/envivo.js';
 import { horaAConfirmar } from '../lib/ics.js';
+import {
+  compartirLink, conPartido, linkParaCompartir, partidoPedido, sinPartido, textoCompartir,
+} from '../lib/link-ficha.js';
+import { contar } from '../lib/visitas.js';
 
 const INTERVALO = 30 * 1000;
 const EMPEZADO = ['en-juego', 'finalizado'];
@@ -16,6 +21,11 @@ const cruceFmt = new Intl.DateTimeFormat(CONFIG.locale, { day: 'numeric', month:
 
 let dialogo = null;
 let abierta = null; // { m, meta, ficha, timer }: la que se está viendo
+let ultima = null; // { m, meta }: la última que se abrió (Adelante la vuelve a abrir)
+// true si abrir la ficha sumó una entrada al historial (?partido=…): al cerrarla se vuelve atrás.
+// Si llegó con el link (o con Adelante), la entrada ya estaba: al cerrar se saca el ?partido=.
+let empujada = false;
+let aviso = null; // texto para lectores de pantalla al compartir (role=status)
 
 function armar() {
   const d = el('dialog', { class: 'fp', 'aria-labelledby': 'fp-titulo' });
@@ -23,13 +33,31 @@ function armar() {
   d.addEventListener('close', () => {
     const id = abierta?.m.id;
     clearTimeout(abierta?.timer);
+    clearTimeout(abierta?.copiado);
     abierta = null;
+    if (id !== undefined && partidoPedido(location.href) === String(id)) {
+      if (empujada) history.back();
+      else history.replaceState(history.state, '', sinPartido(location.href));
+    }
+    empujada = false;
     // Si la lista se redibujó con la ficha abierta, el botón que la abrió ya no está: el foco va al nuevo.
     if (document.activeElement === document.body) {
       document.querySelector(`.partidos-panel:not([hidden]) [data-ficha="${CSS.escape(id ?? '')}"]`)?.focus({ preventScroll: true });
     }
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && abierta?.pausada) actualizar(abierta); });
+  // Atrás (o Adelante) cambió el ?partido= de la dirección: se cierra la ficha o se vuelve a abrir.
+  window.addEventListener('popstate', () => {
+    const pedido = partidoPedido(location.href);
+    if (d.open) {
+      if (pedido === String(abierta?.m.id)) return;
+      empujada = false;
+      d.close();
+    } else if (ultima && pedido === String(ultima.m.id)) {
+      mostrarFicha(ultima.m, ultima.meta, { desdeDireccion: true });
+    }
+  });
+  aviso = el('p', { class: 'visually-hidden', role: 'status' });
   document.body.append(d);
   return d;
 }
@@ -43,6 +71,10 @@ function cabecera(m, meta, estado) {
   const d = new Date(m.date);
   const cerrar = el('button', { type: 'button', class: 'club-cerrar', 'aria-label': 'Cerrar' }, '×');
   cerrar.addEventListener('click', () => dialogo.close());
+  const copiado = abierta?.copiado != null;
+  const compartir = el('button', { type: 'button', class: 'fp-compartir' },
+    icono('arrow-up-from-bracket'), el('span', {}, copiado ? 'Link copiado' : 'Compartir'));
+  compartir.addEventListener('click', () => compartirFicha(abierta));
   const equipo = (t) => el('div', { class: `fp-equipo${esClub(t) ? ' es-club' : ''}` }, escudo(t), el('span', {}, t.name));
   const situacion = {
     'en-juego': () => textoEnJuego(estado),
@@ -52,7 +84,8 @@ function cabecera(m, meta, estado) {
   }[status]?.();
   return [
     el('div', { class: 'fp-cabecera' },
-      el('p', { class: 'fp-torneo' }, [meta.competition?.name, m.round].filter(Boolean).join(' · ')), cerrar),
+      el('p', { class: 'fp-torneo' }, [meta.competition?.name, m.round].filter(Boolean).join(' · ')),
+      el('div', { class: 'fp-acciones' }, compartir, cerrar)),
     el('h2', { id: 'fp-titulo', class: 'visually-hidden' }, jugado
       ? `${m.home.name} ${score.home}, ${m.away.name} ${score.away}` : `${m.home.name} contra ${m.away.name}`),
     el('div', { class: 'fp-marcador', 'aria-hidden': 'true' },
@@ -172,9 +205,10 @@ function dibujar({ m, meta, ficha, error }) {
       cuerpo.push(el('p', { class: 'fp-aviso' }, 'Las formaciones aparecen acá cerca de una hora antes del partido, si la liga las publica.'));
     }
   }
-  dialogo.replaceChildren(...[...cabecera(m, meta, estado), datos(m, ficha, estado), ...cuerpo].filter(Boolean));
+  const enfocado = document.activeElement?.classList.contains('fp-compartir') ? '.fp-compartir' : '.club-cerrar';
+  dialogo.replaceChildren(...[...cabecera(m, meta, estado), datos(m, ficha, estado), ...cuerpo, aviso].filter(Boolean));
   dialogo.scrollTop = lugar;
-  if (conFoco) dialogo.querySelector('.club-cerrar').focus({ preventScroll: true });
+  if (conFoco) dialogo.querySelector(enfocado).focus({ preventScroll: true });
 }
 
 async function actualizar(vista) {
@@ -198,12 +232,53 @@ async function actualizar(vista) {
   }, INTERVALO);
 }
 
-export function mostrarFicha(m, meta) {
+// Celular: el menú de compartir del teléfono. Compu: copia el link y el botón dice "Link copiado"
+// un momento. Si no se puede copiar, el link queda a la vista para copiarlo a mano.
+async function compartirFicha(vista) {
+  const url = linkParaCompartir(location.href, vista.m.id, CONFIG.siteRoot);
+  const resultado = await compartirLink({ url, titulo: document.title, texto: textoCompartir(vista.m) });
+  if (resultado === 'compartido' || resultado === 'copiado') contar('compartir ficha');
+  if (resultado === 'fallo') {
+    window.prompt('Copiá el link del partido:', url);
+    return;
+  }
+  if (resultado !== 'copiado' || abierta !== vista) return;
+  clearTimeout(vista.copiado);
+  vista.copiado = setTimeout(() => {
+    vista.copiado = null;
+    aviso.textContent = '';
+    if (abierta === vista) dibujar(vista);
+  }, 3000);
+  dibujar(vista);
+  aviso.textContent = 'Link del partido copiado.';
+}
+
+// La dirección pasa a llevar ?partido=… Con desdeDireccion (se abrió por el link o con Adelante)
+// ya lo tiene.
+function marcarDireccion(m, desdeDireccion) {
+  if (desdeDireccion || partidoPedido(location.href) === String(m.id)) return;
+  const url = conPartido(location.href, m.id);
+  if (empujada) history.replaceState(history.state, '', url);
+  else {
+    history.pushState(history.state, '', url);
+    empujada = true;
+  }
+}
+
+export function mostrarFicha(m, meta, { desdeDireccion = false } = {}) {
   dialogo ??= armar();
   clearTimeout(abierta?.timer);
-  abierta = { m, meta, ficha: null, error: false, timer: null, pausada: false };
+  clearTimeout(abierta?.copiado);
+  if (aviso) aviso.textContent = '';
+  abierta = { m, meta, ficha: null, error: false, timer: null, pausada: false, copiado: null };
+  ultima = { m, meta };
+  marcarDireccion(m, desdeDireccion);
   dibujar(abierta);
-  if (!dialogo.open) dialogo.showModal();
+  if (!dialogo.open) {
+    dialogo.showModal();
+    // El foco arranca en Cerrar, como antes de sumar Compartir (Enter no abre el menú de compartir).
+    dialogo.querySelector('.club-cerrar').focus({ preventScroll: true });
+  }
   dialogo.scrollTop = 0;
   actualizar(abierta);
 }

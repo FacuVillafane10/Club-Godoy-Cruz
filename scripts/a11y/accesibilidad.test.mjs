@@ -195,3 +195,50 @@ for (const pantalla of [CELULAR, ESCRITORIO]) {
     }
   });
 }
+
+// Link propio de la ficha (?partido=…, JavaScript/lib/link-ficha.js): Compartir copia el link (en la
+// compu), Atrás cierra la ficha y el link la abre directo.
+test('Partidos: la ficha tiene link propio, Compartir lo copia y Atrás la cierra', { timeout: 60_000 }, async () => {
+  const contexto = await navegador.newContext({ viewport: ESCRITORIO, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  try {
+    await contexto.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.copiado = t; } } });
+    });
+    await contexto.route('**/*', (ruta) => {
+      const url = new URL(ruta.request().url());
+      if (url.pathname.endsWith('/summary')) return ruta.fulfill({ json: ESPN });
+      return url.hostname === '127.0.0.1' || PERMITIDOS.includes(url.hostname) ? ruta.continue() : ruta.abort();
+    });
+    const page = await contexto.newPage();
+    const errores = [];
+    page.on('pageerror', (e) => errores.push(e.message));
+    await page.goto(new URL('html/partidos.html?equipo=#premier', servidor.url).href, { waitUntil: 'networkidle' });
+    const campo = page.locator('.liga-buscar-campo:visible');
+    await campo.fill(await campo.getAttribute('min'));
+    const boton = page.locator('.abre-ficha:visible').first();
+    const id = await boton.getAttribute('data-ficha');
+    await boton.click();
+    const ficha = page.locator('dialog.fp');
+    await ficha.getByRole('heading', { name: 'Formaciones' }).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('partido'), id);
+
+    await ficha.getByRole('button', { name: 'Compartir' }).click();
+    await ficha.getByRole('button', { name: 'Link copiado' }).waitFor();
+    const link = await page.evaluate(() => window.copiado);
+    assert.equal(link, new URL(`html/partidos.html?partido=${id}`, servidor.url).href);
+
+    await page.goBack();
+    await ficha.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.has('partido'), false, 'Atrás saca el ?partido=');
+    assert.equal(new URL(page.url()).hash, '#premier');
+
+    await page.goto(link, { waitUntil: 'networkidle' });
+    await ficha.getByRole('heading', { name: 'Formaciones' }).waitFor();
+    await page.keyboard.press('Escape');
+    await ficha.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.has('partido'), false, 'al cerrar, la dirección queda sin ?partido=');
+    assert.deepEqual(errores, []);
+  } finally {
+    await contexto.close();
+  }
+});
