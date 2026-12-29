@@ -6830,7 +6830,7 @@
         "id": "401879190",
         "round": "Fecha 18",
         "date": "2026-12-29T16:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "hull-city",
           "name": "Hull City",
@@ -6843,15 +6843,46 @@
           "shortName": "LEE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 5
+        },
         "venue": "The MKM Stadium",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Calvert-Lewin",
+            "minute": "5'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "J. Justin",
+            "minute": "37'"
+          },
+          {
+            "team": "away",
+            "player": "N. Elvedi",
+            "minute": "40'"
+          },
+          {
+            "team": "away",
+            "player": "A. Stach",
+            "minute": "80'"
+          },
+          {
+            "team": "away",
+            "player": "A. Stach",
+            "minute": "87'"
+          }
+        ],
         "matchday": 18
       },
       {
         "id": "401879186",
         "round": "Fecha 18",
         "date": "2026-12-29T16:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "tottenham-hotspur",
           "name": "Tottenham Hotspur",
@@ -6864,15 +6895,30 @@
           "shortName": "BHA",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "Tottenham Hotspur Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "O. Marmoush",
+            "minute": "4'"
+          },
+          {
+            "team": "away",
+            "player": "C. Kostoulas",
+            "minute": "33'"
+          }
+        ],
         "matchday": 18
       },
       {
         "id": "401879192",
         "round": "Fecha 18",
         "date": "2026-12-29T17:15:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "everton",
           "name": "Everton",
@@ -6885,7 +6931,10 @@
           "shortName": "MNC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "Hill Dickinson Stadium",
         "matchday": 18
       },
