@@ -124,6 +124,16 @@
    "foto": null
   },
   {
+   "id": "alejo-macelli",
+   "nombre": "Alejo Macelli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1998-03-02",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
    "id": "lucas-menossi",
    "nombre": "Lucas Menossi",
    "nacionalidad": "Argentina",
@@ -255,5 +265,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "german-salort",
-   "nombre": "Germán Salort",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1988-10-14",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "santiago-silva",
    "nombre": "Santiago Silva",
    "nacionalidad": "Uruguay",
@@ -27,6 +17,16 @@
    "puesto": "Arquero",
    "nacimiento": "1999-05-11",
    "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "german-salort",
+   "nombre": "Germán Salort",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1988-10-14",
+   "altura": 1.82,
    "foto": null
   },
   {
@@ -351,5 +351,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

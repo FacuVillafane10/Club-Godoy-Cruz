@@ -40,16 +40,6 @@
    "foto": null
   },
   {
-   "id": "lautaro-montoya",
-   "nombre": "Lautaro Montoya",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1994-10-07",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
    "id": "gabriel-diaz",
    "nombre": "Gabriel Díaz",
    "nacionalidad": "Argentina",
@@ -231,5 +221,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

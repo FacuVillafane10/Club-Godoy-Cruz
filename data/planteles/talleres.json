@@ -70,16 +70,6 @@
    "foto": null
   },
   {
-   "id": "matias-catalan",
-   "nombre": "Matias Catalan",
-   "nacionalidad": "Chile",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1992-08-19",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "roman-riquelme",
    "nombre": "Román Riquelme",
    "nacionalidad": "Argentina",
@@ -321,5 +311,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

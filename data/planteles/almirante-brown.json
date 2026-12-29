@@ -110,16 +110,6 @@
    "foto": null
   },
   {
-   "id": "pedro-velurtas",
-   "nombre": "Pedro Velurtas",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "2001-08-28",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "enzo-cardozo",
    "nombre": "Enzo Cardozo",
    "nacionalidad": "Argentina",
@@ -341,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

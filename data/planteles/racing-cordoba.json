@@ -125,6 +125,16 @@
    "foto": null
   },
   {
+   "id": "pedro-velurtas",
+   "nombre": "Pedro Velurtas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-08-28",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
    "id": "santiago-rinaudo",
    "nombre": "Santiago Rinaudo",
    "nacionalidad": "Argentina",
@@ -215,16 +225,6 @@
    "foto": null
   },
   {
-   "id": "roman-achaval",
-   "nombre": "Roman Achaval",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "2002-10-23",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "francisco-monticelli",
    "nombre": "Francisco Monticelli",
    "nacionalidad": "Argentina",
@@ -232,6 +232,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2003-01-01",
    "altura": null,
+   "foto": null
+  },
+  {
+   "id": "roman-achaval",
+   "nombre": "Roman Achaval",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-10-23",
+   "altura": 1.76,
    "foto": null
   },
   {
@@ -296,5 +306,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

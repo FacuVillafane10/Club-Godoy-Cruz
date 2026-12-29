@@ -60,6 +60,26 @@
    "foto": null
   },
   {
+   "id": "lucas-mihovilcevich",
+   "nombre": "Lucas Mihovilcevich",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-30",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
+   "id": "federico-moreno",
+   "nombre": "Federico Moreno",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-02-23",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
    "id": "david-valdez",
    "nombre": "David Valdez",
    "nacionalidad": "Argentina",
@@ -97,26 +117,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-03-20",
    "altura": 1.85,
-   "foto": null
-  },
-  {
-   "id": "lucas-mihovilcevich",
-   "nombre": "Lucas Mihovilcevich",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2004-01-30",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
-   "id": "federico-moreno",
-   "nombre": "Federico Moreno",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-02-23",
-   "altura": 1.9,
    "foto": null
   },
   {
@@ -281,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

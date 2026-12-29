@@ -4,22 +4,22 @@
  "cuerpoTecnico": [],
  "jugadores": [
   {
-   "id": "fernando-monetti",
-   "nombre": "Fernando Monetti",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1989-02-21",
-   "altura": 1.84,
-   "foto": null
-  },
-  {
    "id": "ignacio-chicco",
    "nombre": "Ignacio Chicco",
    "nacionalidad": "Argentina",
    "posicion": "arquero",
    "puesto": "Arquero",
    "nacimiento": "1996-06-30",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "fernando-monetti",
+   "nombre": "Fernando Monetti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1989-02-21",
    "altura": 1.84,
    "foto": null
   },
@@ -31,6 +31,16 @@
    "puesto": "Arquero",
    "nacimiento": "2002-07-22",
    "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "federico-tevez",
+   "nombre": "Federico Tévez",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-08-12",
+   "altura": 1.8,
    "foto": null
   },
   {
@@ -61,16 +71,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-05-07",
    "altura": 1.78,
-   "foto": null
-  },
-  {
-   "id": "federico-tevez",
-   "nombre": "Federico Tévez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-08-12",
-   "altura": 1.8,
    "foto": null
   },
   {
@@ -255,5 +255,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

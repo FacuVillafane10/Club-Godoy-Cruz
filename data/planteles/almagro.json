@@ -130,6 +130,16 @@
    "foto": null
   },
   {
+   "id": "martin-vallejos",
+   "nombre": "Martín Vallejos",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-12-25",
+   "altura": 1.78,
+   "foto": null
+  },
+  {
    "id": "matias-laba",
    "nombre": "Matias Laba",
    "nacionalidad": "Argentina",
@@ -261,5 +271,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }

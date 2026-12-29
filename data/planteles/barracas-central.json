@@ -290,16 +290,6 @@
    "foto": null
   },
   {
-   "id": "jhonatan-candia",
-   "nombre": "Jhonatan Candia",
-   "nacionalidad": "Uruguay",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1995-03-15",
-   "altura": 1.77,
-   "foto": null
-  },
-  {
    "id": "lucas-gamba",
    "nombre": "Lucas Gamba",
    "nacionalidad": "Argentina",
@@ -351,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-29T17:30:35.002Z"
 }
