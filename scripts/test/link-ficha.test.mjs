@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buscarPartido, compartirLink, conPartido, destinoDeLink, linkParaCompartir, partidoPedido, sinPartido,
+  buscarPartido, compartirLink, conPartido, destinoDeLink, linkParaCompartir, nombreDeFicha, partidoPedido, sinPartido,
 } from '../../JavaScript/lib/link-ficha.js';
 
 const RAIZ = 'https://hinchadeprimera.netlify.app/';
@@ -63,4 +63,14 @@ test('compartir: en el celular abre el menú; en la compu copia el link', async 
   assert.equal(await compartirLink(dato, { nav: noDeja, tactil: true }), 'copiado');
   // Sin menú ni portapapeles: queda a la vista para copiar a mano.
   assert.equal(await compartirLink(dato, { nav: {}, tactil: true }), 'fallo');
+});
+
+test('nombreDeFicha: el nombre del botón incluye lo que se ve (marcador u hora)', () => {
+  const m = { home: { name: 'Coventry City' }, away: { name: 'Brentford' } };
+  assert.equal(nombreDeFicha(m, '1 a 2', '1 - 2'), 'Ficha de Coventry City 1 - 2 Brentford');
+  assert.equal(nombreDeFicha(m, 'contra', '-'), 'Ficha de Coventry City contra Brentford');
+  assert.equal(nombreDeFicha(m, 'vs', 'vs'), 'Ficha de Coventry City vs Brentford');
+  assert.equal(nombreDeFicha(m, 'a las 21:00 contra', '21:00'), 'Ficha de Coventry City a las 21:00 contra Brentford');
+  assert.equal(nombreDeFicha(m, null, '21:00'), 'Ficha de Coventry City contra Brentford, 21:00');
+  assert.equal(nombreDeFicha(m, null, 'A conf.'), 'Ficha de Coventry City contra Brentford, A conf.');
 });

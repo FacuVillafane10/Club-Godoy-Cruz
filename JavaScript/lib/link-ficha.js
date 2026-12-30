@@ -76,3 +76,12 @@ export function buscarPartido(ligas, id) {
   }
   return null;
 }
+
+// Nombre del botón que abre la ficha. Incluye lo que se ve en el botón (WCAG 2.5.3, "nombre en la
+// etiqueta"): quien usa control por voz dice "1 - 2" o "21:00". Un texto sin letras ni números ("-")
+// no hace falta.
+export function nombreDeFicha(m, etiqueta, texto) {
+  const nombre = `Ficha de ${m.home.name} ${etiqueta ?? 'contra'} ${m.away.name}`;
+  if (!/[\p{L}\p{N}]/u.test(texto ?? '') || nombre.includes(texto)) return nombre;
+  return /^\d+ - \d+$/.test(texto) ? `Ficha de ${m.home.name} ${texto} ${m.away.name}` : `${nombre}, ${texto}`;
+}
