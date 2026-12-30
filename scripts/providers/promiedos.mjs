@@ -149,8 +149,11 @@ const goles = (r) => {
   return Number.isInteger(n) ? n : null;
 };
 
+// Nombres como los muestra el sitio: Promiedos a veces los trae con espacios de más (" Tomás Attis").
+const limpio = (txt) => (typeof txt === 'string' ? txt.replace(/\s+/g, ' ').trim() : txt);
+
 function goleador(r, team) {
-  const name = r.entity?.object?.name;
+  const name = limpio(r.entity?.object?.name);
   const n = goles(r);
   if (!name || n === null) throw new Error(`Promiedos: goleador sin nombre o sin goles (${JSON.stringify(r).slice(0, 120)})`);
   // Promiedos no informa partidos jugados; los penales se agregan después (agregarPenales).
@@ -656,22 +659,23 @@ export function normalizarPlantel(props, { fotos = [] } = {}) {
   for (const g of grupos) {
     for (const r of g.rows ?? []) {
       const o = r.entity?.object;
-      if (!o?.name) continue;
-      const base = { nombre: o.name, nacionalidad: paises[o.country_id] ?? null };
+      const nombre = limpio(o?.name);
+      if (!nombre) continue;
+      const base = { nombre, nacionalidad: paises[o.country_id] ?? null };
       if (o.is_staff) {
-        cuerpoTecnico.push({ ...base, rol: o.formation_position || g.name });
+        cuerpoTecnico.push({ ...base, rol: limpio(o.formation_position) || g.name });
         continue;
       }
       const posicion = POSICIONES[g.name];
       if (!posicion) throw new Error(`Promiedos: posición desconocida en el plantel: "${g.name}"`);
       jugadores.push({
-        id: idDe(o.name),
+        id: idDe(nombre),
         ...base,
         posicion,
-        puesto: o.formation_position || null,
+        puesto: limpio(o.formation_position) || null,
         nacimiento: fecha(o.birthdate),
         altura: altura(o.height),
-        foto: fotoDe(o.name),
+        foto: fotoDe(nombre),
       });
     }
   }
