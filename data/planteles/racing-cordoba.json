@@ -55,6 +55,16 @@
    "foto": null
   },
   {
+   "id": "luciano-lapetina",
+   "nombre": "Luciano Lapetina",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1996-02-10",
+   "altura": 1.74,
+   "foto": null
+  },
+  {
    "id": "emanuel-diaz",
    "nombre": "Emanuel Diaz",
    "nacionalidad": "Argentina",
@@ -225,16 +235,6 @@
    "foto": null
   },
   {
-   "id": "francisco-monticelli",
-   "nombre": "Francisco Monticelli",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "2003-01-01",
-   "altura": null,
-   "foto": null
-  },
-  {
    "id": "roman-achaval",
    "nombre": "Roman Achaval",
    "nacionalidad": "Argentina",
@@ -242,6 +242,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2002-10-23",
    "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "francisco-monticelli",
+   "nombre": "Francisco Monticelli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2003-01-01",
+   "altura": null,
    "foto": null
   },
   {
@@ -306,5 +316,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

@@ -130,16 +130,6 @@
    "foto": null
   },
   {
-   "id": "franco-sivetti",
-   "nombre": "Franco Sivetti",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1998-05-30",
-   "altura": 1.78,
-   "foto": null
-  },
-  {
    "id": "tiago-banega",
    "nombre": "Tiago Banega",
    "nacionalidad": "Argentina",
@@ -147,6 +137,16 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1999-07-01",
    "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "franco-sivetti",
+   "nombre": "Franco Sivetti",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-05-30",
+   "altura": 1.78,
    "foto": null
   },
   {
@@ -221,5 +221,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

@@ -40,6 +40,16 @@
    "foto": null
   },
   {
+   "id": "lucas-angelini",
+   "nombre": "Lucas Angelini",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1995-01-28",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
    "id": "rodrigo-mazur",
    "nombre": "Rodrigo Mazur",
    "nacionalidad": "Argentina",
@@ -57,16 +67,6 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2000-05-05",
    "altura": 1.78,
-   "foto": null
-  },
-  {
-   "id": "lucas-angelini",
-   "nombre": "Lucas Angelini",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1995-01-28",
-   "altura": 1.85,
    "foto": null
   },
   {
@@ -251,5 +251,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

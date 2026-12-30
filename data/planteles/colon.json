@@ -90,16 +90,6 @@
    "foto": null
   },
   {
-   "id": "sebastian-olmedo",
-   "nombre": "Sebastián Olmedo",
-   "nacionalidad": "Paraguay",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-06-21",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "emanuel-beltran",
    "nombre": "Emanuel Beltrán",
    "nacionalidad": "Uruguay",
@@ -261,5 +251,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

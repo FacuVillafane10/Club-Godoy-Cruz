@@ -94,16 +94,6 @@
    "foto": null
   },
   {
-   "id": "nazareno-fernandez-colombo",
-   "nombre": "Nazareno Fernández Colombo",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1997-01-12",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "aaron-sandoval",
    "nombre": "Aaron Sandoval",
    "nacionalidad": "Argentina",
@@ -121,6 +111,16 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1994-07-25",
    "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "milton-ramos",
+   "nombre": "Milton Ramos",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-08-11",
+   "altura": 1.7,
    "foto": null
   },
   {
@@ -154,6 +154,16 @@
    "foto": null
   },
   {
+   "id": "juan-manuel-olivares",
+   "nombre": "Juan Manuel Olivares",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1988-07-14",
+   "altura": 1.7,
+   "foto": null
+  },
+  {
    "id": "gabriel-canete",
    "nombre": "Gabriel Cañete",
    "nacionalidad": "Argentina",
@@ -161,26 +171,6 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1999-02-23",
    "altura": 1.8,
-   "foto": null
-  },
-  {
-   "id": "franco-rodriguez",
-   "nombre": "Franco Rodriguez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1999-09-25",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
-   "id": "gonzalo-cozzoni",
-   "nombre": "Gonzalo Cozzoni",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1988-06-25",
-   "altura": 1.84,
    "foto": null
   },
   {
@@ -244,16 +234,6 @@
    "foto": null
   },
   {
-   "id": "matias-gonzalez",
-   "nombre": "Matias Gonzalez",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "1999-07-02",
-   "altura": 1.77,
-   "foto": null
-  },
-  {
    "id": "facundo-villarreal",
    "nombre": "Facundo Villarreal",
    "nacionalidad": "Argentina",
@@ -275,5 +255,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

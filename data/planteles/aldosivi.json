@@ -30,16 +30,6 @@
    "foto": null
   },
   {
-   "id": "braian-cufre",
-   "nombre": "Braian Cufré",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "1996-12-15",
-   "altura": 1.79,
-   "foto": null
-  },
-  {
    "id": "leonardo-sigali",
    "nombre": "Leonardo Sigali",
    "nacionalidad": "Argentina",
@@ -137,16 +127,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "2004-07-10",
    "altura": 1.87,
-   "foto": null
-  },
-  {
-   "id": "martin-garcia",
-   "nombre": "Martín García",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2005-08-06",
-   "altura": 1.82,
    "foto": null
   },
   {
@@ -291,5 +271,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

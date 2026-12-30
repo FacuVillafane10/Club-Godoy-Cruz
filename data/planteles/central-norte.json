@@ -200,16 +200,6 @@
    "foto": null
   },
   {
-   "id": "matias-moravec",
-   "nombre": "Matias Moravec",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2001-04-12",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "kevin-isa-luna",
    "nombre": "Kevin Isa Luna",
    "nacionalidad": "Argentina",
@@ -227,6 +217,16 @@
    "puesto": "Segundo Delantero",
    "nacimiento": "1997-08-05",
    "altura": 1.7,
+   "foto": null
+  },
+  {
+   "id": "ramiro-costa",
+   "nombre": "Ramiro Costa",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-08-21",
+   "altura": 1.91,
    "foto": null
   },
   {
@@ -257,16 +257,6 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1993-08-26",
    "altura": 1.78,
-   "foto": null
-  },
-  {
-   "id": "ramiro-costa",
-   "nombre": "Ramiro Costa",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1992-08-21",
-   "altura": 1.91,
    "foto": null
   },
   {
@@ -301,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

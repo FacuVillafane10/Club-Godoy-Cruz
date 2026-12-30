@@ -50,26 +50,6 @@
    "foto": null
   },
   {
-   "id": "fernando-moreyra",
-   "nombre": "Fernando Moreyra",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1990-08-09",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
-   "id": "facundo-diaz",
-   "nombre": "Facundo Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-06-15",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "fernando-evangelista",
    "nombre": "Fernando Evangelista",
    "nacionalidad": "Argentina",
@@ -90,6 +70,16 @@
    "foto": null
   },
   {
+   "id": "fernando-moreyra",
+   "nombre": "Fernando Moreyra",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1990-08-09",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
    "id": "santiago-piccioni",
    "nombre": "Santiago Piccioni",
    "nacionalidad": "Argentina",
@@ -97,6 +87,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-02-12",
    "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "facundo-diaz",
+   "nombre": "Facundo Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-06-15",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -210,16 +210,6 @@
    "foto": null
   },
   {
-   "id": "diego-armando-diaz",
-   "nombre": "Diego Armando Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-10",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "franco-soldano",
    "nombre": "Franco Soldano",
    "nacionalidad": "Argentina",
@@ -240,13 +230,13 @@
    "foto": null
   },
   {
-   "id": "renzo-reynaga",
-   "nombre": "Renzo Reynaga",
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
    "nacionalidad": "Argentina",
    "posicion": "delantero",
    "puesto": "Centro Delantero",
-   "nacimiento": "1999-06-02",
-   "altura": 1.84,
+   "nacimiento": "2002-01-10",
+   "altura": 1.76,
    "foto": null
   },
   {
@@ -301,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

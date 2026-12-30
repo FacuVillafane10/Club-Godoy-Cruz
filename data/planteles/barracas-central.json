@@ -200,16 +200,6 @@
    "foto": null
   },
   {
-   "id": "yeison-gordillo",
-   "nombre": "Yeison Gordillo",
-   "nacionalidad": "Colombia",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1992-06-25",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "rodrigo-bogarin",
    "nombre": "Rodrigo Bogarín",
    "nacionalidad": "Paraguay",
@@ -341,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

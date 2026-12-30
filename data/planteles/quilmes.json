@@ -10,6 +10,16 @@
  ],
  "jugadores": [
   {
+   "id": "lautaro-maldonado",
+   "nombre": "Lautaro Maldonado",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-01-05",
+   "altura": 1.92,
+   "foto": null
+  },
+  {
    "id": "joaquin-canadell",
    "nombre": "Joaquín Canadell",
    "nacionalidad": "Argentina",
@@ -161,5 +171,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

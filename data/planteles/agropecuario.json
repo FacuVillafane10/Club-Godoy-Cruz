@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "santiago-silva",
-   "nombre": "Santiago Silva",
-   "nacionalidad": "Uruguay",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1999-05-11",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "german-salort",
    "nombre": "Germán Salort",
    "nacionalidad": "Argentina",
@@ -27,6 +17,16 @@
    "puesto": "Arquero",
    "nacimiento": "1988-10-14",
    "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "santiago-silva",
+   "nombre": "Santiago Silva",
+   "nacionalidad": "Uruguay",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1999-05-11",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -200,16 +200,6 @@
    "foto": null
   },
   {
-   "id": "milton-ramos",
-   "nombre": "Milton Ramos",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1994-08-11",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
    "id": "antonio-napolitano",
    "nombre": "Antonio Napolitano",
    "nacionalidad": "Argentina",
@@ -351,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

@@ -10,6 +10,16 @@
  ],
  "jugadores": [
   {
+   "id": "maximo-cabrera",
+   "nombre": "Máximo Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2006-08-27",
+   "altura": null,
+   "foto": null
+  },
+  {
    "id": "harlen-castillo",
    "nombre": "Harlen Castillo",
    "nacionalidad": "Colombia",
@@ -270,16 +280,6 @@
    "foto": null
   },
   {
-   "id": "franco-torres",
-   "nombre": "Franco Torres",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "1999-05-25",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
    "id": "agustin-auzmendi",
    "nombre": "Agustín Auzmendi",
    "nacionalidad": "Argentina",
@@ -311,5 +311,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

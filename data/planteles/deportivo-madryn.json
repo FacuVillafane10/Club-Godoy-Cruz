@@ -140,6 +140,16 @@
    "foto": null
   },
   {
+   "id": "facundo-mansilla",
+   "nombre": "Facundo Mansilla",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-02-27",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
    "id": "alejandro-gutierrez",
    "nombre": "Alejandro Gutierrez",
    "nacionalidad": "Colombia",
@@ -351,5 +361,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

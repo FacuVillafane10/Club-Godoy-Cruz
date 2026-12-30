@@ -30,6 +30,16 @@
    "foto": null
   },
   {
+   "id": "agustin-rufinetti",
+   "nombre": "Agustín Rufinetti",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-01-27",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
    "id": "rodrigo-ayala",
    "nombre": "Rodrigo Ayala",
    "nacionalidad": "Argentina",
@@ -60,16 +70,6 @@
    "foto": null
   },
   {
-   "id": "nicolas-ferreyra",
-   "nombre": "Nicolas Ferreyra",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1993-03-30",
-   "altura": 1.94,
-   "foto": null
-  },
-  {
    "id": "christian-moreno",
    "nombre": "Christian Moreno",
    "nacionalidad": "Argentina",
@@ -77,6 +77,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1996-04-27",
    "altura": 1.87,
+   "foto": null
+  },
+  {
+   "id": "ivan-cabrera",
+   "nombre": "Iván Cabrera",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-02-17",
+   "altura": 1.79,
    "foto": null
   },
   {
@@ -190,6 +200,16 @@
    "foto": null
   },
   {
+   "id": "facundo-sanchez",
+   "nombre": "Facundo Sanchez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2005-08-07",
+   "altura": 1.81,
+   "foto": null
+  },
+  {
    "id": "jorge-juarez",
    "nombre": "Jorge Juarez",
    "nacionalidad": "Argentina",
@@ -217,6 +237,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2004-03-31",
    "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "luis-ayala",
+   "nombre": "Luis Ayala",
+   "nacionalidad": "Paraguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2005-05-18",
+   "altura": 1.74,
    "foto": null
   },
   {
@@ -371,5 +401,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

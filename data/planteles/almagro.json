@@ -70,6 +70,16 @@
    "foto": null
   },
   {
+   "id": "luciano-correa",
+   "nombre": "Luciano Correa",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2002-06-29",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
    "id": "matias-cortave",
    "nombre": "Matías Cortave",
    "nacionalidad": "Argentina",
@@ -100,16 +110,6 @@
    "foto": null
   },
   {
-   "id": "aldo-rimbelitti",
-   "nombre": "Aldo Rimbelitti",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2004-01-10",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "santiago-chamorro",
    "nombre": "Santiago Chamorro",
    "nacionalidad": "Argentina",
@@ -117,6 +117,26 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-05-30",
    "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "alexis-schmidt",
+   "nombre": "Alexis Schmidt",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-01-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "aldo-rimbelitti",
+   "nombre": "Aldo Rimbelitti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-10",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -271,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

@@ -170,16 +170,6 @@
    "foto": null
   },
   {
-   "id": "facundo-sanchez",
-   "nombre": "Facundo Sanchez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2005-08-07",
-   "altura": 1.81,
-   "foto": null
-  },
-  {
    "id": "agustin-cardozo",
    "nombre": "Agustin Cardozo",
    "nacionalidad": "Argentina",
@@ -251,5 +241,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

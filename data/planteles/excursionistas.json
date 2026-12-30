@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "lucas-mulazzi",
-   "nombre": "Lucas Mulazzi",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-09-27",
-   "altura": 1.87,
-   "foto": null
-  },
-  {
    "id": "david-ledesma",
    "nombre": "David Ledesma",
    "nacionalidad": "Argentina",
@@ -97,6 +87,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-12-16",
    "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "lucas-mulazzi",
+   "nombre": "Lucas Mulazzi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-09-27",
+   "altura": 1.87,
    "foto": null
   },
   {
@@ -270,16 +270,6 @@
    "foto": null
   },
   {
-   "id": "mateo-cardozo",
-   "nombre": "Mateo Cardozo",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2003-06-26",
-   "altura": 1.65,
-   "foto": null
-  },
-  {
    "id": "maximo-blanco",
    "nombre": "Maximo Blanco",
    "nacionalidad": "Argentina",
@@ -287,6 +277,16 @@
    "puesto": "Delantero Derecho",
    "nacimiento": "2003-05-04",
    "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "mateo-cardozo",
+   "nombre": "Mateo Cardozo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2003-06-26",
+   "altura": 1.65,
    "foto": null
   },
   {
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

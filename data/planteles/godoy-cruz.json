@@ -55,6 +55,16 @@
    "foto": null
   },
   {
+   "id": "braian-cufre",
+   "nombre": "Braian Cufré",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "1996-12-15",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
    "id": "diego-viera",
    "nombre": "Diego Viera",
    "nacionalidad": "Paraguay",
@@ -305,6 +315,16 @@
    "foto": null
   },
   {
+   "id": "matias-gonzalez",
+   "nombre": "Matias Gonzalez",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "1999-07-02",
+   "altura": 1.77,
+   "foto": null
+  },
+  {
    "id": "nahuel-ulariaga",
    "nombre": "Nahuel Ulariaga",
    "nacionalidad": "Argentina",
@@ -326,5 +346,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

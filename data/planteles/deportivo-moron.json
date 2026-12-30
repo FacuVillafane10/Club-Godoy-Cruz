@@ -130,16 +130,6 @@
    "foto": null
   },
   {
-   "id": "emiliano-franco",
-   "nombre": "Emiliano Franco",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1994-10-21",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "gaston-gonzalez",
    "nombre": "Gastón González",
    "nacionalidad": "Argentina",
@@ -160,13 +150,13 @@
    "foto": null
   },
   {
-   "id": "juan-manuel-olivares",
-   "nombre": "Juan Manuel Olivares",
+   "id": "emiliano-franco",
+   "nombre": "Emiliano Franco",
    "nacionalidad": "Argentina",
    "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "1988-07-14",
-   "altura": 1.7,
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-10-21",
+   "altura": 1.82,
    "foto": null
   },
   {
@@ -271,5 +261,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

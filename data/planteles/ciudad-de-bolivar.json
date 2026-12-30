@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "agustin-rufinetti",
-   "nombre": "Agustín Rufinetti",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "2000-01-27",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "enzo-alvarez",
    "nombre": "Enzo Álvarez",
    "nacionalidad": "Argentina",
@@ -117,16 +107,6 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "1999-06-03",
    "altura": 1.83,
-   "foto": null
-  },
-  {
-   "id": "ezequiel-navarro",
-   "nombre": "Ezequiel Navarro",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-07-06",
-   "altura": 1.77,
    "foto": null
   },
   {
@@ -331,5 +311,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "agustin-dattola",
-   "nombre": "Agustín Dattola",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-04-20",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "gerardo-alegre-rojas",
    "nombre": "Gerardo Alegre Rojas",
    "nacionalidad": "Argentina",
@@ -77,6 +67,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-04-18",
    "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "agustin-dattola",
+   "nombre": "Agustín Dattola",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-20",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -331,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-29T17:30:35.002Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

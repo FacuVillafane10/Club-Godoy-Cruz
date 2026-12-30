@@ -90,16 +90,6 @@
    "foto": null
   },
   {
-   "id": "leonel-ortiz",
-   "nombre": "Leonel Ortíz",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2002-02-23",
-   "altura": 1.95,
-   "foto": null
-  },
-  {
    "id": "ezequiel-aguirre",
    "nombre": "Ezequiel Aguirre",
    "nacionalidad": "Argentina",
@@ -167,16 +157,6 @@
    "puesto": "Volante Derecho",
    "nacimiento": "2004-02-26",
    "altura": 1.67,
-   "foto": null
-  },
-  {
-   "id": "tomas-almada",
-   "nombre": "Tomas Almada",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2005-06-09",
-   "altura": 1.74,
    "foto": null
   },
   {
@@ -281,5 +261,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

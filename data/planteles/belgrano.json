@@ -80,16 +80,6 @@
    "foto": null
   },
   {
-   "id": "federico-ricca",
-   "nombre": "Federico Ricca",
-   "nacionalidad": "Uruguay",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1994-12-01",
-   "altura": 1.79,
-   "foto": null
-  },
-  {
    "id": "lisandro-lopez",
    "nombre": "Lisandro López",
    "nacionalidad": "Argentina",
@@ -261,5 +251,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

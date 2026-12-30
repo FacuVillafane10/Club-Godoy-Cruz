@@ -50,6 +50,16 @@
    "foto": null
   },
   {
+   "id": "nicolas-morro",
+   "nombre": "Nicolás Morro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1997-08-29",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
    "id": "milton-leyendeker",
    "nombre": "Milton Leyendeker",
    "nacionalidad": "Argentina",
@@ -67,16 +77,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "1994-07-09",
    "altura": 1.89,
-   "foto": null
-  },
-  {
-   "id": "nicolas-morro",
-   "nombre": "Nicolás Morro",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1997-08-29",
-   "altura": 1.82,
    "foto": null
   },
   {
@@ -110,16 +110,6 @@
    "foto": null
   },
   {
-   "id": "luis-jerez-silva",
-   "nombre": "Luis Jerez Silva",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1989-02-20",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "juan-de-tomaso",
    "nombre": "Juan De Tomaso",
    "nacionalidad": "Argentina",
@@ -127,6 +117,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "1993-06-30",
    "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "luis-jerez-silva",
+   "nombre": "Luis Jerez Silva",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1989-02-20",
+   "altura": 1.83,
    "foto": null
   },
   {
@@ -231,5 +231,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

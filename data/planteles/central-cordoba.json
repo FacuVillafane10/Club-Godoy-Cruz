@@ -70,16 +70,6 @@
    "foto": null
   },
   {
-   "id": "facundo-mansilla",
-   "nombre": "Facundo Mansilla",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-02-27",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "jose-gomez",
    "nombre": "José Gómez",
    "nacionalidad": "Argentina",
@@ -341,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-28T20:18:19.226Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }

@@ -120,16 +120,6 @@
    "foto": null
   },
   {
-   "id": "ivan-cabrera",
-   "nombre": "Iván Cabrera",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-02-17",
-   "altura": 1.79,
-   "foto": null
-  },
-  {
    "id": "julian-vila",
    "nombre": "Julian Vila",
    "nacionalidad": "Argentina",
@@ -291,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-30T20:31:56.677Z"
 }
