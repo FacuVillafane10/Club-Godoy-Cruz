@@ -26,6 +26,23 @@
         {
           "position": 2,
           "team": {
+            "id": "manchester-city",
+            "name": "Manchester City",
+            "shortName": "MNC",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+          },
+          "played": 18,
+          "won": 10,
+          "drawn": 5,
+          "lost": 3,
+          "goalsFor": 34,
+          "goalsAgainst": 22,
+          "goalDiff": 12,
+          "points": 35
+        },
+        {
+          "position": 3,
+          "team": {
             "id": "brighton-hove-albion",
             "name": "Brighton & Hove Albion",
             "shortName": "BHA",
@@ -41,24 +58,24 @@
           "points": 34
         },
         {
-          "position": 3,
+          "position": 4,
           "team": {
-            "id": "manchester-city",
-            "name": "Manchester City",
-            "shortName": "MNC",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+            "id": "leeds-united",
+            "name": "Leeds United",
+            "shortName": "LEE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
           },
-          "played": 17,
-          "won": 10,
-          "drawn": 4,
-          "lost": 3,
-          "goalsFor": 34,
-          "goalsAgainst": 22,
-          "goalDiff": 12,
-          "points": 34
+          "played": 18,
+          "won": 8,
+          "drawn": 6,
+          "lost": 4,
+          "goalsFor": 27,
+          "goalsAgainst": 14,
+          "goalDiff": 13,
+          "points": 30
         },
         {
-          "position": 4,
+          "position": 5,
           "team": {
             "id": "liverpool",
             "name": "Liverpool",
@@ -75,7 +92,7 @@
           "points": 30
         },
         {
-          "position": 5,
+          "position": 6,
           "team": {
             "id": "aston-villa",
             "name": "Aston Villa",
@@ -90,23 +107,6 @@
           "goalsAgainst": 23,
           "goalDiff": 8,
           "points": 28
-        },
-        {
-          "position": 6,
-          "team": {
-            "id": "leeds-united",
-            "name": "Leeds United",
-            "shortName": "LEE",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
-          },
-          "played": 17,
-          "won": 7,
-          "drawn": 6,
-          "lost": 4,
-          "goalsFor": 22,
-          "goalsAgainst": 14,
-          "goalDiff": 8,
-          "points": 27
         },
         {
           "position": 7,
@@ -145,23 +145,6 @@
         {
           "position": 9,
           "team": {
-            "id": "hull-city",
-            "name": "Hull City",
-            "shortName": "HUL",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
-          },
-          "played": 17,
-          "won": 6,
-          "drawn": 7,
-          "lost": 4,
-          "goalsFor": 23,
-          "goalsAgainst": 17,
-          "goalDiff": 6,
-          "points": 25
-        },
-        {
-          "position": 10,
-          "team": {
             "id": "newcastle-united",
             "name": "Newcastle United",
             "shortName": "NEW",
@@ -174,6 +157,23 @@
           "goalsFor": 26,
           "goalsAgainst": 23,
           "goalDiff": 3,
+          "points": 25
+        },
+        {
+          "position": 10,
+          "team": {
+            "id": "hull-city",
+            "name": "Hull City",
+            "shortName": "HUL",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+          },
+          "played": 18,
+          "won": 6,
+          "drawn": 7,
+          "lost": 5,
+          "goalsFor": 23,
+          "goalsAgainst": 22,
+          "goalDiff": 1,
           "points": 25
         },
         {
@@ -213,6 +213,23 @@
         {
           "position": 13,
           "team": {
+            "id": "everton",
+            "name": "Everton",
+            "shortName": "EVE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+          },
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goalsFor": 18,
+          "goalsAgainst": 25,
+          "goalDiff": -7,
+          "points": 19
+        },
+        {
+          "position": 14,
+          "team": {
             "id": "nottingham-forest",
             "name": "Nottingham Forest",
             "shortName": "NFO",
@@ -225,23 +242,6 @@
           "goalsFor": 17,
           "goalsAgainst": 23,
           "goalDiff": -6,
-          "points": 18
-        },
-        {
-          "position": 14,
-          "team": {
-            "id": "everton",
-            "name": "Everton",
-            "shortName": "EVE",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
-          },
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goalsFor": 18,
-          "goalsAgainst": 25,
-          "goalDiff": -7,
           "points": 18
         },
         {
