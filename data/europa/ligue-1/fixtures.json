@@ -6103,27 +6103,6 @@
         "matchday": 19
       },
       {
-        "id": "401876322",
-        "round": "Fecha 20",
-        "date": "2027-02-13T00:00:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "aj-auxerre",
-          "name": "AJ Auxerre",
-          "shortName": "AUX",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
-        },
-        "away": {
-          "id": "strasbourg",
-          "name": "Strasbourg",
-          "shortName": "STR",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png"
-        },
-        "score": null,
-        "venue": "Stade de l'Abbé-Deschamps",
-        "matchday": 20
-      },
-      {
         "id": "401876321",
         "round": "Fecha 20",
         "date": "2027-02-13T00:00:00-03:00",
@@ -6187,27 +6166,6 @@
         "matchday": 20
       },
       {
-        "id": "401876318",
-        "round": "Fecha 20",
-        "date": "2027-02-13T00:00:00-03:00",
-        "status": "programado",
-        "home": {
-          "id": "lorient",
-          "name": "Lorient",
-          "shortName": "LOR",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png"
-        },
-        "away": {
-          "id": "le-havre-ac",
-          "name": "Le Havre AC",
-          "shortName": "HAC",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png"
-        },
-        "score": null,
-        "venue": "Stade du Moustoir - Yves Allainmat",
-        "matchday": 20
-      },
-      {
         "id": "401876317",
         "round": "Fecha 20",
         "date": "2027-02-13T00:00:00-03:00",
@@ -6250,9 +6208,51 @@
         "matchday": 20
       },
       {
+        "id": "401876322",
+        "round": "Fecha 20",
+        "date": "2027-02-13T16:45:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "aj-auxerre",
+          "name": "AJ Auxerre",
+          "shortName": "AUX",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
+        },
+        "away": {
+          "id": "strasbourg",
+          "name": "Strasbourg",
+          "shortName": "STR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png"
+        },
+        "score": null,
+        "venue": "Stade de l'Abbé-Deschamps",
+        "matchday": 20
+      },
+      {
+        "id": "401876318",
+        "round": "Fecha 20",
+        "date": "2027-02-13T16:45:00-03:00",
+        "status": "programado",
+        "home": {
+          "id": "lorient",
+          "name": "Lorient",
+          "shortName": "LOR",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png"
+        },
+        "away": {
+          "id": "le-havre-ac",
+          "name": "Le Havre AC",
+          "shortName": "HAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png"
+        },
+        "score": null,
+        "venue": "Stade du Moustoir - Yves Allainmat",
+        "matchday": 20
+      },
+      {
         "id": "401876315",
         "round": "Fecha 20",
-        "date": "2027-02-13T00:00:00-03:00",
+        "date": "2027-02-13T16:45:00-03:00",
         "status": "programado",
         "home": {
           "id": "paris-fc",
@@ -6273,7 +6273,7 @@
       {
         "id": "401876314",
         "round": "Fecha 20",
-        "date": "2027-02-13T00:00:00-03:00",
+        "date": "2027-02-14T11:00:00-03:00",
         "status": "programado",
         "home": {
           "id": "toulouse",
