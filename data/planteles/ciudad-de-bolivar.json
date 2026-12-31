@@ -250,16 +250,6 @@
    "foto": null
   },
   {
-   "id": "lautaro-villegas",
-   "nombre": "Lautaro Villegas",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1996-09-06",
-   "altura": 1.74,
-   "foto": null
-  },
-  {
    "id": "facundo-beretta",
    "nombre": "Facundo Beretta",
    "nacionalidad": "Argentina",
@@ -311,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

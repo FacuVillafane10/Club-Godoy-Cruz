@@ -1,13 +1,7 @@
 {
  "schemaVersion": 1,
  "equipo": "Patronato",
- "cuerpoTecnico": [
-  {
-   "nombre": "Marcelo Fuentes",
-   "nacionalidad": "Argentina",
-   "rol": "Entrenador"
-  }
- ],
+ "cuerpoTecnico": [],
  "jugadores": [
   {
    "id": "alan-sosa",
@@ -70,6 +64,16 @@
    "foto": null
   },
   {
+   "id": "facundo-diaz",
+   "nombre": "Facundo Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-06-15",
+   "altura": 1.9,
+   "foto": null
+  },
+  {
    "id": "fernando-moreyra",
    "nombre": "Fernando Moreyra",
    "nacionalidad": "Argentina",
@@ -87,16 +91,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-02-12",
    "altura": 1.93,
-   "foto": null
-  },
-  {
-   "id": "facundo-diaz",
-   "nombre": "Facundo Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-06-15",
-   "altura": 1.9,
    "foto": null
   },
   {
@@ -230,16 +224,6 @@
    "foto": null
   },
   {
-   "id": "diego-armando-diaz",
-   "nombre": "Diego Armando Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-10",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "hernan-rivero",
    "nombre": "Hernán Rivero",
    "nacionalidad": "Argentina",
@@ -247,6 +231,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1992-09-12",
    "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-10",
+   "altura": 1.76,
    "foto": null
   },
   {
@@ -291,5 +285,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

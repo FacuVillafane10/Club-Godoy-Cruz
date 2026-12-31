@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "damian-martinez",
-   "nombre": "Damián Martínez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1990-01-31",
-   "altura": 1.77,
-   "foto": null
-  },
-  {
    "id": "rodrigo-insua",
    "nombre": "Rodrigo Insúa",
    "nacionalidad": "Argentina",
@@ -127,16 +117,6 @@
    "puesto": "Defensa Central",
    "nacimiento": "1989-10-18",
    "altura": 1.86,
-   "foto": null
-  },
-  {
-   "id": "gaston-campi",
-   "nombre": "Gaston Campi",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1991-04-06",
-   "altura": 1.93,
    "foto": null
   },
   {
@@ -290,16 +270,6 @@
    "foto": null
   },
   {
-   "id": "wilfredo-rivera",
-   "nombre": "Wilfredo Rivera",
-   "nacionalidad": null,
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2003-10-14",
-   "altura": 1.68,
-   "foto": null
-  },
-  {
    "id": "enzo-taborda",
    "nombre": "Enzo Taborda",
    "nacionalidad": "Argentina",
@@ -331,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

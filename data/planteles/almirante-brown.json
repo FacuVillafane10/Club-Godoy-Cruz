@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "bruno-galvan",
-   "nombre": "Bruno Galvan",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1994-05-08",
-   "altura": 1.86,
-   "foto": null
-  },
-  {
    "id": "augusto-bottini",
    "nombre": "Augusto Bottini",
    "nacionalidad": "Argentina",
@@ -60,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "gerardo-alegre-rojas",
-   "nombre": "Gerardo Alegre Rojas",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-04-18",
-   "altura": 1.91,
-   "foto": null
-  },
-  {
    "id": "agustin-dattola",
    "nombre": "Agustín Dattola",
    "nacionalidad": "Argentina",
@@ -77,6 +57,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-04-20",
    "altura": 1.9,
+   "foto": null
+  },
+  {
+   "id": "gerardo-alegre-rojas",
+   "nombre": "Gerardo Alegre Rojas",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-18",
+   "altura": 1.91,
    "foto": null
   },
   {
@@ -331,5 +321,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

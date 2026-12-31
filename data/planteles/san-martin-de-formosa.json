@@ -160,36 +160,6 @@
    "foto": null
   },
   {
-   "id": "marcelo-bobadilla",
-   "nombre": "Marcelo Bobadilla",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1995-06-09",
-   "altura": 1.67,
-   "foto": null
-  },
-  {
-   "id": "oscar-chiquichano",
-   "nombre": "Oscar Chiquichano",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1994-12-20",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
-   "id": "edwin-santilli",
-   "nombre": "Edwin Santilli",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2003-11-01",
-   "altura": null,
-   "foto": null
-  },
-  {
    "id": "braian-aquino",
    "nombre": "Braian Aquino",
    "nacionalidad": "Argentina",
@@ -250,6 +220,36 @@
    "foto": null
   },
   {
+   "id": "marcelo-bobadilla",
+   "nombre": "Marcelo Bobadilla",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1995-06-09",
+   "altura": 1.67,
+   "foto": null
+  },
+  {
+   "id": "oscar-chiquichano",
+   "nombre": "Oscar Chiquichano",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-12-20",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "edwin-santilli",
+   "nombre": "Edwin Santilli",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2003-11-01",
+   "altura": null,
+   "foto": null
+  },
+  {
    "id": "ricardo-tapia",
    "nombre": "Ricardo Tapia",
    "nacionalidad": "Argentina",
@@ -300,16 +300,6 @@
    "foto": null
   },
   {
-   "id": "lautaro-ceratto",
-   "nombre": "Lautaro Ceratto",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1992-03-01",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
    "id": "favio-duran",
    "nombre": "Favio Durán",
    "nacionalidad": "Argentina",
@@ -327,6 +317,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1998-08-02",
    "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "lautaro-ceratto",
+   "nombre": "Lautaro Ceratto",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1992-03-01",
+   "altura": 1.8,
    "foto": null
   },
   {
@@ -351,5 +351,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

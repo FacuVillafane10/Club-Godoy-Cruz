@@ -130,16 +130,6 @@
    "foto": null
   },
   {
-   "id": "francisco-gonzalez-metilli",
-   "nombre": "Francisco González Metilli",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "1997-03-29",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "ramiro-tulian",
    "nombre": "Ramiro Tulian",
    "nacionalidad": "Argentina",
@@ -251,5 +241,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

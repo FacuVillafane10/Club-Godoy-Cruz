@@ -285,16 +285,6 @@
    "foto": null
   },
   {
-   "id": "facundo-altamira",
-   "nombre": "Facundo Altamira",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2001-08-03",
-   "altura": 1.83,
-   "foto": null
-  },
-  {
    "id": "domingo-blanco",
    "nombre": "Domingo Blanco",
    "nacionalidad": "Argentina",
@@ -306,5 +296,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

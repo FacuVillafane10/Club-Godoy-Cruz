@@ -30,16 +30,6 @@
    "foto": null
   },
   {
-   "id": "gabriel-paredes",
-   "nombre": "Gabriel Paredes",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2003-12-12",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "patricio-romero",
    "nombre": "Patricio Romero",
    "nacionalidad": "Argentina",
@@ -47,6 +37,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "1993-03-24",
    "altura": 1.79,
+   "foto": null
+  },
+  {
+   "id": "gabriel-paredes",
+   "nombre": "Gabriel Paredes",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2003-12-12",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -100,16 +100,6 @@
    "foto": null
   },
   {
-   "id": "juan-ignacio-motroni",
-   "nombre": "Juan Ignacio Motroni",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1998-12-30",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
    "id": "martin-gonzalez",
    "nombre": "Martin Gonzalez",
    "nacionalidad": "Argentina",
@@ -117,6 +107,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "2001-01-13",
    "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "juan-ignacio-motroni",
+   "nombre": "Juan Ignacio Motroni",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1998-12-30",
+   "altura": 1.8,
    "foto": null
   },
   {
@@ -140,16 +140,6 @@
    "foto": null
   },
   {
-   "id": "valentin-matlis",
-   "nombre": "Valentin Matlis",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "2000-06-13",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "matias-ledesma",
    "nombre": "Matías Ledesma",
    "nacionalidad": "Argentina",
@@ -157,6 +147,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "1999-03-30",
    "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "valentin-matlis",
+   "nombre": "Valentin Matlis",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-06-13",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -321,5 +321,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

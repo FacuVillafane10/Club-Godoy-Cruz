@@ -230,6 +230,16 @@
    "foto": null
   },
   {
+   "id": "facundo-altamira",
+   "nombre": "Facundo Altamira",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2001-08-03",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
    "id": "diego-barrera",
    "nombre": "Diego Barrera",
    "nacionalidad": "Argentina",
@@ -331,5 +341,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

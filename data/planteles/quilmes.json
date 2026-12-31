@@ -90,6 +90,16 @@
    "foto": null
   },
   {
+   "id": "lautaro-laborie",
+   "nombre": "Lautaro Laborie",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2001-01-04",
+   "altura": 1.79,
+   "foto": null
+  },
+  {
    "id": "ramiro-martinez",
    "nombre": "Ramiro Martinez",
    "nacionalidad": "Argentina",
@@ -171,5 +181,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

@@ -60,16 +60,6 @@
    "foto": null
   },
   {
-   "id": "felipe-coronel",
-   "nombre": "Felipe Coronel",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-09-03",
-   "altura": 1.79,
-   "foto": null
-  },
-  {
    "id": "ivan-zafarana",
    "nombre": "Iván Zafarana",
    "nacionalidad": "Argentina",
@@ -77,6 +67,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1995-04-22",
    "altura": 1.84,
+   "foto": null
+  },
+  {
+   "id": "felipe-coronel",
+   "nombre": "Felipe Coronel",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-09-03",
+   "altura": 1.79,
    "foto": null
   },
   {
@@ -150,6 +150,16 @@
    "foto": null
   },
   {
+   "id": "matias-rodriguez",
+   "nombre": "Matias Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-03-29",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
    "id": "nicolas-barrientos",
    "nombre": "Nicolás Barrientos",
    "nacionalidad": "Argentina",
@@ -167,16 +177,6 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2003-01-01",
    "altura": 1.72,
-   "foto": null
-  },
-  {
-   "id": "matias-rodriguez",
-   "nombre": "Matias Rodríguez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "1993-03-29",
-   "altura": 1.75,
    "foto": null
   },
   {
@@ -220,6 +220,16 @@
    "foto": null
   },
   {
+   "id": "claudio-campostrini",
+   "nombre": "Claudio Campostrini",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-11-04",
+   "altura": 1.95,
+   "foto": null
+  },
+  {
    "id": "bruno-medina",
    "nombre": "Bruno Medina",
    "nacionalidad": "Argentina",
@@ -237,16 +247,6 @@
    "puesto": "Centro Delantero",
    "nacimiento": "2002-11-10",
    "altura": 1.86,
-   "foto": null
-  },
-  {
-   "id": "claudio-campostrini",
-   "nombre": "Claudio Campostrini",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1999-11-04",
-   "altura": 1.95,
    "foto": null
   },
   {
@@ -281,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

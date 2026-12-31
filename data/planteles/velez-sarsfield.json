@@ -70,6 +70,16 @@
    "foto": null
   },
   {
+   "id": "patricio-pernicone",
+   "nombre": "Patricio Pernicone",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-07-04",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
    "id": "emanuel-mammana",
    "nombre": "Emanuel Mammana",
    "nacionalidad": "Argentina",
@@ -150,6 +160,16 @@
    "foto": null
   },
   {
+   "id": "leonel-roldan",
+   "nombre": "Leonel Roldán",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2004-10-10",
+   "altura": 1.75,
+   "foto": null
+  },
+  {
    "id": "claudio-baeza",
    "nombre": "Claudio Baeza",
    "nacionalidad": "Chile",
@@ -157,16 +177,6 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "1993-12-23",
    "altura": 1.71,
-   "foto": null
-  },
-  {
-   "id": "lucas-robertone",
-   "nombre": "Lucas Robertone",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1997-03-18",
-   "altura": 1.69,
    "foto": null
   },
   {
@@ -281,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-25T16:49:34.810Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }

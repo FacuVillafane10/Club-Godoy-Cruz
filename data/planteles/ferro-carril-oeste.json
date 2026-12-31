@@ -262,18 +262,8 @@
    "nacimiento": "1994-03-22",
    "altura": 1.78,
    "foto": null
-  },
-  {
-   "id": "franco-garcia",
-   "nombre": "Franco García",
-   "nacionalidad": "Uruguay",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1998-05-30",
-   "altura": 1.78,
-   "foto": null
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2026-12-31T17:29:43.685Z"
 }
