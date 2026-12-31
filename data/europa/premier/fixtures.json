@@ -6942,7 +6942,7 @@
         "id": "401878730",
         "round": "Fecha 18",
         "date": "2026-12-30T16:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "coventry-city",
           "name": "Coventry City",
@@ -6957,7 +6957,7 @@
         },
         "score": {
           "home": 1,
-          "away": 2
+          "away": 3
         },
         "venue": "Coventry Building Society Arena",
         "goals": [
@@ -6976,6 +6976,11 @@
             "player": "I. Thiago",
             "minute": "45'",
             "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "F. Carvalho",
+            "minute": "87'"
           }
         ],
         "matchday": 18
@@ -6984,7 +6989,7 @@
         "id": "401879193",
         "round": "Fecha 18",
         "date": "2026-12-30T16:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "crystal-palace",
           "name": "Crystal Palace",
@@ -6999,16 +7004,29 @@
         },
         "score": {
           "home": 0,
-          "away": 0
+          "away": 2
         },
         "venue": "Selhurst Park",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Brooks",
+            "minute": "72'"
+          },
+          {
+            "team": "away",
+            "player": "J. Kluivert",
+            "minute": "90'+2'",
+            "penalty": true
+          }
+        ],
         "matchday": 18
       },
       {
         "id": "401879191",
         "round": "Fecha 18",
         "date": "2026-12-30T16:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "fulham",
           "name": "Fulham",
@@ -7049,7 +7067,7 @@
         "id": "401879188",
         "round": "Fecha 18",
         "date": "2026-12-30T16:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "manchester-united",
           "name": "Manchester United",
@@ -7063,7 +7081,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
         },
         "score": {
-          "home": 1,
+          "home": 2,
           "away": 0
         },
         "venue": "Old Trafford",
@@ -7072,6 +7090,11 @@
             "team": "home",
             "player": "M. Rashford",
             "minute": "2'"
+          },
+          {
+            "team": "home",
+            "player": "B. Fernandes",
+            "minute": "67'"
           }
         ],
         "matchday": 18
@@ -7080,7 +7103,7 @@
         "id": "401879187",
         "round": "Fecha 18",
         "date": "2026-12-30T16:30:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "newcastle-united",
           "name": "Newcastle United",
@@ -7095,7 +7118,7 @@
         },
         "score": {
           "home": 2,
-          "away": 0
+          "away": 2
         },
         "venue": "St. James' Park",
         "goals": [
@@ -7108,6 +7131,16 @@
             "team": "home",
             "player": "H. Barnes",
             "minute": "20'"
+          },
+          {
+            "team": "away",
+            "player": "L. Delap",
+            "minute": "49'"
+          },
+          {
+            "team": "away",
+            "player": "M. Gibbs-White",
+            "minute": "62'"
           }
         ],
         "matchday": 18
@@ -7116,7 +7149,7 @@
         "id": "401879194",
         "round": "Fecha 18",
         "date": "2026-12-30T17:15:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "aston-villa",
           "name": "Aston Villa",
@@ -7130,17 +7163,55 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
         },
         "score": {
-          "home": 0,
-          "away": 0
+          "home": 2,
+          "away": 5
         },
         "venue": "Villa Park",
+        "goals": [
+          {
+            "team": "home",
+            "player": "P. Torres",
+            "minute": "21'"
+          },
+          {
+            "team": "home",
+            "player": "J. McGinn",
+            "minute": "26'",
+            "penalty": true
+          },
+          {
+            "team": "away",
+            "player": "T. Nyoni",
+            "minute": "45'+8'"
+          },
+          {
+            "team": "away",
+            "player": "A. Mac Allister",
+            "minute": "62'"
+          },
+          {
+            "team": "away",
+            "player": "F. Chiesa",
+            "minute": "71'"
+          },
+          {
+            "team": "away",
+            "player": "L. Koumas",
+            "minute": "87'"
+          },
+          {
+            "team": "away",
+            "player": "F. Wirtz",
+            "minute": "89'"
+          }
+        ],
         "matchday": 18
       },
       {
         "id": "401879189",
         "round": "Fecha 18",
         "date": "2026-12-30T17:15:00-03:00",
-        "status": "en-juego",
+        "status": "finalizado",
         "home": {
           "id": "ipswich-town",
           "name": "Ipswich Town",
@@ -7155,9 +7226,31 @@
         },
         "score": {
           "home": 0,
-          "away": 0
+          "away": 4
         },
         "venue": "Portman Road",
+        "goals": [
+          {
+            "team": "away",
+            "player": "M. Caicedo",
+            "minute": "37'"
+          },
+          {
+            "team": "away",
+            "player": "M. Caicedo",
+            "minute": "50'"
+          },
+          {
+            "team": "away",
+            "player": "M. Rogers",
+            "minute": "78'"
+          },
+          {
+            "team": "away",
+            "player": "João Pedro",
+            "minute": "83'"
+          }
+        ],
         "matchday": 18
       },
       {
