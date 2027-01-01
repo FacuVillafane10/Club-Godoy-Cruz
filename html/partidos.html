@@ -7,6 +7,8 @@
     <meta name="description" content="Todos los partidos de la Primera argentina y el fixture de tu club, con horarios, canchas y goleadores. Sumá los partidos a tu calendario." />
     <meta name="author" content="Un hincha" />
     <meta name="theme-color" content="#14508c" />
+    <!-- Modo claro u oscuro antes de pintar: el elegido con el botón o el del sistema (JavaScript/lib/tema.js) -->
+    <script>try{var m=localStorage.getItem('tema'),o=m==='oscuro'||m!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches,h=document.documentElement;h.dataset.tema=o?'oscuro':'claro';h.dataset.bsTheme=o?'dark':'light'}catch(e){}</script>
     <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
     <script>try{var t=JSON.parse(localStorage.getItem('club-tema'));if(t){var r=document.documentElement;for(var k in t.v)r.style.setProperty(k,t.v[k]);r.dataset.patron=t.p;document.querySelector('meta[name="theme-color"]').content=t.v['--club-primario']}}catch(e){}</script>
     <!-- precarga de módulos (npm run precarga, no editar a mano) -->
@@ -31,6 +33,7 @@
     <link rel="modulepreload" href="../JavaScript/lib/lugar.js" />
     <link rel="modulepreload" href="../JavaScript/lib/partidos-dia.js" />
     <link rel="modulepreload" href="../JavaScript/lib/promiedos-partido.js" />
+    <link rel="modulepreload" href="../JavaScript/lib/tema.js" />
     <link rel="modulepreload" href="../JavaScript/lib/todas-ligas.js" />
     <link rel="modulepreload" href="../JavaScript/lib/visitas.js" />
     <script>try{var v=Math.floor(Date.now()/3e5),f=["meta.json","standings.json","fixtures.json","scorers.json","nacional/meta.json","nacional/standings.json","nacional/fixtures.json","nacional/scorers.json","copas/trofeo-de-campeones/meta.json","copas/trofeo-de-campeones/standings.json","copas/trofeo-de-campeones/fixtures.json","copas/copa-argentina/meta.json","copas/copa-argentina/standings.json","copas/copa-argentina/fixtures.json","copas/libertadores/meta.json","copas/libertadores/standings.json","copas/libertadores/fixtures.json","copas/sudamericana/meta.json","copas/sudamericana/standings.json","copas/sudamericana/fixtures.json","cuotas.json"];if(!location.hash||location.hash==='#todas')f=f.concat(["europa/premier/meta.json","europa/premier/standings.json","europa/premier/fixtures.json","europa/laliga/meta.json","europa/laliga/standings.json","europa/laliga/fixtures.json","europa/serie-a/meta.json","europa/serie-a/standings.json","europa/serie-a/fixtures.json","europa/bundesliga/meta.json","europa/bundesliga/standings.json","europa/bundesliga/fixtures.json","europa/ligue-1/meta.json","europa/ligue-1/standings.json","europa/ligue-1/fixtures.json"]);f.forEach(function(a){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='../data/'+a+'?v='+v;document.head.appendChild(l)})}catch(e){}</script>
@@ -86,6 +89,7 @@
             <li class="nav-item"><button type="button" class="nav-link boton-club" data-elegir-club><svg class="icono" aria-hidden="true" focusable="false"><use href="../fotos/iconos.svg#i-shield-halved"></use></svg> <span class="club-boton-texto">Tu club</span></button></li>
             </ul>
           </div>
+          <button type="button" class="boton-tema" data-cambiar-tema aria-pressed="false" aria-label="Modo oscuro" title="Pasar a modo oscuro"><svg class="icono icono-luna" aria-hidden="true" focusable="false"><use href="../fotos/iconos.svg#i-moon"></use></svg><svg class="icono icono-sol" aria-hidden="true" focusable="false"><use href="../fotos/iconos.svg#i-sun"></use></svg></button>
         </div>
       </nav>
     </header>

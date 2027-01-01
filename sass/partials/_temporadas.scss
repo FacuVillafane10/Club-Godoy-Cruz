@@ -42,7 +42,7 @@
 
 .temporadas-movimiento { margin: 1rem 0 0; }
 
-.temporadas-logro { font-weight: 700; color: $azul; }
+.temporadas-logro { font-weight: 700; color: $acento; }
 
 .temporadas-club {
   display: grid;
@@ -63,7 +63,7 @@
   summary {
     padding: 0.6rem 0;
     font-weight: 700;
-    color: $azul;
+    color: $acento;
     cursor: pointer;
   }
 
@@ -89,7 +89,7 @@
 
 .temporadas-partido--g { border-left-color: $ganado; }
 .temporadas-partido--e { border-left-color: $empatado; }
-.temporadas-partido--p { border-left-color: $perdido; }
+.temporadas-partido--p { border-left-color: $perdido-texto; }
 
 .temporadas-cruce {
   display: grid;

@@ -41,7 +41,7 @@
   &--asegurado,
   &--dentro { border-left-color: $ganado; }
   &--fuera,
-  &--imposible { border-left-color: $perdido; }
+  &--imposible { border-left-color: $perdido-texto; }
 }
 
 .simulador-objetivo-tabla {
@@ -86,8 +86,8 @@
   min-height: 44px;
   padding: 0 0.75rem;
   border: 2px solid $azul;
-  background: #fff;
-  color: $azul;
+  background: $fondo;
+  color: $acento;
   font-weight: 700;
   white-space: nowrap;
 
@@ -116,15 +116,15 @@
   min-width: 0;
   min-height: 44px;
   border: 1px solid $gris;
-  background: #fff;
+  background: $fondo;
   color: $tinta;
   font-weight: 700;
 
-  &:hover { border-color: $azul; }
+  &:hover { border-color: $acento; }
 
   &[aria-pressed='true'] {
     background: $azul;
-    border-color: $azul;
+    border-color: $acento;
     color: #fff;
   }
 }
@@ -133,6 +133,6 @@
   margin-bottom: 2rem;
   font-size: 0.9rem;
 
-  summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 700; color: $azul; }
+  summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 700; color: $acento; }
   li + li { margin-top: 0.35rem; }
 }

@@ -396,7 +396,7 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
     strong { font-family: $ancha; font-weight: 600; font-size: 0.95rem; color: $tinta; white-space: nowrap; }
   }
 
-  .tira-vivo { color: $perdido; font-weight: 700; }
+  .tira-vivo { color: $perdido-texto; font-weight: 700; }
 
   .fecha-acciones {
     display: flex;
@@ -413,7 +413,7 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       padding: 0;
       border: 0;
       background: none;
-      color: $azul;
+      color: $acento;
       font-family: $ancha;
       font-weight: 600;
       font-size: 0.9rem;
@@ -479,7 +479,7 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       border-radius: 999px;
       font-size: 0.85rem;
 
-      &.active { background-color: $tinta; border-color: $tinta; }
+      &.active { background-color: $tinta; border-color: $tinta; color: $fondo; } // invertido: oscuro en el claro, claro en el oscuro
     }
 
     .partido { padding-inline: 0.75rem 0; background: none; }

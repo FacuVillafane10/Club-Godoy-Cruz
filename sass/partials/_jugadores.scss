@@ -13,7 +13,7 @@
 .plantel-subtitulo {
   font-family: $titulos;
   font-weight: 700;
-  color: $azul;
+  color: $acento;
   font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   margin: 0 0 1.25rem;
 }
@@ -40,8 +40,8 @@
   font-weight: 600;
 
   &.active {
-    background: #fff;
-    color: $azul;
+    background: $fondo;
+    color: $acento;
   }
 }
 

@@ -7,6 +7,8 @@
     <meta name="description" content="Cargá los resultados que imaginás y mirá cómo quedan la tabla, la anual y los promedios, y qué necesita tu club para entrar a octavos, ir a las copas o salvarse." />
     <meta name="author" content="Un hincha" />
     <meta name="theme-color" content="#14508c" />
+    <!-- Modo claro u oscuro antes de pintar: el elegido con el botón o el del sistema (JavaScript/lib/tema.js) -->
+    <script>try{var m=localStorage.getItem('tema'),o=m==='oscuro'||m!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches,h=document.documentElement;h.dataset.tema=o?'oscuro':'claro';h.dataset.bsTheme=o?'dark':'light'}catch(e){}</script>
     <!-- Colores del club elegido antes de pintar (los guarda JavaScript/lib/club.js) -->
     <script>try{var t=JSON.parse(localStorage.getItem('club-tema'));if(t){var r=document.documentElement;for(var k in t.v)r.style.setProperty(k,t.v[k]);r.dataset.patron=t.p;document.querySelector('meta[name="theme-color"]').content=t.v['--club-primario']}}catch(e){}</script>
     <link rel="canonical" href="https://hinchadeprimera.netlify.app/html/simulador.html" />
@@ -58,6 +60,7 @@
             <li class="nav-item"><button type="button" class="nav-link boton-club" data-elegir-club><svg class="icono" aria-hidden="true" focusable="false"><use href="../fotos/iconos.svg#i-shield-halved"></use></svg> <span class="club-boton-texto">Tu club</span></button></li>
             </ul>
           </div>
+          <button type="button" class="boton-tema" data-cambiar-tema aria-pressed="false" aria-label="Modo oscuro" title="Pasar a modo oscuro"><svg class="icono icono-luna" aria-hidden="true" focusable="false"><use href="../fotos/iconos.svg#i-moon"></use></svg><svg class="icono icono-sol" aria-hidden="true" focusable="false"><use href="../fotos/iconos.svg#i-sun"></use></svg></button>
         </div>
       </nav>
     </header>
