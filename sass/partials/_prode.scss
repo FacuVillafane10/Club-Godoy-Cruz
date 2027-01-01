@@ -12,11 +12,11 @@
   margin: 1rem 0;
   color: $gris;
 
-  &--error { color: $perdido; font-weight: 700; }
+  &--error { color: $perdido-texto; font-weight: 700; }
 }
 
 .prode-link {
-  color: $azul;
+  color: $acento;
   font-weight: 700;
 }
 
@@ -103,9 +103,9 @@
   min-height: 1.5rem;
   margin: 0.6rem 0 0;
   font-weight: 700;
-  color: $azul;
+  color: $acento;
 
-  &--error { color: $perdido; }
+  &--error { color: $perdido-texto; }
 }
 
 .prode-estado-inline {
@@ -121,7 +121,7 @@
   summary {
     cursor: pointer;
     font-weight: 700;
-    color: $azul;
+    color: $acento;
   }
 
   ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
@@ -222,8 +222,8 @@
   flex: none;
   border: 2px solid $azul;
   border-radius: 999px;
-  background: #fff;
-  color: $azul;
+  background: $fondo;
+  color: $acento;
   font-size: 1.5rem;
   line-height: 1;
 
@@ -254,7 +254,7 @@
   text-transform: capitalize;
 }
 
-.prode-vivo { color: $perdido; font-weight: 700; }
+.prode-vivo { color: $perdido-texto; font-weight: 700; }
 
 .prode-partido-fila {
   display: grid;
@@ -298,7 +298,7 @@
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-  &:focus-visible { outline: 3px solid $azul; outline-offset: 1px; border-color: $azul; }
+  &:focus-visible { outline: 3px solid $azul; outline-offset: 1px; border-color: $acento; }
 }
 
 .prode-mio {
@@ -341,7 +341,7 @@
   summary {
     cursor: pointer;
     text-align: center;
-    color: $azul;
+    color: $acento;
     font-weight: 700;
   }
 
@@ -368,7 +368,7 @@
   bottom: 0;
   z-index: 2;
   padding: 0.75rem 0;
-  background: #fff;
+  background: $fondo;
   border-top: 1px solid $borde;
 
   // En el celular, arriba de la barra de secciones.
@@ -418,7 +418,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: $perdido;
+  color: $perdido-texto;
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: underline;
@@ -446,8 +446,8 @@
   font-weight: 700;
   white-space: nowrap;
 
-  &--sube { color: #1f6b41; }
-  &--baja { color: $perdido; }
+  &--sube { color: $ganado-texto; }
+  &--baja { color: $perdido-texto; }
 }
 
 .prode-resumen { margin: 1rem 0; }
@@ -471,7 +471,7 @@
 .prode-evolucion-caja {
   max-width: 36rem;
 
-  summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; color: $azul; }
+  summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; color: $acento; }
 }
 
 .prode-evolucion .prode-tabla-nombre { min-width: 7rem; }

@@ -40,6 +40,23 @@ export function contraste(a, b) {
   return (x + 0.05) / (y + 0.05);
 }
 
+// Modo oscuro: fondos de la página (los mismos que --t-fondo y --t-cal en sass/partials/_variables.scss).
+export const OSCURO = { fondo: '#121a24', cal: '#1a2431' };
+
+// Tinte oscuro del club: fondos suaves y hover en modo oscuro (lo que --club-claro es en el claro).
+export const claroOscuro = (primario) => mezclar(primario, OSCURO.fondo, 0.7);
+
+// El color del club como texto sobre el fondo oscuro: el primario aclarado lo justo para que se lea
+// (AA, 4.5:1) sobre el fondo, las filas alternas y el tinte del club, sin perder el tono.
+export function vivo(primario) {
+  const fondos = [OSCURO.fondo, OSCURO.cal, claroOscuro(primario)];
+  for (let p = 0; p <= 1; p += 0.05) {
+    const c = mezclar(primario, '#ffffff', p);
+    if (fondos.every((f) => contraste(c, f) >= 4.6)) return c;
+  }
+  return '#ffffff';
+}
+
 // Datos de un club conocido, el tema neutro (club sin tema) o el de la Selección (sin club).
 export const datosClub = (id) => (id ? CLUBES[id] ?? NEUTRO : SELECCION);
 
@@ -51,6 +68,8 @@ export function tema(id) {
       '--club-primario': c.primario,
       '--club-oscuro': mezclar(c.primario, '#000000', 0.45),
       '--club-claro': mezclar(c.primario, '#ffffff', 0.89),
+      '--club-vivo': vivo(c.primario),
+      '--club-claro-o': claroOscuro(c.primario),
       '--club-c1': c.camiseta[0],
       '--club-c2': c.camiseta[1],
     },

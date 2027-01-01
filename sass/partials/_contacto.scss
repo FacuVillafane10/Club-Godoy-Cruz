@@ -34,7 +34,7 @@
   font-weight: 700;
   font-size: clamp(4.5rem, 12vw, 7.5rem) !important;
   line-height: 0.9;
-  color: $azul;
+  color: $acento;
   flex-shrink: 0;
 }
 
@@ -58,7 +58,7 @@
 .estadio-subtitulo {
   font-family: $titulos;
   font-weight: 700;
-  color: $azul;
+  color: $acento;
   font-size: 1.6rem;
   margin: 0 0 1.25rem;
 }
@@ -81,7 +81,7 @@
       top: 0.55rem;
       width: 15px;
       height: 15px;
-      background: #fff;
+      background: $fondo;
       border: 3px solid $azul;
       border-radius: 50%;
     }
@@ -105,7 +105,7 @@
   font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.2;
-  color: $azul;
+  color: $acento;
 }
 
 // Ficha del proyecto original
@@ -171,7 +171,7 @@
   i {
     grid-row: 1 / span 2;
     font-size: 1.75rem;
-    color: $azul;
+    color: $acento;
     text-align: center;
   }
 
@@ -196,7 +196,7 @@
   font-weight: 700;
   font-size: clamp(5rem, 18vw, 9rem);
   line-height: 1;
-  color: $azul;
+  color: $acento;
   margin: 0 0 0.5rem;
 }
 
@@ -212,7 +212,7 @@
     display: inline-block;
     padding: 0.5rem 1.1rem;
     border: 2px solid $azul;
-    color: $azul;
+    color: $acento;
     font-weight: 700;
     text-decoration: none;
 
@@ -242,7 +242,7 @@
 
   > i {
     font-size: 1.5rem;
-    color: $azul;
+    color: $acento;
     text-align: center;
   }
 
@@ -274,13 +274,13 @@
   display: inline-block;
   padding: 0.4rem 0.9rem;
   border: 2px solid $azul;
-  color: $azul;
+  color: $acento;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover { background: $azul-claro; color: $azul; }
+  &:hover { background: $azul-claro; color: $acento; }
 
   &--lleno {
     background: $azul;
@@ -352,7 +352,7 @@
 .apoyar-subtitulo {
   font-family: $titulos;
   font-weight: 700;
-  color: $azul;
+  color: $acento;
   font-size: 1.6rem;
   margin: 0 0 1rem;
 }
@@ -434,7 +434,7 @@
   min-height: 1.5rem;
   margin: 0.75rem 0 0.25rem;
   font-weight: 700;
-  color: $azul;
+  color: $acento;
 
-  &--error { color: #b3261e; }
+  &--error { color: $perdido-texto; }
 }

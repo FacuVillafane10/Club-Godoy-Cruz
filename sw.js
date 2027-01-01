@@ -19,7 +19,7 @@
 
 // Prefijo 'primera-': JavaScript/lib/sitio.js reconoce las instalaciones del sitio del Tomba
 // por el prefijo 'tomba-' de su caché.
-const VERSION = 'primera-d86e7ed62a93';
+const VERSION = 'primera-d05329d68914';
 const MARCA_TOMBA = 'vino-del-tomba';
 
 // El sitio completo. Rutas relativas a este archivo.
@@ -86,6 +86,7 @@ const BASE = [
   'JavaScript/lib/avisos.js',
   'JavaScript/lib/visitas.js',
   'JavaScript/lib/sitio.js',
+  'JavaScript/lib/tema.js',
   'JavaScript/lib/sugerencias.js',
   'JavaScript/lib/prode.js',
   'JavaScript/prode/index.js',

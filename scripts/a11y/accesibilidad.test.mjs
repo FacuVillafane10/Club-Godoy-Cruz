@@ -1,6 +1,6 @@
 // Control automático de accesibilidad con axe-core sobre Inicio, Partidos y Prode, en un
 // Chromium real (Playwright), en celular y escritorio, sin club, con club y en la primera visita
-// (con el selector "¿De qué club sos?" abierto).
+// (con el selector "¿De qué club sos?" abierto), en modo claro y en modo oscuro (el del sistema).
 //
 // Qué hace fallar el test: cualquier problema que axe marque contra WCAG 2.0, 2.1 o 2.2 nivel A
 // o AA (contraste, nombres de botones y links, roles ARIA, idioma, etc.). Lo que axe marca solo
@@ -35,6 +35,11 @@ const ESCENARIOS = [
   { nombre: 'sin club, escritorio', equipo: '', pantalla: ESCRITORIO },
   { nombre: 'Godoy Cruz, celular', equipo: 'godoy-cruz', pantalla: CELULAR },
   { nombre: 'Godoy Cruz, escritorio', equipo: 'godoy-cruz', pantalla: ESCRITORIO },
+  // Modo oscuro: el sistema lo pide (prefers-color-scheme) y el sitio lo sigue (JavaScript/lib/tema.js).
+  { nombre: 'oscuro, primera visita, celular', equipo: undefined, pantalla: CELULAR, oscuro: true },
+  { nombre: 'oscuro, sin club, escritorio', equipo: '', pantalla: ESCRITORIO, oscuro: true },
+  { nombre: 'oscuro, Godoy Cruz, celular', equipo: 'godoy-cruz', pantalla: CELULAR, oscuro: true },
+  { nombre: 'oscuro, Godoy Cruz, escritorio', equipo: 'godoy-cruz', pantalla: ESCRITORIO, oscuro: true },
 ];
 
 const WCAG = new Set(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa']);
@@ -85,6 +90,7 @@ async function revisar(pagina, escenario) {
     locale: 'es-AR',
     timezoneId: 'America/Argentina/Buenos_Aires',
     reducedMotion: 'reduce',
+    colorScheme: escenario.oscuro ? 'dark' : 'light',
     serviceWorkers: 'block',
   });
   try {
@@ -109,6 +115,7 @@ async function revisar(pagina, escenario) {
     await page.waitForTimeout(200);
 
     assert.deepEqual(errores, [], `Errores de JavaScript en ${pagina.nombre}`);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.tema), escenario.oscuro ? 'oscuro' : 'claro');
     const { violations } = await new AxeBuilder({ page }).analyze();
     const fallas = violations.filter(esFalla);
     const avisos = violations.filter((v) => !esFalla(v));
@@ -165,9 +172,9 @@ const ESPN = {
   keyEvents: [suceso('goal', '1', 'Local 9'), suceso('yellow-card', '2', 'Visitante 2'), suceso('red-card', '2', 'Visitante 3'), suceso('substitution', '1', 'Local 12', 'Local 11')],
 };
 
-for (const pantalla of [CELULAR, ESCRITORIO]) {
-  test(`Partidos: la ficha se abre, no tiene problemas y al cerrar devuelve el foco (${pantalla.width} px)`, { timeout: 60_000 }, async () => {
-    const contexto = await navegador.newContext({ viewport: pantalla, serviceWorkers: 'block', reducedMotion: 'reduce' });
+for (const [pantalla, oscuro] of [[CELULAR, false], [ESCRITORIO, false], [CELULAR, true]]) {
+  test(`Partidos: la ficha se abre, no tiene problemas y al cerrar devuelve el foco (${pantalla.width} px${oscuro ? ', oscuro' : ''})`, { timeout: 60_000 }, async () => {
+    const contexto = await navegador.newContext({ viewport: pantalla, serviceWorkers: 'block', reducedMotion: 'reduce', colorScheme: oscuro ? 'dark' : 'light' });
     try {
       await contexto.route('**/*', (ruta) => {
         const url = new URL(ruta.request().url());
@@ -237,6 +244,42 @@ test('Partidos: la ficha tiene link propio, Compartir lo copia y Atrás la cierr
     await page.keyboard.press('Escape');
     await ficha.waitFor({ state: 'hidden' });
     assert.equal(new URL(page.url()).searchParams.has('partido'), false, 'al cerrar, la dirección queda sin ?partido=');
+    assert.deepEqual(errores, []);
+  } finally {
+    await contexto.close();
+  }
+});
+
+// Botón de modo claro u oscuro (JavaScript/lib/tema.js): cambia sin recargar, la elección queda
+// guardada entre páginas y, si se vuelve a lo que dice el sistema, se borra y lo sigue de nuevo.
+test('Modo oscuro: el botón lo cambia, lo recuerda y vuelve a seguir al sistema', { timeout: 60_000 }, async () => {
+  const contexto = await navegador.newContext({ viewport: CELULAR, serviceWorkers: 'block', colorScheme: 'light' });
+  try {
+    await contexto.route('**/*', (ruta) => (new URL(ruta.request().url()).hostname === '127.0.0.1' ? ruta.continue() : ruta.abort()));
+    const page = await contexto.newPage();
+    const errores = [];
+    page.on('pageerror', (e) => errores.push(e.message));
+    const tema = () => page.evaluate(() => [document.documentElement.dataset.tema, document.documentElement.dataset.bsTheme, localStorage.getItem('tema')]);
+    await page.goto(new URL('?equipo=', servidor.url).href, { waitUntil: 'networkidle' });
+    assert.deepEqual(await tema(), ['claro', 'light', null]);
+    const boton = page.getByRole('button', { name: 'Modo oscuro' });
+    assert.equal(await boton.getAttribute('aria-pressed'), 'false');
+
+    await boton.click();
+    assert.deepEqual(await tema(), ['oscuro', 'dark', 'oscuro']);
+    assert.equal(await boton.getAttribute('aria-pressed'), 'true');
+    const fondo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    assert.notEqual(fondo, 'rgb(255, 255, 255)', 'el fondo cambia');
+
+    // Otra página arranca ya en oscuro (el script del <head>, antes de pintar).
+    await page.goto(new URL('html/partidos.html', servidor.url).href, { waitUntil: 'domcontentloaded' });
+    assert.equal((await tema())[0], 'oscuro');
+
+    // Volver al claro (lo mismo que el sistema): se borra la elección y sigue al sistema.
+    await page.getByRole('button', { name: 'Modo oscuro' }).click();
+    assert.deepEqual(await tema(), ['claro', 'light', null]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForFunction(() => document.documentElement.dataset.tema === 'oscuro');
     assert.deepEqual(errores, []);
   } finally {
     await contexto.close();

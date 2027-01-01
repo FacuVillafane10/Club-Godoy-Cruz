@@ -4,15 +4,20 @@
 // Sass no puede operar con estos colores (nada de darken/mix/rgba sobre ellos):
 // los tonos claros y oscuros ya vienen calculados.
 
-$azul: var(--club-primario, #14508c);       // color del club
+$azul: var(--club-primario, #14508c);       // color del club: fondos con texto blanco y bordes
 $azul-noche: var(--club-oscuro, #0b2c4d);   // fondo del pie
-$azul-claro: var(--club-claro, #e5ecf2);    // fondos suaves y hover
-$cal: #eef2f7;           // filas y bloques alternos
-$tinta: #12223b;         // texto
-$gris: #56627a;          // texto secundario (AA sobre blanco)
-$borde: #d5dce7;
-$borde-suave: #e3e7ee;   // separadores dentro de tablas
-$borde-control: #c5ccd8; // botones y marcadores apagados
+$azul-claro: var(--club-suave);             // fondos suaves y hover (tinte del club)
+$acento: var(--acento);                     // texto, links y títulos en el color del club
+
+// Colores que cambian con el modo oscuro (ver el bloque :root de abajo).
+$fondo: var(--t-fondo);          // fondo de la página, tarjetas y controles
+$cal: var(--t-cal);              // filas y bloques alternos
+$tinta: var(--t-tinta);          // texto
+$gris: var(--t-gris);            // texto secundario (AA sobre $fondo y $cal)
+$borde: var(--t-borde);
+$borde-suave: var(--t-borde-suave);     // separadores dentro de tablas
+$borde-control: var(--t-borde-control); // botones y marcadores apagados
+$brillo: var(--t-brillo);        // brillo del esqueleto de carga
 
 // Texto secundario sobre el fondo oscuro del club (tablero de la portada). Legible (AA) sobre
 // --club-oscuro de todos los clubes: lo controla scripts/test/clubes.test.mjs.
@@ -23,7 +28,10 @@ $dorado: #f6b40e;        // sol de la bandera: filetes del tema de la Selección
 // Resultados y zonas de la tabla. Mismos tonos en todo el sitio.
 $ganado: #2e8b57;
 $empatado: #6b7891;      // 3:1 o más sobre $cal (borde) y con texto blanco grande (fichas)
-$perdido: #c8102e;
+$perdido: #c8102e;       // fondos con texto blanco y bordes
+// Como texto (en vivo, errores, sube/baja): en modo oscuro van más claros.
+$perdido-texto: var(--perdido-texto);
+$ganado-texto: var(--ganado-texto);
 $clasifica: $ganado;
 $descenso: $perdido;
 $otra-zona: #c76a00;
@@ -59,4 +67,55 @@ $texto: 'Merriweather Sans', system-ui, sans-serif;
 @mixin seleccion {
   :root[data-patron='seleccion'] &,
   :root:not([data-patron]) & { @content; }
+}
+
+// ---------------------------------------------------------------------------
+// Modo claro y modo oscuro
+// ---------------------------------------------------------------------------
+// El script del <head> de cada página pone data-tema="claro" u "oscuro" en <html> antes de pintar:
+// lo que eligió quien visita con el botón (localStorage 'tema') o, si no eligió, lo que dice el
+// sistema (prefers-color-scheme). También pone data-bs-theme para que Bootstrap acompañe.
+// Sin JavaScript queda el claro.
+//
+// El color del club (--club-primario) sirve de fondo con texto blanco en los dos modos. Como texto
+// sobre el fondo oscuro no alcanza: --club-vivo es una versión más clara y --club-claro-o el tinte
+// oscuro, los dos calculados en JavaScript/lib/club.js (los controla scripts/test/clubes.test.mjs).
+// Los valores de respaldo son los de la Selección (SELECCION en clubes.js).
+:root {
+  color-scheme: light;
+  --t-fondo: #fff;
+  --t-cal: #eef2f7;
+  --t-tinta: #12223b;
+  --t-gris: #56627a;
+  --t-borde: #d5dce7;
+  --t-borde-suave: #e3e7ee;
+  --t-borde-control: #c5ccd8;
+  --t-brillo: #f8fafc;
+  --acento: var(--club-primario, #14508c);
+  --club-suave: var(--club-claro, #e5ecf2);
+  --perdido-texto: #c8102e;
+  --ganado-texto: #1f6e42;
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --t-fondo: #121a24;
+  --t-cal: #1a2431;
+  --t-tinta: #e6ecf4;
+  --t-gris: #a8b3c5;
+  --t-borde: #344256;
+  --t-borde-suave: #273345;
+  --t-borde-control: #4a586f;
+  --t-brillo: #243042;
+  --acento: var(--club-vivo, #7296ba);
+  --club-suave: var(--club-claro-o, #132a43);
+  --perdido-texto: #ff7a85;
+  --ganado-texto: #6fd39b;
+
+  // Bootstrap (data-bs-theme="dark") con los mismos fondos que el resto del sitio.
+  --bs-body-bg: var(--t-fondo);
+  --bs-body-color: var(--t-tinta);
+  --bs-secondary-color: var(--t-gris);
+  --bs-border-color: var(--t-borde);
+  --bs-tertiary-bg: var(--t-cal);
 }

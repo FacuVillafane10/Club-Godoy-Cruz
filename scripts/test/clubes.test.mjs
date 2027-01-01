@@ -3,12 +3,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { CLUBES, NEUTRO, PATRONES, SELECCION } from '../../JavaScript/lib/clubes.js';
-import { agruparClubes, clubesDeLaLista, clubesDescendidos, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
+import { OSCURO, agruparClubes, clubesDeLaLista, clubesDescendidos, contraste, goleadoresDelClub, mezclar, partidosDelClub, tema, equipoEnDatos } from '../../JavaScript/lib/club.js';
 import { EQUIPOS_ESPN, slug } from '../providers/espn.mjs';
 import { clubesSinTema, informe, lineaClub } from '../clubes-sin-tema.mjs';
 
 const TINTA = '#12223b'; // $tinta en sass/partials/_variables.scss
 const SOBRE_OSCURO = '#c9d6ea'; // texto secundario del tablero (sass/partials/_main.scss)
+const TINTA_OSCURO = '#e6ecf4'; // --t-tinta del modo oscuro en sass/partials/_variables.scss
 
 test('colores: legibles para cada club (AA) y patrón conocido', () => {
   // 'club-sin-tema' no está en la lista (tema neutro); sin club, la Selección.
@@ -24,14 +25,37 @@ test('colores: legibles para cada club (AA) y patrón conocido', () => {
     // Fondos suaves: texto normal y el color del club encima.
     assert.ok(contraste(v['--club-claro'], TINTA) >= 7, `${id}: claro vs tinta`);
     assert.ok(contraste(v['--club-claro'], v['--club-primario']) >= 4.5, `${id}: primario sobre claro ${contraste(v['--club-claro'], v['--club-primario']).toFixed(2)}`);
+    // Modo oscuro: el color del club como texto (--club-vivo) sobre el fondo, las filas alternas y el
+    // tinte del club, y el texto normal sobre ese tinte.
+    for (const f of [OSCURO.fondo, OSCURO.cal, v['--club-claro-o']]) {
+      assert.ok(contraste(v['--club-vivo'], f) >= 4.5, `${id}: vivo ${v['--club-vivo']} sobre ${f} ${contraste(v['--club-vivo'], f).toFixed(2)}`);
+    }
+    assert.ok(contraste(v['--club-claro-o'], TINTA_OSCURO) >= 7, `${id}: tinta sobre el tinte oscuro`);
     for (const k of ['--club-c1', '--club-c2']) assert.match(v[k], /^#[0-9a-f]{6}$/i, `${id}: ${k}`);
+  }
+});
+
+test('modo oscuro: los fondos de JavaScript son los del CSS y los textos se leen (AA)', () => {
+  const scss = readFileSync('sass/partials/_variables.scss', 'utf8');
+  const oscuro = scss.slice(scss.indexOf(":root[data-tema='oscuro']"));
+  const valor = (k) => oscuro.match(new RegExp(`--t-${k}: (#[0-9a-f]{6});`, 'i'))?.[1];
+  assert.equal(valor('fondo'), OSCURO.fondo);
+  assert.equal(valor('cal'), OSCURO.cal);
+  assert.equal(valor('tinta'), TINTA_OSCURO);
+  for (const f of [valor('fondo'), valor('cal')]) {
+    assert.ok(contraste(valor('tinta'), f) >= 7, `tinta sobre ${f}`);
+    assert.ok(contraste(valor('gris'), f) >= 4.5, `gris sobre ${f}`);
+    for (const k of ['perdido-texto', 'ganado-texto']) {
+      const c = oscuro.match(new RegExp(`--${k}: (#[0-9a-f]{6});`, 'i'))[1];
+      assert.ok(contraste(c, f) >= 4.5, `${k} sobre ${f}: ${contraste(c, f).toFixed(2)}`);
+    }
   }
 });
 
 test('Selección: el CSS, las páginas y el manifiesto tienen los mismos colores de respaldo', () => {
   const { v } = tema(null);
   const scss = readFileSync('sass/partials/_variables.scss', 'utf8');
-  for (const k of ['--club-primario', '--club-oscuro', '--club-claro', '--club-c1']) assert.ok(scss.includes(`var(${k}, ${v[k]})`), `${k}: ${v[k]}`);
+  for (const k of ['--club-primario', '--club-oscuro', '--club-claro', '--club-vivo', '--club-claro-o', '--club-c1']) assert.ok(scss.includes(`var(${k}, ${v[k]})`), `${k}: ${v[k]}`);
   for (const f of ['index.html', '404.html', 'offline.html', 'html/partidos.html', 'html/prode.html']) {
     assert.ok(readFileSync(f, 'utf8').includes(`name="theme-color" content="${v['--club-primario']}"`), f);
   }

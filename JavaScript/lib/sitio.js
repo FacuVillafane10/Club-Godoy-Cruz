@@ -5,6 +5,7 @@ import { loadJson } from '../home/dataService.js';
 import { el, escudoChico, escudoGrande, icono, imagenEscudo } from '../home/dom.js';
 import { CLUBES } from './clubes.js';
 import { olvidarLugares } from './lugar.js';
+import { iniciarTema } from './tema.js';
 import { agruparClubes, clubActual, clubesDeLaLista, clubesDescendidos, elegirClub, filtrarClubes, textoResultados, yaEligio } from './club.js';
 
 export const SITIO = { nombre: 'Primera', nota: 'Sitio de un hincha', icono: 'fotos/icono-192.png', escudo: 'fotos/afa.webp' };
@@ -241,6 +242,7 @@ async function iniciar() {
   await clubListo;
   if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
   for (const b of document.querySelectorAll('[data-elegir-club]')) b.addEventListener('click', abrirSelector);
+  iniciarTema();
   pintarClub();
   // <body data-sin-selector>: la página no lo abre sola (el prode: quien llega con una invitación
   // va directo a sumarse; el club se elige igual desde el menú).
