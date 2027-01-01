@@ -7257,7 +7257,7 @@
         "id": "401879182",
         "round": "Fecha 19",
         "date": "2027-01-01T17:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "leeds-united",
           "name": "Leeds United",
@@ -7270,8 +7270,28 @@
           "shortName": "EVE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
         },
-        "score": null,
+        "score": {
+          "home": 3,
+          "away": 0
+        },
         "venue": "Elland Road",
+        "goals": [
+          {
+            "team": "home",
+            "player": "N. Okafor",
+            "minute": "9'"
+          },
+          {
+            "team": "home",
+            "player": "S. Longstaff",
+            "minute": "24'"
+          },
+          {
+            "team": "home",
+            "player": "D. Calvert-Lewin",
+            "minute": "45'"
+          }
+        ],
         "matchday": 19
       },
       {
