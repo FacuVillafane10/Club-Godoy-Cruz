@@ -401,8 +401,8 @@ main .temporada {
       &:hover { border-color: $acento; color: $acento; }
 
       &.active {
-        background-color: $acento;
-        border-color: $acento;
+        background-color: $azul;
+        border-color: $azul;
         color: #fff;
       }
     }

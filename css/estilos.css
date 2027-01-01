@@ -1955,8 +1955,8 @@ main .temporada .nav-pills .nav-link:hover {
   color: var(--acento);
 }
 main .temporada .nav-pills .nav-link.active {
-  background-color: var(--acento);
-  border-color: var(--acento);
+  background-color: var(--club-primario, #14508c);
+  border-color: var(--club-primario, #14508c);
   color: #fff;
 }
 
@@ -5246,7 +5246,7 @@ main .temporada .nav-pills .nav-link.active {
   border-color: var(--t-gris);
 }
 .avisos-opcion .form-check-input:checked {
-  background-color: var(--acento);
+  background-color: var(--club-primario, #14508c);
   border-color: var(--acento);
 }
 .avisos-opcion label {
