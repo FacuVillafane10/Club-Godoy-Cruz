@@ -4,6 +4,8 @@
 //   node scripts/fetch-data.mjs            descarga y escribe data/ (solo si algo cambió)
 //   node scripts/fetch-data.mjs --dry-run  descarga y valida, pero no escribe
 //   node scripts/fetch-data.mjs --probe    (API-Football) muestra plan, cuota, ligas y el id de Godoy Cruz
+//   --informe ARCHIVO                      además deja en ARCHIVO lo que no se publicó por no pasar la
+//                                          validación (ver lib/informe-datos.mjs; lo usa el workflow)
 //
 // Fuente: ESPN (sin clave) si scripts/config.mjs tiene source 'espn'; API-Football con
 // DATA_PROVIDER=api-football (requiere API_FOOTBALL_KEY). Nunca escribe datos que no pasen
@@ -22,8 +24,10 @@ import { goleadoresManuales } from './providers/manual.mjs';
 import { validateData } from './lib/validate.mjs';
 import { corregirGoleadores, corregirPartidos } from './lib/correcciones.mjs';
 import { readData, sameData, seasonStatus, writeData, writeIcs } from './lib/output.mjs';
+import { archivoDeInforme, crearInforme } from './lib/informe-datos.mjs';
 
 const args = new Set(process.argv.slice(2));
+const informe = crearInforme();
 const OUT_DIR = 'data';
 
 const dayIn = (iso, timeZone) =>
@@ -196,7 +200,10 @@ async function datosDePromiedos(config, participa, equipos, partidos, dir, corre
     const scorers = correcciones.length ? promiedos.agregarPenales(corregidos.scorers, partidos) : bajados.scorers;
     // Se validan acá: un error de Promiedos no tiene que frenar los datos de ESPN.
     const errors = validateData({ scorers, standings: { schemaVersion: 1, tables: tablas } });
-    if (errors.length) throw new Error(`los datos no pasan la validación: ${errors.slice(0, 5).join('; ')}`);
+    if (errors.length) {
+      informe.rechazar(`${dir}/ (goleadores, tabla anual y promedios de Promiedos)`, errors);
+      throw Object.assign(new Error(`los datos no pasan la validación: ${errors.slice(0, 5).join('; ')}`), { validacion: true });
+    }
     const sinPenales = [...scorers.league, ...scorers.team].filter((s) => s.penalties === null).map((s) => s.player.name);
     console.log(`  Goleadores: ${scorers.league.length} del torneo y ${scorers.team.length} del Tomba, desde Promiedos.`);
     if (sinPenales.length) console.log(`  Sin penales (no se encontraron en los partidos de ESPN): ${sinPenales.join(', ')}`);
@@ -204,6 +211,7 @@ async function datosDePromiedos(config, participa, equipos, partidos, dir, corre
     return { scorers, tablas };
   } catch (e) {
     if (args.has('--dry-run') && !e.otraTemporada) throw e;
+    if (!e.validacion && !e.otraTemporada) informe.marcarIncompleto();
     // Solo si lo publicado es de la misma temporada: los de otro año no sirven.
     const publicado = readData(dir);
     const anterior = publicado.meta?.season === year ? publicado : {};
@@ -257,6 +265,7 @@ function publicar(data, dir, { cacheFile = null, cache = null } = {}) {
   if (errors.length) {
     console.error(`\n✗ Los datos descargados no pasan la validación (${errors.length} error(es)). No se escribe nada en ${dir}/.`);
     for (const e of errors.slice(0, 30)) console.error('  - ' + e);
+    informe.rechazar(`${dir}/`, errors);
     return false;
   }
   summary(data);
@@ -294,6 +303,7 @@ async function mainEspn(config) {
     } catch (e) {
       console.error(`\n✗ ${liga.clave}: ${e.message}`);
       process.exitCode = 1;
+      informe.marcarIncompleto();
       resultados.push({ liga, data: null, completa: false });
     } finally {
       if (client) console.log(statsLine(client));
@@ -308,11 +318,12 @@ async function mainEspn(config) {
       const data = copa.espn
         ? await fetchCopaEspn(espn.createClient(), copa, { logos: localLogos() })
         : await fetchCopa(promiedos.createClient(), copa, { logos: localLogos() });
-      if (!publicar(data, copa.dir)) throw new Error('los datos no pasan la validación');
+      if (!publicar(data, copa.dir)) throw Object.assign(new Error('los datos no pasan la validación'), { validacion: true });
       copas.push(data);
     } catch (e) {
       console.error(`\n✗ ${copa.clave}: ${e.message}`);
       process.exitCode = 1;
+      if (!e.validacion) informe.marcarIncompleto();
       const publicada = readData(copa.dir);
       if (publicada.meta && publicada.fixtures) copas.push(publicada);
     }
@@ -337,6 +348,11 @@ async function main() {
   const provider = process.env.DATA_PROVIDER ?? (config.source === 'espn' ? 'espn' : 'api-football');
   if (provider === 'espn') {
     await mainEspn(config);
+    const archivo = archivoDeInforme(process.argv);
+    if (archivo) {
+      const estado = informe.escribir(archivo);
+      if (estado === 'rechazos') console.log(`\n::error title=Datos sin publicar::${informe.rechazos.map((r) => r.origen).join(', ')} no pasaron la validación. Detalle en ${archivo}.`);
+    }
     return;
   }
   let client = null;

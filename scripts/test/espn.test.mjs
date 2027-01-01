@@ -160,7 +160,7 @@ const fakeClient = (bodies) => createClient({
 test('descarga completa con el Tomba: datos válidos para el sitio', async () => {
   const client = fakeClient({ '/standings': standingsBody, '/scoreboard': scoreboardBody, '/schedule': scheduleBody, '/statistics': statsBody });
   const { data } = await fetchData(client, config, { now: new Date('2027-02-02T12:00:00Z'), logos: new Set(['GOD']) });
-  assert.deepEqual(validateData(data), []);
+  assert.deepEqual(validateData(data, { now: Date.parse('2027-02-02T12:00:00Z') }), []);
   assert.equal(data.meta.season, 2027);
   assert.equal(data.meta.competition.phase, 'Apertura 2027');
   assert.deepEqual(data.meta.team, { id: 'godoy-cruz', name: 'Godoy Cruz' });

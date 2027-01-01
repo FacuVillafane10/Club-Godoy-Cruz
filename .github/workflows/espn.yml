@@ -3,7 +3,8 @@ name: Datos desde ESPN
 # Baja tabla y partidos de la fuente pública de ESPN y goleadores, tabla anual y promedios
 # de Promiedos (gratis, no oficiales), para la Liga Profesional (data/) y la Primera Nacional
 # (data/nacional/), y publica solo si algo cambió. Si una liga falla, la otra se publica igual.
-# Si ESPN cambia el formato, la validación falla, GitHub avisa por mail y el sitio sigue con lo último.
+# Si ESPN o Promiedos traen datos rotos (formato, nombres, fechas), no se publican, el sitio sigue con
+# lo último y se abre el issue "Datos sin publicar" con el detalle (se cierra solo cuando vuelven bien).
 on:
   schedule:
     - cron: '23 * * * *' # cada hora, al minuto 23
@@ -31,7 +32,7 @@ on:
 
 permissions:
   contents: write
-  issues: write # aviso de clubes nuevos sin tema (scripts/clubes-sin-tema.mjs)
+  issues: write # avisos de clubes sin tema y de datos sin publicar
 
 concurrency:
   group: datos-espn
@@ -50,7 +51,7 @@ jobs:
       - name: Descargar y validar
         env:
           DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.mode == 'dry-run') && '--dry-run' || '' }}
-        run: node scripts/fetch-data.mjs $DRY_RUN
+        run: node scripts/fetch-data.mjs $DRY_RUN --informe "$RUNNER_TEMP/datos-rechazados.md"
 
       # Cuando cambia el año, la temporada que terminó pasa a data/archivo/ (una sola vez; después no hace nada).
       - name: Archivar la temporada terminada
@@ -92,6 +93,14 @@ jobs:
             sleep 3
           done
           exit 1
+
+      # Datos que no pasaron la validación (scripts/lib/validate.mjs): issue con el detalle, que se
+      # actualiza en cada corrida y se cierra solo cuando una corrida completa da todo bien.
+      - name: Avisar datos sin publicar
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && inputs.mode != 'dry-run' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/avisar-datos.sh "Datos sin publicar" "$RUNNER_TEMP/datos-rechazados.md"
 
       # Un club nuevo en las tablas (ascensos, descensos) sin colores en JavaScript/lib/clubes.js no
       # rompe el sitio (usa el tema neutro), pero se avisa con un issue que trae la línea para sumar.

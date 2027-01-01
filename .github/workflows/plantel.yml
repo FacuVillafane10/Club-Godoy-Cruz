@@ -2,7 +2,8 @@ name: Planteles desde Promiedos
 
 # Baja los planteles de Primera y de la Primera Nacional de Promiedos (página de cada equipo) a
 # data/planteles/{club}.json, una vez por día, y publica solo los que cambiaron. Si un club falla
-# o cambió la página, queda el plantel ya publicado y la corrida muestra un aviso (no falla).
+# o cambió la página, queda el plantel ya publicado y la corrida muestra un aviso (no falla). Si un
+# plantel llega roto (nombres, fechas, fotos), se abre el issue "Planteles sin publicar" con el detalle.
 on:
   schedule:
     - cron: '41 9 * * *' # todos los días, 6:41 en Argentina
@@ -16,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # aviso de planteles sin publicar
 
 # El mismo grupo que "Datos desde ESPN": nunca publican a la vez.
 concurrency:
@@ -35,7 +37,7 @@ jobs:
       - name: Descargar y validar
         env:
           DRY_RUN: ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}
-        run: node scripts/fetch-plantel.mjs $DRY_RUN
+        run: node scripts/fetch-plantel.mjs $DRY_RUN --informe "$RUNNER_TEMP/planteles-rechazados.md"
 
       - name: Publicar cambios
         if: github.event_name != 'pull_request'
@@ -57,3 +59,11 @@ jobs:
             sleep 3
           done
           exit 1
+
+      # Planteles que no pasaron la validación: issue con el detalle, que se cierra solo cuando
+      # vuelven a pasar.
+      - name: Avisar planteles sin publicar
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/avisar-datos.sh "Planteles sin publicar" "$RUNNER_TEMP/planteles-rechazados.md"
