@@ -30,16 +30,6 @@
    "foto": null
   },
   {
-   "id": "oscar-maidana",
-   "nombre": "Oscar Maidana",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "2000-10-12",
-   "altura": 1.87,
-   "foto": null
-  },
-  {
    "id": "marcos-cordero",
    "nombre": "Marcos Cordero",
    "nacionalidad": "Argentina",
@@ -47,6 +37,16 @@
    "puesto": "Arquero",
    "nacimiento": "1995-07-02",
    "altura": null,
+   "foto": null
+  },
+  {
+   "id": "oscar-maidana",
+   "nombre": "Oscar Maidana",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2000-10-12",
+   "altura": 1.87,
    "foto": null
   },
   {
@@ -170,26 +170,6 @@
    "foto": null
   },
   {
-   "id": "ramiro-alderete",
-   "nombre": "Ramiro Alderete",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1997-12-16",
-   "altura": null,
-   "foto": null
-  },
-  {
-   "id": "gonzalo-casazza",
-   "nombre": "Gonzalo Casazza",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1999-02-23",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "fabricio-illanes",
    "nombre": "Fabricio Illanes",
    "nacionalidad": "Argentina",
@@ -197,16 +177,6 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1996-07-13",
    "altura": 1.74,
-   "foto": null
-  },
-  {
-   "id": "ivan-navarro",
-   "nombre": "Ivan Navarro",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "2000-01-19",
-   "altura": null,
    "foto": null
   },
   {
@@ -237,6 +207,36 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1994-12-20",
    "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "ramiro-alderete",
+   "nombre": "Ramiro Alderete",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1997-12-16",
+   "altura": null,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-casazza",
+   "nombre": "Gonzalo Casazza",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1999-02-23",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "ivan-navarro",
+   "nombre": "Ivan Navarro",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2000-01-19",
+   "altura": null,
    "foto": null
   },
   {
@@ -351,5 +351,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

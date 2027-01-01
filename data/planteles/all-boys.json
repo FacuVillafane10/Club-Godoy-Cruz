@@ -150,16 +150,6 @@
    "foto": null
   },
   {
-   "id": "matias-rodriguez",
-   "nombre": "Matias Rodríguez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "1993-03-29",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "nicolas-barrientos",
    "nombre": "Nicolás Barrientos",
    "nacionalidad": "Argentina",
@@ -177,6 +167,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2003-01-01",
    "altura": 1.72,
+   "foto": null
+  },
+  {
+   "id": "matias-rodriguez",
+   "nombre": "Matias Rodríguez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "1993-03-29",
+   "altura": 1.75,
    "foto": null
   },
   {
@@ -281,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

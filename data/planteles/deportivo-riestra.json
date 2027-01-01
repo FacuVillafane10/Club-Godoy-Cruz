@@ -160,6 +160,16 @@
    "foto": null
   },
   {
+   "id": "santiago-marcel",
+   "nombre": "Santiago Marcel",
+   "nacionalidad": "Uruguay",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "2002-03-17",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
    "id": "gonzalo-bravo",
    "nombre": "Gonzalo Bravo",
    "nacionalidad": "Argentina",
@@ -321,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

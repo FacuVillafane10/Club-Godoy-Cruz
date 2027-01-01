@@ -160,16 +160,6 @@
    "foto": null
   },
   {
-   "id": "gonzalo-rios",
-   "nombre": "Gonzalo Rios",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "1999-01-27",
-   "altura": 1.72,
-   "foto": null
-  },
-  {
    "id": "jose-florentin",
    "nombre": "Jose Florentín",
    "nacionalidad": "Paraguay",
@@ -301,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

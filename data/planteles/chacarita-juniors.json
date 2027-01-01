@@ -120,16 +120,6 @@
    "foto": null
   },
   {
-   "id": "luciano-perdomo",
-   "nombre": "Luciano Perdomo",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1996-09-10",
-   "altura": 1.7,
-   "foto": null
-  },
-  {
    "id": "tomas-perez-serra",
    "nombre": "Tomás Pérez Serra",
    "nacionalidad": "Argentina",
@@ -137,6 +127,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "1998-11-13",
    "altura": 1.86,
+   "foto": null
+  },
+  {
+   "id": "luciano-perdomo",
+   "nombre": "Luciano Perdomo",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1996-09-10",
+   "altura": 1.7,
    "foto": null
   },
   {
@@ -231,5 +231,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "agustin-dattola",
-   "nombre": "Agustín Dattola",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "1999-04-20",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "gerardo-alegre-rojas",
    "nombre": "Gerardo Alegre Rojas",
    "nacionalidad": "Argentina",
@@ -67,6 +57,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "1999-04-18",
    "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "agustin-dattola",
+   "nombre": "Agustín Dattola",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1999-04-20",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -250,16 +250,6 @@
    "foto": null
   },
   {
-   "id": "milton-zanotti",
-   "nombre": "Milton Zanotti",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2003-07-29",
-   "altura": 1.81,
-   "foto": null
-  },
-  {
    "id": "julian-lopez",
    "nombre": "Julián Lopez",
    "nacionalidad": "Argentina",
@@ -267,6 +257,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "1997-06-11",
    "altura": 1.82,
+   "foto": null
+  },
+  {
+   "id": "milton-zanotti",
+   "nombre": "Milton Zanotti",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-07-29",
+   "altura": 1.81,
    "foto": null
   },
   {
@@ -321,5 +321,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

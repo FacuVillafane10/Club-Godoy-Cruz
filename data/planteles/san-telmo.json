@@ -100,16 +100,6 @@
    "foto": null
   },
   {
-   "id": "martin-gonzalez",
-   "nombre": "Martin Gonzalez",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "2001-01-13",
-   "altura": 1.78,
-   "foto": null
-  },
-  {
    "id": "juan-ignacio-motroni",
    "nombre": "Juan Ignacio Motroni",
    "nacionalidad": "Argentina",
@@ -120,13 +110,13 @@
    "foto": null
   },
   {
-   "id": "leonel-pollacchi",
-   "nombre": "Leonel Pollacchi",
+   "id": "martin-gonzalez",
+   "nombre": "Martin Gonzalez",
    "nacionalidad": "Argentina",
    "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-05-09",
-   "altura": 1.88,
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2001-01-13",
+   "altura": 1.78,
    "foto": null
   },
   {
@@ -140,6 +130,16 @@
    "foto": null
   },
   {
+   "id": "leonel-pollacchi",
+   "nombre": "Leonel Pollacchi",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-09",
+   "altura": 1.88,
+   "foto": null
+  },
+  {
    "id": "matias-ledesma",
    "nombre": "Matías Ledesma",
    "nacionalidad": "Argentina",
@@ -150,16 +150,6 @@
    "foto": null
   },
   {
-   "id": "valentin-matlis",
-   "nombre": "Valentin Matlis",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "2000-06-13",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "elias-britez-2",
    "nombre": "Elias Britez",
    "nacionalidad": "Argentina",
@@ -167,6 +157,16 @@
    "puesto": "Centrocampista defensivo",
    "nacimiento": "2001-03-11",
    "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "valentin-matlis",
+   "nombre": "Valentin Matlis",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "2000-06-13",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -250,16 +250,6 @@
    "foto": null
   },
   {
-   "id": "juan-cruz-zurbriggen",
-   "nombre": "Juan Cruz Zurbriggen",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2000-05-12",
-   "altura": 1.84,
-   "foto": null
-  },
-  {
    "id": "nicolas-molina",
    "nombre": "Nicolas Molina",
    "nacionalidad": "Argentina",
@@ -280,6 +270,16 @@
    "foto": null
   },
   {
+   "id": "juan-cruz-zurbriggen",
+   "nombre": "Juan Cruz Zurbriggen",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2000-05-12",
+   "altura": 1.84,
+   "foto": null
+  },
+  {
    "id": "cristian-nunez",
    "nombre": "Cristian Núñez",
    "nacionalidad": "Paraguay",
@@ -290,16 +290,6 @@
    "foto": null
   },
   {
-   "id": "inaki-larthirigoyen",
-   "nombre": "Iñaki Larthirigoyen",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2004-01-14",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "joel-gonzalez",
    "nombre": "Joel Gonzalez",
    "nacionalidad": "Argentina",
@@ -307,6 +297,16 @@
    "puesto": "Delantero Derecho",
    "nacimiento": "2002-08-13",
    "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "inaki-larthirigoyen",
+   "nombre": "Iñaki Larthirigoyen",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Delantero Derecho",
+   "nacimiento": "2004-01-14",
+   "altura": 1.75,
    "foto": null
   },
   {
@@ -321,5 +321,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

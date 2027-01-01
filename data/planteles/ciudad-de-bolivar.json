@@ -40,16 +40,6 @@
    "foto": null
   },
   {
-   "id": "gonzalo-valderrama",
-   "nombre": "Gonzalo Valderrama",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2005-09-12",
-   "altura": 1.81,
-   "foto": null
-  },
-  {
    "id": "ezequiel-gonzalez",
    "nombre": "Ezequiel González",
    "nacionalidad": "Argentina",
@@ -57,6 +47,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2002-09-02",
    "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-valderrama",
+   "nombre": "Gonzalo Valderrama",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2005-09-12",
+   "altura": 1.81,
    "foto": null
   },
   {
@@ -301,5 +301,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

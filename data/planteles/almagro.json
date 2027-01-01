@@ -50,16 +50,6 @@
    "foto": null
   },
   {
-   "id": "enzo-silcan",
-   "nombre": "Enzo Silcan",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2000-05-27",
-   "altura": 1.82,
-   "foto": null
-  },
-  {
    "id": "nicolas-tolosa",
    "nombre": "Nicolas Tolosa",
    "nacionalidad": "Argentina",
@@ -77,6 +67,16 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2002-06-29",
    "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "enzo-silcan",
+   "nombre": "Enzo Silcan",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-05-27",
+   "altura": 1.82,
    "foto": null
   },
   {
@@ -100,26 +100,6 @@
    "foto": null
   },
   {
-   "id": "francisco-marco",
-   "nombre": "Francisco Marco",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-06-27",
-   "altura": 1.91,
-   "foto": null
-  },
-  {
-   "id": "aldo-rimbelitti",
-   "nombre": "Aldo Rimbelitti",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2004-01-10",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "santiago-chamorro",
    "nombre": "Santiago Chamorro",
    "nacionalidad": "Argentina",
@@ -140,13 +120,23 @@
    "foto": null
   },
   {
-   "id": "gonzalo-asis",
-   "nombre": "Gonzalo Asis",
+   "id": "francisco-marco",
+   "nombre": "Francisco Marco",
    "nacionalidad": "Argentina",
    "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1996-03-28",
-   "altura": 1.74,
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-06-27",
+   "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "aldo-rimbelitti",
+   "nombre": "Aldo Rimbelitti",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-01-10",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -157,6 +147,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "2000-12-25",
    "altura": 1.78,
+   "foto": null
+  },
+  {
+   "id": "gonzalo-asis",
+   "nombre": "Gonzalo Asis",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-03-28",
+   "altura": 1.74,
    "foto": null
   },
   {
@@ -291,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }

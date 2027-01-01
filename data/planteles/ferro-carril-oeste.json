@@ -94,16 +94,6 @@
    "foto": null
   },
   {
-   "id": "fernando-torrent",
-   "nombre": "Fernando Torrent",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1991-10-02",
-   "altura": 1.73,
-   "foto": null
-  },
-  {
    "id": "delfor-minervino",
    "nombre": "Delfor Minervino",
    "nacionalidad": "Argentina",
@@ -111,6 +101,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "1996-04-10",
    "altura": 1.71,
+   "foto": null
+  },
+  {
+   "id": "fernando-torrent",
+   "nombre": "Fernando Torrent",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1991-10-02",
+   "altura": 1.73,
    "foto": null
   },
   {
@@ -265,5 +265,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-01T17:41:49.680Z"
 }
