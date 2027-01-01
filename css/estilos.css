@@ -5802,6 +5802,7 @@ main .temporada .nav-pills .nav-link.active {
   .con-duelo main .temporada .nav-pills .nav-link.active {
     background-color: var(--t-tinta);
     border-color: var(--t-tinta);
+    color: var(--t-fondo);
   }
   .con-duelo main .temporada .partido {
     padding-inline: 0.75rem 0;

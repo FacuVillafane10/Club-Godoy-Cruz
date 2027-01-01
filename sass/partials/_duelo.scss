@@ -479,7 +479,7 @@ $ancha: 'Archivo', 'Barlow', sans-serif;
       border-radius: 999px;
       font-size: 0.85rem;
 
-      &.active { background-color: $tinta; border-color: $tinta; }
+      &.active { background-color: $tinta; border-color: $tinta; color: $fondo; } // invertido: oscuro en el claro, claro en el oscuro
     }
 
     .partido { padding-inline: 0.75rem 0; background: none; }
