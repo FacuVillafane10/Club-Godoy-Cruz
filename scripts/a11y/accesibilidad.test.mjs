@@ -236,7 +236,11 @@ test('Partidos: la ficha tiene link propio, Compartir lo copia y Atrás la cierr
     await ficha.getByRole('heading', { name: 'Formaciones' }).waitFor();
     await page.keyboard.press('Escape');
     await ficha.waitFor({ state: 'hidden' });
-    assert.equal(new URL(page.url()).searchParams.has('partido'), false, 'al cerrar, la dirección queda sin ?partido=');
+    // El evento close del diálogo llega en una tarea aparte, después de que se oculta: se espera
+    // a que saque el ?partido= en vez de leer la dirección enseguida.
+    const sinPartido = await page.waitForFunction(() => !new URL(location.href).searchParams.has('partido'), null, { timeout: 3000 })
+      .then(() => true, () => false);
+    assert.ok(sinPartido, 'al cerrar, la dirección queda sin ?partido=');
     assert.deepEqual(errores, []);
   } finally {
     await contexto.close();

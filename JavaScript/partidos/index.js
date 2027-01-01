@@ -11,7 +11,7 @@ import { elegidoAntes, recordarLugar, volverAlLugar } from '../lib/lugar.js';
 import { horaAConfirmar } from '../lib/ics.js';
 import { agendarPartido } from '../lib/agendar.js';
 import { abrirFicha, tieneFicha } from '../lib/abrir-ficha.js';
-import { buscarPartido, partidoPedido, sinPartido } from '../lib/link-ficha.js';
+import { buscarPartido, nombreDeFicha, partidoPedido, sinPartido } from '../lib/link-ficha.js';
 import { competenciaDe, rondaDe, soloLiga, sumarCopas } from '../lib/copas.js';
 import { pintarRelojes, seguirEnVivo, textoEnJuego } from '../lib/envivo.js';
 import {
@@ -66,7 +66,7 @@ function centroFila(m, cls, etiqueta, texto) {
   if (!tieneFicha(m, metas.get(m.id))) return el('span', { class: cls, 'aria-label': etiqueta }, texto);
   const b = el('button', {
     type: 'button', class: `${cls} abre-ficha`, 'data-ficha': m.id, 'aria-haspopup': 'dialog',
-    'aria-label': `Ficha de ${m.home.name} ${etiqueta ?? 'contra'} ${m.away.name}`,
+    'aria-label': nombreDeFicha(m, etiqueta, texto),
   }, texto);
   b.addEventListener('click', () => abrirFicha(m, metas.get(m.id)));
   return b;

@@ -25,7 +25,9 @@ for (const dir of dirs) {
 // Planteles (data/planteles/{club}.json).
 if (process.argv.length === 2 && existsSync('data/planteles')) {
   const archivos = readdirSync('data/planteles');
-  const errors = archivos.flatMap((f) => validatePlantel(JSON.parse(readFileSync(`data/planteles/${f}`, 'utf8'))).map((e) => `${f}: ${e}`));
+  // Una foto que no está en el repo deja la tarjeta del jugador vacía.
+  const fotos = new Set(existsSync('fotos/jugadores') ? readdirSync('fotos/jugadores').map((f) => `fotos/jugadores/${f}`) : []);
+  const errors = archivos.flatMap((f) => validatePlantel(JSON.parse(readFileSync(`data/planteles/${f}`, 'utf8')), { fotos }).map((e) => `${f}: ${e}`));
   if (errors.length) {
     fallas += 1;
     console.error(`✗ ${errors.length} error(es) en data/planteles/:`);
