@@ -5161,7 +5161,7 @@
         "id": "401876367",
         "round": "Fecha 15",
         "date": "2027-01-02T13:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "brest",
           "name": "Brest",
@@ -5174,7 +5174,10 @@
           "shortName": "OLM",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "Stade Francis-Le Blé",
         "matchday": 15
       },
@@ -5760,7 +5763,7 @@
           "id": "paris-saint-germain",
           "name": "Paris Saint-Germain",
           "shortName": "PSG",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+          "logo": null
         },
         "score": null,
         "venue": "Stade Louis II",

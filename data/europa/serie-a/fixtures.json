@@ -6696,7 +6696,7 @@
         "id": "401875057",
         "round": "Fecha 17",
         "date": "2027-01-02T08:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "cagliari",
           "name": "Cagliari",
@@ -6709,15 +6709,35 @@
           "shortName": "GEN",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 1
+        },
         "venue": "Unipol Domus",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Sow",
+            "minute": "24'"
+          },
+          {
+            "team": "home",
+            "player": "A. Sugamele",
+            "minute": "28'"
+          },
+          {
+            "team": "home",
+            "player": "A. Sugamele",
+            "minute": "47'"
+          }
+        ],
         "matchday": 17
       },
       {
         "id": "401875014",
         "round": "Fecha 17",
         "date": "2027-01-02T11:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "fiorentina",
           "name": "Fiorentina",
@@ -6730,15 +6750,56 @@
           "shortName": "LAZ",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png"
         },
-        "score": null,
+        "score": {
+          "home": 5,
+          "away": 2
+        },
         "venue": "Stadio Artemio Franchi",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Pellegrino",
+            "minute": "5'"
+          },
+          {
+            "team": "home",
+            "player": "W. Gnonto",
+            "minute": "12'"
+          },
+          {
+            "team": "away",
+            "player": "D. Frattesi",
+            "minute": "24'"
+          },
+          {
+            "team": "home",
+            "player": "M. Pellegrino",
+            "minute": "49'"
+          },
+          {
+            "team": "home",
+            "player": "M. Pellegrino",
+            "minute": "53'"
+          },
+          {
+            "team": "home",
+            "player": "C. Ndour",
+            "minute": "64'"
+          },
+          {
+            "team": "away",
+            "player": "K. Taylor",
+            "minute": "84'",
+            "penalty": true
+          }
+        ],
         "matchday": 17
       },
       {
         "id": "401875042",
         "round": "Fecha 17",
         "date": "2027-01-02T11:00:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "torino",
           "name": "Torino",
@@ -6751,8 +6812,28 @@
           "shortName": "VEN",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png"
         },
-        "score": null,
+        "score": {
+          "home": 2,
+          "away": 1
+        },
         "venue": "Stadio Olimpico Grande Torino",
+        "goals": [
+          {
+            "team": "home",
+            "player": "C. Casadei",
+            "minute": "7'"
+          },
+          {
+            "team": "away",
+            "player": "E. Perez",
+            "minute": "29'"
+          },
+          {
+            "team": "home",
+            "player": "C. Adams",
+            "minute": "86'"
+          }
+        ],
         "matchday": 17
       },
       {
@@ -8366,7 +8447,7 @@
           "id": "venezia",
           "name": "Venezia",
           "shortName": "VEN",
-          "logo": null
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png"
         },
         "score": null,
         "venue": "Stadio Friuli",
@@ -8807,7 +8888,7 @@
           "id": "cagliari",
           "name": "Cagliari",
           "shortName": "CAG",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png"
+          "logo": null
         },
         "score": null,
         "venue": "San Siro",

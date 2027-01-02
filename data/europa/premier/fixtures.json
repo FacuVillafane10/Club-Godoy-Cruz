@@ -7303,7 +7303,7 @@
         "id": "401878728",
         "round": "Fecha 19",
         "date": "2027-01-02T09:30:00-03:00",
-        "status": "programado",
+        "status": "finalizado",
         "home": {
           "id": "brighton-hove-albion",
           "name": "Brighton & Hove Albion",
@@ -7316,15 +7316,51 @@
           "shortName": "MAN",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
         },
-        "score": null,
+        "score": {
+          "home": 4,
+          "away": 2
+        },
         "venue": "American Express Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. De Cuyper",
+            "minute": "9'"
+          },
+          {
+            "team": "away",
+            "player": "P. Struijk",
+            "minute": "47'",
+            "ownGoal": true
+          },
+          {
+            "team": "home",
+            "player": "J. Hinshelwood",
+            "minute": "49'"
+          },
+          {
+            "team": "away",
+            "player": "B. Mbeumo",
+            "minute": "51'"
+          },
+          {
+            "team": "home",
+            "player": "D. Gómez",
+            "minute": "69'"
+          },
+          {
+            "team": "home",
+            "player": "P. Gross",
+            "minute": "82'"
+          }
+        ],
         "matchday": 19
       },
       {
         "id": "401879185",
         "round": "Fecha 19",
         "date": "2027-01-02T12:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "arsenal",
           "name": "Arsenal",
@@ -7337,15 +7373,25 @@
           "shortName": "IPS",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 0
+        },
         "venue": "Emirates Stadium",
+        "goals": [
+          {
+            "team": "home",
+            "player": "M. Ødegaard",
+            "minute": "54'"
+          }
+        ],
         "matchday": 19
       },
       {
         "id": "401879184",
         "round": "Fecha 19",
         "date": "2027-01-02T12:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "brentford",
           "name": "Brentford",
@@ -7358,15 +7404,45 @@
           "shortName": "CRY",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
         },
-        "score": null,
+        "score": {
+          "home": 3,
+          "away": 2
+        },
         "venue": "Gtech Community Stadium",
+        "goals": [
+          {
+            "team": "away",
+            "player": "D. Osorio",
+            "minute": "7'"
+          },
+          {
+            "team": "home",
+            "player": "I. Thiago",
+            "minute": "31'"
+          },
+          {
+            "team": "away",
+            "player": "Y. Pino",
+            "minute": "38'"
+          },
+          {
+            "team": "home",
+            "player": "V. Janelt",
+            "minute": "58'"
+          },
+          {
+            "team": "home",
+            "player": "J. Anthony",
+            "minute": "67'"
+          }
+        ],
         "matchday": 19
       },
       {
         "id": "401879181",
         "round": "Fecha 19",
         "date": "2027-01-02T12:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "liverpool",
           "name": "Liverpool",
@@ -7379,15 +7455,30 @@
           "shortName": "COV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png"
         },
-        "score": null,
+        "score": {
+          "home": 1,
+          "away": 1
+        },
         "venue": "Anfield",
+        "goals": [
+          {
+            "team": "away",
+            "player": "V. Torp",
+            "minute": "42'"
+          },
+          {
+            "team": "home",
+            "player": "T. Nyoni",
+            "minute": "69'"
+          }
+        ],
         "matchday": 19
       },
       {
         "id": "401879179",
         "round": "Fecha 19",
         "date": "2027-01-02T12:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "nottingham-forest",
           "name": "Nottingham Forest",
@@ -7400,7 +7491,10 @@
           "shortName": "FUL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 0
+        },
         "venue": "The City Ground",
         "matchday": 19
       },
@@ -7408,7 +7502,7 @@
         "id": "401879178",
         "round": "Fecha 19",
         "date": "2027-01-02T12:00:00-03:00",
-        "status": "programado",
+        "status": "en-juego",
         "home": {
           "id": "sunderland",
           "name": "Sunderland",
@@ -7421,8 +7515,18 @@
           "shortName": "HUL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
         },
-        "score": null,
+        "score": {
+          "home": 0,
+          "away": 1
+        },
         "venue": "Stadium of Light",
+        "goals": [
+          {
+            "team": "away",
+            "player": "S. Ajayi",
+            "minute": "50'"
+          }
+        ],
         "matchday": 19
       },
       {

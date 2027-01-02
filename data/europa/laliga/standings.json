@@ -48,14 +48,14 @@
             "shortName": "ATM",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
           },
-          "played": 18,
-          "won": 12,
+          "played": 19,
+          "won": 13,
           "drawn": 2,
           "lost": 4,
-          "goalsFor": 39,
-          "goalsAgainst": 22,
-          "goalDiff": 17,
-          "points": 38
+          "goalsFor": 41,
+          "goalsAgainst": 23,
+          "goalDiff": 18,
+          "points": 41
         },
         {
           "position": 4,
@@ -184,13 +184,13 @@
             "shortName": "RAY",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png"
           },
-          "played": 17,
+          "played": 18,
           "won": 6,
           "drawn": 3,
-          "lost": 8,
-          "goalsFor": 21,
-          "goalsAgainst": 32,
-          "goalDiff": -11,
+          "lost": 9,
+          "goalsFor": 22,
+          "goalsAgainst": 34,
+          "goalDiff": -12,
           "points": 21
         },
         {
