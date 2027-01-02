@@ -60,6 +60,23 @@
         {
           "position": 4,
           "team": {
+            "id": "leeds-united",
+            "name": "Leeds United",
+            "shortName": "LEE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+          },
+          "played": 19,
+          "won": 9,
+          "drawn": 6,
+          "lost": 4,
+          "goalsFor": 30,
+          "goalsAgainst": 15,
+          "goalDiff": 15,
+          "points": 33
+        },
+        {
+          "position": 5,
+          "team": {
             "id": "liverpool",
             "name": "Liverpool",
             "shortName": "LIV",
@@ -73,23 +90,6 @@
           "goalsAgainst": 19,
           "goalDiff": 10,
           "points": 33
-        },
-        {
-          "position": 5,
-          "team": {
-            "id": "leeds-united",
-            "name": "Leeds United",
-            "shortName": "LEE",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
-          },
-          "played": 18,
-          "won": 8,
-          "drawn": 6,
-          "lost": 4,
-          "goalsFor": 27,
-          "goalsAgainst": 14,
-          "goalDiff": 13,
-          "points": 30
         },
         {
           "position": 6,
@@ -235,13 +235,13 @@
             "shortName": "EVE",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
           },
-          "played": 18,
+          "played": 19,
           "won": 4,
           "drawn": 7,
-          "lost": 7,
-          "goalsFor": 18,
-          "goalsAgainst": 25,
-          "goalDiff": -7,
+          "lost": 8,
+          "goalsFor": 19,
+          "goalsAgainst": 28,
+          "goalDiff": -9,
           "points": 19
         },
         {

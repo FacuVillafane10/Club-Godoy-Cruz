@@ -100,7 +100,7 @@
           "id": "deportivo-recoleta",
           "name": "Deportivo Recoleta",
           "shortName": "DEP",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22517.png"
+          "logo": null
         },
         "score": null,
         "venue": "Estadio Olímpico Atahualpa"
@@ -422,7 +422,7 @@
           "id": "deportivo-tachira",
           "name": "Deportivo Táchira",
           "shortName": "TAC",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4818.png"
+          "logo": null
         },
         "score": null,
         "venue": null
