@@ -7872,7 +7872,7 @@
           "id": "1-fc-union-berlin",
           "name": "1. FC Union Berlin",
           "shortName": "FCU",
-          "logo": null
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png"
         },
         "score": null,
         "venue": "Red Bull Arena",
@@ -8559,7 +8559,7 @@
           "id": "borussia-monchengladbach",
           "name": "Borussia Mönchengladbach",
           "shortName": "BMG",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
+          "logo": null
         },
         "away": {
           "id": "schalke-04",
