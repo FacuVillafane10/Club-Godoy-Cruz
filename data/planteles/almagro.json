@@ -50,6 +50,16 @@
    "foto": null
   },
   {
+   "id": "enzo-silcan",
+   "nombre": "Enzo Silcan",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Izquierdo",
+   "nacimiento": "2000-05-27",
+   "altura": 1.82,
+   "foto": null
+  },
+  {
    "id": "nicolas-tolosa",
    "nombre": "Nicolas Tolosa",
    "nacionalidad": "Argentina",
@@ -67,16 +77,6 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2002-06-29",
    "altura": 1.75,
-   "foto": null
-  },
-  {
-   "id": "enzo-silcan",
-   "nombre": "Enzo Silcan",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2000-05-27",
-   "altura": 1.82,
    "foto": null
   },
   {
@@ -100,26 +100,6 @@
    "foto": null
   },
   {
-   "id": "santiago-chamorro",
-   "nombre": "Santiago Chamorro",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2003-05-30",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
-   "id": "alexis-schmidt",
-   "nombre": "Alexis Schmidt",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-01-30",
-   "altura": 1.85,
-   "foto": null
-  },
-  {
    "id": "francisco-marco",
    "nombre": "Francisco Marco",
    "nacionalidad": "Argentina",
@@ -140,13 +120,23 @@
    "foto": null
   },
   {
-   "id": "martin-vallejos",
-   "nombre": "Martín Vallejos",
+   "id": "santiago-chamorro",
+   "nombre": "Santiago Chamorro",
    "nacionalidad": "Argentina",
    "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "2000-12-25",
-   "altura": 1.78,
+   "puesto": "Defensa Central",
+   "nacimiento": "2003-05-30",
+   "altura": 1.85,
+   "foto": null
+  },
+  {
+   "id": "alexis-schmidt",
+   "nombre": "Alexis Schmidt",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-01-30",
+   "altura": 1.85,
    "foto": null
   },
   {
@@ -157,6 +147,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "1996-03-28",
    "altura": 1.74,
+   "foto": null
+  },
+  {
+   "id": "martin-vallejos",
+   "nombre": "Martín Vallejos",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2000-12-25",
+   "altura": 1.78,
    "foto": null
   },
   {
@@ -291,5 +291,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

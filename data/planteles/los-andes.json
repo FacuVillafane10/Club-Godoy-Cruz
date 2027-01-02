@@ -104,6 +104,16 @@
    "foto": null
   },
   {
+   "id": "juan-manuel-vazquez",
+   "nombre": "Juan Manuel Vázquez",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1994-07-25",
+   "altura": 1.83,
+   "foto": null
+  },
+  {
    "id": "milton-ramos",
    "nombre": "Milton Ramos",
    "nacionalidad": "Argentina",
@@ -141,16 +151,6 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "2003-09-23",
    "altura": 1.7,
-   "foto": null
-  },
-  {
-   "id": "juan-manuel-vazquez",
-   "nombre": "Juan Manuel Vázquez",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1994-07-25",
-   "altura": 1.83,
    "foto": null
   },
   {
@@ -255,5 +255,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

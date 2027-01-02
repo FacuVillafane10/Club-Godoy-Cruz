@@ -55,16 +55,6 @@
    "foto": null
   },
   {
-   "id": "gaston-benedetti",
-   "nombre": "Gastón Benedetti",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Izquierdo",
-   "nacimiento": "2001-03-29",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "leandro-gonzalez-pirez",
    "nombre": "Leandro Gonzalez Pirez",
    "nacionalidad": "Argentina",
@@ -316,5 +306,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

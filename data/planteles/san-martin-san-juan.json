@@ -50,6 +50,16 @@
    "foto": null
   },
   {
+   "id": "guillermo-cosaro",
+   "nombre": "Guillermo Cosaro",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "1989-03-07",
+   "altura": 1.8,
+   "foto": null
+  },
+  {
    "id": "emanuel-aguilera",
    "nombre": "Emanuel Aguilera",
    "nacionalidad": "Argentina",
@@ -137,16 +147,6 @@
    "puesto": "Defensa Lateral Izquierdo",
    "nacimiento": "2003-11-29",
    "altura": 1.7,
-   "foto": null
-  },
-  {
-   "id": "diego-mercado",
-   "nombre": "Diego Mercado",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "1997-01-03",
-   "altura": 1.69,
    "foto": null
   },
   {
@@ -331,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-27T16:36:42.928Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

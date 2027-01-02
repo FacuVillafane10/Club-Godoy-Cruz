@@ -115,16 +115,6 @@
    "foto": null
   },
   {
-   "id": "nicolas-canela",
-   "nombre": "Nicolás Canela",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2004-03-16",
-   "altura": 1.86,
-   "foto": null
-  },
-  {
    "id": "marcio-gomez",
    "nombre": "Marcio Gómez",
    "nacionalidad": "Argentina",
@@ -132,6 +122,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2000-05-17",
    "altura": 1.83,
+   "foto": null
+  },
+  {
+   "id": "nicolas-canela",
+   "nombre": "Nicolás Canela",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2004-03-16",
+   "altura": 1.86,
    "foto": null
   },
   {
@@ -145,16 +145,6 @@
    "foto": null
   },
   {
-   "id": "fabrizio-ghiggia",
-   "nombre": "Fabrizio Ghiggia",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "2003-12-13",
-   "altura": 1.71,
-   "foto": null
-  },
-  {
    "id": "santiago-rinaudo",
    "nombre": "Santiago Rinaudo",
    "nacionalidad": "Argentina",
@@ -162,6 +152,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "1998-04-14",
    "altura": 1.77,
+   "foto": null
+  },
+  {
+   "id": "fabrizio-ghiggia",
+   "nombre": "Fabrizio Ghiggia",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "2003-12-13",
+   "altura": 1.71,
    "foto": null
   },
   {
@@ -235,16 +235,6 @@
    "foto": null
   },
   {
-   "id": "roman-achaval",
-   "nombre": "Roman Achaval",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Ofensivo",
-   "nacimiento": "2002-10-23",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "francisco-monticelli",
    "nombre": "Francisco Monticelli",
    "nacionalidad": "Argentina",
@@ -252,6 +242,16 @@
    "puesto": "Mediocampista Ofensivo",
    "nacimiento": "2003-01-01",
    "altura": null,
+   "foto": null
+  },
+  {
+   "id": "roman-achaval",
+   "nombre": "Roman Achaval",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Ofensivo",
+   "nacimiento": "2002-10-23",
+   "altura": 1.76,
    "foto": null
   },
   {
@@ -316,5 +316,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

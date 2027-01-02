@@ -240,16 +240,6 @@
    "foto": null
   },
   {
-   "id": "rodrigo-atencio",
-   "nombre": "Rodrigo Atencio",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Delantero Derecho",
-   "nacimiento": "2002-06-30",
-   "altura": 1.75,
-   "foto": null
-  },
-  {
    "id": "alessandro-riep",
    "nombre": "Alessandro Riep",
    "nacionalidad": "Argentina",
@@ -291,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

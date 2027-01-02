@@ -10,6 +10,16 @@
  ],
  "jugadores": [
   {
+   "id": "leandro-finochietto",
+   "nombre": "Leandro Finochietto",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "1997-04-25",
+   "altura": 1.86,
+   "foto": null
+  },
+  {
    "id": "julio-salva",
    "nombre": "Julio Salvá",
    "nacionalidad": "Argentina",
@@ -120,6 +130,16 @@
    "foto": null
   },
   {
+   "id": "diego-mercado",
+   "nombre": "Diego Mercado",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Centrocampista defensivo",
+   "nacimiento": "1997-01-03",
+   "altura": 1.69,
+   "foto": null
+  },
+  {
    "id": "maximiliano-gonzalez",
    "nombre": "Maximiliano González",
    "nacionalidad": "Argentina",
@@ -140,16 +160,6 @@
    "foto": null
   },
   {
-   "id": "mauro-burruchaga",
-   "nombre": "Mauro Burruchaga",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Mediocampista Central",
-   "nacimiento": "1998-06-27",
-   "altura": 1.81,
-   "foto": null
-  },
-  {
    "id": "gaston-gonzalez",
    "nombre": "Gastón González",
    "nacionalidad": "Argentina",
@@ -157,6 +167,16 @@
    "puesto": "Mediocampista Central",
    "nacimiento": "1988-02-23",
    "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "mauro-burruchaga",
+   "nombre": "Mauro Burruchaga",
+   "nacionalidad": "Argentina",
+   "posicion": "mediocampista",
+   "puesto": "Mediocampista Central",
+   "nacimiento": "1998-06-27",
+   "altura": 1.81,
    "foto": null
   },
   {
@@ -261,5 +281,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

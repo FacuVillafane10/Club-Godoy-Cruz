@@ -350,16 +350,6 @@
    "foto": null
   },
   {
-   "id": "mauro-veron",
-   "nombre": "Mauro Verón",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1999-01-29",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
    "id": "bruno-cabrera",
    "nombre": "Bruno Cabrera",
    "nacionalidad": "Argentina",
@@ -367,6 +357,16 @@
    "puesto": "Centro Delantero",
    "nacimiento": "2003-06-21",
    "altura": 1.75,
+   "foto": null
+  },
+  {
+   "id": "mauro-veron",
+   "nombre": "Mauro Verón",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "1999-01-29",
+   "altura": 1.8,
    "foto": null
   },
   {
@@ -401,5 +401,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-30T20:31:56.677Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

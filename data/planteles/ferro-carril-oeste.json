@@ -94,16 +94,6 @@
    "foto": null
   },
   {
-   "id": "delfor-minervino",
-   "nombre": "Delfor Minervino",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Lateral Derecho",
-   "nacimiento": "1996-04-10",
-   "altura": 1.71,
-   "foto": null
-  },
-  {
    "id": "fernando-torrent",
    "nombre": "Fernando Torrent",
    "nacionalidad": "Argentina",
@@ -111,6 +101,16 @@
    "puesto": "Defensa Lateral Derecho",
    "nacimiento": "1991-10-02",
    "altura": 1.73,
+   "foto": null
+  },
+  {
+   "id": "delfor-minervino",
+   "nombre": "Delfor Minervino",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Lateral Derecho",
+   "nacimiento": "1996-04-10",
+   "altura": 1.71,
    "foto": null
   },
   {
@@ -262,8 +262,18 @@
    "nacimiento": "1994-03-22",
    "altura": 1.78,
    "foto": null
+  },
+  {
+   "id": "federico-acevedo",
+   "nombre": "Federico Acevedo",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2003-12-01",
+   "altura": 1.85,
+   "foto": null
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

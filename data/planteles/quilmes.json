@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "lautaro-maldonado",
-   "nombre": "Lautaro Maldonado",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "2001-01-05",
-   "altura": 1.92,
-   "foto": null
-  },
-  {
    "id": "joaquin-canadell",
    "nombre": "Joaquín Canadell",
    "nacionalidad": "Argentina",
@@ -27,6 +17,16 @@
    "puesto": "Arquero",
    "nacimiento": "2003-04-18",
    "altura": 1.91,
+   "foto": null
+  },
+  {
+   "id": "lautaro-maldonado",
+   "nombre": "Lautaro Maldonado",
+   "nacionalidad": "Argentina",
+   "posicion": "arquero",
+   "puesto": "Arquero",
+   "nacimiento": "2001-01-05",
+   "altura": 1.92,
    "foto": null
   },
   {
@@ -181,5 +181,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-31T17:29:43.685Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

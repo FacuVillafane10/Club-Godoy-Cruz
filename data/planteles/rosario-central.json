@@ -235,16 +235,6 @@
    "foto": null
   },
   {
-   "id": "marco-ruben",
-   "nombre": "Marco Ruben",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "1986-10-26",
-   "altura": 1.79,
-   "foto": null
-  },
-  {
    "id": "franco-cervi",
    "nombre": "Franco Cervi",
    "nacionalidad": "Argentina",
@@ -316,5 +306,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

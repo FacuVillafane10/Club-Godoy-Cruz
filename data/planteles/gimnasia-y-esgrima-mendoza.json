@@ -10,16 +10,6 @@
  ],
  "jugadores": [
   {
-   "id": "cesar-rigamonti",
-   "nombre": "César Rigamonti",
-   "nacionalidad": "Argentina",
-   "posicion": "arquero",
-   "puesto": "Arquero",
-   "nacimiento": "1987-04-07",
-   "altura": 1.86,
-   "foto": null
-  },
-  {
    "id": "lautaro-petruchi",
    "nombre": "Lautaro Petruchi",
    "nacionalidad": "Argentina",
@@ -341,5 +331,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

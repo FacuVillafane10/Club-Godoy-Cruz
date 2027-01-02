@@ -150,16 +150,6 @@
    "foto": null
   },
   {
-   "id": "fausto-vera",
-   "nombre": "Fausto Vera",
-   "nacionalidad": "Argentina",
-   "posicion": "mediocampista",
-   "puesto": "Centrocampista defensivo",
-   "nacimiento": "2000-03-26",
-   "altura": 1.8,
-   "foto": null
-  },
-  {
    "id": "thiago-almada",
    "nombre": "Thiago Almada",
    "nacionalidad": "Argentina",
@@ -281,5 +271,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2026-12-24T19:11:31.010Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }

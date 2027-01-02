@@ -74,16 +74,6 @@
    "foto": null
   },
   {
-   "id": "facundo-diaz",
-   "nombre": "Facundo Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "defensor",
-   "puesto": "Defensa Central",
-   "nacimiento": "2001-06-15",
-   "altura": 1.9,
-   "foto": null
-  },
-  {
    "id": "santiago-piccioni",
    "nombre": "Santiago Piccioni",
    "nacionalidad": "Argentina",
@@ -91,6 +81,16 @@
    "puesto": "Defensa Central",
    "nacimiento": "2003-02-12",
    "altura": 1.93,
+   "foto": null
+  },
+  {
+   "id": "facundo-diaz",
+   "nombre": "Facundo Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "defensor",
+   "puesto": "Defensa Central",
+   "nacimiento": "2001-06-15",
+   "altura": 1.9,
    "foto": null
   },
   {
@@ -234,22 +234,22 @@
    "foto": null
   },
   {
-   "id": "diego-armando-diaz",
-   "nombre": "Diego Armando Díaz",
-   "nacionalidad": "Argentina",
-   "posicion": "delantero",
-   "puesto": "Centro Delantero",
-   "nacimiento": "2002-01-10",
-   "altura": 1.76,
-   "foto": null
-  },
-  {
    "id": "joaquin-barolin",
    "nombre": "Joaquín Barolín",
    "nacionalidad": "Argentina",
    "posicion": "delantero",
    "puesto": "Centro Delantero",
    "nacimiento": "2003-05-19",
+   "altura": 1.76,
+   "foto": null
+  },
+  {
+   "id": "diego-armando-diaz",
+   "nombre": "Diego Armando Díaz",
+   "nacionalidad": "Argentina",
+   "posicion": "delantero",
+   "puesto": "Centro Delantero",
+   "nacimiento": "2002-01-10",
    "altura": 1.76,
    "foto": null
   },
@@ -285,5 +285,5 @@
   }
  ],
  "fuente": "promiedos",
- "actualizado": "2027-01-01T17:41:49.680Z"
+ "actualizado": "2027-01-02T16:33:20.807Z"
 }
